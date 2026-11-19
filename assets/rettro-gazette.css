@@ -2015,7 +2015,7 @@ body {
   text-transform: uppercase;
   color: var(--gz-ink-2);
   /* red rubber-stamp strike, repeated on every line if the item wraps */
-  background: linear-gradient(var(--gz-red), var(--gz-red)) 0 58% / 100% 6px no-repeat;
+  background: linear-gradient(var(--gz-red), var(--gz-red)) 0 58% / 100% 4px no-repeat;
   -webkit-box-decoration-break: clone;
           box-decoration-break: clone;
   padding: 0 4px;
@@ -2300,13 +2300,13 @@ body {
    for as long as the page is open. JS adds --draw (lines hidden) and is-drawn when the
    list scrolls into view; without JS or with reduced motion the lines simply show. */
 @keyframes gz-strike {
-  0%   { background-size: 0% 6px; }
-  9%   { background-size: 100% 6px; }
-  76%  { background-size: 100% 6px; }
-  84%  { background-size: 0% 6px; }
-  100% { background-size: 0% 6px; }
+  0%   { background-size: 0% 4px; }
+  9%   { background-size: 100% 4px; }
+  76%  { background-size: 100% 4px; }
+  84%  { background-size: 0% 4px; }
+  100% { background-size: 0% 4px; }
 }
-.gz-sci__outs--draw s { background-size: 0% 6px; }
+.gz-sci__outs--draw s { background-size: 0% 4px; }
 .gz-sci__outs--draw.is-drawn s { animation: gz-strike 7s cubic-bezier(.55, .1, .35, 1) infinite both; }
 .gz-sci__outs--draw li:nth-child(1) s { animation-delay: .1s; }
 .gz-sci__outs--draw li:nth-child(2) s { animation-delay: .45s; }
