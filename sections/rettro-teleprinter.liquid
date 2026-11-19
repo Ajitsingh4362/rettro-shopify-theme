@@ -1,0 +1,74 @@
+{%- comment -%}
+  Rettro teleprinter: a strip of telegram tape that runs under the hero.
+  Each line is typed in capitals and closed with STOP, the way telegrams were.
+  The tape is written twice so the loop never shows a gap; the copy is hidden
+  from screen readers. It pauses on hover or focus and stands still when the
+  visitor has asked for reduced motion.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign lines = section.blocks | where: 'type', 'line'
+  assign stop = s.stop_word | default: 'STOP'
+  assign threshold = settings.free_shipping_threshold | default: 0
+  assign threshold_money = threshold | times: 100 | money_without_trailing_zeros
+-%}
+{%- capture tape -%}
+  {%- for block in lines -%}
+    {%- assign t = block.settings.text | replace: '[free_shipping]', threshold_money | upcase -%}
+    {%- if t != blank -%}
+      <span class="gz-tp__line"{% if forloop.first %} {{ block.shopify_attributes }}{% endif %}>{{ t }}</span><span class="gz-tp__stop">{{ stop }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if lines.size > 0 -%}
+<section class="gz-tp" id="Teleprinter-{{ section.id }}" style="--tp-speed: {{ s.speed | times: 1 }}s" aria-label="{{ s.label | escape }}">
+  <div class="gz-tp__sheet">
+    {%- if s.label != blank -%}<p class="gz-tp__label" aria-hidden="true"><span>{{ s.label }}</span></p>{%- endif -%}
+    <div class="gz-tp__window" tabindex="0">
+      <p class="gz-tp__track">
+        <span class="gz-tp__run">{{ tape }}</span><span class="gz-tp__run" aria-hidden="true">{{ tape }}</span>
+      </p>
+    </div>
+    {%- if s.link_label != blank -%}
+      <a class="gz-tp__cta" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rettro teleprinter",
+  "class": "gz-tp-section",
+  "settings": [
+    { "type": "paragraph", "content": "A strip of telegram tape that keeps moving. Each line ends with the stop word. Type [free_shipping] in a line to show your free shipping amount from Theme settings." },
+    { "type": "text", "id": "label", "label": "Tab on the left", "default": "Telegram" },
+    { "type": "text", "id": "stop_word", "label": "Word between lines", "default": "STOP" },
+    { "type": "range", "id": "speed", "label": "Seconds for one full run", "min": 20, "max": 90, "step": 5, "unit": "s", "default": 45 },
+    { "type": "text", "id": "link_label", "label": "Button on the right", "default": "Shop the Dukan" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Breakfast ready in 5 minutes" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro teleprinter",
+      "blocks": [
+        { "type": "line", "settings": { "text": "Up to 24g plant protein per serving" } },
+        { "type": "line", "settings": { "text": "No maida, no refined sugar" } },
+        { "type": "line", "settings": { "text": "Grains sprouted before they are milled" } },
+        { "type": "line", "settings": { "text": "Breakfast ready in 5 minutes" } },
+        { "type": "line", "settings": { "text": "Free shipping above [free_shipping]" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

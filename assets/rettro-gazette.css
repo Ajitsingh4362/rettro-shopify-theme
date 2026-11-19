@@ -1588,8 +1588,14 @@ body {
   .gz-market.has-daily .gz-daily__grid { flex: 1 0 auto; grid-auto-rows: 1fr; }
   .gz-market.has-daily .gz-find { display: flex; flex-direction: column; justify-content: space-between; }
 }
+/* Phones: keep the four steps as a compact 2 x 2 so the page doesn't turn into a long scroll */
 @media (max-width: 520px) {
-  .gz-strip__panels { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .gz-strip__panels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 14px 10px; }
+  .gz-strip__panel { padding: 14px 8px 12px; outline-offset: -5px; justify-content: flex-start; }
+  .gz-strip__no { width: 28px; height: 28px; font-size: 16px; top: -9px; left: -7px; }
+  .gz-strip__art { width: min(70%, 96px); margin-bottom: 4px; }
+  .gz-strip__step { font-size: 18px; }
+  .gz-strip__text { font-size: 13.5px; line-height: 1.38; }
 }
 
 /* =========================================================
@@ -1656,4 +1662,107 @@ body {
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .gz-deck__page.is-turn-out, .gz-deck__page.is-turn-in, .gz-press, .gz-smudge, .is-stamped { animation: none !important; }
+}
+
+/* =========================================================
+   Teleprinter: telegram tape running under the hero
+   ========================================================= */
+.gz-tp {
+  --tp-tape: #f1e6c4;
+  --tp-band: #2a221b;
+  position: relative;
+  background:
+    linear-gradient(rgba(0, 0, 0, .28), transparent 30%, transparent 70%, rgba(0, 0, 0, .32)),
+    var(--tp-band) var(--rx-grain);
+  border-block: 1px solid #120d09;
+  color: var(--gz-ink);
+}
+.gz-tp__sheet {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(8px, 1.2vw, 16px);
+  max-width: var(--gz-max);
+  margin: 0 auto;
+  padding: 10px var(--gz-pad);
+}
+.gz-tp__label {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 14px;
+  background: var(--gz-red);
+  color: #f6ecd6;
+  font: 600 13px / 1 var(--f-gz-cond);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  padding-right: 20px;
+}
+.gz-tp__window {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  /* the tape: cream strip with a row of feed holes along both edges */
+  background:
+    radial-gradient(circle, rgba(42, 34, 27, .55) 1.3px, transparent 1.7px) 0 3px / 9px 6px repeat-x,
+    radial-gradient(circle, rgba(42, 34, 27, .55) 1.3px, transparent 1.7px) 4px calc(100% - 3px) / 9px 6px repeat-x,
+    var(--tp-tape) var(--rx-grain);
+  box-shadow: 0 1px 0 rgba(255, 240, 200, .12), 0 2px 6px rgba(0, 0, 0, .45);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+          mask: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.gz-tp__window:focus-visible { outline: 2px dashed var(--rx-gold, #e2bf5c); outline-offset: 3px; }
+.gz-tp__track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 13px 0 12px;
+  animation: gz-tp-run var(--tp-speed, 45s) linear infinite;
+}
+.gz-tp__window:hover .gz-tp__track,
+.gz-tp__window:focus .gz-tp__track { animation-play-state: paused; }
+.gz-tp__run { display: flex; flex: none; align-items: baseline; }
+.gz-tp__line,
+.gz-tp__stop {
+  white-space: nowrap;
+  font: 700 clamp(14px, 1.15vw, 17px) / 1 "Courier Prime", "Courier New", Courier, monospace;
+  letter-spacing: .05em;
+}
+.gz-tp__line { color: #241c15; text-shadow: .4px 0 0 rgba(36, 28, 21, .5); }
+.gz-tp__stop {
+  margin: 0 1.6em 0 .9em;
+  color: var(--gz-red);
+}
+.gz-tp__cta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 18px;
+  background: var(--tp-tape);
+  color: var(--gz-ink);
+  border: 2px solid var(--tp-tape);
+  outline: 1px solid var(--gz-ink);
+  outline-offset: -5px;
+  font: 600 14px / 1 var(--f-gz-cond);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s, color .15s;
+}
+.gz-tp__cta:hover { background: var(--gz-red); border-color: var(--gz-red); color: #f6ecd6; outline-color: #f6ecd6; }
+.gz-tp__cta:focus-visible { outline: 2px dashed var(--rx-gold, #e2bf5c); outline-offset: 3px; }
+@keyframes gz-tp-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .gz-tp__track { animation: none; }
+  .gz-tp__run[aria-hidden] { display: none; }
+  .gz-tp__window { overflow-x: auto; }
+}
+@media (max-width: 699px) {
+  .gz-tp__sheet { flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
+  .gz-tp__label { display: none; }
+  .gz-tp__window { flex-basis: 100%; }
+  .gz-tp__cta { flex-basis: 100%; padding: 11px 16px; }
 }

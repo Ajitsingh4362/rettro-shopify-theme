@@ -2,7 +2,9 @@
   "sections": {
     "hero": {
       "type": "rettro-hero",
-      "settings": {},
+      "settings": {
+        "doc_title": "What an eminent\ndoctor says\nabout this chilla"
+      },
       "blocks": {
         "benefit_protein": {
           "type": "benefit",
@@ -343,11 +345,74 @@
     },
     "newsprint": {
       "type": "rettro-newsprint",
-      "settings": {}
+      "settings": {
+        "layout": "side",
+        "show_dateline": true,
+        "kicker": "From the Rettro kitchen",
+        "right_note": "Timeless Nutrition",
+        "heading": "Wholesome nutrition\nfor growing minds\nand strong bodies.",
+        "deck": "Grandmother’s breakfast, minus the overnight soak.",
+        "text": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our grains and pulses are soaked and sprouted the slow, traditional way, then dried and milled into a ready mix, so your child gets real protein, fibre and minerals at the breakfast table.</p><p>No maida. No refined sugar. Add water, whisk and pour, and a hot chilla, dosa or pancake is on the plate in minutes, even on the busiest school morning.</p>",
+        "columns": "2",
+        "dropcap": true,
+        "sign": "The Editor",
+        "link_label": "Shop the Rettro Dukan",
+        "link": "shopify://collections/all"
+      }
+    },
+    "teleprinter": {
+      "type": "rettro-teleprinter",
+      "settings": {
+        "label": "Telegram",
+        "stop_word": "STOP",
+        "speed": 45,
+        "link_label": "Shop the Dukan",
+        "link": "shopify://collections/all"
+      },
+      "blocks": {
+        "line_1": {
+          "type": "line",
+          "settings": {
+            "text": "Up to 24g plant protein per serving"
+          }
+        },
+        "line_2": {
+          "type": "line",
+          "settings": {
+            "text": "No maida, no refined sugar"
+          }
+        },
+        "line_3": {
+          "type": "line",
+          "settings": {
+            "text": "Grains sprouted before they are milled"
+          }
+        },
+        "line_4": {
+          "type": "line",
+          "settings": {
+            "text": "Breakfast ready in 5 minutes"
+          }
+        },
+        "line_5": {
+          "type": "line",
+          "settings": {
+            "text": "Free shipping above [free_shipping]"
+          }
+        }
+      },
+      "block_order": [
+        "line_1",
+        "line_2",
+        "line_3",
+        "line_4",
+        "line_5"
+      ]
     }
   },
   "order": [
     "hero",
+    "teleprinter",
     "newsprint",
     "market",
     "letters"
