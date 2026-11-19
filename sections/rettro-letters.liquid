@@ -123,55 +123,6 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-
-      {%- if s.show_extras -%}
-        {%- liquid
-          assign rb = blogs['recipes']
-          assign rec = blank
-          if rb != blank and rb.articles_count > 0
-            assign rec = rb.articles.first
-          endif
-          capture recipes_url
-            render 'rettro-url', key: 'recipes'
-          endcapture
-          capture contact_url
-            render 'rettro-url', key: 'contact'
-          endcapture
-        -%}
-        <div class="gz-extras">
-          <article class="gz-clip">
-            <p class="gz-clip__kicker">{{ s.clip_kicker }}</p>
-            {%- if rec != blank -%}
-              {%- if rec.image -%}<a class="gz-clip__img" href="{{ rec.url }}" tabindex="-1" aria-hidden="true"><span class="gz-ht gz-ht--sepia">{{ rec.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1100px) 260px, 45vw', alt: '' }}</span></a>{%- endif -%}
-              <h3 class="gz-clip__title"><a href="{{ rec.url }}">{{ rec.title }}</a></h3>
-              <p class="gz-clip__text">{{ rec.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
-              <a class="gz-more" href="{{ rec.url }}">Cut out the full recipe</a>
-            {%- else -%}
-              <div class="gz-clip__art">{% render 'rettro-engraving', name: 'chilla' %}</div>
-              <h3 class="gz-clip__title">{{ s.clip_title }}</h3>
-              <div class="gz-clip__text gz-rte">{{ s.clip_text }}</div>
-              <a class="gz-more" href="{{ recipes_url | strip }}">More recipes in the Kitchen Gazette</a>
-            {%- endif -%}
-            <span class="gz-clip__scissors" aria-hidden="true">&#9986;</span>
-          </article>
-
-          <div class="gz-extras__side">
-            <aside class="gz-forecast">
-              <p class="gz-forecast__title">{{ s.fc_title }}</p>
-              <div class="gz-forecast__art" aria-hidden="true">
-                <svg viewBox="0 0 120 70" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="40" cy="38" r="15" fill="#f1d38a"/><path d="M40 13v-7M40 70v-7M15 38H8M72 38h-7M22 20l-5-5M58 20l5-5M22 56l-5 5"/><path d="M62 50q0-12 12-12 3-10 14-10 13 0 15 12 10 1 10 10H62z" fill="#f3ead6"/></g></svg>
-              </div>
-              <p class="gz-forecast__text">{{ s.fc_text }}</p>
-            </aside>
-            <aside class="gz-sendus">
-              <p class="gz-sendus__title">{{ s.send_title }}</p>
-              <p class="gz-sendus__text">{{ s.send_text }}</p>
-              <p class="gz-sendus__lines" aria-hidden="true"><span></span><span></span><span></span></p>
-              <a class="gz-btn gz-btn--sm" href="{{ contact_url | strip }}">{{ s.send_label }}</a>
-            </aside>
-          </div>
-        </div>
-      {%- endif -%}
     </div>
 
     {%- if side_on -%}
@@ -252,16 +203,6 @@
     { "type": "text", "id": "cls_facts_label", "label": "Heading over facts", "default": "Public notices" },
     { "type": "text", "id": "cls_notices_label", "label": "Heading over notice blocks", "default": "Announcements" },
     { "type": "checkbox", "id": "show_side", "label": "Show stories column on the right", "default": true, "info": "Needs at least one \"Story\" block. Without it, letters sit side by side." },
-    { "type": "header", "content": "Under the classifieds" },
-    { "type": "checkbox", "id": "show_extras", "label": "Show recipe clipping, breakfast forecast and ‘send us your story’ coupon", "default": true, "info": "The clipping shows the newest post of the Recipes blog when there is one." },
-    { "type": "text", "id": "clip_kicker", "label": "Clipping label", "default": "Recipe of the day" },
-    { "type": "text", "id": "clip_title", "label": "Clipping title (no Recipes blog)", "default": "Five-minute moong chilla" },
-    { "type": "richtext", "id": "clip_text", "label": "Clipping text (no Recipes blog)", "default": "<p>Whisk the Moong & Moringa Chilla Mix with water into a pouring batter and rest it for five minutes. Heat a tawa, pour a ladle, spread it thin and drizzle a little oil at the edges. Flip once it lifts easily. Serve hot with curd or green chutney.</p>" },
-    { "type": "text", "id": "fc_title", "label": "Forecast title", "default": "Breakfast forecast" },
-    { "type": "textarea", "id": "fc_text", "label": "Forecast text", "default": "Bright mornings across the country, with a high chance of pancakes and scattered dosas by eight. Tiffin boxes expected to return empty." },
-    { "type": "text", "id": "send_title", "label": "Coupon title", "default": "Your notice here" },
-    { "type": "textarea", "id": "send_text", "label": "Coupon text", "default": "Has Rettro found a place at your breakfast table? Send us a few lines and a family photo, and your voice may appear in the next edition." },
-    { "type": "text", "id": "send_label", "label": "Coupon button", "default": "Write to the Editor" },
     { "type": "header", "content": "Bottom line and seal" },
     { "type": "text", "id": "footer_line", "label": "Bottom line", "default": "A product by Rettro Nutrition — Timeliness & Purity" },
     { "type": "text", "id": "seal_top", "label": "Seal, top", "default": "Official Rettro" },
