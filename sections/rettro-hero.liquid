@@ -27,13 +27,13 @@
             assign uploaded = true
           endif
           assign slides = 1
-          if s.photo_2 != blank
+          if s.photo_2 != blank or s.builtin_more
             assign slides = slides | plus: 1
           endif
-          if s.photo_3 != blank
+          if s.photo_3 != blank or s.builtin_more
             assign slides = slides | plus: 1
           endif
-          if s.photo_4 != blank
+          if s.photo_4 != blank or s.builtin_more
             assign slides = slides | plus: 1
           endif
         -%}
@@ -41,14 +41,29 @@
           {%- if s.photo != blank -%}
             {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
-            <img class="rx-ad__photo is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
+            <img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
           {%- endif -%}
-          {%- assign more = '' | split: '' -%}
-          {%- if s.photo_2 != blank -%}{%- assign more = more | push: s.photo_2 -%}{%- endif -%}
-          {%- if s.photo_3 != blank -%}{%- assign more = more | push: s.photo_3 -%}{%- endif -%}
-          {%- if s.photo_4 != blank -%}{%- assign more = more | push: s.photo_4 -%}{%- endif -%}
-          {%- for img in more -%}
-            {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
+          {%- for n in (2..4) -%}
+            {%- liquid
+              assign key = 'photo_' | append: n
+              assign img = s[key]
+            -%}
+            {%- if img != blank -%}
+              {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
+            {%- elsif s.builtin_more -%}
+              {%- liquid
+                assign file = 'rettro-ad-photo-' | append: n | append: '.jpg'
+                case n
+                  when 2
+                    assign alt = 'A mother and her two sons reading a pack of Rettro Pancake Mix together'
+                  when 3
+                    assign alt = 'A boy reading the back of a Rettro Pancake Mix pack'
+                  else
+                    assign alt = 'A boy in a school tie sitting on a chair holding a Rettro Pancake Mix pack'
+                endcase
+              -%}
+              <img class="rx-ad__photo is-builtin" src="{{ file | asset_url }}" width="1396" height="1136" loading="lazy" alt="{{ alt }}">
+            {%- endif -%}
           {%- endfor -%}
 
           <h1 class="rx-ad__headline">
@@ -157,7 +172,8 @@
     { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
     { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
     { "type": "image_picker", "id": "photo_4", "label": "Photo 4" },
-    { "type": "range", "id": "photo_interval", "label": "Seconds on each photo", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 3, "info": "With two or more photos they change on their own, fading like a page under the lamp." },
+    { "type": "checkbox", "id": "builtin_more", "label": "Use the built-in Rettro photos for empty slots", "default": true, "info": "Photos 2 to 4 fall back to the family, reading boy and school-tie boy pictures already printed in newsprint." },
+    { "type": "range", "id": "photo_interval", "label": "Seconds on each photo", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "With two or more photos they change on their own, fading like a page under the lamp." },
     { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
     { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia" },
     { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
