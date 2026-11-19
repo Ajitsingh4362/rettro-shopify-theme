@@ -1,7 +1,7 @@
 {%- comment -%}
   The product picture in the doctor column.
   An uploaded picture wins; otherwise the chosen product's own photograph from the store
-  (white backgrounds melt into the newsprint); otherwise the built-in drawing.
+  (white backgrounds melt into the newsprint); otherwise the built-in Moong & Moringa Chilla Mix pouch, cut out like the hero pack.
   {% render 'rettro-doc-pack', s: section.settings, product: doc_prod, fallback_url: pack_url, class: '' %}
 {%- endcomment -%}
 {%- liquid
@@ -20,6 +20,6 @@
   {%- elsif photo -%}
     {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: product.featured_image.alt | default: product.title }}
   {%- else -%}
-    <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="1248" height="900" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
+    <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="532" height="722" loading="lazy" alt="Rettro Moong & Moringa Chilla Mix pack">
   {%- endif -%}
 </a>

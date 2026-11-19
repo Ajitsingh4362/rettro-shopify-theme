@@ -1096,3 +1096,4 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   margin: calc(10 * var(--px)) 0 0;
 }
 .rx-doc--ed .rx-ed__pack img { width: 100%; height: 100%; max-height: calc(420 * var(--px)); object-fit: contain; object-position: 50% 100%; }
+.rx-doc__pack:not(.is-photo) img { filter: drop-shadow(0 calc(8 * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38)); }
