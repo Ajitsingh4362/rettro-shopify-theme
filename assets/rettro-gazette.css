@@ -274,7 +274,7 @@ body {
 .r-pager { padding-bottom: 28px; }
 
 /* =========================================================
-   HOME — The Rettro Market (ad carousel) + Field Botanist's Daily
+   HOME — The Rettro Dukan (ad carousel) + Field Botanist's Daily
    Same 776 / 438 split as the hero, so the columns line up below it.
    ========================================================= */
 .gz-market { background: var(--gz-paper) var(--rx-grain); border-bottom: 4px double var(--gz-rule); }
@@ -339,6 +339,60 @@ body {
 .gz-deck__btn:hover:not(:disabled) { color: var(--gz-red); }
 .gz-deck__btn:disabled { opacity: .3; cursor: default; }
 .gz-deck__folio { margin: 0; font: italic 400 14px var(--f-gz-serif); }
+
+/* Ring: the Rettro Dukan's circular carousel. One ad stands in front; the ads either side
+   sit back on the turntable, and the rest wait behind it. Without JS the ads show as a grid. */
+.gz-ring { --card: min(400px, 54%); --step: 64%; --tilt: 24deg; --depth: -220px; position: relative; }
+.gz-ring__stage { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.gz-ring.is-ready .gz-ring__stage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 6px 0 22px;
+  perspective: 1500px;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+.gz-ring.is-ready .gz-ring__stage > .gz-ad {
+  grid-area: 1 / 1;
+  justify-self: center;
+  align-self: center;
+  width: var(--card);
+  transform: translateX(calc(var(--o, 0) * var(--step))) translateZ(calc(var(--a, 0) * var(--depth))) rotateY(calc(var(--o, 0) * var(--tilt)));
+  transition: transform .62s cubic-bezier(.33, .1, .25, 1), opacity .45s ease, filter .45s ease, visibility 0s;
+  will-change: transform;
+}
+.gz-ring.is-ready .gz-ring__stage > .gz-ad.is-side { filter: sepia(.25) brightness(.93); cursor: pointer; }
+.gz-ring.is-ready .gz-ring__stage > .gz-ad.is-side * { pointer-events: none; }
+.gz-ring.is-ready .gz-ring__stage > .gz-ad.is-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .62s cubic-bezier(.33, .1, .25, 1), opacity .3s ease, filter .45s ease, visibility 0s .62s;
+}
+.gz-ring.is-ready .gz-ring__stage > .gz-ad.is-snap { transition: none; }
+.gz-ring.is-ready .gz-ring__stage > .gz-ad.is-front { box-shadow: 0 24px 30px -20px rgba(40, 22, 6, .55); }
+.paper-rich .gz-ring.is-ready .gz-ring__stage > .gz-ad.is-front {
+  box-shadow: inset 0 0 24px rgba(150, 100, 40, .18), 4px 5px 0 -1px var(--p70-shadow), 0 26px 32px -20px rgba(40, 22, 6, .6);
+}
+.gz-ring__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gz-rule);
+}
+.gz-ring__bar[hidden] { display: none; }
+.gz-ring__bar .gz-deck__folio { text-align: center; }
+.gz-ring__bar .gz-deck__btn { white-space: nowrap; }
+@media (max-width: 640px) {
+  .gz-ring { --card: min(340px, 74%); --step: 58%; --tilt: 20deg; --depth: -150px; }
+  .gz-ring__bar .gz-deck__folio { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-ring.is-ready .gz-ring__stage > .gz-ad { transition: opacity .2s ease, visibility 0s; transform: translateX(calc(var(--o, 0) * var(--step))) scale(calc(1 - var(--a, 0) * .12)); }
+}
 
 /* One print advertisement */
 .gz-ad {

@@ -24,8 +24,7 @@
         <h2 class="gz-sechead"><span>{{ s.heading }}</span></h2>
       {%- endif -%}
 
-      <div class="gz-deck" data-deck data-per="{{ s.per_page }}" aria-roledescription="carousel" aria-label="{{ s.heading | default: s.kicker | escape }}">
-        <div class="gz-deck__stage" data-deck-stage>
+      {%- capture ads_html -%}
           {%- if use_products -%}
             {%- for product in src.products limit: s.limit -%}
               {%- liquid
@@ -71,14 +70,31 @@
               {% render 'rettro-ad', product: b.product, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
             {%- endfor -%}
           {%- endif -%}
-        </div>
+      {%- endcapture -%}
 
-        <div class="gz-deck__bar" data-deck-bar hidden>
-          <button type="button" class="gz-deck__btn" data-deck-prev><span aria-hidden="true">&#9756;</span> Previous page</button>
-          <p class="gz-deck__folio" aria-live="polite"><span data-deck-folio>Page 1</span></p>
-          <button type="button" class="gz-deck__btn" data-deck-next>Turn the page <span aria-hidden="true">&#9758;</span></button>
+      {%- if s.style == 'pages' -%}
+        <div class="gz-deck" data-deck data-per="{{ s.per_page }}" aria-roledescription="carousel" aria-label="{{ s.heading | default: s.kicker | escape }}">
+          <div class="gz-deck__stage" data-deck-stage>
+            {{ ads_html }}
+          </div>
+          <div class="gz-deck__bar" data-deck-bar hidden>
+            <button type="button" class="gz-deck__btn" data-deck-prev><span aria-hidden="true">&#9756;</span> Previous page</button>
+            <p class="gz-deck__folio" aria-live="polite"><span data-deck-folio>Page 1</span></p>
+            <button type="button" class="gz-deck__btn" data-deck-next>Turn the page <span aria-hidden="true">&#9758;</span></button>
+          </div>
         </div>
-      </div>
+      {%- else -%}
+        <div class="gz-ring" data-ring data-autoplay="{{ s.autoplay }}" data-interval="{{ s.interval }}" aria-roledescription="carousel" aria-label="{{ s.heading | default: s.kicker | escape }}">
+          <div class="gz-ring__stage" data-ring-stage>
+            {{ ads_html }}
+          </div>
+          <div class="gz-ring__bar" data-ring-bar hidden>
+            <button type="button" class="gz-deck__btn" data-ring-prev><span aria-hidden="true">&#9756;</span> Previous</button>
+            <p class="gz-deck__folio" aria-live="polite" data-ring-folio></p>
+            <button type="button" class="gz-deck__btn" data-ring-next>Next <span aria-hidden="true">&#9758;</span></button>
+          </div>
+        </div>
+      {%- endif -%}
     </div>
 
     {%- if daily_on -%}
@@ -130,12 +146,18 @@
 
 {% schema %}
 {
-  "name": "Rettro Market (ads)",
+  "name": "Rettro Dukan (ads)",
   "class": "gz-market-section",
   "settings": [
-    { "type": "paragraph", "content": "Newspaper ad carousel. Visitors turn the page to see the next ads. Add an \"Advertisement\" block for each ad, or show products from a collection." },
+    { "type": "paragraph", "content": "Newspaper ad carousel for the Rettro Dukan. Add an \"Advertisement\" block for each ad, or show products from a collection." },
+    {
+      "type": "select", "id": "style", "label": "Carousel style", "default": "ring",
+      "options": [ { "value": "ring", "label": "Circular (one ad in front)" }, { "value": "pages", "label": "Turn the pages" } ]
+    },
+    { "type": "checkbox", "id": "autoplay", "label": "Rotate on its own", "default": true, "info": "Circular style only. Stops once a visitor uses the arrows, and pauses while the pointer is over an ad." },
+    { "type": "range", "id": "interval", "label": "Seconds before the next ad", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
     { "type": "text", "id": "heading", "label": "Heading above the ads (optional)" },
-    { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Market" },
+    { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Dukan" },
     {
       "type": "select", "id": "source", "label": "Ads come from", "default": "blocks",
       "options": [ { "value": "blocks", "label": "Advertisement blocks below" }, { "value": "collection", "label": "Products in a collection" } ],
@@ -146,7 +168,7 @@
     {
       "type": "select", "id": "per_page", "label": "Ads per page on desktop", "default": "4",
       "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "6", "label": "6" } ],
-      "info": "Phones show one ad per page, tablets two."
+      "info": "Turn the pages style only. Phones show one ad per page, tablets two."
     },
     { "type": "checkbox", "id": "show_buy", "label": "Show price and Add to cart", "default": true },
     { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },
@@ -224,7 +246,7 @@
   ],
   "presets": [
     {
-      "name": "Rettro Market (ads)",
+      "name": "Rettro Dukan (ads)",
       "blocks": [
         { "type": "ad", "settings": { "layout": "banner" } },
         { "type": "ad", "settings": { "pack": "pancake", "headline": "New!\nPancake\nfeast", "box_title": "Gourmet selection", "product_name": "Original Rettro Sprouted Pancake Mix", "points": "18g plant protein\nZero refined sugar\nLow gluten\nReady in 10 minutes", "art": "pancake", "tagline": "A family favourite!" } },

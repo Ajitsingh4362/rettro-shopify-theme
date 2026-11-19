@@ -8,7 +8,7 @@
       "type": "rettro-market",
       "settings": {
         "heading": "Advertisements",
-        "kicker": "The Rettro Market",
+        "kicker": "The Rettro Dukan",
         "source": "blocks",
         "per_page": "2",
         "show_buy": true,

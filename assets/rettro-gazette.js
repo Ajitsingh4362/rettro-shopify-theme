@@ -111,6 +111,173 @@
   }
   document.querySelectorAll('[data-deck]').forEach(initDeck);
 
+  /* ---------- Rettro Dukan ring: circular carousel, one ad in front ---------- */
+  function initRing(ring) {
+    if (ring.__ring) return;
+    var stage = ring.querySelector('[data-ring-stage]');
+    var bar = ring.querySelector('[data-ring-bar]');
+    var prev = ring.querySelector('[data-ring-prev]');
+    var next = ring.querySelector('[data-ring-next]');
+    var folio = ring.querySelector('[data-ring-folio]');
+    if (!stage) return;
+    var ads = Array.prototype.slice.call(stage.children).filter(function (el) { return el.classList.contains('gz-ad'); });
+    if (ads.length < 2) return;
+    ring.__ring = true;
+
+    var n = ads.length, current = 0, busy = false, timer = null, stopped = false, paused = false;
+    var DUR = 620;
+    var offs = ads.map(function () { return null; });
+    var waits = ads.map(function () { return []; });
+    var FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
+
+    function norm(d) {
+      d = ((d % n) + n) % n;
+      if (d > n / 2) d -= n;
+      if (n % 2 === 0 && d === -n / 2) d = n / 2;
+      return d;
+    }
+    function nameOf(ad) {
+      var el = ad.querySelector('.gz-ad__name') || ad.querySelector('.gz-ad__head');
+      return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+    function place(ad, o, snap) {
+      var a = Math.abs(o);
+      ad.classList.toggle('is-snap', !!snap);
+      ad.style.setProperty('--o', o);
+      ad.style.setProperty('--a', a);
+      ad.style.zIndex = String(20 - Math.round(a * 4));
+      ad.classList.toggle('is-front', a === 0);
+      ad.classList.toggle('is-side', a > 0 && a < 2);
+      ad.classList.toggle('is-away', a >= 2);
+      if (snap) void ad.offsetWidth;
+    }
+    function lock(ad, front) {
+      ad.setAttribute('aria-hidden', front ? 'false' : 'true');
+      ad.querySelectorAll(FOCUSABLE).forEach(function (el) {
+        if (front) {
+          if (el.hasAttribute('data-ring-tab')) {
+            var t = el.getAttribute('data-ring-tab');
+            if (t === '') el.removeAttribute('tabindex'); else el.setAttribute('tabindex', t);
+            el.removeAttribute('data-ring-tab');
+          }
+        } else if (!el.hasAttribute('data-ring-tab')) {
+          el.setAttribute('data-ring-tab', el.getAttribute('tabindex') || '');
+          el.setAttribute('tabindex', '-1');
+        }
+      });
+    }
+    function clearWaits(i) { waits[i].forEach(clearTimeout); waits[i] = []; }
+
+    function render(dir) {
+      ads.forEach(function (ad, i) {
+        var to = norm(i - current);
+        var from = offs[i];
+        clearWaits(i);
+        if (from === null || !dir || reduce) {
+          place(ad, to, from === null);
+        } else if (Math.abs(to - from) <= 1) {
+          place(ad, to, false);
+        } else {
+          /* Going round the back: leave on one side, come back on the other */
+          place(ad, from - dir, false);
+          waits[i].push(setTimeout(function () {
+            place(ad, to + dir, true);
+            place(ad, to, false);
+          }, DUR));
+        }
+        offs[i] = to;
+        lock(ad, to === 0);
+      });
+      ring.classList.add('is-ready');
+      if (bar) bar.hidden = false;
+      if (folio) {
+        var nm = nameOf(ads[current]);
+        folio.textContent = (current + 1) + ' of ' + n + (nm ? ': ' + nm : '');
+      }
+    }
+
+    function go(dir) {
+      if (busy || !dir) return;
+      busy = true;
+      current = ((current + dir) % n + n) % n;
+      render(dir > 0 ? 1 : -1);
+      setTimeout(function () { busy = false; }, reduce ? 50 : DUR * .7);
+    }
+    function goTo(i) {
+      var d = norm(i - current);
+      if (d === 0) return;
+      if (Math.abs(d) === 1) { go(d); return; }
+      current = i;
+      render(0);
+    }
+    function stop() { stopped = true; clearInterval(timer); timer = null; }
+    function user(fn) { return function (e) { stop(); fn(e); }; }
+
+    if (prev) prev.addEventListener('click', user(function () { go(-1); }));
+    if (next) next.addEventListener('click', user(function () { go(1); }));
+    ring.addEventListener('keydown', function (e) {
+      if (e.target.closest('input, select, textarea')) return;
+      if (e.key === 'ArrowRight') { stop(); go(1); }
+      if (e.key === 'ArrowLeft') { stop(); go(-1); }
+    });
+    /* An ad at the side comes to the front when clicked, instead of opening */
+    stage.addEventListener('click', function (e) {
+      var ad = e.target.closest('.gz-ad');
+      if (!ad || ad.classList.contains('is-front')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      stop();
+      goTo(ads.indexOf(ad));
+    }, true);
+
+    /* Swipe on touch screens, sideways scroll on trackpads */
+    var sx = null, sy = null;
+    stage.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; }, { passive: true });
+    stage.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = sy = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { stop(); go(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    var wheelAt = 0;
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) < 12 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now - wheelAt < DUR) return;
+      wheelAt = now;
+      stop();
+      go(e.deltaX > 0 ? 1 : -1);
+    }, { passive: false });
+
+    /* Turns on its own until the visitor takes over; waits while they look at an ad */
+    var every = (parseInt(ring.getAttribute('data-interval'), 10) || 5) * 1000;
+    function tick() { if (!paused && !document.hidden) go(1); }
+    if (ring.getAttribute('data-autoplay') === 'true' && !reduce && !window.Shopify?.designMode) {
+      timer = setInterval(tick, every);
+      ring.addEventListener('pointerenter', function () { paused = true; });
+      ring.addEventListener('pointerleave', function () { paused = false; });
+      ring.addEventListener('focusin', function () { paused = true; });
+      ring.addEventListener('focusout', function () { paused = false; });
+    }
+
+    ring.__ringGoTo = function (el) { var i = ads.indexOf(el); if (i > -1) { stop(); goTo(i); } };
+    render(0);
+  }
+  function initRings(root) { (root || document).querySelectorAll('[data-ring]').forEach(initRing); }
+  initRings();
+
+  /* Theme editor: rebuild after a section reloads, and bring a selected ad to the front */
+  document.addEventListener('shopify:section:load', function (e) {
+    initRings(e.target);
+    e.target.querySelectorAll('[data-deck]').forEach(initDeck);
+  });
+  document.addEventListener('shopify:block:select', function (e) {
+    var ad = e.target.closest ? e.target.closest('.gz-ad') : null;
+    var ring = ad && ad.closest('[data-ring]');
+    if (ring && ring.__ringGoTo) ring.__ringGoTo(ad);
+  });
+
   /* ---------- Stamp pressed onto the ad when it goes in the cart ---------- */
   var STAMP = '<svg viewBox="0 0 120 120" focusable="false"><g filter="url(#gz-rough)" fill="currentColor">' +
     '<circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3.2"/>' +
