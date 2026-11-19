@@ -1996,7 +1996,7 @@ body {
   outline: 1px solid var(--gz-ink);
   outline-offset: -9px;
 }
-.gz-sci__nhi { margin: 0; font: 400 clamp(26px, 2.4vw, 34px) / 1.1 var(--f-hi); color: var(--gz-red); }
+.gz-sci__nhi { margin: 0; font: 700 clamp(26px, 2.4vw, 34px) / 1.1 var(--f-hi); color: var(--gz-red); -webkit-text-stroke: .6px currentColor; }
 .gz-sci__ntitle { margin: 2px 0 0; font: 400 clamp(30px, 3.4vw, 50px) / 1 var(--f-gz-ad); text-transform: uppercase; text-shadow: var(--gz-misreg); }
 .gz-sci__ntext { max-width: 56ch; margin: 8px auto 0; font: italic 400 clamp(15px, 1.2vw, 17px) / 1.4 var(--f-gz-serif); }
 .gz-sci__outs {
