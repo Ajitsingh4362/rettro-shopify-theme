@@ -1,0 +1,46 @@
+{%- comment -%}
+  "Aaj ka bhav": the day's rates at the Rettro Dukan, set like the commodity-rates column
+  of an old Indian newspaper. Every product in one ruled list, with a dotted leader to the price.
+  Params: products (array), limit, title, title_hi, note, class
+{%- endcomment -%}
+{%- liquid
+  assign lim = limit | default: 12
+  assign threshold = settings.free_shipping_threshold | default: 0
+-%}
+{%- if products.size > 0 -%}
+  <section class="gz-bhav {{ class }}" aria-label="{{ title | escape }}">
+    <header class="gz-bhav__head">
+      {%- if title_hi != blank -%}<p class="gz-bhav__hi" lang="hi">{{ title_hi }}</p>{%- endif -%}
+      <h2 class="gz-bhav__title">{{ title }}</h2>
+      <p class="gz-bhav__date">{{ 'now' | date: '%A, %B %-d, %Y' }}</p>
+    </header>
+    <ol class="gz-bhav__list" role="list">
+      {%- for product in products limit: lim -%}
+        {%- assign price = product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' -%}
+        <li class="gz-bhav__row{% if product.available == false %} is-off{% endif %}">
+          <a class="gz-bhav__name" href="{{ product.url }}">{{ product.title }}</a>
+          <span class="gz-leader" aria-hidden="true"></span>
+          <span class="gz-bhav__price">
+            {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s> {% endif -%}
+            {%- if product.price_varies -%}<small>from</small> {% endif -%}{{ price }}
+          </span>
+          {%- if product.available == false -%}
+            <span class="gz-bhav__act">Sold out</span>
+          {%- elsif product.has_only_default_variant -%}
+            {%- form 'product', product, class: 'gz-bhav__form js-ajax-cart' -%}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="gz-bhav__act gz-bhav__btn">Add<span class="r-vh"> {{ product.title }} to cart</span></button>
+            {%- endform -%}
+          {%- else -%}
+            <a class="gz-bhav__act gz-bhav__btn" href="{{ product.url }}">Choose<span class="r-vh"> a size of {{ product.title }}</span></a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    <footer class="gz-bhav__foot">
+      {%- if note != blank -%}<p>{{ note }}</p>{%- endif -%}
+      {%- if threshold > 0 -%}<p class="gz-hand gz-bhav__ship">free delivery above ₹{{ threshold }}!</p>{%- endif -%}
+    </footer>
+  </section>
+{%- endif -%}

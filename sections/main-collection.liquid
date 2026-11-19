@@ -72,6 +72,23 @@
       {%- endif -%}
       {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
     {%- endpaginate -%}
+
+    {%- if s.show_bhav and collection.products_count > 1 -%}
+      <div class="gz-dukaan__after">
+        {% render 'rettro-bhav', products: collection.products, limit: 30, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--shop' %}
+        {%- if s.show_tips -%}
+          <aside class="gz-tips" aria-labelledby="Tips-{{ section.id }}">
+            <p class="gz-tips__title" id="Tips-{{ section.id }}">{{ s.tips_title }}</p>
+            <ol class="gz-tips__list" role="list">
+              {%- assign tips = s.tips | newline_to_br | split: '<br />' -%}
+              {%- for t in tips -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<li>{{ tt }}</li>{%- endif -%}{%- endfor -%}
+            </ol>
+            <div class="gz-tips__art">{% render 'rettro-engraving', name: 'mortar' %}</div>
+            {%- if s.tips_sign != blank -%}<p class="gz-hand gz-tips__sign">{{ s.tips_sign }}</p>{%- endif -%}
+          </aside>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -96,6 +113,15 @@
     { "type": "range", "id": "interval", "label": "Seconds before the next product", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4 },
     { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true, "info": "Grid only." },
     { "type": "link_list", "id": "pill_menu", "label": "Departments menu (optional)", "info": "Without a menu, the built-in Rettro categories are shown." },
+    { "type": "header", "content": "Under the products" },
+    { "type": "checkbox", "id": "show_bhav", "label": "Show the rate list", "default": true, "info": "Every product in one ruled list with price and Add to cart, like the bazaar-rates column of an old paper." },
+    { "type": "text", "id": "bhav_title_hi", "label": "Hindi line", "default": "आज का भाव" },
+    { "type": "text", "id": "bhav_title", "label": "Title", "default": "Today’s rates at the Rettro Dukan" },
+    { "type": "text", "id": "bhav_note", "label": "Note under the list", "default": "Rates per pack, inclusive of all taxes." },
+    { "type": "checkbox", "id": "show_tips", "label": "Show the shopkeeper’s tips beside it", "default": true },
+    { "type": "text", "id": "tips_title", "label": "Tips title", "default": "From the shopkeeper’s desk" },
+    { "type": "textarea", "id": "tips", "label": "Tips (one per line)", "default": "New to Rettro? Start with a pancake mix: it wins over the fussiest eater.\nFor school mornings, the dosa and chilla mixes are ready in under ten minutes.\nKeep packs sealed and in a cool, dry place after opening.\nEvery mix is made with sprouted grains and pulses, with no maida and no refined sugar." },
+    { "type": "text", "id": "tips_sign", "label": "Handwritten sign-off", "default": "— Rettro Dukan, open all hours" },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
   ]
 }
