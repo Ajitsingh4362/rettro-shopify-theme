@@ -40,7 +40,10 @@
             "place": "Parbhani Parent",
             "stat": "70% of Indians fall short on fibre",
             "stat_source": "Happy Tummy Survey",
-            "stamp_mid": "Parbhani"
+            "stamp_mid": "Parbhani",
+            "note": "Advita’s favourite is our Signature Peanut Pancake Mix, made with plant protein and no maida or refined sugar. Whisk, pour and flip, and a warm stack is ready for the tiffin box before the school bus comes.",
+            "note_shop": "pancake-mixes",
+            "note_link_label": "See the pancake mixes"
           }
         },
         "letter_3": {
@@ -55,7 +58,10 @@
             "place": "Pune Parent",
             "stat": "Nearly 1 in 3 people globally fall short on magnesium",
             "stat_source": "Lancet Global Health",
-            "stamp_mid": "Pune"
+            "stamp_mid": "Pune",
+            "note": "Every Rettro mix begins the slow way: grains and pulses are soaked and sprouted before they are dried and milled, with no maida and no refined sugar, so a quick breakfast is still a real one.",
+            "note_shop": "shop",
+            "note_link_label": "Browse every Rettro mix"
           }
         }
       },

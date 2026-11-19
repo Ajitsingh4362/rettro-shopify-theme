@@ -43,6 +43,9 @@
                 {%- unless b.layout == 'across' -%}<h3 class="gz-letter__head">{{ b.headline | newline_to_br }}</h3>{%- endunless -%}
                 <blockquote class="gz-letter__quote"><p>&ldquo;{{ b.quote }}&rdquo;</p></blockquote>
                 <p class="gz-letter__sig">&mdash; {{ b.name }}{% if b.place != blank %},<br>{{ b.place }}{% endif %}</p>
+                {%- if b.note != blank -%}
+                  <p class="gz-letter__ed"><span class="gz-cl__edlabel">{{ s.note_label | default: 'Editor’s note' }}:</span> {{ b.note }}</p>
+                {%- endif -%}
                 {%- if b.stat != blank -%}
                   <p class="gz-letter__stat">{{ b.stat }}{% if b.stat_source != blank %} &mdash; {{ b.stat_source }}{% endif %}</p>
                 {%- endif -%}
@@ -83,6 +86,15 @@
                 {%- endif -%}
                 <p class="gz-cl__text">{{ b.quote }}</p>
                 <p class="gz-cl__sig">{{ b.name }}{% if b.place != blank %}, <span>{{ b.place }}</span>{% endif %}</p>
+                {%- if b.note != blank -%}
+                  <div class="gz-cl__ed">
+                    <p class="gz-cl__edtext"><span class="gz-cl__edlabel">{{ s.note_label | default: 'Editor’s note' }}:</span> {{ b.note }}</p>
+                    {%- if b.note_link_label != blank and b.note_shop != 'none' -%}
+                      {%- capture note_url -%}{%- render 'rettro-url', key: b.note_shop -%}{%- endcapture -%}
+                      <a class="gz-cl__link" href="{{ note_url | strip }}">{{ b.note_link_label }}</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
                 <p class="gz-cl__box">Box No. {{ box }}{% if b.stamp_mid != blank %} &middot; {{ b.stamp_mid }}{% endif %}</p>
               </article>
             {%- endfor -%}
@@ -90,6 +102,7 @@
             {%- if s.cls_facts -%}
               {%- assign has_fact = false -%}
               {%- for block in letters -%}{%- if block.settings.stat != blank -%}{%- assign has_fact = true -%}{%- endif -%}{%- endfor -%}
+              {%- if has_fact -%}<div class="gz-cls__group">{%- endif -%}
               {%- if has_fact and s.cls_facts_label != blank -%}<p class="gz-cls__cat">{{ s.cls_facts_label }}</p>{%- endif -%}
               {%- for block in letters -%}
                 {%- assign b = block.settings -%}
@@ -100,6 +113,7 @@
                   </aside>
                 {%- endif -%}
               {%- endfor -%}
+              {%- if has_fact -%}</div>{%- endif -%}
             {%- endif -%}
 
             {%- if s.show_bijuka -%}
@@ -265,6 +279,7 @@
     { "type": "checkbox", "id": "cls_facts", "label": "Print each letter’s fact as a public notice", "default": true },
     { "type": "text", "id": "cls_facts_label", "label": "Heading over facts", "default": "Public notices" },
     { "type": "text", "id": "cls_notices_label", "label": "Heading over notice blocks", "default": "Announcements" },
+    { "type": "text", "id": "note_label", "label": "Label before each editor’s note", "default": "Editor’s note", "info": "Each letter can carry a short note from the editor under the parent’s words. Use it for product facts, not for words the parent didn’t say." },
     { "type": "checkbox", "id": "show_bijuka", "label": "Show the Bijuka advertisement", "default": true, "info": "A 1970s-style ad with the scarecrow from the Rettro logo, printed under the public notices." },
     { "type": "text", "id": "bijuka_hi", "label": "Bijuka: Hindi line", "default": "बिजूका बोला…" },
     { "type": "text", "id": "bijuka_head", "label": "Bijuka: headline", "default": "Crows out. Goodness in." },
@@ -308,6 +323,9 @@
         { "type": "textarea", "id": "quote", "label": "Quote", "default": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it." },
         { "type": "text", "id": "name", "label": "Name", "default": "Mr. Suraj Nagawkar" },
         { "type": "text", "id": "place", "label": "Place line", "default": "Pune Parent" },
+        { "type": "textarea", "id": "note", "label": "Editor’s note (optional)", "info": "Printed under the parent’s letter in the editor’s voice, for example what the mix is made of. Keep the parent’s quote exactly as they said it." },
+        { "type": "select", "id": "note_shop", "label": "Editor’s note link goes to", "default": "none", "options": [ { "value": "none", "label": "No link" }, { "value": "shop", "label": "All products" }, { "value": "pancake-mixes", "label": "Pancake mixes" }, { "value": "dosa-chilla", "label": "Dosa & chilla" }, { "value": "michos", "label": "Michos" } ] },
+        { "type": "text", "id": "note_link_label", "label": "Editor’s note link label" },
         { "type": "text", "id": "stat", "label": "Fact under the letter", "default": "60% of urban Indians fall short on protein" },
         { "type": "text", "id": "stat_source", "label": "Fact source", "default": "ETHealthworld" },
         { "type": "text", "id": "stamp_mid", "label": "City on the ‘Verified parent’ stamp", "default": "Pune", "info": "Leave empty to hide the stamp." }

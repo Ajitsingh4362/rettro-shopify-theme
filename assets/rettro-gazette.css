@@ -1420,9 +1420,9 @@ body {
 .gz-cl--sm .gz-cl__photo { float: right; width: 40%; margin: 2px 0 2px 8px; }
 .gz-cl__text { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .gz-cl__text::first-line { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
-.gz-cl__sig { clear: both; margin: 5px 0 0; text-align: right; font: italic 600 12.5px / 1.2 var(--f-gz-serif); }
+.gz-cl__sig { margin: 5px 0 0; text-align: right; font: italic 600 12.5px / 1.2 var(--f-gz-serif); }
 .gz-cl__sig span { font-weight: 400; }
-.gz-cl__box { margin: 3px 0 0; font: 500 10.5px / 1.2 var(--f-gz-cond); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.gz-cl__box { clear: both; margin: 3px 0 0; font: 500 10.5px / 1.2 var(--f-gz-cond); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
 .gz-cl--fact { padding: 7px 8px 8px; border: 1px solid var(--gz-ink); outline: 1px solid var(--gz-ink); outline-offset: -4px; text-align: center; }
 .gz-cl__fact { margin: 0; font: 700 15px / 1.15 var(--f-gz-cond); text-transform: uppercase; }
 .gz-cl__src { margin: 4px 0 0; font: italic 400 11px / 1.2 var(--f-gz-serif); }
@@ -1822,3 +1822,17 @@ body {
   .gz-bijuka__text { font-size: 12.5px; }
   .gz-bijuka__foot { flex-direction: column; align-items: center; gap: 4px; }
 }
+
+/* Editor's note under a parent's letter: the paper's own voice, set apart from the parent's words */
+.gz-cls__group { break-inside: avoid; }
+.gz-cl__ed {
+  margin: 8px 0 0;
+  padding: 6px 8px 6px 9px;
+  border-left: 3px solid var(--gz-red);
+  background: rgba(243, 234, 214, .55);
+  overflow: hidden;
+}
+.gz-cl__edtext { margin: 0; font: italic 400 12.5px / 1.38 var(--f-gz-serif); text-align: left; hyphens: auto; -webkit-hyphens: auto; }
+.gz-cl__edlabel { font: normal 600 11px / 1 var(--f-gz-cond); letter-spacing: .1em; text-transform: uppercase; color: var(--gz-red); }
+.gz-cl__ed .gz-cl__link { margin-top: 4px; }
+.gz-letter__ed { margin: 8px 0 0; padding-left: 9px; border-left: 3px solid var(--gz-red); font: italic 400 14px / 1.4 var(--f-gz-serif); }
