@@ -41,17 +41,20 @@
         <header class="gz-sci__head">
           <h2 class="gz-sci__h">{{ s.pillars_heading }}</h2>
           {%- if s.pillars_deck != blank -%}<p class="gz-sci__hdeck">{{ s.pillars_deck }}</p>{%- endif -%}
+          {%- render 'rettro-flora', name: 'fleuron', class: 'gz-sci__fleuron' -%}
         </header>
-        <div class="gz-sci__pillars">
+        <div class="gz-sci__pillars gz-sci__pillars--flora">
           {%- for block in pillars -%}
             {%- assign b = block.settings -%}
             <article class="gz-sci__pillar" {{ block.shopify_attributes }}>
               <div class="gz-sci__art">{% render 'rettro-engraving', name: b.art %}</div>
               <h3 class="gz-sci__ptitle">{{ b.title }}</h3>
               <p class="gz-sci__ptext">{{ b.text }}</p>
+              {%- render 'rettro-flora', name: 'sprig', class: 'gz-sci__sprig' -%}
             </article>
           {%- endfor -%}
         </div>
+        <div class="gz-sci__garland" aria-hidden="true"></div>
       </div>
     {%- endif -%}
 

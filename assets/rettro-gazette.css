@@ -2147,3 +2147,32 @@ body {
   .gz-sci__seed { width: 84px; }
   .gz-sci__stage:not(:last-child)::after { left: 36px; }
 }
+
+/* Phool-patti: floral ornaments around the three pillars */
+.gz-flora { display: block; height: auto; color: var(--gz-ink-2); }
+.gz-sci__fleuron { width: min(300px, 80%); margin: 10px auto 0; }
+.gz-sci__pillars--flora .gz-sci__pillar { position: relative; }
+.gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='10.5' fill='%23f3ead6'/%3E%3Cg fill='%239db86b' stroke='%233a2e23' stroke-width='.8'%3E%3Cpath d='M11 1.5q3.2 4.2 0 8.2-3.2-4 0-8.2z'/%3E%3Cpath d='M11 20.5q3.2-4.2 0-8.2-3.2 4 0 8.2z'/%3E%3Cpath d='M1.5 11q4.2-3.2 8.2 0-4 3.2-8.2 0z'/%3E%3Cpath d='M20.5 11q-4.2-3.2-8.2 0 4 3.2 8.2 0z'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='2.4' fill='%23c8572a' stroke='%233a2e23' stroke-width='.7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.gz-sci__sprig { width: 110px; margin: 10px auto 0; opacity: .9; }
+.gz-sci__garland {
+  height: 20px;
+  margin-top: clamp(14px, 1.8vw, 22px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cg fill='none' stroke='%233a2e23' stroke-linecap='round' stroke-width='.9'%3E%3Cpath d='M0 10Q15 2 30 10T60 10'/%3E%3Cpath d='M13 6.5q2-4.8 7-5.5-1.5 4.8-7 5.5z' fill='%239db86b'/%3E%3Cpath d='M43 13.5q2 4.8 7 5.5-1.5-4.8-7-5.5z' fill='%239db86b'/%3E%3Cpath d='M22 7.6q-1-4.6-4.6-6.2' stroke-width='.6'/%3E%3C/g%3E%3Ccircle cx='30' cy='10' r='1.9' fill='%23c8572a'/%3E%3C/svg%3E") 0 50% / 60px 20px repeat-x;
+  opacity: .85;
+}
+@media (max-width: 899px) {
+  .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { left: 50%; top: -12px; margin: 0 0 0 -11px; }
+}
+@media (max-width: 560px) {
+  .gz-sci__sprig { grid-column: 2; width: 84px; margin: 6px 0 0; }
+  .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { top: -12px; }
+}
