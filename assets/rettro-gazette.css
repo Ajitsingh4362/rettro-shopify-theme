@@ -2218,6 +2218,13 @@ body {
   80%  { transform: rotate(1.6deg) skewX(-.7deg); }
   100% { transform: rotate(-1.4deg) skewX(.6deg); }
 }
+@keyframes gz-breeze-strong {
+  0%   { transform: rotate(-3.6deg) skewX(1.4deg); }
+  30%  { transform: rotate(3deg) skewX(-1.2deg); }
+  55%  { transform: rotate(-1deg) skewX(.4deg); }
+  80%  { transform: rotate(4deg) skewX(-1.6deg); }
+  100% { transform: rotate(-3.6deg) skewX(1.4deg); }
+}
 @keyframes gz-leaf-flutter {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(9deg); }
@@ -2251,6 +2258,9 @@ body {
   }
   .gz-sci__pillars--flora .gz-sci__pillar:nth-child(2) .gz-sci__art svg { animation-duration: 8.6s; animation-delay: -2.4s; transform-origin: 50% 80%; }
   .gz-sci__pillars--flora .gz-sci__pillar:nth-child(3) .gz-sci__art svg { animation-duration: 6.9s; animation-delay: -4.1s; }
+  /* fibre (millet) and vitamins (moringa) catch more of the wind: quicker and wider */
+  .gz-sci__pillars--flora .gz-sci__pillar:nth-child(1) .gz-sci__art svg { animation: gz-breeze-strong 3.6s ease-in-out infinite; }
+  .gz-sci__pillars--flora .gz-sci__pillar:nth-child(3) .gz-sci__art svg { animation: gz-breeze-strong 3.2s ease-in-out -1.3s infinite; }
 
   /* leaves on the vines flutter from their stalk */
   .gz-flora .gz-leaf {
