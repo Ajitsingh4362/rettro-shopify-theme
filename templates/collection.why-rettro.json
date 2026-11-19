@@ -4,11 +4,11 @@
       "type": "rettro-masthead",
       "settings": {
         "style": "broadsheet",
-        "title": "The Harvest Wire",
-        "ear_left": "Source stories\nfrom India’s fields",
-        "ear_right": "Weather: dry and\ngood for sprouting",
-        "motto": "Where every grain in the pack comes from",
-        "edition": "Our Grains",
+        "title": "The Ingredient Gazette",
+        "ear_left": "Special edition:\nthe science supplement",
+        "ear_right": "No maida.\nNo refined sugar.",
+        "motto": "What goes into every Rettro pack, and why",
+        "edition": "Ingredients",
         "show_date": true,
         "price": "Price ₹10",
         "headline": "",
@@ -85,10 +85,70 @@
         "report_3",
         "report_4"
       ]
+    },
+    "science": {
+      "type": "rettro-science",
+      "settings": {},
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "art": "millet",
+            "title": "Dietary fibre",
+            "text": "Supports digestion and gut health."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "art": "peas",
+            "title": "Plant protein",
+            "text": "Supports growth and strength."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "art": "moringa",
+            "title": "Vitamins & minerals",
+            "text": "Support health and development."
+          }
+        },
+        "effect_1": {
+          "type": "effect",
+          "settings": {
+            "title": "Better absorption",
+            "text": "Sprouting unlocks iron, calcium and zinc so the body can actually use them."
+          }
+        },
+        "effect_2": {
+          "type": "effect",
+          "settings": {
+            "title": "Easier digestion",
+            "text": "Starches and proteins are partly broken down before they reach the bowl, so there is less work for the gut."
+          }
+        },
+        "effect_3": {
+          "type": "effect",
+          "settings": {
+            "title": "Sustained energy",
+            "text": "Slow-release carbohydrates with plant protein help keep blood sugar steady. No mid-morning crash."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "effect_1",
+        "effect_2",
+        "effect_3"
+      ]
     }
   },
   "order": [
     "masthead",
+    "science",
     "wire"
   ]
 }
