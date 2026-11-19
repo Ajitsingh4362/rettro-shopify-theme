@@ -2206,3 +2206,70 @@ body {
 .gz-mast__ear.has-art p::first-line { color: var(--gz-red); }
 /* the masthead paper runs edge to edge on wide screens, like the sections below it */
 .gz-mast-section { background: var(--gz-paper-hi) var(--rx-grain); }
+
+/* =========================================================
+   Hawa: the three pillars move like plants in a village breeze.
+   Slow, small and out of step with each other, never in a loop you can count.
+   ========================================================= */
+@keyframes gz-breeze {
+  0%   { transform: rotate(-1.4deg) skewX(.6deg); }
+  30%  { transform: rotate(1.2deg) skewX(-.5deg); }
+  55%  { transform: rotate(-.4deg) skewX(.2deg); }
+  80%  { transform: rotate(1.6deg) skewX(-.7deg); }
+  100% { transform: rotate(-1.4deg) skewX(.6deg); }
+}
+@keyframes gz-leaf-flutter {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(9deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+@keyframes gz-bud-bob {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(.6px, -.8px); }
+  70% { transform: translate(-.5px, .4px); }
+}
+@keyframes gz-bloom-turn {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes gz-vine-drift {
+  0%, 100% { background-position: 0 50%; }
+  50% { background-position: 9px 46%; }
+}
+@keyframes gz-rosette-turn {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the plants: sway from the root */
+  .gz-sci__pillars--flora .gz-sci__art svg {
+    transform-origin: 50% 96%;
+    animation: gz-breeze 7.5s ease-in-out infinite;
+    will-change: transform;
+  }
+  .gz-sci__pillars--flora .gz-sci__pillar:nth-child(2) .gz-sci__art svg { animation-duration: 8.6s; animation-delay: -2.4s; transform-origin: 50% 80%; }
+  .gz-sci__pillars--flora .gz-sci__pillar:nth-child(3) .gz-sci__art svg { animation-duration: 6.9s; animation-delay: -4.1s; }
+
+  /* leaves on the vines flutter from their stalk */
+  .gz-flora .gz-leaf {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: gz-leaf-flutter 5.2s ease-in-out infinite;
+  }
+  .gz-flora g:nth-of-type(2n) > .gz-leaf { animation-duration: 6.1s; animation-delay: -1.7s; }
+  .gz-flora g:nth-of-type(3n) > .gz-leaf { animation-duration: 4.6s; animation-delay: -3.2s; }
+  .gz-flora g:nth-of-type(5n) > .gz-leaf { animation-delay: -.9s; }
+  .gz-sci__sprig .gz-leaf { animation-duration: 5.8s; }
+  .gz-flora .gz-bud { transform-box: fill-box; animation: gz-bud-bob 4.4s ease-in-out infinite; }
+  .gz-flora .gz-bloom { transform-box: fill-box; transform-origin: 50% 50%; animation: gz-bloom-turn 9s ease-in-out infinite; }
+
+  /* the sprigs and the long vine drift a little, as if the air moves past them */
+  .gz-sci__sprig { transform-origin: 50% 50%; animation: gz-breeze 9s ease-in-out infinite; }
+  .gz-sci__pillar:nth-child(2) .gz-sci__sprig { animation-delay: -3s; }
+  .gz-sci__pillar:nth-child(3) .gz-sci__sprig { animation-delay: -6s; }
+  .gz-sci__garland { animation: gz-vine-drift 11s ease-in-out infinite; }
+  .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { animation: gz-rosette-turn 10s ease-in-out infinite; }
+  .gz-sci__pillars--flora .gz-sci__pillar:nth-child(3)::before { animation-delay: -5s; }
+}

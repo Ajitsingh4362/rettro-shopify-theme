@@ -2,7 +2,7 @@
   Hand-drawn floral ornaments (phool-patti) for the gazette pages.
   name: 'fleuron' (wide vine with a centre flower, for under a heading) | 'sprig' (small tendril under a column)
 {%- endcomment -%}
-{%- capture leaf -%}<path d="M0 0q6-5.2 12 0q-6 5.2-12 0z" fill="#9db86b"/><path d="M1 0h10" stroke-width=".6"/>{%- endcapture -%}
+{%- capture leaf -%}<g class="gz-leaf"><path d="M0 0q6-5.2 12 0q-6 5.2-12 0z" fill="#9db86b"/><path d="M1 0h10" stroke-width=".6"/></g>{%- endcapture -%}
 {%- case name -%}
   {%- when 'fleuron' -%}
     {%- capture half -%}
@@ -15,14 +15,14 @@
       <g transform="translate(33 19) rotate(-128)">{{ leaf }}</g>
       <g transform="translate(20 20.5) rotate(116)">{{ leaf }}</g>
       <path d="M81 15q1-4 3-6M45 19q1 4 3 6" stroke-width=".9"/>
-      <circle cx="84.5" cy="8" r="2" fill="#c8572a"/>
-      <circle cx="48.5" cy="26" r="2" fill="#c8572a"/>
+      <circle class="gz-bud" cx="84.5" cy="8" r="2" fill="#c8572a"/>
+      <circle class="gz-bud" cx="48.5" cy="26" r="2" fill="#c8572a"/>
     {%- endcapture -%}
     <svg class="gz-flora gz-flora--fleuron {{ class }}" viewBox="0 0 260 34" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#gz-pen)">
       <g>{{ half }}</g>
       <g transform="matrix(-1 0 0 1 260 0)">{{ half }}</g>
-      {%- for r in (0..5) -%}{%- assign a = r | times: 60 -%}<ellipse cx="130" cy="10.2" rx="3.4" ry="6.4" transform="rotate({{ a }} 130 17)" fill="#f1e7d2" stroke-width="1"/>{%- endfor -%}
-      <circle cx="130" cy="17" r="3.2" fill="#c8572a" stroke-width="1"/>
+      <g class="gz-bloom">{%- for r in (0..5) -%}{%- assign a = r | times: 60 -%}<ellipse cx="130" cy="10.2" rx="3.4" ry="6.4" transform="rotate({{ a }} 130 17)" fill="#f1e7d2" stroke-width="1"/>{%- endfor -%}
+      <circle cx="130" cy="17" r="3.2" fill="#c8572a" stroke-width="1"/></g>
     </g></svg>
   {%- when 'sprig' -%}
     {%- capture half -%}
