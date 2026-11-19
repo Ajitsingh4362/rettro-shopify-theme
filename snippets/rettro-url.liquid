@@ -29,11 +29,11 @@
       if b != blank and b.articles_count > 0
         echo b.url
       else
-        assign p = pages['why-rettro']
-        if p != blank and p.template_suffix == 'why-rettro'
+        assign p = pages['our-grains']
+        if p != blank and p.template_suffix == 'our-grains'
           echo p.url
         else
-          echo all_url | append: '?view=why-rettro'
+          echo all_url | append: '?view=our-grains'
         endif
       endif
     when 'recipes'

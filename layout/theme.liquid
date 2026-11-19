@@ -8,7 +8,7 @@
     {%- liquid
       assign doc_title = page_title
       if template.name == 'collection' and template.suffix != blank
-        assign view_titles = 'why-rettro:The Harvest Wire|nutrition-science:The Field Botanist’s Diary|our-story:The Heritage Chronicles|recipes:The Retro Kitchen Gazette|testimonials:Parent Telegraph|contact:Write to the Editor|faq:Ask the Editor|pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos' | split: '|'
+        assign view_titles = 'why-rettro:The Harvest Wire|our-grains:Our Grains|nutrition-science:The Field Botanist’s Diary|our-story:The Heritage Chronicles|recipes:The Retro Kitchen Gazette|testimonials:Parent Telegraph|contact:Write to the Editor|faq:Ask the Editor|pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos' | split: '|'
         for vt in view_titles
           assign parts = vt | split: ':'
           if parts[0] == template.suffix

@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "broadsheet",
+        "title": "Our Grains",
+        "ear_left": "Stories, science\n& food traditions",
+        "ear_right": "New articles\nevery month",
+        "motto": "The Rettro publication on the grains we grow, sprout and eat",
+        "edition": "Our Grains",
+        "show_date": true,
+        "price": "Price ₹10",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "articles": {
+      "type": "rettro-wire",
+      "settings": {
+        "show_index": true,
+        "index_title": "In this issue"
+      },
+      "blocks": {
+        "article_1": {
+          "type": "report",
+          "settings": {
+            "place": "From the Rettro kitchen —",
+            "headline": "Why we sprout: the overnight change inside a grain",
+            "deck": "A seed that has just begun to grow is a different food from the one that went into the water",
+            "builtin": "none",
+            "art": "sprout",
+            "caption": "Moong on the second morning: the short white tail is the sign the seed has woken.",
+            "quote": "Sprouting is the oldest food technology in the Indian kitchen.",
+            "byline": "By the Rettro editorial desk",
+            "link_label": "See the sprouted mixes",
+            "link": "shopify://collections/all",
+            "body": "<p>A Rettro mix begins the same way: with a bowl of water and a night of waiting. Whole grains and pulses are soaked until they swell, then kept damp until a small white tail pushes out of each seed. That tail is the visible sign of something that has been happening inside for hours.</p><p>A dry seed is built to wait. It locks its starch, protein and minerals away tightly so they will keep for months. When water arrives, the seed switches on its own enzymes to unlock those stores for the young plant. Part of the starch is broken down into simpler sugars, and part of the protein into smaller pieces that are easier to digest.</p><p>The same enzymes go to work on phytic acid, a natural compound in grains and pulses that holds on to iron, zinc and calcium. As phytic acid falls, more of those minerals are free to be absorbed. Studies on germinated millets and pulses also report rises in some vitamins during the first days of sprouting.</p><p>None of this is new. Indian kitchens have sprouted moong for usal and salads, and ragi for porridge, for generations. What we have done is take the time to do it carefully at scale, then dry the sprouts slowly so that the change is captured in a pack you can keep in the cupboard.</p><p>The result is a mix that tastes a little sweeter and nuttier than raw flour, cooks quickly, and sits more gently in the stomach. That is why our mixes start with a sprout.</p>"
+          }
+        },
+        "article_2": {
+          "type": "report",
+          "settings": {
+            "place": "Andhra Pradesh —",
+            "headline": "Foxtail millet: the small grain behind the dosa",
+            "deck": "Known as kangni, korra, navane, thinai and rala, it is one of the oldest grains grown in India",
+            "builtin": "grains",
+            "art": "millet",
+            "caption": "Foxtail millet, Setaria italica, before cleaning and sprouting.",
+            "quote": "",
+            "byline": "By the Rettro editorial desk",
+            "link_label": "See the dosa and chilla mixes",
+            "link": "",
+            "body": "<p>Foxtail millet takes its name from the shape of its head: a soft, drooping spike of tiny golden grains that bends in the wind like the tail of a fox. It is one of the oldest cultivated millets in Asia, and in India it has many names. It is kangni in Hindi, korra in Telugu, navane in Kannada, thinai in Tamil and rala in Marathi.</p><p>In Tamil tradition, thinai flour mixed with honey is an old offering, and the grain appears in Sangam-era poems about the hill country. For centuries it was simply everyday food in the dry uplands of the Deccan, cooked like rice or ground for rotis and porridge.</p><p>Foxtail millet earns its place on the farm because it asks for little. It grows quickly, needs far less water than paddy and copes with poor, rain-fed soil. On the plate, it brings plant protein, dietary fibre and minerals, with a mild, slightly nutty taste that does not overpower other ingredients.</p><p>That mildness is why we chose it for our dosa. Sprouted and milled, foxtail millet gives a batter that spreads thin on a hot tawa and crisps at the edges, while the fibre keeps the dosa filling long after breakfast. Paired with a pulse, it makes a complete, home-style meal.</p><p>When the United Nations named 2023 the International Year of Millets at India’s proposal, foxtail millet was one of the grains in the spotlight. In many homes, it never left.</p>"
+          }
+        },
+        "article_3": {
+          "type": "report",
+          "settings": {
+            "place": "In the courtyard —",
+            "headline": "Moong and moringa: a courtyard pairing",
+            "deck": "A pulse every grandmother trusted, and the leaves of the tree that grows beside the back door",
+            "builtin": "none",
+            "art": "moringa",
+            "caption": "Moringa oleifera, the drumstick tree: the leaves are shade-dried before milling.",
+            "quote": "Moong was the food of the sickroom and the festival alike.",
+            "byline": "By the Rettro editorial desk",
+            "link_label": "See the Moong & Moringa Chilla Mix",
+            "link": "",
+            "body": "<p>If there is one pulse that every Indian kitchen trusts, it is moong. Whole green moong, split yellow moong, sprouted moong: it turns up in khichdi for a child recovering from fever, in halwa at a wedding and in a quick chilla on a school morning. It is known for being light on the stomach, and dry moong carries a generous share of plant protein.</p><p>Moringa needs even less introduction in the south and west of the country. The drumstick tree grows in countless courtyards and along farm boundaries, and its long pods go into sambar. Its small, round leaves are cooked as murungai keerai in Tamil Nadu and added to dals and parathas elsewhere. Moringa leaves are a traditional source of vitamin A, vitamin C, calcium and iron.</p><p>Putting the two together was not our invention so much as an observation. Many families already add a handful of moringa leaves to their moong dal or chilla batter. We simply made it easier: the moong is soaked and sprouted, the moringa leaves are shade-dried so they keep their colour, and both are milled with spices into one mix.</p><p>Shade drying matters. Leaves dried in hot sun lose much of their green, and with it some of their goodness. Dried slowly in the shade, they keep the deep colour you see in every chilla made from the mix.</p><p>Add water, rest the batter for a few minutes and pour. The courtyard does the rest.</p>"
+          }
+        },
+        "article_4": {
+          "type": "report",
+          "settings": {
+            "place": "Solapur, Maharashtra —",
+            "headline": "Jowar: the Deccan’s quiet staple",
+            "deck": "The grain of the bhakri and the jolada rotti has fed the dry plateau for generations",
+            "builtin": "field",
+            "art": "millet",
+            "caption": "Jowar in the field: tall, hardy and grown with little water.",
+            "quote": "",
+            "byline": "By the Rettro editorial desk",
+            "link_label": "See Michos cereal",
+            "link": "",
+            "body": "<p>Drive through Maharashtra and north Karnataka in the dry months and you will see it: tall stalks of jowar, or sorghum, standing in fields where little else would grow. Jowar is a grass that handles heat and short rains better than most cereals, and for that reason it has long been the staple of the Deccan plateau.</p><p>In Maharashtra, jowar becomes the bhakri, patted out by hand and cooked on a clay or iron tawa. In north Karnataka it is the jolada rotti, thin and crisp, eaten with ennegai or a spicy chutney. In Telugu it is jonna, in Tamil cholam. For many families it was the everyday bread long before wheat chapatis became common.</p><p>Jowar is naturally free of gluten and brings dietary fibre, plant protein and minerals to the plate. Like other millets, it was pushed aside for decades by polished rice and refined wheat, and is now coming back as cooks and doctors rediscover the value of whole grains.</p><p>At Rettro we sprout jowar before roasting it for crunch. Sprouting softens the grain’s character a little, and slow roasting brings out a toasty, almost biscuit-like flavour. That is the base of Michos, our multigrain cereal, which stays crisp in milk without maida or refined sugar.</p><p>The bhakri will always have its place. But a bowl of sprouted jowar on a school morning is a good way to keep an old grain on a new table.</p>"
+          }
+        },
+        "article_5": {
+          "type": "report",
+          "settings": {
+            "place": "At the breakfast table —",
+            "headline": "Grain and pulse together: the old wisdom of the Indian breakfast",
+            "deck": "Idli, dosa, khichdi and chilla all follow one rule that nutrition science later explained",
+            "builtin": "family",
+            "art": "bowl",
+            "caption": "Breakfast the old way: a cereal and a pulse on the same plate.",
+            "quote": "Two incomplete proteins, one complete breakfast.",
+            "byline": "By the Rettro editorial desk",
+            "link_label": "See every Rettro mix",
+            "link": "shopify://collections/all",
+            "body": "<p>Look at the breakfasts India loves and a pattern appears. Idli and dosa are rice with urad dal. Khichdi is rice with moong. Pesarattu is moong with a little rice; thalipeeth mixes several grains with gram. Even a humble chilla is often made of a pulse batter thickened with a little grain flour.</p><p>Generations of cooks combined a cereal and a pulse because it tasted good and filled the family. Nutrition science later found a reason it works so well. Proteins are built from amino acids, and our bodies need some of them from food. Cereals and millets tend to be short of one of these, lysine, while pulses are rich in it. Pulses, in turn, carry less of another, methionine, which cereals supply.</p><p>Eaten together, the two cover each other’s gaps. The protein on the plate becomes more useful to the body than either food would give alone. It is one of the reasons a traditional vegetarian meal could feed a growing child well.</p><p>This idea guides how we put our mixes together. Sprouted grains and sprouted pulses are milled side by side, so that a quick dosa, chilla or even a Sunday pancake keeps the balance a traditional breakfast always had.</p><p>Nothing about it is new. We are simply keeping a very old rule of the Indian kitchen, and making it ready in ten minutes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "article_1",
+        "article_2",
+        "article_3",
+        "article_4",
+        "article_5"
+      ]
+    },
+    "more": {
+      "type": "rettro-newsprint",
+      "settings": {
+        "layout": "top",
+        "show_dateline": false,
+        "heading": "More from the Rettro press",
+        "text": "<p>Every grain on these pages has its own plate in <a href=\"/collections/all?view=nutrition-science\">The Field Botanist’s Diary</a>, and every mix has a recipe in <a href=\"/collections/all?view=recipes\">The Retro Kitchen Gazette</a>. New articles in Our Grains appear here as they are published.</p>",
+        "columns": "1",
+        "dropcap": false,
+        "sign": "The Editor",
+        "link_label": "Visit the Rettro Dukan",
+        "link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "masthead",
+    "articles",
+    "more"
+  ]
+}
