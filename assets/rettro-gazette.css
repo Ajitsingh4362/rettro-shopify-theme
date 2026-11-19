@@ -2356,3 +2356,22 @@ body {
 .gz-chron__field { margin: 22px 0 0; padding-top: 18px; border-top: 4px double var(--gz-rule); text-align: center; }
 .gz-chron__field .gz-art { max-width: 240px; margin: 0 auto; }
 .gz-chron__field figcaption { margin-top: 4px; font: italic 400 13px var(--f-gz-serif); }
+
+/* Gehun ka khet behind and in front of the scarecrow; every ear nods in the wind */
+.gz-chron__fieldart { position: relative; max-width: 640px; margin: 0 auto; }
+.gz-chron__fieldart .gz-chron__bijuka { position: relative; z-index: 1; max-width: 240px; margin: 0 auto; }
+.gz-wheat { position: absolute; left: 0; bottom: 0; width: 100%; color: var(--gz-ink-2); overflow: visible; pointer-events: none; }
+.gz-wheat--back { height: 52%; z-index: 0; opacity: .9; }
+.gz-wheat--front { height: 26%; z-index: 2; }
+@keyframes gz-wheat-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  45% { transform: rotate(4.5deg); }
+  70% { transform: rotate(1deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gz-wheat__stalk {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: gz-wheat-sway var(--t, 4s) ease-in-out var(--d, 0s) infinite;
+  }
+}

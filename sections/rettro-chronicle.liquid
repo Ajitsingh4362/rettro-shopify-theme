@@ -31,7 +31,11 @@
       </div>
       {%- if s.show_bijuka -%}
         <figure class="gz-chron__field">
-          {% render 'rettro-engraving', name: 'bijuka' %}
+          <div class="gz-chron__fieldart">
+            {% render 'rettro-wheat', row: 'back' %}
+            {% render 'rettro-engraving', name: 'bijuka', class: 'gz-chron__bijuka' %}
+            {% render 'rettro-wheat', row: 'front' %}
+          </div>
           {%- if s.bijuka_caption != blank -%}<figcaption>{{ s.bijuka_caption }}</figcaption>{%- endif -%}
         </figure>
       {%- endif -%}
