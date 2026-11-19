@@ -38,9 +38,9 @@
       assign desc = raw | truncatewords: 20, '…'
     endif
   endif
-  assign card_style = settings.card_style | default: 'photo_art'
+  assign card_style = settings.card_style | default: 'art_pack'
   assign show_art = true
-  if art == false or card_style == 'photo' or product.featured_media == blank
+  if art == false or card_style == 'photo'
     assign show_art = false
   endif
   assign art_svg = ''
@@ -54,10 +54,12 @@
 -%}
 <article class="gz-pad">
   <p class="gz-pad__kicker"><span>{{ ptype }}</span></p>
-  <a class="gz-pad__media{% if art_svg != blank %} has-art has-art--{{ card_style }}{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-    {%- if art_svg != blank and card_style == 'art_pack' -%}
+  <a class="gz-pad__media{% if art_svg != blank %} has-art has-art--{% if product.featured_media == blank %}art_pack{% else %}{{ card_style }}{% endif %}{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if art_svg != blank and card_style == 'art_pack' or art_svg != blank and product.featured_media == blank -%}
       <span class="gz-pad__art">{{ art_svg }}</span>
-      <span class="gz-pad__pack">{{ product.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '(min-width: 1100px) 120px, 18vw', alt: product.title }}</span>
+      {%- if product.featured_media -%}
+        <span class="gz-pad__pack">{{ product.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '(min-width: 1100px) 120px, 18vw', alt: product.title }}</span>
+      {%- endif -%}
     {%- elsif product.featured_media -%}
       {{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 600, 700', sizes: '(min-width: 1100px) 280px, (min-width: 700px) 33vw, 50vw', alt: product.title, class: 'gz-pad__photo' }}
       {%- if art_svg != blank -%}

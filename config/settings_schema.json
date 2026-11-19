@@ -82,7 +82,7 @@
         "type": "select",
         "id": "card_style",
         "label": "Product card picture",
-        "default": "photo_art",
+        "default": "art_pack",
         "options": [
           {
             "value": "photo_art",
