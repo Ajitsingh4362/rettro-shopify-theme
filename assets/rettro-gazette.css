@@ -2296,22 +2296,26 @@ body {
 }
 
 /* "Not admitted" list: the red strike is drawn through each item, start to end, one after
-   another, like a pen crossing it out. JS adds --draw (lines hidden) and then is-drawn
-   when the list scrolls into view; without JS or with reduced motion the lines simply show. */
-.gz-sci__outs--draw s {
-  background-size: 0% 6px;
-  transition: background-size .55s cubic-bezier(.55, .1, .35, 1);
+   another, like a pen crossing it out; it stays a moment, rubs out, and is drawn again,
+   for as long as the page is open. JS adds --draw (lines hidden) and is-drawn when the
+   list scrolls into view; without JS or with reduced motion the lines simply show. */
+@keyframes gz-strike {
+  0%   { background-size: 0% 6px; }
+  9%   { background-size: 100% 6px; }
+  76%  { background-size: 100% 6px; }
+  84%  { background-size: 0% 6px; }
+  100% { background-size: 0% 6px; }
 }
-.gz-sci__outs--draw:not(.is-armed) s { transition: none; }
-.gz-sci__outs--draw.is-drawn s { background-size: 100% 6px; }
-.gz-sci__outs--draw li:nth-child(1) s { transition-delay: .1s; }
-.gz-sci__outs--draw li:nth-child(2) s { transition-delay: .45s; }
-.gz-sci__outs--draw li:nth-child(3) s { transition-delay: .8s; }
-.gz-sci__outs--draw li:nth-child(4) s { transition-delay: 1.15s; }
-.gz-sci__outs--draw li:nth-child(5) s { transition-delay: 1.5s; }
-.gz-sci__outs--draw li:nth-child(6) s { transition-delay: 1.85s; }
-.gz-sci__outs--draw li:nth-child(7) s { transition-delay: 2.2s; }
-.gz-sci__outs--draw li:nth-child(8) s { transition-delay: 2.55s; }
-.gz-sci__outs--draw li:nth-child(9) s { transition-delay: 2.9s; }
-.gz-sci__outs--draw li:nth-child(10) s { transition-delay: 3.25s; }
-.gz-sci__outs--draw li:nth-child(n + 11) s { transition-delay: 3.6s; }
+.gz-sci__outs--draw s { background-size: 0% 6px; }
+.gz-sci__outs--draw.is-drawn s { animation: gz-strike 7s cubic-bezier(.55, .1, .35, 1) infinite both; }
+.gz-sci__outs--draw li:nth-child(1) s { animation-delay: .1s; }
+.gz-sci__outs--draw li:nth-child(2) s { animation-delay: .45s; }
+.gz-sci__outs--draw li:nth-child(3) s { animation-delay: .8s; }
+.gz-sci__outs--draw li:nth-child(4) s { animation-delay: 1.15s; }
+.gz-sci__outs--draw li:nth-child(5) s { animation-delay: 1.5s; }
+.gz-sci__outs--draw li:nth-child(6) s { animation-delay: 1.85s; }
+.gz-sci__outs--draw li:nth-child(7) s { animation-delay: 2.2s; }
+.gz-sci__outs--draw li:nth-child(8) s { animation-delay: 2.55s; }
+.gz-sci__outs--draw li:nth-child(9) s { animation-delay: 2.9s; }
+.gz-sci__outs--draw li:nth-child(10) s { animation-delay: 3.25s; }
+.gz-sci__outs--draw li:nth-child(n + 11) s { animation-delay: 3.6s; }

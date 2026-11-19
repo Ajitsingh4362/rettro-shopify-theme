@@ -419,8 +419,6 @@
     }, { threshold: 0.35 });
     Array.prototype.forEach.call(lists, function (list) {
       list.classList.add('gz-sci__outs--draw');
-      void list.offsetWidth; /* hide the lines without animating them away */
-      list.classList.add('is-armed');
       io.observe(list);
     });
   }
