@@ -2375,3 +2375,21 @@ body {
     animation: gz-wheat-sway var(--t, 4s) ease-in-out var(--d, 0s) infinite;
   }
 }
+
+/* Dukan ring: the page number sits over a small Pause / Play key */
+.gz-ring__mid { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.gz-ring__toggle {
+  appearance: none;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px / 1 var(--f-rx-sans, sans-serif);
+  letter-spacing: .04em;
+  padding: 4px 9px;
+  cursor: pointer;
+  opacity: .8;
+}
+.gz-ring__toggle:hover, .gz-ring__toggle[aria-pressed="true"] { opacity: 1; }
+.gz-ring__toggle:focus-visible { outline: 2px dashed currentColor; outline-offset: 2px; }
+.gz-ring__toggle[hidden] { display: none; }

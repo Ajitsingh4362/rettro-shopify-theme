@@ -96,7 +96,8 @@
         "show_buy": true,
         "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
         "show_daily": true,
-        "show_bhav": false
+        "show_bhav": false,
+        "interval": 4
       },
       "blocks": {
         "ad_1": {

@@ -124,8 +124,11 @@
     if (ads.length < 2) return;
     ring.__ring = true;
 
-    var n = ads.length, current = 0, busy = false, timer = null, stopped = false, paused = false;
+    var n = ads.length, current = 0, busy = false, timer = null;
     var DUR = 620;
+    /* Direction of travel. rtl: the next ad waits on the right and the row glides left.
+       ltr: the next ad waits on the left and the row glides right. */
+    var m = ring.getAttribute('data-direction') === 'rtl' ? 1 : -1;
     var offs = ads.map(function () { return null; });
     var waits = ads.map(function () { return []; });
     var FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
@@ -170,7 +173,7 @@
 
     function render(dir) {
       ads.forEach(function (ad, i) {
-        var to = norm(i - current);
+        var to = norm(i - current) * m;
         var from = offs[i];
         clearWaits(i);
         if (from === null || !dir || reduce) {
@@ -200,7 +203,7 @@
       if (busy || !dir) return;
       busy = true;
       current = ((current + dir) % n + n) % n;
-      render(dir > 0 ? 1 : -1);
+      render((dir > 0 ? 1 : -1) * m);
       setTimeout(function () { busy = false; }, reduce ? 50 : DUR * .7);
     }
     function goTo(i) {
@@ -210,15 +213,47 @@
       current = i;
       render(0);
     }
-    function stop() { stopped = true; clearInterval(timer); timer = null; }
-    function user(fn) { return function (e) { stop(); fn(e); }; }
+    /* Bring the ad waiting on the right (side 1) or on the left (side -1) to the front */
+    function side(k) { go(k * m); }
 
-    if (prev) prev.addEventListener('click', user(function () { go(-1); }));
-    if (next) next.addEventListener('click', user(function () { go(1); }));
+    /* ---- Turns on its own ----
+       Starts as soon as the Dukan comes into view, with a first turn shortly after, then every few seconds.
+       Pauses while the pointer rests on the front ad or keyboard focus is inside, stops off-screen,
+       and picks up again a little after a visitor turns it by hand. The Pause button holds it for good. */
+    var every = (parseInt(ring.getAttribute('data-interval'), 10) || 5) * 1000;
+    var auto = ring.getAttribute('data-autoplay') === 'true' && !reduce;
+    var inView = false, started = false, held = false, hover = false, focusIn = false;
+    var toggle = ring.querySelector('[data-ring-toggle]');
+    function arm(delay) {
+      clearTimeout(timer); timer = null;
+      if (!auto || held || !inView) return;
+      timer = setTimeout(function () {
+        timer = null;
+        if (hover || focusIn || document.hidden) { arm(800); return; }
+        go(1);
+        arm(every);
+      }, delay);
+    }
+    function stop() { clearTimeout(timer); timer = null; }
+    function later() { arm(Math.max(every * 2, 9000)); }
+    function setHeld(h) {
+      held = h;
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', h ? 'true' : 'false');
+        toggle.innerHTML = h ? '<span aria-hidden="true">&#9654;</span> Play' : '<span aria-hidden="true">&#10074;&#10074;</span> Pause';
+      }
+      if (folio) folio.setAttribute('aria-live', auto && !h ? 'off' : 'polite');
+      if (h) stop(); else arm(1200);
+    }
+    function user(fn) { return function (e) { stop(); fn(e); later(); }; }
+
+    if (prev) prev.addEventListener('click', user(function () { side(-1); }));
+    if (next) next.addEventListener('click', user(function () { side(1); }));
+    if (toggle) toggle.addEventListener('click', function () { setHeld(!held); });
     ring.addEventListener('keydown', function (e) {
       if (e.target.closest('input, select, textarea')) return;
-      if (e.key === 'ArrowRight') { stop(); go(1); }
-      if (e.key === 'ArrowLeft') { stop(); go(-1); }
+      if (e.key === 'ArrowRight') { stop(); side(1); later(); }
+      if (e.key === 'ArrowLeft') { stop(); side(-1); later(); }
     });
     /* An ad at the side comes to the front when clicked, instead of opening */
     stage.addEventListener('click', function (e) {
@@ -228,6 +263,7 @@
       e.stopPropagation();
       stop();
       goTo(ads.indexOf(ad));
+      later();
     }, true);
 
     /* Swipe on touch screens, sideways scroll on trackpads */
@@ -237,7 +273,7 @@
       if (sx === null) return;
       var dx = e.clientX - sx, dy = e.clientY - sy;
       sx = sy = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { stop(); go(dx < 0 ? 1 : -1); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { stop(); side(dx < 0 ? 1 : -1); later(); }
     }, { passive: true });
     var wheelAt = 0;
     stage.addEventListener('wheel', function (e) {
@@ -247,21 +283,36 @@
       if (now - wheelAt < DUR) return;
       wheelAt = now;
       stop();
-      go(e.deltaX > 0 ? 1 : -1);
+      side(e.deltaX > 0 ? 1 : -1);
+      later();
     }, { passive: false });
 
-    /* Turns on its own until the visitor takes over; waits while they look at an ad */
-    var every = (parseInt(ring.getAttribute('data-interval'), 10) || 5) * 1000;
-    function tick() { if (!paused && !document.hidden) go(1); }
-    if (ring.getAttribute('data-autoplay') === 'true' && !reduce && !(window.Shopify && window.Shopify.designMode)) {
-      timer = setInterval(tick, every);
-      ring.addEventListener('pointerenter', function () { paused = true; });
-      ring.addEventListener('pointerleave', function () { paused = false; });
-      ring.addEventListener('focusin', function () { paused = true; });
-      ring.addEventListener('focusout', function () { paused = false; });
+    if (auto) {
+      stage.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        hover = !!e.target.closest('.gz-ad.is-front');
+      });
+      stage.addEventListener('pointerleave', function () { hover = false; });
+      ring.addEventListener('focusin', function (e) { focusIn = !!e.target.closest('.gz-ad'); });
+      ring.addEventListener('focusout', function () { focusIn = false; });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && inView && !timer) arm(1200); });
+      var seen = function (on) {
+        inView = on;
+        if (!on) { stop(); return; }
+        if (!timer) arm(started ? every : 1200);
+        started = true;
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { seen(entries[entries.length - 1].isIntersecting); }, { threshold: 0.35 }).observe(stage);
+      } else {
+        seen(true);
+      }
+    } else if (toggle) {
+      toggle.hidden = true;
     }
 
-    ring.__ringGoTo = function (el) { var i = ads.indexOf(el); if (i > -1) { stop(); goTo(i); } };
+    ring.__ringGoTo = function (el) { var i = ads.indexOf(el); if (i > -1) { setHeld(true); goTo(i); } };
+    if (toggle && auto) setHeld(false);
     render(0);
   }
   function initRings(root) { (root || document).querySelectorAll('[data-ring]').forEach(initRing); }
