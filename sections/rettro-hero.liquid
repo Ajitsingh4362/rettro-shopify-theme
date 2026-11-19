@@ -156,8 +156,14 @@
           {%- liquid
             assign builtin_pack = true
             assign cur_key = 'builtin-dosa'
+            assign cur_file = 'rettro-ad-pack-dosa.png'
+            assign cur_w = 301
+            assign cur_h = 444
+            assign cur_alt = 'Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa'
             assign cur_link = s.pack_link | default: pack_url
           -%}
+          {%- capture pancake_url -%}{% render 'rettro-url', key: 'pancake-mixes' %}{%- endcapture -%}
+          {%- assign pancake_url = pancake_url | strip -%}
           <a class="rx-ad__pack{% if pouch %} rx-ad__pack--pouch{% endif %}{% if slides > 1 %} is-multi{% endif %}" href="{{ cur_link }}">
             <span class="rx-ad__packs">
               {%- for slot in slots -%}
@@ -175,6 +181,18 @@
                     if slot != '1'
                       assign cur_link = routes.all_products_collection_url
                     endif
+                  elsif slot != '1'
+                    # The built-in photos 2 to 4 show children with the Pancake Mix, so the Pancake Mix pouch comes forward with them
+                    assign pk = 'photo_' | append: slot
+                    if s[pk] == blank and s.builtin_more
+                      assign builtin_pack = true
+                      assign cur_key = 'builtin-pancake'
+                      assign cur_file = 'rettro-ad-pack-pancake.png'
+                      assign cur_w = 459
+                      assign cur_h = 640
+                      assign cur_alt = 'Rettro Everyday Protein Pancake Mix pack'
+                      assign cur_link = pancake_url
+                    endif
                   endif
                 -%}
                 <span class="rx-ad__packimg{% if forloop.first %} is-on{% endif %}" data-key="{{ cur_key }}" data-href="{{ cur_link }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
@@ -185,7 +203,7 @@
                       {{ cur_img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 900px) 24vw, 50vw', alt: cur_img.alt }}
                     {%- endif -%}
                   {%- else -%}
-                    <img src="{{ 'rettro-ad-pack-dosa.png' | asset_url }}" width="301" height="444" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa">
+                    <img src="{{ cur_file | asset_url }}" width="{{ cur_w }}" height="{{ cur_h }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="{{ cur_alt }}">
                   {%- endif -%}
                 </span>
               {%- endfor -%}
@@ -337,7 +355,7 @@
     { "type": "url", "id": "pack_link", "label": "Pack 1 link", "info": "Packs 2 to 4 open the Shop page." },
     { "type": "header", "content": "Slide 2" },
     { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
-    { "type": "image_picker", "id": "pack_2", "label": "Pack in front of photo 2", "info": "Transparent PNG, at least 900px tall." },
+    { "type": "image_picker", "id": "pack_2", "label": "Pack in front of photo 2", "info": "Transparent PNG, at least 900px tall. With the built-in photos 2 to 4, the built-in Pancake Mix pouch is used." },
     { "type": "header", "content": "Slide 3" },
     { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
     { "type": "image_picker", "id": "pack_3", "label": "Pack in front of photo 3" },
