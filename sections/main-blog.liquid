@@ -33,6 +33,83 @@
       </nav>
     {%- endif -%}
 
+    {%- if is_recipes and s.recipes_book -%}
+      {%- paginate blog.articles by 12 -%}
+        {%- liquid
+          assign count = blog.articles.size
+          assign odd = count | modulo: 2
+          assign first = paginate.current_offset | plus: 1
+        -%}
+        <div class="gz-cook gz-cook--book gz-herald__book">
+          <div class="gz-sheet gz-cook__sheet">
+            <div class="gz-book">
+              {%- for article in blog.articles -%}
+                {%- liquid
+                  assign side = forloop.index0 | modulo: 2
+                  assign pn = forloop.index0 | plus: first
+                  assign mins = ''
+                  for tag in article.tags
+                    assign tp = tag | slice: 0, 5 | downcase
+                    if tp == 'time:'
+                      assign mins = tag | slice: 5, 30 | strip
+                    endif
+                  endfor
+                  assign ing = article.metafields.custom.ingredients
+                  assign met = article.metafields.custom.method
+                  assign split_ok = false
+                  if ing == blank and article.content contains '<hr'
+                    assign parts = article.content | replace: '<hr />', '<hr>' | replace: '<hr/>', '<hr>' | split: '<hr>'
+                    assign split_ok = true
+                  endif
+                -%}
+                {%- if side == 0 -%}<div class="gz-spread">{%- endif -%}
+                <article class="gz-leaf gz-leaf--{% if side == 0 %}left{% else %}right{% endif %} gz-recipe" id="recipe-{{ article.id }}">
+                  <p class="gz-leaf__run"><span>{% if side == 0 %}{{ s.recipes_title }}{% else %}{{ s.recipes_motto | default: s.recipes_title }}{% endif %}</span><span>Recipe No. {{ pn }}</span></p>
+                  {%- if article.image -%}
+                    <figure class="gz-recipe__dish">
+                      <a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 520px, 92vw', alt: article.title }}</a>
+                    </figure>
+                  {%- endif -%}
+                  <header class="gz-recipe__titles">
+                    <h2 class="gz-recipe__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+                    {%- if mins != blank -%}
+                      <dl class="gz-recipe__meta"><div><dt>Ready in</dt><dd>{{ mins }}</dd></div></dl>
+                    {%- endif -%}
+                  </header>
+                  {%- if ing != blank -%}
+                    <div class="gz-recipe__ing"><h3 class="gz-recipe__sub">Ingredients</h3><div class="gz-ing">{{ ing | metafield_tag }}</div></div>
+                    <div class="gz-recipe__method"><h3 class="gz-recipe__sub">Method</h3><div class="gz-method">{{ met | metafield_tag }}</div></div>
+                  {%- elsif split_ok -%}
+                    <div class="gz-recipe__ing"><h3 class="gz-recipe__sub">Ingredients</h3><div class="gz-ing gz-rte">{{ parts[0] }}</div></div>
+                    <div class="gz-recipe__method"><h3 class="gz-recipe__sub">Method</h3><div class="gz-method gz-rte">{%- for part in parts offset: 1 -%}{{ part }}{%- endfor -%}</div></div>
+                  {%- else -%}
+                    <div class="gz-recipe__method gz-recipe__method--full"><div class="gz-rte">{{ article.excerpt_or_content | strip_html | truncatewords: 70 }}</div></div>
+                  {%- endif -%}
+                  <a class="gz-more" href="{{ article.url }}">Open the full recipe<span class="r-vh">: {{ article.title }}</span></a>
+                  <p class="gz-leaf__num">{{ pn }}</p>
+                </article>
+                {%- if side == 1 -%}</div>{%- endif -%}
+              {%- else -%}
+                <div class="gz-empty">
+                  <p class="gz-empty__head">This edition is still at the press.</p>
+                  <p>Add a post in Shopify admin → Content → Blog posts and it will appear here.</p>
+                </div>
+              {%- endfor -%}
+              {%- if odd == 1 -%}
+                  <aside class="gz-leaf gz-leaf--right gz-leaf--notes" aria-label="{{ s.notes_title | escape }}">
+                    <p class="gz-leaf__run"><span>{{ s.recipes_motto | default: s.recipes_title }}</span></p>
+                    <p class="gz-notes__title">{{ s.notes_title }}</p>
+                    <div class="gz-notes__lines" aria-hidden="true"></div>
+                    {%- if s.notes_text != blank -%}<p class="gz-hand gz-notes__hand">{{ s.notes_text }}</p>{%- endif -%}
+                  </aside>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+        {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
     {%- paginate blog.articles by 13 -%}
       <div class="gz-herald__grid">
         {%- for article in blog.articles -%}
@@ -76,6 +153,7 @@
       </div>
       {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
     {%- endpaginate -%}
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
@@ -86,6 +164,9 @@
     { "type": "text", "id": "journal_motto", "label": "Journal line under masthead", "default": "The weekly print supplement of Rettro" },
     { "type": "text", "id": "recipes_title", "label": "Recipes blog masthead (blog handle 'recipes')", "default": "The Retro Kitchen Gazette" },
     { "type": "text", "id": "recipes_motto", "label": "Recipes line under masthead", "default": "Breakfasts in ten minutes or less" },
+    { "type": "checkbox", "id": "recipes_book", "label": "Print recipes as an open cookbook", "default": true, "info": "Two recipes side by side, like a spread from an old Indian cookbook. Split a post into ingredients and method with a horizontal line, or fill the article metafields custom.ingredients and custom.method." },
+    { "type": "text", "id": "notes_title", "label": "Blank page title (odd number of recipes)", "default": "Kitchen notes" },
+    { "type": "text", "id": "notes_text", "label": "Handwritten note on the blank page", "default": "add a spoon of ghee for Sunday" },
     { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Printed every\nweek" },
     { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "Free with\nevery order" },
     { "type": "text", "id": "price", "label": "Right of date", "default": "Price ₹10" }
