@@ -1570,6 +1570,24 @@ body {
 .gz-strip__step { margin: 0 0 6px; font: 400 clamp(22px, 2vw, 28px) / 1 var(--f-gz-ad); text-transform: uppercase; }
 .gz-strip__text { margin: 0; max-width: 28ch; font: 400 clamp(15px, 1.15vw, 17px) / 1.45 var(--f-gz-serif); }
 .gz-strip__more { align-self: center; margin-top: 14px; }
+/* Balance the two columns: the strip stays compact (one row of four) and only grows to fill
+   space beside a taller Daily; the Daily's findings stretch when the ads side is taller */
+@media (min-width: 1000px) {
+  .gz-strip { margin-top: 18px; padding-top: 10px; }
+  .gz-strip__head { margin-bottom: 10px; }
+  .gz-strip__title { font-size: clamp(24px, 2.2vw, 32px); }
+  .gz-strip__deck { font-size: 14.5px; }
+  .gz-strip__panels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .gz-strip__panel { padding: 16px 10px 12px; outline-offset: -5px; }
+  .gz-strip__no { width: 30px; height: 30px; font-size: 17px; top: -10px; left: -8px; }
+  .gz-strip__art { width: min(86%, 120px); margin-bottom: 6px; }
+  .gz-strip__step { font-size: clamp(17px, 1.45vw, 21px); }
+  .gz-strip__text { font-size: 13.5px; line-height: 1.4; }
+  .gz-strip__more { margin-top: 10px; }
+  .gz-market.has-daily .gz-daily { display: flex; flex-direction: column; }
+  .gz-market.has-daily .gz-daily__grid { flex: 1 0 auto; grid-auto-rows: 1fr; }
+  .gz-market.has-daily .gz-find { display: flex; flex-direction: column; justify-content: space-between; }
+}
 @media (max-width: 520px) {
   .gz-strip__panels { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
 }
