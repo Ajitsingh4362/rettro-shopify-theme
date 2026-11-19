@@ -1359,6 +1359,77 @@ body {
 }
 
 /* =========================================================
+   Voices across India as the classifieds page: small notices in narrow
+   ruled columns, heavy condensed heads, set tight like the back of a paper
+   ========================================================= */
+.gz-cls { margin-top: 14px; }
+.gz-cls__bar {
+  margin: 0 0 10px;
+  padding: 5px 8px 4px;
+  background: var(--gz-ink);
+  color: #f3ead6;
+  text-align: center;
+  font: 400 clamp(17px, 1.7vw, 22px) / 1.1 var(--f-gz-ad);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.gz-cls__cols {
+  columns: 3 170px;
+  column-gap: 14px;
+  column-rule: 1px solid var(--gz-rule);
+}
+.gz-cls__cat {
+  break-after: avoid;
+  margin: 0 0 8px;
+  padding: 2px 0 1px;
+  border-top: 3px solid var(--gz-ink);
+  border-bottom: 1px solid var(--gz-ink);
+  text-align: center;
+  font: 700 13px / 1.3 var(--f-gz-cond);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gz-cls__cat:not(:first-child) { margin-top: 6px; }
+.gz-cl {
+  break-inside: avoid;
+  margin: 0 0 10px;
+  padding: 0 0 9px;
+  border-bottom: 1px dashed var(--gz-rule);
+  font: 400 13px / 1.32 var(--f-gz-serif);
+  font-variation-settings: "wdth" 85, "opsz" 10;
+}
+.gz-cl__head {
+  margin: 0 0 5px;
+  font: 400 15px / 1.02 var(--f-gz-ad);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  text-shadow: var(--gz-misreg);
+}
+.gz-cl--lg .gz-cl__head { font-size: 24px; text-align: center; }
+.gz-cl--md .gz-cl__head { font-size: 18px; }
+.gz-cl--sm .gz-cl__head { font: 700 14px / 1.15 var(--f-gz-cond); }
+.gz-cl__photo { float: left; width: 46%; margin: 2px 8px 2px 0; padding: 2px; border: 1px solid var(--gz-ink); background: var(--gz-paper-hi); }
+.gz-cl--lg .gz-cl__photo { float: none; width: 100%; margin: 0 0 6px; }
+.gz-cl--sm .gz-cl__photo { float: right; width: 40%; margin: 2px 0 2px 8px; }
+.gz-cl__text { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.gz-cl__text::first-line { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.gz-cl__sig { clear: both; margin: 5px 0 0; text-align: right; font: italic 600 12.5px / 1.2 var(--f-gz-serif); }
+.gz-cl__sig span { font-weight: 400; }
+.gz-cl__box { margin: 3px 0 0; font: 500 10.5px / 1.2 var(--f-gz-cond); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.gz-cl--fact { padding: 7px 8px 8px; border: 1px solid var(--gz-ink); outline: 1px solid var(--gz-ink); outline-offset: -4px; text-align: center; }
+.gz-cl__fact { margin: 0; font: 700 15px / 1.15 var(--f-gz-cond); text-transform: uppercase; }
+.gz-cl__src { margin: 4px 0 0; font: italic 400 11px / 1.2 var(--f-gz-serif); }
+.gz-cl--notice .gz-cl__head { font-size: 20px; text-align: center; }
+.gz-cl--boxed { padding: 7px 9px 9px; border: 2px solid var(--gz-ink); }
+.gz-cl--inverse .gz-cl__head { margin: 0 0 6px; padding: 3px 4px 2px; background: var(--gz-ink); color: #f3ead6; text-shadow: none; }
+.gz-cl--plain { border-bottom-style: solid; }
+.gz-cl__link { display: block; margin-top: 5px; text-align: right; font: 600 12px var(--f-gz-cond); letter-spacing: .06em; text-transform: uppercase; color: var(--gz-red); }
+@media (max-width: 520px) {
+  .gz-cls__cols { columns: 2 140px; }
+  .gz-cl--lg .gz-cl__head { font-size: 20px; }
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 999px) {

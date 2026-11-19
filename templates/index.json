@@ -308,12 +308,34 @@
             "columns": "3",
             "show_seal": true
           }
+        },
+        "notice_6": {
+          "type": "notice",
+          "settings": {
+            "head": "Wanted",
+            "text": "Little ones who skip breakfast. Apply at the kitchen table, any morning, for one plate of Rettro pancakes.",
+            "look": "inverse",
+            "link_label": "See the pancake mixes",
+            "link": "shopify://collections/all"
+          }
+        },
+        "notice_7": {
+          "type": "notice",
+          "settings": {
+            "head": "Lost & found",
+            "text": "Lost: maida and refined sugar, from every Rettro pack. Not missed. Finder need not return.",
+            "look": "boxed",
+            "link_label": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "letter_1",
         "letter_2",
         "letter_3",
+        "notice_6",
+        "notice_7",
         "story_4",
         "story_5"
       ]

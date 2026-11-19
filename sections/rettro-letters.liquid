@@ -19,6 +19,7 @@
         </h2>
       {%- endif -%}
 
+      {%- if s.voices_style == 'letters' -%}
       <div class="gz-letters__list">
         {%- for block in letters -%}
           {%- assign b = block.settings -%}
@@ -50,6 +51,69 @@
           </article>
         {%- endfor -%}
       </div>
+      {%- else -%}
+        {%- assign notices = section.blocks | where: 'type', 'notice' -%}
+        <div class="gz-cls">
+          {%- if s.cls_bar != blank -%}<p class="gz-cls__bar">{{ s.cls_bar }}</p>{%- endif -%}
+          <div class="gz-cls__cols">
+            {%- if letters.size > 0 and s.cls_letters_label != blank -%}<p class="gz-cls__cat">{{ s.cls_letters_label }}</p>{%- endif -%}
+            {%- for block in letters -%}
+              {%- liquid
+                assign b = block.settings
+                assign m = forloop.index0 | modulo: 3
+                assign size = 'lg'
+                if m == 1
+                  assign size = 'md'
+                elsif m == 2
+                  assign size = 'sm'
+                endif
+                assign box = forloop.index | prepend: '00' | slice: -3, 3
+              -%}
+              <article class="gz-cl gz-cl--{{ size }}" {{ block.shopify_attributes }}>
+                <h3 class="gz-cl__head">{{ b.headline | newline_to_br }}</h3>
+                {%- if b.photo != blank or b.builtin != 'none' -%}
+                  <figure class="gz-cl__photo">
+                    {%- if b.photo != blank -%}
+                      <span class="gz-ht gz-ht--{% if b.ink == 'none' %}none{% else %}black{% endif %}">{{ b.photo | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200, 350, 500', sizes: '(min-width: 1100px) 120px, 30vw', alt: b.photo.alt | default: b.name }}</span>
+                    {%- else -%}
+                      {%- assign pf = 'rettro-' | append: b.builtin | append: '.jpg' -%}
+                      <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
+                    {%- endif -%}
+                  </figure>
+                {%- endif -%}
+                <p class="gz-cl__text">{{ b.quote }}</p>
+                <p class="gz-cl__sig">{{ b.name }}{% if b.place != blank %}, <span>{{ b.place }}</span>{% endif %}</p>
+                <p class="gz-cl__box">Box No. {{ box }}{% if b.stamp_mid != blank %} &middot; {{ b.stamp_mid }}{% endif %}</p>
+              </article>
+            {%- endfor -%}
+
+            {%- if s.cls_facts -%}
+              {%- assign has_fact = false -%}
+              {%- for block in letters -%}{%- if block.settings.stat != blank -%}{%- assign has_fact = true -%}{%- endif -%}{%- endfor -%}
+              {%- if has_fact and s.cls_facts_label != blank -%}<p class="gz-cls__cat">{{ s.cls_facts_label }}</p>{%- endif -%}
+              {%- for block in letters -%}
+                {%- assign b = block.settings -%}
+                {%- if b.stat != blank -%}
+                  <aside class="gz-cl gz-cl--fact">
+                    <p class="gz-cl__fact">{{ b.stat }}</p>
+                    {%- if b.stat_source != blank -%}<p class="gz-cl__src">Source: {{ b.stat_source }}</p>{%- endif -%}
+                  </aside>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+            {%- if notices.size > 0 and s.cls_notices_label != blank -%}<p class="gz-cls__cat">{{ s.cls_notices_label }}</p>{%- endif -%}
+            {%- for block in notices -%}
+              {%- assign b = block.settings -%}
+              <aside class="gz-cl gz-cl--notice gz-cl--{{ b.look }}" {{ block.shopify_attributes }}>
+                {%- if b.head != blank -%}<h3 class="gz-cl__head">{{ b.head }}</h3>{%- endif -%}
+                {%- if b.text != blank -%}<p class="gz-cl__text">{{ b.text | newline_to_br }}</p>{%- endif -%}
+                {%- if b.link_label != blank -%}<a class="gz-cl__link" href="{{ b.link | default: routes.all_products_collection_url }}">{{ b.link_label }}</a>{%- endif -%}
+              </aside>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
 
       {%- if s.footer_line != blank -%}
         <div class="gz-letters__foot">
@@ -117,6 +181,15 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Voices from across India" },
     { "type": "checkbox", "id": "show_mortar", "label": "Show mortar drawing beside heading", "default": true },
+    {
+      "type": "select", "id": "voices_style", "label": "Letters look", "default": "classifieds",
+      "options": [ { "value": "classifieds", "label": "Newspaper classifieds" }, { "value": "letters", "label": "Large letters with photos" } ]
+    },
+    { "type": "text", "id": "cls_bar", "label": "Classifieds banner", "default": "Classified notices from Rettro homes" },
+    { "type": "text", "id": "cls_letters_label", "label": "Heading over parent letters", "default": "Thanks & appreciation" },
+    { "type": "checkbox", "id": "cls_facts", "label": "Print each letter’s fact as a public notice", "default": true },
+    { "type": "text", "id": "cls_facts_label", "label": "Heading over facts", "default": "Public notices" },
+    { "type": "text", "id": "cls_notices_label", "label": "Heading over notice blocks", "default": "Announcements" },
     { "type": "checkbox", "id": "show_side", "label": "Show stories column on the right", "default": true, "info": "Needs at least one \"Story\" block. Without it, letters sit side by side." },
     { "type": "header", "content": "Bottom line and seal" },
     { "type": "text", "id": "footer_line", "label": "Bottom line", "default": "A product by Rettro Nutrition — Timeliness & Purity" },
@@ -147,6 +220,21 @@
         { "type": "text", "id": "stat", "label": "Fact under the letter", "default": "60% of urban Indians fall short on protein" },
         { "type": "text", "id": "stat_source", "label": "Fact source", "default": "ETHealthworld" },
         { "type": "text", "id": "stamp_mid", "label": "City on the ‘Verified parent’ stamp", "default": "Pune", "info": "Leave empty to hide the stamp." }
+      ]
+    },
+    {
+      "type": "notice",
+      "name": "Classified notice",
+      "settings": [
+        { "type": "paragraph", "content": "A small announcement printed among the classifieds." },
+        { "type": "text", "id": "head", "label": "Heading", "default": "Wanted" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Little ones who skip breakfast. Apply at the kitchen table, any morning, for one plate of Rettro pancakes." },
+        {
+          "type": "select", "id": "look", "label": "Look", "default": "boxed",
+          "options": [ { "value": "boxed", "label": "Boxed" }, { "value": "inverse", "label": "White on black heading" }, { "value": "plain", "label": "Plain" } ]
+        },
+        { "type": "text", "id": "link_label", "label": "Link label (optional)" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     },
     {
