@@ -39,7 +39,7 @@
         -%}
         <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if slides > 1 %} has-slides{% endif %}"{% if slides > 1 %} data-hero-slides data-interval="{{ s.photo_interval }}"{% endif %}>
           {%- if s.photo != blank -%}
-            {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
+            {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
             <img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
           {%- endif -%}
@@ -49,7 +49,7 @@
               assign img = s[key]
             -%}
             {%- if img != blank -%}
-              {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
+              {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
             {%- elsif s.builtin_more -%}
               {%- liquid
                 assign file = 'rettro-ad-photo-' | append: n | append: '.jpg'
@@ -79,7 +79,7 @@
 
           <a class="rx-ad__pack" href="{{ pack_url }}">
             {%- if s.pack != blank -%}
-              {{ s.pack | image_url: width: 900 | image_tag: loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 1360px) 445px, (min-width: 900px) 33vw, 50vw', alt: s.pack.alt }}
+              {{ s.pack | image_url: width: 900 | image_tag: loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 1360px) 33vw, (min-width: 900px) 33vw, 50vw', alt: s.pack.alt }}
             {%- else -%}
               <img src="{{ 'rettro-ad-pack.png' | asset_url }}" width="746" height="722" loading="eager" alt="Rettro Moong & Moringa Chilla Mix pack with a bowl of moong">
             {%- endif -%}

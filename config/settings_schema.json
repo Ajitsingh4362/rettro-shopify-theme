@@ -80,6 +80,27 @@
     "settings": [
       {
         "type": "select",
+        "id": "page_width",
+        "label": "Page width on large screens",
+        "default": "1600",
+        "options": [
+          {
+            "value": "1360",
+            "label": "Narrow (1360 px)"
+          },
+          {
+            "value": "1600",
+            "label": "Wide (1600 px)"
+          },
+          {
+            "value": "1920",
+            "label": "Extra wide (1920 px)"
+          }
+        ],
+        "info": "How wide the newspaper sheet grows on big screens before plain paper shows at the sides."
+      },
+      {
+        "type": "select",
         "id": "card_style",
         "label": "Product card picture",
         "default": "art_pack",

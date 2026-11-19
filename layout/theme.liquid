@@ -46,6 +46,7 @@
         --ink: {{ settings.color_ink }};
         --red: {{ settings.color_red }};
         --card: {{ settings.color_card }};
+        --site-max: {{ settings.page_width | default: 1600 }}px;
       }
     </style>
     {{ 'rettro.css' | asset_url | stylesheet_tag }}

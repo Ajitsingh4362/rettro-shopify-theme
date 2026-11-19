@@ -15,7 +15,7 @@
   --gz-rule-soft: rgba(74, 58, 42, .45);
   --gz-red: #9b2318;
   --gz-blue-ink: #24477a;
-  --gz-max: 1360px;
+  --gz-max: var(--site-max, 1360px);
   --gz-pad: clamp(14px, 2.4vw, 28px);
   --f-gz-ad: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
   --f-gz-cond: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif;
