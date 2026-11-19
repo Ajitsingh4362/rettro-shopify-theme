@@ -97,6 +97,31 @@
         </div>
       {%- endif -%}
 
+      {%- if s.show_strip -%}
+        <section class="gz-strip" aria-labelledby="Strip-{{ section.id }}">
+          <header class="gz-strip__head">
+            <h2 class="gz-strip__title" id="Strip-{{ section.id }}">{{ s.strip_title }}</h2>
+            {%- if s.strip_deck != blank -%}<p class="gz-strip__deck">{{ s.strip_deck }}</p>{%- endif -%}
+          </header>
+          <ol class="gz-strip__panels" role="list">
+            {%- assign arts = 'bowl,sprout,mortar,dosa' | split: ',' -%}
+            {%- for n in (1..4) -%}
+              {%- liquid
+                assign hk = 'step' | append: n | append: '_head'
+                assign tk = 'step' | append: n | append: '_text'
+              -%}
+              <li class="gz-strip__panel">
+                <span class="gz-strip__no" aria-hidden="true">{{ n }}</span>
+                <div class="gz-strip__art">{% render 'rettro-engraving', name: arts[forloop.index0] %}</div>
+                <h3 class="gz-strip__step">{{ s[hk] }}</h3>
+                <p class="gz-strip__text">{{ s[tk] }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+          {%- if s.strip_link_label != blank -%}<a class="gz-more gz-strip__more" href="{{ s.strip_link | default: guide_url }}">{{ s.strip_link_label }}</a>{%- endif -%}
+        </section>
+      {%- endif -%}
+
       {%- if s.show_bhav -%}
         {% render 'rettro-bhav', products: src.products, limit: s.bhav_limit, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--market' %}
       {%- endif -%}
@@ -178,6 +203,20 @@
     { "type": "checkbox", "id": "show_buy", "label": "Show price and Add to cart", "default": true },
     { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },
 
+    { "type": "header", "content": "From seed to tawa (under the ads)" },
+    { "type": "checkbox", "id": "show_strip", "label": "Show the four-step strip", "default": true },
+    { "type": "text", "id": "strip_title", "label": "Title", "default": "From seed to tawa" },
+    { "type": "text", "id": "strip_deck", "label": "Sub-heading", "default": "How every Rettro mix reaches your kitchen" },
+    { "type": "text", "id": "step1_head", "label": "Step 1", "default": "Soaked" },
+    { "type": "textarea", "id": "step1_text", "label": "Step 1 text", "default": "Whole grains and pulses rest overnight in clean water until they swell." },
+    { "type": "text", "id": "step2_head", "label": "Step 2", "default": "Sprouted" },
+    { "type": "textarea", "id": "step2_text", "label": "Step 2 text", "default": "Kept damp until a short white tail appears and the seed wakes up." },
+    { "type": "text", "id": "step3_head", "label": "Step 3", "default": "Dried & milled" },
+    { "type": "textarea", "id": "step3_text", "label": "Step 3 text", "default": "Dried low and slow, then milled into a ready mix." },
+    { "type": "text", "id": "step4_head", "label": "Step 4", "default": "On your tawa" },
+    { "type": "textarea", "id": "step4_text", "label": "Step 4 text", "default": "Add water, whisk, rest a few minutes and pour. Breakfast is ready." },
+    { "type": "text", "id": "strip_link_label", "label": "Link label", "default": "Read the Field Botanist’s Diary" },
+    { "type": "url", "id": "strip_link", "label": "Link", "info": "Empty = the Field Botanist’s Diary." },
     { "type": "header", "content": "Today's rates (under the ads)" },
     { "type": "checkbox", "id": "show_bhav", "label": "Show the rate list", "default": true, "info": "Every product from the collection above (or all products) with its price, like the bazaar-rates column of an old paper." },
     { "type": "text", "id": "bhav_title_hi", "label": "Hindi line", "default": "आज का भाव" },

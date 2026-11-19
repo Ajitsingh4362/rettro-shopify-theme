@@ -45,7 +45,8 @@
         "per_page": "4",
         "show_buy": true,
         "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
-        "show_daily": true
+        "show_daily": true,
+        "show_bhav": false
       },
       "blocks": {
         "ad_1": {
