@@ -2283,3 +2283,14 @@ body {
   .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { animation: gz-rosette-turn 10s ease-in-out infinite; }
   .gz-sci__pillars--flora .gz-sci__pillar:nth-child(3)::before { animation-delay: -5s; }
 }
+
+/* Harvest Wire: the moringa and jowar-sprout drawings sway in the same breeze */
+@media (prefers-reduced-motion: no-preference) {
+  .gz-wire__grid > .gz-report:nth-child(3) .gz-report__fig--art .gz-art,
+  .gz-wire__grid > .gz-report:nth-child(4) .gz-report__fig--art .gz-art {
+    transform-origin: 50% 96%;
+    animation: gz-breeze-strong 3.4s ease-in-out infinite;
+    will-change: transform;
+  }
+  .gz-wire__grid > .gz-report:nth-child(4) .gz-report__fig--art .gz-art { animation-duration: 3s; animation-delay: -1.6s; }
+}
