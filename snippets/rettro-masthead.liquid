@@ -2,6 +2,7 @@
   Newspaper masthead for inner pages.
   {% render 'rettro-masthead', style: 'broadsheet', title: 'The Harvest Wire', ear_left: '', ear_right: '', edition: '', price: '', show_date: true, motto: '', headline: '', deck: '', title_tag: 'h1' %}
   title_hi: optional Hindi line set above the title.
+  ear_left_art / ear_right_art: optional engraving name (sprout, millet, mortar, ...) printed in the ear box.
   style: broadsheet (blackletter) | journal (botanist) | cookbook | chronicle | telegraph | ledger (shop)
 {%- endcomment -%}
 {%- liquid
@@ -15,9 +16,23 @@
 <header class="gz-mast gz-mast--{{ st }}">
   <div class="gz-mast__inner">
     <div class="gz-mast__top">
-      <div class="gz-mast__ear gz-mast__ear--l">{%- if ear_left != blank -%}<p>{{ ear_left | newline_to_br }}</p>{%- endif -%}</div>
+      {%- liquid
+        assign la = ear_left_art | default: 'none'
+        assign ra = ear_right_art | default: 'none'
+      -%}
+      <div class="gz-mast__ear gz-mast__ear--l{% if la != 'none' and ear_left != blank %} has-art{% endif %}">
+        {%- if ear_left != blank -%}
+          {%- if la != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: la %}</span>{%- endif -%}
+          <p>{{ ear_left | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
       <{{ tt }} class="gz-mast__title">{%- if title_hi != blank -%}<span class="gz-mast__hi" lang="hi">{{ title_hi }}</span>{%- endif -%}{{ title }}</{{ tt }}>
-      <div class="gz-mast__ear gz-mast__ear--r">{%- if ear_right != blank -%}<p>{{ ear_right | newline_to_br }}</p>{%- endif -%}</div>
+      <div class="gz-mast__ear gz-mast__ear--r{% if ra != 'none' and ear_right != blank %} has-art{% endif %}">
+        {%- if ear_right != blank -%}
+          {%- if ra != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: ra %}</span>{%- endif -%}
+          <p>{{ ear_right | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
     </div>
     {%- if motto != blank -%}<p class="gz-mast__motto">{{ motto }}</p>{%- endif -%}
     {%- if edition != blank or price != blank or show_date -%}

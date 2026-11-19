@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 <section class="gz-mast-section">
   <div class="gz-sheet">
-    {% render 'rettro-masthead', style: s.style, title: s.title, ear_left: s.ear_left, ear_right: s.ear_right, edition: s.edition, price: s.price, show_date: s.show_date, motto: s.motto, headline: s.headline, deck: s.deck %}
+    {% render 'rettro-masthead', style: s.style, title: s.title, ear_left: s.ear_left, ear_right: s.ear_right, ear_left_art: s.ear_left_art, ear_right_art: s.ear_right_art, edition: s.edition, price: s.price, show_date: s.show_date, motto: s.motto, headline: s.headline, deck: s.deck %}
   </div>
 </section>
 
@@ -24,6 +24,8 @@
     { "type": "text", "id": "title", "label": "Title", "default": "The Harvest Wire" },
     { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Source stories\nfrom India’s fields" },
     { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "Weather: dry and\ngood for sprouting" },
+    { "type": "select", "id": "ear_left_art", "label": "Left box drawing", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "sprout", "label": "Sprouts" }, { "value": "millet", "label": "Finger millet" }, { "value": "moringa", "label": "Moringa" }, { "value": "peas", "label": "Peas" }, { "value": "bowl", "label": "Bowl of moong" }, { "value": "mortar", "label": "Mortar and pestle" } ] },
+    { "type": "select", "id": "ear_right_art", "label": "Right box drawing", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "sprout", "label": "Sprouts" }, { "value": "millet", "label": "Finger millet" }, { "value": "moringa", "label": "Moringa" }, { "value": "peas", "label": "Peas" }, { "value": "bowl", "label": "Bowl of moong" }, { "value": "mortar", "label": "Mortar and pestle" } ] },
     { "type": "text", "id": "motto", "label": "Motto under title" },
     { "type": "text", "id": "edition", "label": "Left of date", "default": "Vol. 1, No. 1" },
     { "type": "checkbox", "id": "show_date", "label": "Show today’s date", "default": true },

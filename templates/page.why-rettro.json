@@ -7,6 +7,8 @@
         "title": "The Ingredient Gazette",
         "ear_left": "Special edition:\nthe science supplement",
         "ear_right": "No maida.\nNo refined sugar.",
+        "ear_left_art": "sprout",
+        "ear_right_art": "mortar",
         "motto": "What goes into every Rettro pack, and why",
         "edition": "Ingredients",
         "show_date": true,

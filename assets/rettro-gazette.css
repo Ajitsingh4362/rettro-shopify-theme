@@ -2176,3 +2176,33 @@ body {
   .gz-sci__sprig { grid-column: 2; width: 84px; margin: 6px 0 0; }
   .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { top: -12px; }
 }
+
+/* Masthead ears with a drawing: the box fills its whole column, like the boxed
+   "ear" notices either side of a 1970s newspaper title, so no blank paper is left. */
+.gz-mast__ear.has-art {
+  justify-self: stretch;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 8px 10px;
+  border: 3px double var(--gz-rule);
+  background: rgba(255, 250, 235, .35);
+}
+.gz-mast__earart { width: clamp(48px, 4.4vw, 70px); color: var(--gz-ink-2); }
+.gz-mast__earart svg { display: block; width: 100%; height: auto; }
+.gz-mast__ear.has-art p {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font: 600 clamp(11.5px, 1vw, 14px) / 1.22 var(--f-gz-cond);
+  font-variation-settings: normal;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.gz-mast__ear.has-art p::first-line { color: var(--gz-red); }
+/* the masthead paper runs edge to edge on wide screens, like the sections below it */
+.gz-mast-section { background: var(--gz-paper-hi) var(--rx-grain); }
