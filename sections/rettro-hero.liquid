@@ -88,6 +88,16 @@
           </a>
         </div>
 
+        {%- if s.show_strong and s.show_foot == false -%}
+          <div class="rx-ad__strong">
+            <a class="rx-ad__medal" href="{{ pack_url }}" tabindex="-1" aria-hidden="true">{% render 'rettro-engraving', name: 'pehlwan' %}</a>
+            <div class="rx-ad__strongtext">
+              {%- if s.strong_hi != blank -%}<p class="rx-ad__stronghi" lang="hi">{{ s.strong_hi }}</p>{%- endif -%}
+              {%- if s.strong_text != blank -%}<p class="rx-ad__strongen">{{ s.strong_text }}</p>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
         {%- if s.show_foot -%}
         <div class="rx-ad__foot">
           {%- if s.tagline != blank -%}<p class="rx-ad__tag">{{ s.tagline | newline_to_br }}</p>{%- endif -%}
@@ -240,6 +250,9 @@
     { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Dosa Mix pouch." },
     { "type": "url", "id": "pack_link", "label": "Pack link" },
     { "type": "text", "id": "pack_stamp", "label": "Stamp shown when the pack is hovered", "default": "Shop now" },
+    { "type": "checkbox", "id": "show_strong", "label": "Show the little wrestler under the photo", "default": true, "info": "A 1970s-style strip under the photo: a child pehlwan with a gada in a laurel medal, beside a Hindi line. Hidden when the text below is turned on." },
+    { "type": "text", "id": "strong_hi", "label": "Wrestler strip: Hindi line", "default": "छोटा पहलवान, बड़ी ताक़त" },
+    { "type": "textarea", "id": "strong_text", "label": "Wrestler strip: English line", "default": "Sprouted grains and real protein for the little wrestler at your breakfast table." },
     { "type": "checkbox", "id": "show_foot", "label": "Show text inside the ad, under the photo", "default": false, "info": "Off: the words live in their own \"Rettro newspaper text\" section below the hero, so they change separately from the photos." },
     { "type": "textarea", "id": "tagline", "label": "Italic line", "default": "Wholesome nutrition\nfor growing minds\nand strong bodies." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
