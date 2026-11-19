@@ -79,7 +79,7 @@
 
 /* Boxed print pieces (market ads, letters, contents boxes, coupons, order tally):
    pasted onto the sheet with a printed offset shadow and sun-browned edges */
-.paper-rich :is(.gz-ad, .gz-letter, .gz-cook__index, .gz-tally, .gz-dept, .gz-coupon, .gz-expert__panel, .r-contact__form, .gz-bhav, .gz-tips) {
+.paper-rich :is(.gz-ad, .gz-letter, .gz-cook__index, .gz-tally, .gz-dept, .gz-coupon, .gz-expert__panel, .r-contact__form, .gz-bhav, .gz-tips, .gz-clip, .gz-forecast, .gz-sendus) {
   box-shadow: inset 0 0 24px rgba(150, 100, 40, .18), 4px 5px 0 -1px var(--p70-shadow), 0 16px 22px -18px rgba(40, 22, 6, .5);
 }
 .paper-rich .gz-pdp__ad { box-shadow: inset 0 0 50px rgba(150, 100, 40, .16), 6px 8px 0 -2px var(--p70-shadow), 0 26px 34px -24px rgba(40, 22, 6, .55); }
