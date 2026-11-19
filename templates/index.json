@@ -51,7 +51,7 @@
         "benefit_protein": {
           "type": "benefit",
           "settings": {
-            "icon": "muscle",
+            "icon": "none",
             "title": "Excellent protein + fiber.",
             "text": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar."
           }
@@ -59,7 +59,7 @@
         "benefit_digest": {
           "type": "benefit",
           "settings": {
-            "icon": "gut",
+            "icon": "none",
             "title": "Sprouted legumes = better digestion.",
             "text": "Sprouted moong improves protein digestibility and reduces anti-nutrients — gentler on the gut."
           }
@@ -67,7 +67,7 @@
         "benefit_clean": {
           "type": "benefit",
           "settings": {
-            "icon": "leaf",
+            "icon": "none",
             "title": "Clean, real-food ingredients.",
             "text": "Whole moong, moringa & spices. No refined flour, no preservatives, no artificial additives."
           }

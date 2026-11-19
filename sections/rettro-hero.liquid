@@ -4,6 +4,18 @@
   assign rating_pct = s.rating | times: 20
   assign benefit_blocks = section.blocks | where: 'type', 'benefit'
 
+  # Doctor column product: the one chosen, else the store's Moong & Moringa Chilla Mix found by its title
+  assign doc_prod = s.doc_product
+  if doc_prod == blank
+    for cand in collections.all.products
+      assign t = cand.title | downcase
+      if t contains 'moringa' and t contains 'chilla'
+        assign doc_prod = cand
+        break
+      endif
+    endfor
+  endif
+
   # Headline messages in Indian languages: load only the Noto Serif faces in use, in their black weight
   assign script_fonts = ''
   for b in section.blocks
@@ -236,24 +248,18 @@
         </div>
       </div>
 
-      <a class="rx-doc__pack" href="{{ s.doc_pack_link | default: pack_url }}">
-        {%- if s.doc_pack != blank -%}
-          {{ s.doc_pack | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '240px', alt: s.doc_pack.alt }}
-        {%- else -%}
-          <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
-        {%- endif -%}
-      </a>
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: '' -%}
 
       {%- if benefit_blocks.size > 0 -%}
         <ul class="rx-doc__benefits" role="list">
           {%- for block in benefit_blocks -%}
             {%- assign b = block.settings -%}
-            <li class="rx-benefit" {{ block.shopify_attributes }}>
+            {%- assign mark = b.icon | default: 'none' -%}
+            <li class="rx-benefit{% if b.image == blank and mark == 'none' %} is-plain{% endif %}" {{ block.shopify_attributes }}>
               {%- if b.image != blank -%}
                 {{ b.image | image_url: width: 120 | image_tag: class: 'rx-benefit__icon', loading: 'lazy', alt: '' }}
-              {%- else -%}
-                {%- assign icon_file = 'rettro-ic-' | append: b.icon | append: '.png' -%}
-                <img class="rx-benefit__icon" src="{{ icon_file | asset_url }}" width="98" height="98" loading="lazy" alt="">
+              {%- elsif mark != 'none' -%}
+                {%- render 'rettro-benefit-mark', icon: mark, class: 'rx-benefit__icon' -%}
               {%- endif -%}
               <p><strong>{{ b.title }}</strong> {{ b.text }}</p>
             </li>
@@ -296,12 +302,12 @@
           {%- if s.doc_notes != blank -%}<h3 class="rx-ed__sub">{{ s.doc_notes }}</h3>{%- endif -%}
           {%- for block in benefit_blocks -%}
             {%- assign b = block.settings -%}
+            {%- assign mark = b.icon | default: 'none' -%}
             <p class="rx-ed__point" {{ block.shopify_attributes }}>
               {%- if b.image != blank -%}
                 {{ b.image | image_url: width: 80 | image_tag: class: 'rx-ed__icon', loading: 'lazy', alt: '' }}
-              {%- else -%}
-                {%- assign icon_file = 'rettro-ic-' | append: b.icon | append: '.png' -%}
-                <img class="rx-ed__icon" src="{{ icon_file | asset_url }}" width="98" height="98" loading="lazy" alt="">
+              {%- elsif mark != 'none' -%}
+                {%- render 'rettro-benefit-mark', icon: mark, class: 'rx-ed__icon' -%}
               {%- endif -%}
               <strong>{{ b.title }}</strong> {{ b.text }}
             </p>
@@ -309,13 +315,7 @@
         {%- endif -%}
       </div>
 
-      <a class="rx-doc__pack rx-ed__pack" href="{{ s.doc_pack_link | default: pack_url }}">
-        {%- if s.doc_pack != blank -%}
-          {{ s.doc_pack | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '240px', alt: s.doc_pack.alt }}
-        {%- else -%}
-          <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
-        {%- endif -%}
-      </a>
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: 'rx-ed__pack' -%}
     </aside>
     {%- endif -%}
 
@@ -382,8 +382,8 @@
     { "type": "text", "id": "doc_name", "label": "Doctor name", "default": "Dr. Ashok Sharma, M.D." },
     { "type": "text", "id": "doc_role", "label": "Doctor title", "default": "Verified Medical Practitioner" },
     { "type": "text", "id": "doc_location", "label": "Location", "default": "Location: Mumbai" },
-    { "type": "image_picker", "id": "doc_pack", "label": "Product picture in column" },
-    { "type": "url", "id": "doc_pack_link", "label": "Product picture link" }
+    { "type": "product", "id": "doc_product", "label": "Product in column", "info": "Shows this product's own photograph and links to it. Left empty, the store's Moong & Moringa Chilla Mix is found by its name." },
+    { "type": "image_picker", "id": "doc_pack", "label": "Picture instead of the product photo (optional)", "info": "Transparent PNG. Only if the product photo should not be used." }
   ],
   "blocks": [
     {
@@ -415,8 +415,8 @@
       "name": "Benefit",
       "limit": 4,
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "default": "muscle", "options": [ { "value": "muscle", "label": "Muscle" }, { "value": "gut", "label": "Gut" }, { "value": "leaf", "label": "Leaf" } ] },
-        { "type": "image_picker", "id": "image", "label": "Custom icon (optional)" },
+        { "type": "select", "id": "icon", "label": "Mark beside the point", "default": "muscle", "options": [ { "value": "muscle", "label": "Hand-drawn gada (strength)" }, { "value": "gut", "label": "Hand-drawn sprouted moong" }, { "value": "leaf", "label": "Hand-drawn moringa sprig" }, { "value": "none", "label": "None" } ] },
+        { "type": "image_picker", "id": "image", "label": "Custom icon (optional)", "info": "Replaces the mark above." },
         { "type": "text", "id": "title", "label": "Bold lead", "default": "Excellent protein + fiber." },
         { "type": "textarea", "id": "text", "label": "Text", "default": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar." }
       ]

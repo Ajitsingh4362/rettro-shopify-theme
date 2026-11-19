@@ -1,0 +1,25 @@
+{%- comment -%}
+  The product picture in the doctor column.
+  An uploaded picture wins; otherwise the chosen product's own photograph from the store
+  (white backgrounds melt into the newsprint); otherwise the built-in drawing.
+  {% render 'rettro-doc-pack', s: section.settings, product: doc_prod, fallback_url: pack_url, class: '' %}
+{%- endcomment -%}
+{%- liquid
+  assign href = fallback_url
+  if product != blank
+    assign href = product.url
+  endif
+  assign photo = false
+  if s.doc_pack == blank and product != blank and product.featured_image != blank
+    assign photo = true
+  endif
+-%}
+<a class="rx-doc__pack{% if photo %} is-photo{% endif %} {{ class }}" href="{{ href }}">
+  {%- if s.doc_pack != blank -%}
+    {{ s.doc_pack | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: s.doc_pack.alt }}
+  {%- elsif photo -%}
+    {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: product.featured_image.alt | default: product.title }}
+  {%- else -%}
+    <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
+  {%- endif -%}
+</a>

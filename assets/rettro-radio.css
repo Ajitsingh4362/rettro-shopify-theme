@@ -1077,3 +1077,10 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   .rx-ad__headline.is-multi .rx-ad__brush,
   .rx-ad__pack.is-multi .rx-ad__packimg { transition: none; }
 }
+
+/* Doctor column: pen-and-ink marks beside the doctor's notes, and the product's own photograph */
+.rx-hand { display: block; color: #2b231b; }
+.rx-ed__icon.rx-hand { width: calc(34 * var(--px)); min-width: 26px; height: auto; aspect-ratio: 1; margin: calc(-2 * var(--px)) calc(6 * var(--px)) 0 calc(-3 * var(--px)); }
+.rx-benefit__icon.rx-hand { height: auto; aspect-ratio: 1; margin: 0; }
+.rx-benefit.is-plain { grid-template-columns: minmax(0, 1fr); }
+.rx-doc__pack.is-photo img { mix-blend-mode: multiply; width: auto; max-width: 100%; max-height: calc(300 * var(--px)); margin: 0 auto; }

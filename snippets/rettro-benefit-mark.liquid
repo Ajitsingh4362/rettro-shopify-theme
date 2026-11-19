@@ -1,0 +1,6 @@
+{%- comment -%} Benefit marks: the old icon values now draw pen-and-ink marks. muscle → gada, gut → sprouted moong, leaf → moringa. {%- endcomment -%}
+{%- case icon -%}
+  {%- when 'muscle' -%}{%- render 'rettro-hand-icon', name: 'gada', class: class -%}
+  {%- when 'gut' -%}{%- render 'rettro-hand-icon', name: 'sprout', class: class -%}
+  {%- when 'leaf' -%}{%- render 'rettro-hand-icon', name: 'moringa', class: class -%}
+{%- endcase -%}
