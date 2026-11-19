@@ -24,6 +24,18 @@
       else
         echo routes.root_url | append: '/blogs/news' | replace: '//', '/'
       endif
+    when 'our-grains'
+      assign b = blogs['our-grains']
+      if b != blank and b.articles_count > 0
+        echo b.url
+      else
+        assign p = pages['why-rettro']
+        if p != blank and p.template_suffix == 'why-rettro'
+          echo p.url
+        else
+          echo all_url | append: '?view=why-rettro'
+        endif
+      endif
     when 'recipes'
       assign b = blogs['recipes']
       if b != blank and b.articles_count > 0

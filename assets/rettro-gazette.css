@@ -609,6 +609,13 @@ body {
 
 .gz-letters__side { min-width: 0; padding: 14px clamp(12px, 1.5vw, 20px) 22px; background: #efe5cf var(--rx-grain); }
 .gz-story { position: relative; }
+/* A story that opens Our Grains: the link stretches over the whole story */
+.gz-story.is-link { transition: background-color .25s ease, box-shadow .25s ease; }
+.gz-story.is-link .gz-story__link { display: block; margin-top: 10px; text-align: center; }
+.gz-story.is-link .gz-story__link::after { content: ""; position: absolute; inset: 0; z-index: 4; }
+.gz-story.is-link:hover { background-color: rgba(255, 250, 236, .55); box-shadow: 0 0 0 8px rgba(255, 250, 236, .55), 0 0 0 9px var(--gz-rule); }
+.gz-story.is-link:focus-within { box-shadow: 0 0 0 8px rgba(255, 250, 236, .55), 0 0 0 10px var(--gz-ink); }
+.gz-story.is-link .gz-story__link:focus-visible { outline: none; }
 .gz-story + .gz-story { margin-top: 18px; padding-top: 14px; border-top: 4px double var(--gz-rule); }
 .gz-story__mast { margin-bottom: 8px; }
 .gz-story__title {

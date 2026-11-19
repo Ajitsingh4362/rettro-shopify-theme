@@ -129,7 +129,16 @@
       <div class="gz-letters__side">
         {%- for block in stories -%}
           {%- assign b = block.settings -%}
-          <article class="gz-story" {{ block.shopify_attributes }}>
+          {%- liquid
+            assign story_url = b.link
+            if story_url == blank and b.clickable
+              capture story_url
+                render 'rettro-url', key: 'our-grains'
+              endcapture
+              assign story_url = story_url | strip
+            endif
+          -%}
+          <article class="gz-story{% if b.clickable and story_url != blank %} is-link{% endif %}" {{ block.shopify_attributes }}>
             {%- if b.masthead != blank -%}
               <header class="gz-story__mast">
                 <p class="gz-story__title">{{ b.masthead }}</p>
@@ -165,6 +174,9 @@
             {%- if b.body != blank -%}<div class="gz-story__body gz-cols gz-cols--{{ b.columns }}">{{ b.body }}</div>{%- endif -%}
             {%- if b.show_seal -%}
               {% render 'rettro-stamp', top: 'A Quality Product', middle: 'Rettro', bottom: 'Nutrition', tone: 'ink', class: 'gz-story__seal' %}
+            {%- endif -%}
+            {%- if b.clickable and story_url != blank -%}
+              <a class="gz-more gz-story__link" href="{{ story_url }}">{{ b.link_label | default: 'Read more' }}<span class="r-vh">: {{ b.headline | strip_newlines }}</span></a>
             {%- endif -%}
           </article>
         {%- endfor -%}
@@ -256,7 +268,10 @@
         { "type": "text", "id": "side_caption", "label": "Pack caption" },
         { "type": "richtext", "id": "body", "label": "Story", "default": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p>" },
         { "type": "select", "id": "columns", "label": "Text columns", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" } ] },
-        { "type": "checkbox", "id": "show_seal", "label": "Show ‘A Quality Product’ stamp", "default": false }
+        { "type": "checkbox", "id": "show_seal", "label": "Show ‘A Quality Product’ stamp", "default": false },
+        { "type": "checkbox", "id": "clickable", "label": "Whole story opens a page", "default": true },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read more in Our Grains" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Empty = Our Grains (the blog with handle our-grains once it has posts, until then the Our Grains / Ingredients page)." }
       ]
     }
   ],
