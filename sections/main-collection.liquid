@@ -47,7 +47,7 @@
     {%- paginate collection.products by s.per_page -%}
       <p class="gz-dukaan__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'advertisement', 'advertisements' }} in this edition</p>
       {%- if s.layout == 'carousel' and collection.products.size > 0 -%}
-        <div class="gz-shelf" data-shelf>
+        <div class="gz-shelf" data-shelf data-autoplay="{{ s.autoplay }}" data-interval="{{ s.interval }}">
           <div class="gz-dukaan__grid gz-shelf__track" data-shelf-track tabindex="0" role="region" aria-label="{{ heading | escape }}">
             {%- for product in collection.products -%}
               {% render 'rettro-product-card', product: product %}
@@ -92,6 +92,8 @@
       "type": "select", "id": "layout", "label": "Show products as", "default": "carousel",
       "options": [ { "value": "carousel", "label": "Carousel (left to right)" }, { "value": "grid", "label": "Grid" } ]
     },
+    { "type": "checkbox", "id": "autoplay", "label": "Slide on its own", "default": true, "info": "Carousel only. Pauses while the pointer is over a product and stops once a visitor uses the arrows." },
+    { "type": "range", "id": "interval", "label": "Seconds before the next product", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4 },
     { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true, "info": "Grid only." },
     { "type": "link_list", "id": "pill_menu", "label": "Departments menu (optional)", "info": "Without a menu, the built-in Rettro categories are shown." },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
