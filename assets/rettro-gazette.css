@@ -2074,3 +2074,76 @@ body {
   .gz-sci__ptitle { align-self: end; font-size: 24px; }
   .gz-sci__ptext { align-self: start; margin: 0; font-size: 15px; }
 }
+
+/* Science supplement, wide screens: pair the lab notes with the sprouting diagram and the
+   notice with a closing advertisement, so nothing floats alone in the middle of the page */
+.gz-sci__duo { display: grid; gap: clamp(22px, 3vw, 44px); align-items: stretch; }
+.gz-sci__duo--end { margin-top: clamp(30px, 3.4vw, 46px); }
+.gz-sci__duo--end .gz-sci__notice { margin: 0; max-width: none; }
+.gz-sci__duo .gz-sci__sheetnote { max-width: none; margin: 0; }
+
+.gz-sci__wake {
+  margin: 0;
+  padding: 16px clamp(14px, 2vw, 24px) 14px;
+  background: #f8f0dd var(--rx-grain);
+  border: 1px solid var(--gz-ink);
+  outline: 1px solid var(--gz-ink);
+  outline-offset: -5px;
+  display: flex; flex-direction: column;
+}
+.gz-sci__waketitle { margin: 0 0 6px; text-align: center; font: 400 clamp(22px, 2vw, 28px) / 1 var(--f-gz-ad); text-transform: uppercase; text-shadow: var(--gz-misreg); }
+.gz-sci__stages { flex: 1; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.gz-sci__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 8px 0 10px;
+  border-bottom: 1px dashed var(--gz-rule);
+  counter-increment: stage;
+}
+.gz-sci__stage:last-child { border-bottom: 0; }
+/* a hand-drawn arrow from one stage to the next */
+.gz-sci__stage:not(:last-child)::after {
+  content: "\2193";
+  position: absolute; left: 52px; bottom: -14px;
+  font: 700 18px / 1 var(--f-gz-serif); color: var(--gz-red);
+  background: #f8f0dd; padding: 0 3px; z-index: 1;
+}
+.gz-sci__seed { grid-row: span 2; display: block; width: 118px; color: var(--gz-ink-2); }
+.gz-sci__seed svg { display: block; width: 100%; height: auto; }
+.gz-sci__stagehead { align-self: end; font: 400 21px / 1.05 var(--f-gz-ad); text-transform: uppercase; }
+.gz-sci__stagehead::before { content: counter(stage) ". "; color: var(--gz-red); }
+.gz-sci__stagenote { align-self: start; margin-top: 2px; font-size: 20px; line-height: 1.05; }
+.gz-sci__wakefoot { margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--gz-rule); text-align: center; font: italic 400 14.5px / 1.35 var(--f-gz-serif); }
+
+/* closing as a boxed advertisement beside the notice */
+.gz-sci__duo--end .gz-sci__close {
+  position: relative;
+  margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(18px, 2.4vw, 28px) clamp(16px, 2vw, 26px) 26px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(217, 150, 60, .2), transparent 60%),
+    #f8f0dd var(--rx-grain);
+  border: 3px double var(--gz-ink);
+}
+.gz-sci__cmedal { width: clamp(96px, 9vw, 130px); color: #2a231b; margin-bottom: 8px; }
+.gz-sci__cmedal svg { display: block; width: 100%; height: auto; }
+.gz-sci__duo--end .gz-sci__ctitle { font-size: clamp(28px, 2.7vw, 44px); }
+.gz-sci__advt { position: absolute; right: 10px; bottom: 7px; font: 600 10px / 1 var(--f-gz-cond); letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+
+@media (min-width: 1000px) {
+  .gz-sci__duo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .gz-sci__duo--end { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+@media (max-width: 999px) {
+  .gz-sci__cmedal { display: none; }
+}
+@media (max-width: 560px) {
+  .gz-sci__stage { grid-template-columns: 84px minmax(0, 1fr); }
+  .gz-sci__seed { width: 84px; }
+  .gz-sci__stage:not(:last-child)::after { left: 36px; }
+}

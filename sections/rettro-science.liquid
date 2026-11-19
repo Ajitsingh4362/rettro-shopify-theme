@@ -61,6 +61,7 @@
           <h2 class="gz-sci__h">{{ s.lab_heading }}</h2>
           {%- if s.lab_deck != blank -%}<p class="gz-sci__hdeck">{{ s.lab_deck }}</p>{%- endif -%}
         </header>
+        <div class="gz-sci__duo">
         <div class="gz-sci__sheetnote">
           {%- if s.lab_title != blank -%}<p class="gz-sci__labtitle">{{ s.lab_title }}</p>{%- endif -%}
           <dl class="gz-sci__notes">
@@ -73,9 +74,36 @@
           </dl>
           {%- if s.lab_sign != blank -%}<p class="gz-hand gz-sci__labsign">{{ s.lab_sign }}</p>{%- endif -%}
         </div>
+        {%- if s.show_wake -%}
+          <figure class="gz-sci__wake">
+            <figcaption class="gz-sci__waketitle">{{ s.wake_title }}</figcaption>
+            <ol class="gz-sci__stages" role="list">
+              {%- for n in (1..3) -%}
+                {%- liquid
+                  assign hk = 'wake' | append: n | append: '_head'
+                  assign nk = 'wake' | append: n | append: '_note'
+                -%}
+                <li class="gz-sci__stage">
+                  <span class="gz-sci__seed" aria-hidden="true">
+                    {%- case n -%}
+                      {%- when 1 -%}<svg viewBox="0 0 80 60" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#gz-pen)"><ellipse cx="40" cy="34" rx="15" ry="10" fill="#f1e7d2" transform="rotate(-18 40 34)"/><ellipse cx="40" cy="34" rx="15" ry="10" fill="url(#gz-stipple)" stroke="none" transform="rotate(-18 40 34)"/><path d="M30 37q10-8 20-6" stroke-width=".8"/><path d="M14 50h52" stroke-width=".8" stroke-dasharray="3 3"/></g></svg>
+                      {%- when 2 -%}<svg viewBox="0 0 80 60" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#gz-pen)"><path d="M10 44q30-10 60 0" stroke-width="1" stroke="#24477a"/><path d="M14 50q26-7 52 0" stroke-width=".8" stroke="#24477a" stroke-dasharray="3 3"/><ellipse cx="40" cy="30" rx="19" ry="13" fill="#f1e7d2" transform="rotate(-14 40 30)"/><path d="M27 33q13-10 26-7" stroke-width=".8"/><path d="M18 18q-2 4 0 6 3 0 2-4zM62 14q-2 4 0 6 3 0 2-4zM56 8q-1.5 3 0 4.5 2.5 0 1.5-3z" fill="#24477a" stroke="none"/></g></svg>
+                      {%- else -%}<svg viewBox="0 0 80 60" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#gz-pen)"><path d="M14 52h52" stroke-width=".8" stroke-dasharray="3 3"/><path d="M33 40q-4 8 2 12t12 1" stroke-width="1.3"/><path d="M44 30q4-12 0-20" stroke-width="1.4"/><path d="M44 16q-12-6-16 2 10 4 16-2z" fill="#9db86b"/><path d="M44 14q10-9 17-2-8 6-17 2z" fill="#9db86b"/><ellipse cx="40" cy="36" rx="16" ry="10.5" fill="#f1e7d2" transform="rotate(-14 40 36)"/><path d="M29 39q11-8 22-6" stroke-width=".8"/></g></svg>
+                    {%- endcase -%}
+                  </span>
+                  <span class="gz-sci__stagehead">{{ s[hk] }}</span>
+                  <span class="gz-hand gz-sci__stagenote">{{ s[nk] }}</span>
+                </li>
+              {%- endfor -%}
+            </ol>
+            {%- if s.wake_foot != blank -%}<p class="gz-sci__wakefoot">{{ s.wake_foot }}</p>{%- endif -%}
+          </figure>
+        {%- endif -%}
+        </div>
       </div>
     {%- endif -%}
 
+    <div class="gz-sci__duo gz-sci__duo--end">
     {%- if s.out_list != blank -%}
       <aside class="gz-sci__notice" aria-labelledby="Notice-{{ section.id }}">
         <p class="gz-sci__nhi" lang="hi" aria-hidden="true">{{ s.out_hi }}</p>
@@ -94,14 +122,17 @@
 
     {%- if s.close_heading != blank -%}
       <div class="gz-sci__close">
+        {%- if s.close_medal -%}<div class="gz-sci__cmedal" aria-hidden="true">{% render 'rettro-engraving', name: 'pehlwan' %}</div>{%- endif -%}
         <h2 class="gz-sci__ctitle">{{ s.close_heading | newline_to_br }}</h2>
         {%- if s.close_text != blank -%}<p class="gz-sci__ctext">{{ s.close_text }}</p>{%- endif -%}
         <p class="gz-sci__cbtns">
           {%- if s.btn1_label != blank -%}<a class="gz-btn" href="{{ s.btn1_link | default: routes.all_products_collection_url }}">{{ s.btn1_label }}</a>{%- endif -%}
           {%- if s.btn2_label != blank -%}<a class="gz-more" href="{{ s.btn2_link | default: story_url | strip }}">{{ s.btn2_label }}</a>{%- endif -%}
         </p>
+        <span class="gz-sci__advt" aria-hidden="true">Advt.</span>
       </div>
     {%- endif -%}
+    </div>
 
   </div>
 </section>
@@ -131,6 +162,15 @@
     { "type": "textarea", "id": "lab_deck", "label": "Sub-heading", "default": "Sprouted millets, plant proteins and functional fibres work together: better absorption, easier digestion, steadier energy." },
     { "type": "text", "id": "lab_title", "label": "Title on the notes", "default": "Kitchen laboratory notes" },
     { "type": "text", "id": "lab_sign", "label": "Handwritten sign-off", "default": "— checked in the Rettro kitchen" },
+    { "type": "checkbox", "id": "show_wake", "label": "Show the sprouting diagram beside the notes", "default": true },
+    { "type": "text", "id": "wake_title", "label": "Diagram title", "default": "How a grain wakes up" },
+    { "type": "text", "id": "wake1_head", "label": "Stage 1", "default": "Dry grain" },
+    { "type": "text", "id": "wake1_note", "label": "Stage 1 note", "default": "minerals locked up by phytic acid" },
+    { "type": "text", "id": "wake2_head", "label": "Stage 2", "default": "Soaked overnight" },
+    { "type": "text", "id": "wake2_note", "label": "Stage 2 note", "default": "water wakes the grain’s own enzymes" },
+    { "type": "text", "id": "wake3_head", "label": "Stage 3", "default": "Sprouted" },
+    { "type": "text", "id": "wake3_note", "label": "Stage 3 note", "default": "phytic acid drops: iron, zinc & calcium freed" },
+    { "type": "text", "id": "wake_foot", "label": "Under the diagram", "default": "Then dried low and slow, and milled into your mix." },
     { "type": "header", "content": "What we leave out" },
     { "type": "text", "id": "out_hi", "label": "Hindi line", "default": "सूचना" },
     { "type": "text", "id": "out_heading", "label": "Heading", "default": "Not admitted into any Rettro pack" },
@@ -139,6 +179,7 @@
     { "type": "text", "id": "out_stamp", "label": "Red stamp", "default": "Rejected" },
     { "type": "text", "id": "out_sign", "label": "Signed", "default": "The Rettro kitchen" },
     { "type": "header", "content": "Closing" },
+    { "type": "checkbox", "id": "close_medal", "label": "Show the little wrestler medal", "default": true },
     { "type": "textarea", "id": "close_heading", "label": "Heading", "default": "Not just healthy food.\nFood that functions." },
     { "type": "textarea", "id": "close_text", "label": "Text", "default": "Sprouted, plant-powered, mineral-rich and fibre-dense: purpose-driven food for everyday life. This is Rettro." },
     { "type": "text", "id": "btn1_label", "label": "Button", "default": "Shop Rettro" },
