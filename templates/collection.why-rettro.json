@@ -134,6 +134,27 @@
             "title": "Sustained energy",
             "text": "Slow-release carbohydrates with plant protein help keep blood sugar steady. No mid-morning crash."
           }
+        },
+        "effect_4": {
+          "type": "effect",
+          "settings": {
+            "title": "More vitamins",
+            "text": "As the seed wakes up it builds fresh B vitamins and vitamin C, so a sprouted grain carries more than a dry one."
+          }
+        },
+        "effect_5": {
+          "type": "effect",
+          "settings": {
+            "title": "Naturally sweeter",
+            "text": "Sprouting turns some starch into simple sugars and roasting browns them, which is why the mix needs no refined sugar."
+          }
+        },
+        "effect_6": {
+          "type": "effect",
+          "settings": {
+            "title": "Fuller for longer",
+            "text": "Fibre and plant protein work together to keep a child satisfied from breakfast till lunch."
+          }
         }
       },
       "block_order": [
@@ -142,7 +163,10 @@
         "pillar_3",
         "effect_1",
         "effect_2",
-        "effect_3"
+        "effect_3",
+        "effect_4",
+        "effect_5",
+        "effect_6"
       ]
     }
   },
