@@ -6,6 +6,48 @@
         "doc_title": "What an eminent\ndoctor says\nabout this chilla"
       },
       "blocks": {
+        "headline_en_india": {
+          "type": "headline",
+          "settings": {
+            "text": "Healthy\nchildren\nbuild a\nstronger\nIndia",
+            "lang": "en"
+          }
+        },
+        "headline_hi": {
+          "type": "headline",
+          "settings": {
+            "text": "स्वस्थ\nबच्चे,\nमज़बूत\nभारत",
+            "lang": "hi"
+          }
+        },
+        "headline_en_food": {
+          "type": "headline",
+          "settings": {
+            "text": "Good food,\nstronger\ntomorrows",
+            "lang": "en"
+          }
+        },
+        "headline_mr": {
+          "type": "headline",
+          "settings": {
+            "text": "निरोगी\nमुलं,\nसशक्त\nभारत",
+            "lang": "mr"
+          }
+        },
+        "headline_ta": {
+          "type": "headline",
+          "settings": {
+            "text": "ஆரோக்கியமான\nகுழந்தைகள்,\nவலிமையான\nஇந்தியா",
+            "lang": "ta"
+          }
+        },
+        "headline_bn": {
+          "type": "headline",
+          "settings": {
+            "text": "সুস্থ\nশিশু,\nসবল\nভারত",
+            "lang": "bn"
+          }
+        },
         "benefit_protein": {
           "type": "benefit",
           "settings": {
@@ -32,6 +74,12 @@
         }
       },
       "block_order": [
+        "headline_en_india",
+        "headline_hi",
+        "headline_en_food",
+        "headline_mr",
+        "headline_ta",
+        "headline_bn",
         "benefit_protein",
         "benefit_digest",
         "benefit_clean"

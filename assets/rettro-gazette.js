@@ -334,22 +334,81 @@
   initShelves();
   document.addEventListener('shopify:section:load', function (e) { initShelves(e.target); });
 
-  /* ---------- Hero photos: up to four, changing on their own ---------- */
-  document.querySelectorAll('[data-hero-slides]').forEach(function (stage) {
+  /* ---------- Hero slides: photo, its pack and a headline message change on one beat ---------- */
+  function fitHeads(stage) {
+    /* a long message (Tamil, Malayalam, a long English line) is set smaller so it stays clear of the photo's subject */
+    var maxW = stage.clientWidth * 0.42, maxH = stage.clientHeight * 0.6;
+    stage.querySelectorAll('.rx-ad__msg').forEach(function (m) {
+      m.style.removeProperty('--fit');
+      var w = 0;
+      Array.prototype.forEach.call(m.children, function (l) { if (l.tagName === 'SPAN') w = Math.max(w, l.offsetWidth); });
+      var h = m.offsetHeight;
+      var f = Math.min(1, w ? maxW / w : 1, h ? maxH / h : 1);
+      if (f < 0.995) m.style.setProperty('--fit', f.toFixed(3));
+    });
+  }
+  function show(list, i) {
+    Array.prototype.forEach.call(list, function (el, k) {
+      el.classList.toggle('is-on', k === i);
+      if (k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function initHero(stage) {
+    if (stage.__heroTimer) clearInterval(stage.__heroTimer);
     var pics = stage.querySelectorAll('.rx-ad__photo');
-    if (pics.length < 2 || reduce) return;
-    var i = 0, every = (parseInt(stage.getAttribute('data-interval'), 10) || 3) * 1000;
-    pics.forEach(function (p, k) { if (k) { p.loading = 'eager'; p.setAttribute('aria-hidden', 'true'); } });
-    setInterval(function () {
-      if (document.hidden) return;
-      pics[i].classList.remove('is-on'); pics[i].setAttribute('aria-hidden', 'true');
-      i = (i + 1) % pics.length;
-      pics[i].classList.add('is-on'); pics[i].removeAttribute('aria-hidden');
+    var packs = stage.querySelectorAll('.rx-ad__packimg');
+    var msgs = stage.querySelectorAll('.rx-ad__msg');
+    var link = stage.querySelector('.rx-ad__pack');
+    var fit = function () { fitHeads(stage); };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (!stage.__heroResize) {
+      var rt;
+      stage.__heroResize = function () { clearTimeout(rt); rt = setTimeout(fit, 150); };
+      window.addEventListener('resize', stage.__heroResize);
+    }
+    if (reduce || Math.max(pics.length, msgs.length) < 2) return;
+    Array.prototype.forEach.call(pics, function (p, k) { if (k) { p.loading = 'eager'; p.setAttribute('aria-hidden', 'true'); } });
+    Array.prototype.forEach.call(packs, function (p) { var im = p.querySelector('img'); if (im) im.loading = 'eager'; });
+    var tick = 0, packOn = 0, every = (parseInt(stage.getAttribute('data-interval'), 10) || 4) * 1000;
+    stage.__heroShow = function (t) {
+      tick = t;
+      if (pics.length > 1) show(pics, tick % pics.length);
+      if (msgs.length > 1) show(msgs, tick % msgs.length);
+      if (packs.length > 1) {
+        var next = tick % packs.length;
+        if (packs[next].getAttribute('data-key') !== packs[packOn].getAttribute('data-key')) {
+          show(packs, next);
+          packOn = next;
+          if (link) link.href = packs[next].getAttribute('data-href');
+        }
+      }
+    };
+    stage.__heroTimer = setInterval(function () {
+      if (document.hidden || stage.__heroHold) return;
+      stage.__heroShow(tick + 1);
     }, every);
+  }
+  document.querySelectorAll('[data-hero-slides]').forEach(initHero);
+
+  /* Theme editor: selecting a Headline message block shows it and holds it until deselected */
+  document.addEventListener('shopify:block:select', function (e) {
+    var msg = e.target.classList && e.target.classList.contains('rx-ad__msg') ? e.target : null;
+    var stage = msg && msg.closest('[data-hero-slides]');
+    if (!stage) return;
+    stage.__heroHold = true;
+    var msgs = stage.querySelectorAll('.rx-ad__msg');
+    var i = Array.prototype.indexOf.call(msgs, msg);
+    if (stage.__heroShow) stage.__heroShow(i); else show(msgs, i);
+  });
+  document.addEventListener('shopify:block:deselect', function (e) {
+    var stage = e.target.closest && e.target.closest('[data-hero-slides]');
+    if (stage) stage.__heroHold = false;
   });
 
   /* Theme editor: rebuild after a section reloads, and bring a selected ad to the front */
   document.addEventListener('shopify:section:load', function (e) {
+    e.target.querySelectorAll('[data-hero-slides]').forEach(initHero);
     initRings(e.target);
     e.target.querySelectorAll('[data-deck]').forEach(initDeck);
   });

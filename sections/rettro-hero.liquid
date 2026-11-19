@@ -2,7 +2,43 @@
   assign s = section.settings
   assign pack_url = s.pack_link | default: routes.all_products_collection_url
   assign rating_pct = s.rating | times: 20
+  assign benefit_blocks = section.blocks | where: 'type', 'benefit'
+
+  # Headline messages in Indian languages: load only the Noto Serif faces in use, in their black weight
+  assign script_fonts = ''
+  for b in section.blocks
+    if b.type == 'headline' and b.settings.text != blank
+      case b.settings.lang
+        when 'hi', 'mr'
+          assign fam = 'Noto+Serif+Devanagari'
+        when 'bn'
+          assign fam = 'Noto+Serif+Bengali'
+        when 'ta'
+          assign fam = 'Noto+Serif+Tamil'
+        when 'te'
+          assign fam = 'Noto+Serif+Telugu'
+        when 'kn'
+          assign fam = 'Noto+Serif+Kannada'
+        when 'gu'
+          assign fam = 'Noto+Serif+Gujarati'
+        when 'pa'
+          assign fam = 'Noto+Serif+Gurmukhi'
+        when 'ml'
+          assign fam = 'Noto+Serif+Malayalam'
+        else
+          assign fam = ''
+      endcase
+      if fam != ''
+        unless script_fonts contains fam
+          assign script_fonts = script_fonts | append: '&family=' | append: fam | append: ':wght@900'
+        endunless
+      endif
+    endif
+  endfor
 -%}
+{%- if script_fonts != '' -%}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ script_fonts | remove_first: '&' }}&display=swap">
+{%- endif -%}
 <section class="rx-hero" id="Hero-{{ section.id }}">
   <div class="rx-hero__sheet">
 
@@ -21,23 +57,40 @@
           {%- if s.note != blank -%}<p class="rx-ad__note">{{ s.note | newline_to_br }}</p>{%- endif -%}
         </div>
 
+        {%- comment -%}
+          Each photo slot is one slide: the photo, the pack that belongs with it, and that pack's link.
+          A slot without its own pack keeps the pack before it, so it does not change.
+          The headline turns through the "Headline message" blocks on the same beat.
+        {%- endcomment -%}
         {%- liquid
           assign uploaded = false
           if s.photo != blank or s.photo_2 != blank or s.photo_3 != blank or s.photo_4 != blank
             assign uploaded = true
           endif
-          assign slides = 1
-          if s.photo_2 != blank or s.builtin_more
-            assign slides = slides | plus: 1
-          endif
-          if s.photo_3 != blank or s.builtin_more
-            assign slides = slides | plus: 1
-          endif
-          if s.photo_4 != blank or s.builtin_more
-            assign slides = slides | plus: 1
+          assign slot_list = '1'
+          for n in (2..4)
+            assign pk = 'photo_' | append: n
+            if s[pk] != blank or s.builtin_more
+              assign slot_list = slot_list | append: ',' | append: n
+            endif
+          endfor
+          assign slots = slot_list | split: ','
+          assign slides = slots.size
+
+          assign msg_blocks = section.blocks | where: 'type', 'headline'
+          assign msg_count = 0
+          for b in msg_blocks
+            if b.settings.text != blank
+              assign msg_count = msg_count | plus: 1
+            endif
+          endfor
+
+          assign pouch = true
+          if s.pack != blank and s.pack.aspect_ratio >= 1
+            assign pouch = false
           endif
         -%}
-        <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if slides > 1 %} has-slides{% endif %}"{% if slides > 1 %} data-hero-slides data-interval="{{ s.photo_interval }}"{% endif %}>
+        <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if slides > 1 %} has-slides{% endif %}" data-hero-slides data-interval="{{ s.photo_interval }}">
           {%- if s.photo != blank -%}
             {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
@@ -66,23 +119,65 @@
             {%- endif -%}
           {%- endfor -%}
 
-          <h1 class="rx-ad__headline">
-            {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
-            {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
-            {%- if s.show_brush -%}
-              <svg class="rx-ad__brush" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d="M2 32Q90 14 197 1.5l1.4 4Q92 37 5 39z"/>
-                <path d="M30 30.5Q105 17 190 5" fill="none" stroke="#f3e4c6" stroke-width=".8" stroke-linecap="round" stroke-dasharray="18 7 30 5 12 9" opacity=".35"/>
-              </svg>
+          <h1 class="rx-ad__headline{% if msg_count > 1 %} is-multi{% endif %}">
+            {%- if msg_count == 0 -%}
+              <span class="rx-ad__msg is-on" lang="en">
+                {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+                {%- if s.show_brush -%}{%- render 'rettro-hero-brush' -%}{%- endif -%}
+              </span>
+            {%- else -%}
+              {%- assign shown = 0 -%}
+              {%- for b in msg_blocks -%}
+                {%- if b.settings.text != blank -%}
+                  <span class="rx-ad__msg{% if shown == 0 %} is-on{% endif %}" lang="{{ b.settings.lang | default: 'en' }}"{% if shown > 0 %} aria-hidden="true"{% endif %} {{ b.shopify_attributes }}>
+                    {%- assign lines = b.settings.text | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+                    {%- if s.show_brush -%}{%- render 'rettro-hero-brush' -%}{%- endif -%}
+                  </span>
+                  {%- assign shown = shown | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
             {%- endif -%}
           </h1>
 
-          <a class="rx-ad__pack{% if s.pack == blank %} rx-ad__pack--pouch{% endif %}" href="{{ pack_url }}">
-            {%- if s.pack != blank -%}
-              {{ s.pack | image_url: width: 900 | image_tag: loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 1360px) 33vw, (min-width: 900px) 33vw, 50vw', alt: s.pack.alt }}
-            {%- else -%}
-              <img src="{{ 'rettro-ad-pack-dosa.png' | asset_url }}" width="301" height="444" loading="eager" alt="Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa">
-            {%- endif -%}
+          {%- liquid
+            assign builtin_pack = true
+            assign cur_key = 'builtin-dosa'
+            assign cur_link = s.pack_link | default: pack_url
+          -%}
+          <a class="rx-ad__pack{% if pouch %} rx-ad__pack--pouch{% endif %}{% if slides > 1 %} is-multi{% endif %}" href="{{ cur_link }}">
+            <span class="rx-ad__packs">
+              {%- for slot in slots -%}
+                {%- liquid
+                  if slot == '1'
+                    assign own = s.pack
+                  else
+                    assign k = 'pack_' | append: slot
+                    assign own = s[k]
+                  endif
+                  if own != blank
+                    assign builtin_pack = false
+                    assign cur_img = own
+                    assign cur_key = own.id
+                    if slot != '1'
+                      assign cur_link = routes.all_products_collection_url
+                    endif
+                  endif
+                -%}
+                <span class="rx-ad__packimg{% if forloop.first %} is-on{% endif %}" data-key="{{ cur_key }}" data-href="{{ cur_link }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                  {%- if builtin_pack == false -%}
+                    {%- if forloop.first -%}
+                      {{ cur_img | image_url: width: 1200 | image_tag: loading: 'eager', widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 900px) 24vw, 50vw', alt: cur_img.alt }}
+                    {%- else -%}
+                      {{ cur_img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 900px) 24vw, 50vw', alt: cur_img.alt }}
+                    {%- endif -%}
+                  {%- else -%}
+                    <img src="{{ 'rettro-ad-pack-dosa.png' | asset_url }}" width="301" height="444" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa">
+                  {%- endif -%}
+                </span>
+              {%- endfor -%}
+            </span>
             {%- if s.pack_stamp != blank -%}<span class="rx-stamp" aria-hidden="true"><span>{{ s.pack_stamp }}</span></span>{%- endif -%}
             <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
           </a>
@@ -102,9 +197,6 @@
         <div class="rx-ad__foot">
           {%- if s.tagline != blank -%}<p class="rx-ad__tag">{{ s.tagline | newline_to_br }}</p>{%- endif -%}
           {%- if s.text != blank -%}<div class="rx-ad__text">{{ s.text }}</div>{%- endif -%}
-          {%- if s.button_label != blank -%}
-            <a class="rx-ad__btn" href="{{ s.button_link | default: pack_url }}">{{ s.button_label }}</a>
-          {%- endif -%}
         </div>
         {%- endif -%}
       </div>
@@ -152,9 +244,9 @@
         {%- endif -%}
       </a>
 
-      {%- if section.blocks.size > 0 -%}
+      {%- if benefit_blocks.size > 0 -%}
         <ul class="rx-doc__benefits" role="list">
-          {%- for block in section.blocks -%}
+          {%- for block in benefit_blocks -%}
             {%- assign b = block.settings -%}
             <li class="rx-benefit" {{ block.shopify_attributes }}>
               {%- if b.image != blank -%}
@@ -200,9 +292,9 @@
       <div class="rx-ed__cols" style="--cols: {{ s.doc_columns | default: 3 }}">
         <p class="rx-ed__lede">&ldquo;{{ s.quote }}&rdquo;</p>
         {%- if s.doc_body != blank -%}<div class="rx-ed__more">{{ s.doc_body }}</div>{%- endif -%}
-        {%- if section.blocks.size > 0 -%}
+        {%- if benefit_blocks.size > 0 -%}
           {%- if s.doc_notes != blank -%}<h3 class="rx-ed__sub">{{ s.doc_notes }}</h3>{%- endif -%}
-          {%- for block in section.blocks -%}
+          {%- for block in benefit_blocks -%}
             {%- assign b = block.settings -%}
             <p class="rx-ed__point" {{ block.shopify_attributes }}>
               {%- if b.image != blank -%}
@@ -238,26 +330,34 @@
     { "type": "header", "content": "Newspaper ad (left)" },
     { "type": "image_picker", "id": "ad_logo", "label": "Ad logo", "info": "Leave empty for the built-in blue Rettro logo." },
     { "type": "textarea", "id": "note", "label": "Slanted note (top right)", "default": "Good food...\nfor a brighter\ntomorrow" },
-    { "type": "image_picker", "id": "photo", "label": "Photo 1", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px, subject on the right so the headline has room on the left. The headline, red stroke and pack stay in place on every photo." },
+    { "type": "paragraph", "content": "Each photo brings its own pack. When the photo changes, the pack in front changes with it. A photo without its own pack keeps the pack before it." },
+    { "type": "header", "content": "Slide 1" },
+    { "type": "image_picker", "id": "photo", "label": "Photo 1", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px or larger, subject on the right so the headline has room on the left." },
+    { "type": "image_picker", "id": "pack", "label": "Pack in front of photo 1", "info": "Transparent PNG, at least 900px tall. Leave empty for the built-in Dosa Mix pouch." },
+    { "type": "url", "id": "pack_link", "label": "Pack 1 link", "info": "Packs 2 to 4 open the Shop page." },
+    { "type": "header", "content": "Slide 2" },
     { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
+    { "type": "image_picker", "id": "pack_2", "label": "Pack in front of photo 2", "info": "Transparent PNG, at least 900px tall." },
+    { "type": "header", "content": "Slide 3" },
     { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
+    { "type": "image_picker", "id": "pack_3", "label": "Pack in front of photo 3" },
+    { "type": "header", "content": "Slide 4" },
     { "type": "image_picker", "id": "photo_4", "label": "Photo 4" },
+    { "type": "image_picker", "id": "pack_4", "label": "Pack in front of photo 4" },
+    { "type": "header", "content": "Slides" },
     { "type": "checkbox", "id": "builtin_more", "label": "Use the built-in Rettro photos for empty slots", "default": true, "info": "Photos 2 to 4 fall back to the family, reading boy and school-tie boy pictures already printed in newsprint." },
-    { "type": "range", "id": "photo_interval", "label": "Seconds on each photo", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "With two or more photos they change on their own, fading like a page under the lamp." },
+    { "type": "range", "id": "photo_interval", "label": "Seconds on each slide", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "Photo, pack and headline change together." },
     { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
-    { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia" },
+    { "type": "header", "content": "Headline" },
+    { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia", "info": "Used only when no Headline message blocks are added. Add Headline message blocks to turn through several messages, in English or an Indian language." },
     { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
-    { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Dosa Mix pouch." },
-    { "type": "url", "id": "pack_link", "label": "Pack link" },
-    { "type": "text", "id": "pack_stamp", "label": "Stamp shown when the pack is hovered", "default": "Shop now" },
+    { "type": "text", "id": "pack_stamp", "label": "Stamp on the pack", "default": "Shop now" },
     { "type": "checkbox", "id": "show_strong", "label": "Show the little wrestler under the photo", "default": true, "info": "A 1970s-style strip under the photo: a child pehlwan with a gada in a laurel medal, beside a Hindi line. Hidden when the text below is turned on." },
     { "type": "text", "id": "strong_hi", "label": "Wrestler strip: Hindi line", "default": "छोटा पहलवान, बड़ी ताक़त" },
     { "type": "textarea", "id": "strong_text", "label": "Wrestler strip: English line", "default": "Sprouted grains and real protein for the little wrestler at your breakfast table." },
     { "type": "checkbox", "id": "show_foot", "label": "Show text inside the ad, under the photo", "default": false, "info": "Off: the words live in their own \"Rettro newspaper text\" section below the hero, so they change separately from the photos." },
     { "type": "textarea", "id": "tagline", "label": "Italic line", "default": "Wholesome nutrition\nfor growing minds\nand strong bodies." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label (optional)", "info": "The design has no button. Add a label here if you want one under the text." },
-    { "type": "url", "id": "button_link", "label": "Button link" },
 
     { "type": "header", "content": "Doctor column (right)" },
     {
@@ -286,6 +386,30 @@
     { "type": "url", "id": "doc_pack_link", "label": "Product picture link" }
   ],
   "blocks": [
+    {
+      "type": "headline",
+      "name": "Headline message",
+      "limit": 10,
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Message (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia", "info": "Keep rows short. Long messages are set smaller so they stay clear of the photo." },
+        {
+          "type": "select", "id": "lang", "label": "Language", "default": "en",
+          "options": [
+            { "value": "en", "label": "English" },
+            { "value": "hi", "label": "Hindi" },
+            { "value": "mr", "label": "Marathi" },
+            { "value": "bn", "label": "Bengali" },
+            { "value": "gu", "label": "Gujarati" },
+            { "value": "pa", "label": "Punjabi" },
+            { "value": "ta", "label": "Tamil" },
+            { "value": "te", "label": "Telugu" },
+            { "value": "kn", "label": "Kannada" },
+            { "value": "ml", "label": "Malayalam" }
+          ],
+          "info": "Sets the right typeface for the script."
+        }
+      ]
+    },
     {
       "type": "benefit",
       "name": "Benefit",
