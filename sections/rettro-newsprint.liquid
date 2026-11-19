@@ -1,0 +1,69 @@
+{%- comment -%}
+  A piece of newspaper copy on its own: a headline set in the hero's italic, a dateline,
+  and the body set in justified columns with a drop cap. Kept apart from the hero photos
+  so the words and the pictures can be changed independently.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign cols = s.columns | default: '2'
+-%}
+<section class="gz-np gz-np--{{ s.layout }}" id="Newsprint-{{ section.id }}">
+  <div class="gz-sheet gz-np__sheet">
+    {%- if s.show_dateline -%}
+      <p class="gz-dateline gz-np__line">
+        <span>{{ s.kicker }}</span>
+        <span>{{ 'now' | date: '%A, %B %-d, %Y' }}</span>
+        <span>{{ s.right_note }}</span>
+      </p>
+    {%- endif -%}
+    <div class="gz-np__grid">
+      {%- if s.heading != blank -%}
+        <h2 class="gz-np__head">
+          {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
+          {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+        </h2>
+      {%- endif -%}
+      <div class="gz-np__body">
+        {%- if s.deck != blank -%}<p class="gz-np__deck">{{ s.deck }}</p>{%- endif -%}
+        {%- if s.text != blank -%}
+          <div class="gz-np__copy gz-cols gz-cols--{{ cols }}{% if s.dropcap %} gz-dropcap{% endif %}">{{ s.text }}</div>
+        {%- endif -%}
+        {%- if s.sign != blank or s.link_label != blank -%}
+          <p class="gz-np__foot">
+            {%- if s.sign != blank -%}<span class="gz-np__sign">{{ s.sign }}</span>{%- endif -%}
+            {%- if s.link_label != blank -%}<a class="gz-more" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro newspaper text",
+  "class": "gz-np-section",
+  "settings": [
+    { "type": "paragraph", "content": "Newspaper copy on its own, separate from the photos above it. Change the words here without touching the pictures." },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "side",
+      "options": [ { "value": "side", "label": "Headline beside the columns" }, { "value": "top", "label": "Headline across the top" } ]
+    },
+    { "type": "checkbox", "id": "show_dateline", "label": "Show the dateline rule", "default": true },
+    { "type": "text", "id": "kicker", "label": "Left of date", "default": "From the Rettro kitchen" },
+    { "type": "text", "id": "right_note", "label": "Right of date", "default": "Timeless Nutrition" },
+    { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Wholesome nutrition\nfor growing minds\nand strong bodies." },
+    { "type": "text", "id": "deck", "label": "Sub-headline (optional)" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
+    {
+      "type": "select", "id": "columns", "label": "Columns on wide screens", "default": "2",
+      "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" } ]
+    },
+    { "type": "checkbox", "id": "dropcap", "label": "Large first letter", "default": true },
+    { "type": "text", "id": "sign", "label": "Signed (optional)", "info": "For example: The Editor" },
+    { "type": "text", "id": "link_label", "label": "Link label (optional)" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [ { "name": "Rettro newspaper text" } ]
+}
+{% endschema %}

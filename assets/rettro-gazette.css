@@ -1306,6 +1306,39 @@ body {
 @keyframes gz-vt-in { from { filter: brightness(.86); } }
 
 /* =========================================================
+   HOME — newspaper text set on its own under the hero photos
+   ========================================================= */
+.gz-np { background: var(--gz-paper) var(--rx-grain); border-bottom: 4px double var(--gz-rule); }
+.gz-np__sheet { padding: 14px var(--gz-pad) 26px; }
+.gz-np__line { margin-bottom: 18px; }
+.gz-np__grid { display: grid; gap: 16px clamp(22px, 3vw, 40px); align-items: start; }
+.gz-np--side .gz-np__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+.gz-np--side .gz-np__head { padding-right: clamp(22px, 3vw, 40px); border-right: 1px solid var(--gz-rule); }
+.gz-np__head {
+  margin: 0;
+  font: italic 400 clamp(28px, 3.3vw, 46px) / .98 var(--f-gz-serif);
+  font-variation-settings: "wdth" 70, "opsz" 36;
+  color: var(--gz-ink);
+  text-shadow: var(--gz-misreg);
+  text-wrap: balance;
+}
+.gz-np__head span { display: block; }
+.gz-np--top .gz-np__head { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--gz-rule); }
+.gz-np--top .gz-np__head span { display: inline; }
+.gz-np--top .gz-np__head span + span::before { content: " "; }
+.gz-np__deck { margin: 0 0 12px; font: 600 clamp(16px, 1.5vw, 19px) / 1.25 var(--f-gz-serif); font-variation-settings: "wdth" 80; }
+.gz-np__copy { font-size: clamp(15px, 1.15vw, 16.5px); color: var(--gz-ink-2); }
+.gz-np__copy strong { color: var(--gz-ink); }
+.gz-cols--1 { columns: 1; }
+.gz-np__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin: 14px 0 0; padding-top: 8px; border-top: 1px solid var(--gz-rule-soft); }
+.gz-np__sign { font: italic 400 15px var(--f-gz-serif); }
+.gz-np__sign::before { content: "— "; }
+@media (max-width: 749px) {
+  .gz-np--side .gz-np__grid { grid-template-columns: minmax(0, 1fr); }
+  .gz-np--side .gz-np__head { padding: 0 0 12px; border-right: 0; border-bottom: 1px solid var(--gz-rule); }
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 999px) {

@@ -857,3 +857,11 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   .rx-ad__pack { left: 47%; width: 52%; top: 79%; }
   .rx-ad__note { margin-top: 12px; }
 }
+
+/* Ad without text under the photo: the pack moves up onto the photo and stays inside the ad */
+.rx-ad.is-bare .rx-ad__pack { top: 58%; left: 50%; width: 47%; }
+.rx-ad.is-bare .rx-ad__body { padding-bottom: calc(26 * var(--px)); }
+.rx-ad.is-bare .rx-ad__stage { margin-bottom: 13%; }
+@media (max-width: 520px) {
+  .rx-ad.is-bare .rx-ad__pack { top: 60%; left: 50%; width: 48%; }
+}

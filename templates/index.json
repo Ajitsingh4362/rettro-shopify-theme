@@ -317,10 +317,15 @@
         "story_4",
         "story_5"
       ]
+    },
+    "newsprint": {
+      "type": "rettro-newsprint",
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "newsprint",
     "market",
     "letters"
   ]

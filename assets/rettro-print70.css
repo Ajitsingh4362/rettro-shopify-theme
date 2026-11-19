@@ -67,7 +67,7 @@
    Journal, field guide, testimonials, cart, search, pages): the same folds, burnt edges
    and set-off, layered over each section's own paper colour. The radio header and the
    homepage hero are left exactly as they are. */
-.paper-rich :is(.gz-market, .gz-letters, .gz-wire, .gz-chron, .gz-tele, .gz-herald, .gz-search, .gz-depts, .gz-cart, .gz-article, .gz-page, .gz-404, .gz-expert, .gz-cook:not(.gz-cook--book), .r-related, .r-faq, .r-contact) {
+.paper-rich :is(.gz-market, .gz-letters, .gz-wire, .gz-chron, .gz-tele, .gz-herald, .gz-search, .gz-depts, .gz-cart, .gz-article, .gz-page, .gz-404, .gz-expert, .gz-cook:not(.gz-cook--book), .r-related, .r-faq, .r-contact, .gz-np) {
   position: relative;
   background-image: var(--p70-fold-v), var(--p70-fold-h), var(--rx-grain), var(--rx-mottle);
   background-size: 100% 100%, 100% 1400px, auto, auto;

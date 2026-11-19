@@ -7,7 +7,7 @@
   <div class="rx-hero__sheet">
 
     {%- comment -%} Left: 90s newspaper advertisement {%- endcomment -%}
-    <article class="rx-ad">
+    <article class="rx-ad{% unless s.show_foot %} is-bare{% endunless %}">
       <div class="rx-ad__strip" aria-hidden="true" style="background-image: url('{{ 'rettro-news-strip.jpg' | asset_url }}');"></div>
       <div class="rx-ad__body">
         <div class="rx-ad__top">
@@ -88,6 +88,7 @@
           </a>
         </div>
 
+        {%- if s.show_foot -%}
         <div class="rx-ad__foot">
           {%- if s.tagline != blank -%}<p class="rx-ad__tag">{{ s.tagline | newline_to_br }}</p>{%- endif -%}
           {%- if s.text != blank -%}<div class="rx-ad__text">{{ s.text }}</div>{%- endif -%}
@@ -95,6 +96,7 @@
             <a class="rx-ad__btn" href="{{ s.button_link | default: pack_url }}">{{ s.button_label }}</a>
           {%- endif -%}
         </div>
+        {%- endif -%}
       </div>
     </article>
 
@@ -180,6 +182,7 @@
     { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Moong & Moringa pack." },
     { "type": "url", "id": "pack_link", "label": "Pack link" },
     { "type": "text", "id": "pack_stamp", "label": "Stamp shown when the pack is hovered", "default": "Shop now" },
+    { "type": "checkbox", "id": "show_foot", "label": "Show text inside the ad, under the photo", "default": false, "info": "Off: the words live in their own \"Rettro newspaper text\" section below the hero, so they change separately from the photos." },
     { "type": "textarea", "id": "tagline", "label": "Italic line", "default": "Wholesome nutrition\nfor growing minds\nand strong bodies." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label (optional)", "info": "The design has no button. Add a label here if you want one under the text." },
