@@ -248,7 +248,7 @@
         </div>
       </div>
 
-      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: '' -%}
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: '', note: false -%}
 
       {%- if benefit_blocks.size > 0 -%}
         <ul class="rx-doc__benefits" role="list">
@@ -315,7 +315,7 @@
         {%- endif -%}
       </div>
 
-      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: 'rx-ed__pack' -%}
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: 'rx-ed__pack', note: true -%}
     </aside>
     {%- endif -%}
 

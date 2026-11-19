@@ -1095,4 +1095,16 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   margin: calc(10 * var(--px)) 0 0;
 }
 .rx-doc--ed .rx-ed__pack img { width: 100%; height: 100%; max-height: calc(420 * var(--px)); object-fit: contain; object-position: 50% 100%; }
+/* Pouch beside a small shop note: the pouch keeps its full height, the note takes the paper to its right */
+.rx-doc--ed .rx-ed__pack.has-note { gap: calc(18 * var(--px)); text-decoration: none; color: inherit; }
+.rx-doc--ed .rx-ed__pack.has-note img { flex: 0 0 auto; width: auto; aspect-ratio: 571 / 845; }
+.rx-ed__packnote { flex: 0 1 calc(190 * var(--px)); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(5 * var(--px)); }
+.rx-ed__packname { font: 700 max(15px, calc(21 * var(--px))) / 1.04 var(--f-rx-serif); font-variation-settings: "wdth" 62, "opsz" 24; color: #261e16; }
+.rx-ed__packline { font: italic 400 max(12px, calc(13.5 * var(--px))) / 1.3 var(--f-rx-serif); font-variation-settings: "wdth" 80, "opsz" 12; color: #3d3228; }
+.rx-ed__packprice { font: 800 max(14px, calc(18 * var(--px))) / 1 var(--f-rx-serif); font-variation-settings: "wdth" 70; color: var(--rx-stamp); }
+.rx-stamp.rx-stamp--note { position: static; width: max(64px, calc(80 * var(--px))); margin: calc(6 * var(--px)) 0 0 calc(4 * var(--px)); font-size: max(10px, calc(13 * var(--px))); }
+.rx-doc__pack:hover .rx-stamp--note, .rx-doc__pack:focus-visible .rx-stamp--note { transform: rotate(-10deg) scale(.94); background: var(--rx-stamp); color: #f3e4c6; }
+.rx-doc__pack.has-note:hover { transform: none; }
+.rx-doc__pack.has-note:hover img { transform: translateY(-3px) rotate(-1deg); }
+.rx-doc__pack.has-note img { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
 .rx-doc__pack img { filter: drop-shadow(0 calc(8 * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38)); }

@@ -1,20 +1,37 @@
 {%- comment -%}
   The product picture in the doctor column.
   An uploaded picture wins; otherwise the built-in Everyday Protein Chilla Mix pouch, cut out like the hero pack.
-  The product (chosen in the editor, or found by name) only sets where the picture links,
+  The product (chosen in the editor, or found by name) only sets where the picture links and the price,
   because store photos come with their own wall and table behind the pack.
-  {% render 'rettro-doc-pack', s: section.settings, product: doc_prod, fallback_url: pack_url, class: '' %}
+  With note: true (the editorial column) the pouch sits beside a small shop note, so the column has no empty paper on either side.
+  {% render 'rettro-doc-pack', s: section.settings, product: doc_prod, fallback_url: pack_url, class: '', note: false %}
 {%- endcomment -%}
 {%- liquid
   assign href = fallback_url
   if product != blank
     assign href = product.url
   endif
+  if s.doc_pack != blank
+    assign pack_name = product.title | default: 'Shop the mix'
+    assign pack_line = ''
+  else
+    assign pack_name = 'Everyday Protein Chilla Mix'
+    assign pack_line = 'Sprouted moong &amp; moringa, 24g plant protein per 100g'
+  endif
 -%}
-<a class="rx-doc__pack {{ class }}" href="{{ href }}">
+<a class="rx-doc__pack{% if note %} has-note{% endif %} {{ class }}" href="{{ href }}">
   {%- if s.doc_pack != blank -%}
     {{ s.doc_pack | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: s.doc_pack.alt }}
   {%- else -%}
     <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="571" height="845" loading="lazy" alt="Rettro Everyday Protein Chilla Mix pack, Sprouted Moong & Moringa">
+  {%- endif -%}
+  {%- if note -%}
+    <span class="rx-ed__packnote">
+      <span class="rx-ed__packname">{{ pack_name }}</span>
+      {%- if pack_line != '' -%}<span class="rx-ed__packline">{{ pack_line }}</span>{%- endif -%}
+      {%- if product != blank and product.price > 0 -%}<span class="rx-ed__packprice">{{ product.price | money }}</span>{%- endif -%}
+      <span class="rx-stamp rx-stamp--note" aria-hidden="true"><span>{{ s.pack_stamp | default: 'Shop now' }}</span></span>
+      <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
+    </span>
   {%- endif -%}
 </a>
