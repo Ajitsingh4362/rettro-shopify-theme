@@ -56,6 +56,32 @@
       </article>
     {%- endfor -%}
 
+    {%- liquid
+      assign diary = s.diary_blog
+      if diary == blank
+        assign diary = blogs['field-diary']
+      endif
+    -%}
+    {%- if diary != blank and diary.articles_count > 0 -%}
+      <section class="gz-diary" aria-labelledby="Diary-{{ section.id }}">
+        <h2 class="gz-sechead" id="Diary-{{ section.id }}"><span>{{ s.diary_title }}</span></h2>
+        <ol class="gz-diary__list" role="list">
+          {%- for article in diary.articles limit: s.diary_limit -%}
+            <li class="gz-diary__entry">
+              <p class="gz-diary__date"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time></p>
+              {%- if article.image -%}
+                <a class="gz-diary__img" href="{{ article.url }}" tabindex="-1" aria-hidden="true"><span class="gz-ht gz-ht--sepia">{{ article.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 900px) 260px, 45vw', alt: '' }}</span></a>
+              {%- endif -%}
+              <h3 class="gz-diary__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+              <p class="gz-diary__ex">{{ article.excerpt_or_content | strip_html | truncatewords: 34 }}</p>
+              <a class="gz-more" href="{{ article.url }}">Read the entry<span class="r-vh">: {{ article.title }}</span></a>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {%- if diary.articles_count > s.diary_limit -%}<p class="gz-diary__all"><a class="gz-more" href="{{ diary.url }}">Every entry in the diary</a></p>{%- endif -%}
+      </section>
+    {%- endif -%}
+
     {%- if s.disclaimer != blank -%}
       <div class="gz-field__foot">
         <p class="gz-fine">{{ s.disclaimer }}</p>
@@ -67,11 +93,16 @@
 
 {% schema %}
 {
-  "name": "Botanist’s field guide",
+  "name": "Field Botanist’s Diary",
   "class": "gz-field-section",
   "settings": [
-    { "type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>These pages are kept like a field botanist’s log. Each plate shows one ingredient as it grows, then explains in plain words what it brings to a Rettro breakfast — and why we sprout, dry or mill it the way we do.</p>" },
+    { "type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>These pages are kept like a field botanist’s diary. Each plate shows one ingredient as it grows, then explains in plain words what it brings to a Rettro breakfast — and why we sprout, dry or mill it the way we do.</p>" },
     { "type": "text", "id": "signature", "label": "Handwritten signature", "default": "— notes from the Rettro kitchen" },
+    { "type": "header", "content": "Diary entries" },
+    { "type": "paragraph", "content": "A running diary: each new blog post becomes a dated entry under the plates. Create a blog called \"Field Diary\" (handle field-diary) in Content → Blog posts, or pick any blog below." },
+    { "type": "blog", "id": "diary_blog", "label": "Diary blog" },
+    { "type": "text", "id": "diary_title", "label": "Heading", "default": "From the diary" },
+    { "type": "range", "id": "diary_limit", "label": "Entries shown", "min": 2, "max": 12, "step": 1, "default": 6 },
     { "type": "textarea", "id": "disclaimer", "label": "Fine print", "default": "Values are approximate, per 100 g of the raw ingredient, from published Indian food composition data. They describe the ingredient, not a finished Rettro product. For exact nutrition, read the table printed on each pack." }
   ],
   "blocks": [
@@ -94,6 +125,6 @@
       ]
     }
   ],
-  "presets": [ { "name": "Botanist’s field guide", "blocks": [ { "type": "plate" } ] } ]
+  "presets": [ { "name": "Field Botanist’s Diary", "blocks": [ { "type": "plate" } ] } ]
 }
 {% endschema %}

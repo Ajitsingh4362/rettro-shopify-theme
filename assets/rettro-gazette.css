@@ -522,6 +522,26 @@ body {
 .gz-daily__foot { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 8px 10px; border: 1px solid var(--gz-rule); }
 .gz-daily__seal { flex: none; width: 82px; transform: rotate(-8deg); }
 .gz-daily .gz-more { display: block; text-align: center; }
+/* The whole column opens the Diary: the link stretches over it */
+.gz-daily.is-link { position: relative; transition: background-color .25s ease, box-shadow .25s ease; }
+.gz-daily.is-link .gz-daily__link::after { content: ""; position: absolute; inset: 0; z-index: 4; }
+.gz-daily.is-link:hover { background-color: #f4ebd7; box-shadow: inset 0 0 0 2px var(--gz-rule); }
+.gz-daily.is-link:hover .gz-daily__link { color: var(--gz-ink); }
+.gz-daily.is-link:focus-within { box-shadow: inset 0 0 0 2px var(--gz-ink); }
+.gz-daily.is-link .gz-daily__link:focus-visible { outline: none; }
+
+/* Field Botanist's Diary: dated entries under the plates */
+.gz-diary { padding: 10px 0 24px; }
+.gz-diary__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--gz-rule); }
+.gz-diary__entry { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 18px; border-right: 1px solid var(--gz-rule-soft); border-bottom: 1px solid var(--gz-rule-soft); }
+.gz-diary__date { margin: 0; font: 600 18px / 1 var(--f-gz-hand); color: var(--gz-blue-ink); }
+.gz-diary__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gz-diary__title { margin: 0; font: 700 clamp(18px, 1.6vw, 22px) / 1.12 var(--f-gz-serif); font-variation-settings: "wdth" 80; }
+.gz-diary__title a { color: inherit; text-decoration: none; }
+.gz-diary__title a:hover { text-decoration: underline; }
+.gz-diary__ex { margin: 0; font: 400 14.5px / 1.45 var(--f-gz-serif); }
+.gz-diary__entry .gz-more { margin-top: auto; }
+.gz-diary__all { margin: 14px 0 0; text-align: center; }
 
 /* =========================================================
    HOME — Voices from across India + Gazette stories

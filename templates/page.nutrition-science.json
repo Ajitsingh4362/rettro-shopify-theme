@@ -4,10 +4,10 @@
       "type": "rettro-masthead",
       "settings": {
         "style": "journal",
-        "title": "The Botanist’s Field Guide",
-        "ear_left": "Plates & field\nnotes",
+        "title": "The Field Botanist’s Diary",
+        "ear_left": "Plates, notes\n& new entries",
         "ear_right": "Science &\nresearch",
-        "motto": "what each ingredient brings to the plate",
+        "motto": "a running diary of what each grain brings to the plate",
         "edition": "Science & Research",
         "show_date": true,
         "price": "Kitchen lab edition",
