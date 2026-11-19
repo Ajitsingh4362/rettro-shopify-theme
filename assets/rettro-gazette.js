@@ -334,6 +334,20 @@
   initShelves();
   document.addEventListener('shopify:section:load', function (e) { initShelves(e.target); });
 
+  /* ---------- Hero photos: up to four, changing on their own ---------- */
+  document.querySelectorAll('[data-hero-slides]').forEach(function (stage) {
+    var pics = stage.querySelectorAll('.rx-ad__photo');
+    if (pics.length < 2 || reduce) return;
+    var i = 0, every = (parseInt(stage.getAttribute('data-interval'), 10) || 3) * 1000;
+    pics.forEach(function (p, k) { if (k) { p.loading = 'eager'; p.setAttribute('aria-hidden', 'true'); } });
+    setInterval(function () {
+      if (document.hidden) return;
+      pics[i].classList.remove('is-on'); pics[i].setAttribute('aria-hidden', 'true');
+      i = (i + 1) % pics.length;
+      pics[i].classList.add('is-on'); pics[i].removeAttribute('aria-hidden');
+    }, every);
+  });
+
   /* Theme editor: rebuild after a section reloads, and bring a selected ad to the front */
   document.addEventListener('shopify:section:load', function (e) {
     initRings(e.target);

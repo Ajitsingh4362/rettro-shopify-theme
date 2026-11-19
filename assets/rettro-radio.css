@@ -529,6 +529,9 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   object-fit: cover;
   object-position: 70% 50%;
 }
+.rx-ad__stage.has-slides .rx-ad__photo { opacity: 0; transition: opacity 1.1s ease; }
+.rx-ad__stage.has-slides .rx-ad__photo.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rx-ad__stage.has-slides .rx-ad__photo { transition: none; } }
 .rx-ad__stage.is-newsprint .rx-ad__photo { filter: grayscale(1) sepia(.45) contrast(1.18) brightness(1.04); mix-blend-mode: multiply; }
 .rx-ad__stage.is-newsprint::before { /* halftone screen for uploaded photos */
   content: "";

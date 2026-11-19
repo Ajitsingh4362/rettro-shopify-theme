@@ -21,12 +21,35 @@
           {%- if s.note != blank -%}<p class="rx-ad__note">{{ s.note | newline_to_br }}</p>{%- endif -%}
         </div>
 
-        <div class="rx-ad__stage{% if s.photo != blank and s.photo_newsprint %} is-newsprint{% endif %}">
+        {%- liquid
+          assign uploaded = false
+          if s.photo != blank or s.photo_2 != blank or s.photo_3 != blank or s.photo_4 != blank
+            assign uploaded = true
+          endif
+          assign slides = 1
+          if s.photo_2 != blank
+            assign slides = slides | plus: 1
+          endif
+          if s.photo_3 != blank
+            assign slides = slides | plus: 1
+          endif
+          if s.photo_4 != blank
+            assign slides = slides | plus: 1
+          endif
+        -%}
+        <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if slides > 1 %} has-slides{% endif %}"{% if slides > 1 %} data-hero-slides data-interval="{{ s.photo_interval }}"{% endif %}>
           {%- if s.photo != blank -%}
-            {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
+            {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
-            <img class="rx-ad__photo" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
+            <img class="rx-ad__photo is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
           {%- endif -%}
+          {%- assign more = '' | split: '' -%}
+          {%- if s.photo_2 != blank -%}{%- assign more = more | push: s.photo_2 -%}{%- endif -%}
+          {%- if s.photo_3 != blank -%}{%- assign more = more | push: s.photo_3 -%}{%- endif -%}
+          {%- if s.photo_4 != blank -%}{%- assign more = more | push: s.photo_4 -%}{%- endif -%}
+          {%- for img in more -%}
+            {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
+          {%- endfor -%}
 
           <h1 class="rx-ad__headline">
             {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
@@ -130,8 +153,12 @@
     { "type": "header", "content": "Newspaper ad (left)" },
     { "type": "image_picker", "id": "ad_logo", "label": "Ad logo", "info": "Leave empty for the built-in blue Rettro logo." },
     { "type": "textarea", "id": "note", "label": "Slanted note (top right)", "default": "Good food...\nfor a brighter\ntomorrow" },
-    { "type": "image_picker", "id": "photo", "label": "Photo", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px, subject on the right so the headline has room on the left." },
-    { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photo in newsprint style", "default": true, "info": "Turns an uploaded colour photo into sepia halftone like an old newspaper." },
+    { "type": "image_picker", "id": "photo", "label": "Photo 1", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px, subject on the right so the headline has room on the left. The headline, red stroke and pack stay in place on every photo." },
+    { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
+    { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
+    { "type": "image_picker", "id": "photo_4", "label": "Photo 4" },
+    { "type": "range", "id": "photo_interval", "label": "Seconds on each photo", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 3, "info": "With two or more photos they change on their own, fading like a page under the lamp." },
+    { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
     { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia" },
     { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
     { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Moong & Moringa pack." },
