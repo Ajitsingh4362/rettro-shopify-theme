@@ -401,3 +401,29 @@
     });
   }
 })();
+
+/* Ingredients notice: strike each "not admitted" item through when the list comes into view */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function init() {
+    var lists = document.querySelectorAll('.gz-sci__outs');
+    if (!lists.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-drawn');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    Array.prototype.forEach.call(lists, function (list) {
+      list.classList.add('gz-sci__outs--draw');
+      void list.offsetWidth; /* hide the lines without animating them away */
+      list.classList.add('is-armed');
+      io.observe(list);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

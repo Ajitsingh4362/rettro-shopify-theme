@@ -2015,7 +2015,7 @@ body {
   text-transform: uppercase;
   color: var(--gz-ink-2);
   /* red rubber-stamp strike, repeated on every line if the item wraps */
-  background: linear-gradient(var(--gz-red), var(--gz-red)) 0 58% / 100% 3.5px no-repeat;
+  background: linear-gradient(var(--gz-red), var(--gz-red)) 0 58% / 100% 6px no-repeat;
   -webkit-box-decoration-break: clone;
           box-decoration-break: clone;
   padding: 0 4px;
@@ -2294,3 +2294,24 @@ body {
   }
   .gz-wire__grid > .gz-report:nth-child(4) .gz-report__fig--art .gz-art { animation-duration: 3s; animation-delay: -1.6s; }
 }
+
+/* "Not admitted" list: the red strike is drawn through each item, start to end, one after
+   another, like a pen crossing it out. JS adds --draw (lines hidden) and then is-drawn
+   when the list scrolls into view; without JS or with reduced motion the lines simply show. */
+.gz-sci__outs--draw s {
+  background-size: 0% 6px;
+  transition: background-size .55s cubic-bezier(.55, .1, .35, 1);
+}
+.gz-sci__outs--draw:not(.is-armed) s { transition: none; }
+.gz-sci__outs--draw.is-drawn s { background-size: 100% 6px; }
+.gz-sci__outs--draw li:nth-child(1) s { transition-delay: .1s; }
+.gz-sci__outs--draw li:nth-child(2) s { transition-delay: .45s; }
+.gz-sci__outs--draw li:nth-child(3) s { transition-delay: .8s; }
+.gz-sci__outs--draw li:nth-child(4) s { transition-delay: 1.15s; }
+.gz-sci__outs--draw li:nth-child(5) s { transition-delay: 1.5s; }
+.gz-sci__outs--draw li:nth-child(6) s { transition-delay: 1.85s; }
+.gz-sci__outs--draw li:nth-child(7) s { transition-delay: 2.2s; }
+.gz-sci__outs--draw li:nth-child(8) s { transition-delay: 2.55s; }
+.gz-sci__outs--draw li:nth-child(9) s { transition-delay: 2.9s; }
+.gz-sci__outs--draw li:nth-child(10) s { transition-delay: 3.25s; }
+.gz-sci__outs--draw li:nth-child(n + 11) s { transition-delay: 3.6s; }
