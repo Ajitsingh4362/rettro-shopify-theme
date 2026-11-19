@@ -102,6 +102,20 @@
               {%- endfor -%}
             {%- endif -%}
 
+            {%- if s.show_bijuka -%}
+              {%- capture bijuka_url -%}{%- render 'rettro-url', key: 'our-grains' -%}{%- endcapture -%}
+              <aside class="gz-cl gz-bijuka" aria-label="{{ s.bijuka_head | escape }}">
+                {%- if s.bijuka_hi != blank -%}<p class="gz-bijuka__hi" lang="hi">{{ s.bijuka_hi }}</p>{%- endif -%}
+                <div class="gz-bijuka__art">{% render 'rettro-engraving', name: 'bijuka' %}</div>
+                {%- if s.bijuka_head != blank -%}<h3 class="gz-bijuka__head">{{ s.bijuka_head }}</h3>{%- endif -%}
+                {%- if s.bijuka_text != blank -%}<p class="gz-bijuka__text">{{ s.bijuka_text }}</p>{%- endif -%}
+                <p class="gz-bijuka__foot">
+                  {%- if s.bijuka_link_label != blank -%}<a class="gz-cl__link" href="{{ s.bijuka_link | default: bijuka_url | strip }}">{{ s.bijuka_link_label }}</a>{%- endif -%}
+                  <span class="gz-bijuka__advt" aria-hidden="true">Advt.</span>
+                </p>
+              </aside>
+            {%- endif -%}
+
             {%- if notices.size > 0 and s.cls_notices_label != blank -%}<p class="gz-cls__cat">{{ s.cls_notices_label }}</p>{%- endif -%}
             {%- for block in notices -%}
               {%- assign b = block.settings -%}
@@ -251,6 +265,12 @@
     { "type": "checkbox", "id": "cls_facts", "label": "Print each letter’s fact as a public notice", "default": true },
     { "type": "text", "id": "cls_facts_label", "label": "Heading over facts", "default": "Public notices" },
     { "type": "text", "id": "cls_notices_label", "label": "Heading over notice blocks", "default": "Announcements" },
+    { "type": "checkbox", "id": "show_bijuka", "label": "Show the Bijuka advertisement", "default": true, "info": "A 1970s-style ad with the scarecrow from the Rettro logo, printed under the public notices." },
+    { "type": "text", "id": "bijuka_hi", "label": "Bijuka: Hindi line", "default": "बिजूका बोला…" },
+    { "type": "text", "id": "bijuka_head", "label": "Bijuka: headline", "default": "Crows out. Goodness in." },
+    { "type": "textarea", "id": "bijuka_text", "label": "Bijuka: text", "default": "In the field I keep the crows off the grain. In every Rettro pack, they keep maida and refined sugar off your child’s plate." },
+    { "type": "text", "id": "bijuka_link_label", "label": "Bijuka: link label", "default": "Meet our grains" },
+    { "type": "url", "id": "bijuka_link", "label": "Bijuka: link", "info": "Leave empty for the Our Grains page." },
     { "type": "checkbox", "id": "show_side", "label": "Show stories column on the right", "default": true, "info": "Needs at least one \"Story\" block. Without it, letters sit side by side." },
     { "type": "header", "content": "Under the classifieds" },
     { "type": "checkbox", "id": "show_extras", "label": "Show recipe, forecast and story coupon", "default": true, "info": "The clipping shows the newest post of the Recipes blog when there is one." },

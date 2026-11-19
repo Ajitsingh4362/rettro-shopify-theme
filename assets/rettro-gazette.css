@@ -1766,3 +1766,59 @@ body {
   .gz-tp__window { flex-basis: 100%; }
   .gz-tp__cta { flex-basis: 100%; padding: 11px 16px; }
 }
+
+/* =========================================================
+   Bijuka: a 1970s-style ad under the public notices, starring
+   the scarecrow from the Rettro logo with a matka head and a sunburst
+   ========================================================= */
+.gz-bijuka {
+  position: relative;
+  padding: 10px 10px 8px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(217, 150, 60, .22), transparent 62%),
+    var(--gz-paper-hi) var(--rx-grain);
+  border: 3px double var(--gz-ink);
+  border-bottom: 3px double var(--gz-ink);
+}
+.gz-bijuka__hi {
+  margin: 0;
+  font: 400 clamp(22px, 1.9vw, 28px) / 1.15 var(--f-hi);
+  color: var(--gz-red);
+  text-shadow: var(--gz-misreg);
+}
+.gz-bijuka__art { width: min(100%, 230px); margin: 2px auto 0; color: var(--gz-ink-2); }
+.gz-bijuka__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gz-art__sun { stroke: #c8572a; opacity: .7; }
+.gz-bijuka__head {
+  margin: 4px 0 6px;
+  font: 400 clamp(19px, 1.65vw, 27px) / .98 var(--f-gz-ad);
+  text-wrap: balance;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  text-shadow: var(--gz-misreg);
+}
+.gz-bijuka__text {
+  margin: 0 auto;
+  max-width: 30ch;
+  font: italic 400 13.5px / 1.38 var(--f-gz-serif);
+  text-align: center;
+  hyphens: manual;
+}
+.gz-bijuka__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed var(--gz-rule);
+}
+.gz-bijuka__foot .gz-cl__link { margin: 0; order: 2; }
+.gz-bijuka__advt { font: 600 10px / 1 var(--f-gz-cond); letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+@media (max-width: 520px) {
+  .gz-bijuka { padding: 8px 6px 6px; }
+  .gz-bijuka__head { font-size: 18px; }
+  .gz-bijuka__text { font-size: 12.5px; }
+  .gz-bijuka__foot { flex-direction: column; align-items: center; gap: 4px; }
+}
