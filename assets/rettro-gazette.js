@@ -267,6 +267,46 @@
   function initRings(root) { (root || document).querySelectorAll('[data-ring]').forEach(initRing); }
   initRings();
 
+  /* ---------- Shop shelf: products in one row, slid left and right ---------- */
+  function initShelf(shelf) {
+    if (shelf.__shelf) return;
+    var track = shelf.querySelector('[data-shelf-track]');
+    var bar = shelf.querySelector('[data-shelf-bar]');
+    var prev = shelf.querySelector('[data-shelf-prev]');
+    var next = shelf.querySelector('[data-shelf-next]');
+    if (!track) return;
+    shelf.__shelf = true;
+
+    function step() {
+      var card = track.querySelector('.gz-pad');
+      if (!card) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var w = card.getBoundingClientRect().width + gap;
+      var fit = Math.max(1, Math.floor((track.clientWidth + gap) / w));
+      return w * fit;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      if (bar) bar.hidden = max < 4;
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft > max - 4;
+    }
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    var raf;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  function initShelves(root) { (root || document).querySelectorAll('[data-shelf]').forEach(initShelf); }
+  initShelves();
+  document.addEventListener('shopify:section:load', function (e) { initShelves(e.target); });
+
   /* Theme editor: rebuild after a section reloads, and bring a selected ad to the front */
   document.addEventListener('shopify:section:load', function (e) {
     initRings(e.target);

@@ -46,16 +46,30 @@
 
     {%- paginate collection.products by s.per_page -%}
       <p class="gz-dukaan__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'advertisement', 'advertisements' }} in this edition</p>
-      <div class="gz-dukaan__grid{% if s.feature_first %} has-feature{% endif %}">
-        {%- for product in collection.products -%}
-          {% render 'rettro-product-card', product: product %}
-        {%- else -%}
-          <div class="gz-empty">
-            <p class="gz-empty__head">No advertisements in this column yet.</p>
-            <a class="gz-btn" href="{{ routes.all_products_collection_url }}">See every product</a>
+      {%- if s.layout == 'carousel' and collection.products.size > 0 -%}
+        <div class="gz-shelf" data-shelf>
+          <div class="gz-dukaan__grid gz-shelf__track" data-shelf-track tabindex="0" role="region" aria-label="{{ heading | escape }}">
+            {%- for product in collection.products -%}
+              {% render 'rettro-product-card', product: product %}
+            {%- endfor -%}
           </div>
-        {%- endfor -%}
-      </div>
+          <div class="gz-shelf__bar" data-shelf-bar hidden>
+            <button type="button" class="gz-deck__btn" data-shelf-prev><span aria-hidden="true">&#9756;</span> Previous</button>
+            <button type="button" class="gz-deck__btn" data-shelf-next>Next <span aria-hidden="true">&#9758;</span></button>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="gz-dukaan__grid{% if s.feature_first %} has-feature{% endif %}">
+          {%- for product in collection.products -%}
+            {% render 'rettro-product-card', product: product %}
+          {%- else -%}
+            <div class="gz-empty">
+              <p class="gz-empty__head">No advertisements in this column yet.</p>
+              <a class="gz-btn" href="{{ routes.all_products_collection_url }}">See every product</a>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
       {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
     {%- endpaginate -%}
   </div>
@@ -74,7 +88,11 @@
     { "type": "text", "id": "edition", "label": "Left of date", "default": "Shop edition" },
     { "type": "text", "id": "price", "label": "Right of date", "default": "Open all hours" },
     { "type": "richtext", "id": "intro", "label": "Intro text on all products", "default": "<p>Pancake mixes, dosa and chilla mixes and millet cereal — made with sprouted millets, with no maida and no refined sugar.</p>" },
-    { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true },
+    {
+      "type": "select", "id": "layout", "label": "Show products as", "default": "carousel",
+      "options": [ { "value": "carousel", "label": "Carousel (left to right)" }, { "value": "grid", "label": "Grid" } ]
+    },
+    { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true, "info": "Grid only." },
     { "type": "link_list", "id": "pill_menu", "label": "Departments menu (optional)", "info": "Without a menu, the built-in Rettro categories are shown." },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
   ]
