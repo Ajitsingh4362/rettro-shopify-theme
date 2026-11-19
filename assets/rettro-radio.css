@@ -1097,7 +1097,7 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-doc--ed .rx-ed__pack img { width: 100%; height: 100%; max-height: calc(420 * var(--px)); object-fit: contain; object-position: 50% 100%; }
 /* Pouch beside a small shop note: the pouch keeps its full height, the note takes the paper to its right */
 .rx-doc--ed .rx-ed__pack.has-note { gap: calc(18 * var(--px)); text-decoration: none; color: inherit; }
-.rx-doc--ed .rx-ed__pack.has-note img { flex: 0 0 auto; width: auto; aspect-ratio: 571 / 845; }
+.rx-doc--ed .rx-ed__pack.has-note img { flex: 0 0 auto; width: auto; aspect-ratio: 590 / 880; }
 .rx-ed__packnote { flex: 0 1 calc(190 * var(--px)); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(5 * var(--px)); }
 .rx-ed__packname { font: 700 max(15px, calc(21 * var(--px))) / 1.04 var(--f-rx-serif); font-variation-settings: "wdth" 62, "opsz" 24; color: #261e16; }
 .rx-ed__packline { font: italic 400 max(12px, calc(13.5 * var(--px))) / 1.3 var(--f-rx-serif); font-variation-settings: "wdth" 80, "opsz" 12; color: #3d3228; }

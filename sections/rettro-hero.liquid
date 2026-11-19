@@ -156,14 +156,16 @@
           {%- liquid
             assign builtin_pack = true
             assign cur_key = 'builtin-dosa'
-            assign cur_file = 'rettro-ad-pack-dosa.png'
-            assign cur_w = 301
-            assign cur_h = 444
+            assign cur_file = 'rettro-pouch-dosa.png'
+            assign cur_w = 588
+            assign cur_h = 880
             assign cur_alt = 'Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa'
             assign cur_link = s.pack_link | default: pack_url
+            # Built-in photos 2 to 4 each bring a different pouch forward: Pancake, Chilla, Michos
+            assign builtin_keys = ',pancake,chilla,michos' | split: ','
+            assign builtin_alts = '|Rettro Everyday Protein Pancake Mix pack, Signature Peanut|Rettro Everyday Protein Chilla Mix pack, Sprouted Moong & Moringa|Rettro Everyday Protein Michos pack, Millet Banana Choco Bites' | split: '|'
+            assign builtin_shelves = ',pancake-mixes,dosa-chilla,michos' | split: ','
           -%}
-          {%- capture pancake_url -%}{% render 'rettro-url', key: 'pancake-mixes' %}{%- endcapture -%}
-          {%- assign pancake_url = pancake_url | strip -%}
           <a class="rx-ad__pack{% if pouch %} rx-ad__pack--pouch{% endif %}{% if slides > 1 %} is-multi{% endif %}" href="{{ cur_link }}">
             <span class="rx-ad__packs">
               {%- for slot in slots -%}
@@ -185,13 +187,18 @@
                     # The built-in photos 2 to 4 show children with the Pancake Mix, so the Pancake Mix pouch comes forward with them
                     assign pk = 'photo_' | append: slot
                     if s[pk] == blank and s.builtin_more
+                      assign si = slot | minus: 1
                       assign builtin_pack = true
-                      assign cur_key = 'builtin-pancake'
-                      assign cur_file = 'rettro-ad-pack-pancake.png'
-                      assign cur_w = 459
-                      assign cur_h = 640
-                      assign cur_alt = 'Rettro Everyday Protein Pancake Mix pack'
-                      assign cur_link = pancake_url
+                      assign cur_key = 'builtin-' | append: builtin_keys[si]
+                      assign cur_file = 'rettro-pouch-' | append: builtin_keys[si] | append: '.png'
+                      assign cur_w = 588
+                      assign cur_h = 880
+                      assign cur_alt = builtin_alts[si]
+                      assign shelf = builtin_shelves[si]
+                      capture cur_link
+                        render 'rettro-url', key: shelf
+                      endcapture
+                      assign cur_link = cur_link | strip
                     endif
                   endif
                 -%}
@@ -203,7 +210,7 @@
                       {{ cur_img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 900px) 24vw, 50vw', alt: cur_img.alt }}
                     {%- endif -%}
                   {%- else -%}
-                    <img src="{{ cur_file | asset_url }}" width="{{ cur_w }}" height="{{ cur_h }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="{{ cur_alt }}">
+                    <img src="{{ cur_file | asset_url }}" width="{{ cur_w }}" height="{{ cur_h }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="{{ cur_alt | escape }}">
                   {%- endif -%}
                 </span>
               {%- endfor -%}
@@ -355,7 +362,7 @@
     { "type": "url", "id": "pack_link", "label": "Pack 1 link", "info": "Packs 2 to 4 open the Shop page." },
     { "type": "header", "content": "Slide 2" },
     { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
-    { "type": "image_picker", "id": "pack_2", "label": "Pack in front of photo 2", "info": "Transparent PNG, at least 900px tall. With the built-in photos 2 to 4, the built-in Pancake Mix pouch is used." },
+    { "type": "image_picker", "id": "pack_2", "label": "Pack in front of photo 2", "info": "Transparent PNG, at least 900px tall. Left empty with the built-in photos, slides 2, 3 and 4 show the Pancake, Chilla and Michos pouches." },
     { "type": "header", "content": "Slide 3" },
     { "type": "image_picker", "id": "photo_3", "label": "Photo 3" },
     { "type": "image_picker", "id": "pack_3", "label": "Pack in front of photo 3" },
