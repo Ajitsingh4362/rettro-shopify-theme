@@ -149,10 +149,14 @@
             <a class="gz-more" href="{{ article.url }}">{% if is_recipes %}Read the recipe{% else %}Continue reading{% endif %}<span class="r-vh">: {{ article.title }}</span></a>
           </article>
         {%- else -%}
-          <div class="gz-empty">
-            <p class="gz-empty__head">This edition is still at the press.</p>
-            <p>Add a post in Shopify admin → Content → Blog posts and it will appear here.</p>
-          </div>
+          {%- if is_recipes or current_tags -%}
+            <div class="gz-empty">
+              <p class="gz-empty__head">This edition is still at the press.</p>
+              <p>Add a post in Shopify admin → Content → Blog posts and it will appear here.</p>
+            </div>
+          {%- else -%}
+            {% render 'rettro-journal-house' %}
+          {%- endif -%}
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}

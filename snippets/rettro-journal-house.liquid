@@ -1,0 +1,43 @@
+{%- comment -%}
+  Two house articles printed on the Journal while the blog has no posts of its own.
+  As soon as a real post is published in Shopify admin → Content → Blog posts, the blog
+  shows that instead and these disappear.
+{%- endcomment -%}
+<article class="gz-post gz-post--lead gz-post--house" id="house-sprouting">
+  <figure class="gz-post__img gz-post__plate">{% render 'rettro-engraving', name: 'sprout' %}<figcaption>Moong, soaked overnight and tied in a damp cloth.</figcaption></figure>
+  <p class="gz-post__meta"><span>Kitchen notes</span><span>From the Rettro kitchen</span></p>
+  <h2 class="gz-post__title">What our grandmothers knew about sprouting</h2>
+  <p class="gz-post__ex gz-post__deck">Long before anyone said “bioavailability”, Indian kitchens soaked, sprouted and sun-dried their grains. Here is why that old habit is the heart of every Rettro pack.</p>
+  <div class="gz-post__body gz-cols gz-cols--3 gz-dropcap">
+    <p>In most Indian homes there was a corner of the kitchen where something was always soaking: a bowl of moong under a plate, a damp cloth of ragi hung on a hook, a tray of grain drying on the terrace. Nobody called it science. It was simply how food was made ready.</p>
+    <h3>The old method</h3>
+    <p>The grain was washed and soaked overnight. In the morning it was drained, tied in a wet muslin cloth and left somewhere warm and dark. By the next day tiny white shoots had pushed through. The sprouts were spread in the sun to dry, roasted on an iron kadhai until they smelled nutty, and ground at the chakki. Grandmothers called the ragi version malt, and gave it to growing children and new mothers.</p>
+    <h3>Why it works</h3>
+    <p>A dry grain is a seed asleep. It keeps its goodness locked away so it can last on a shelf for months. Once it is soaked and starts to sprout, the seed wakes up and begins to open those stores for itself. Starches start breaking into simpler forms, proteins loosen, and the compounds that hold on to iron, calcium and zinc begin to fall away. The grain becomes gentler on the stomach, and its nourishment easier for the body to use. Roasting then brings out a natural sweetness, which is why sprouted ragi tastes almost like a biscuit.</p>
+    <h3>How we do it at Rettro</h3>
+    <p>Every grain and pulse in our mixes goes through the same four steps our grandmothers used: soak, sprout, sun-dry, roast. We have only made the process cleaner and more consistent. No maida, no refined sugar, no shortcuts.</p>
+    <h3>Try it at home</h3>
+    <p>Soak half a cup of whole green moong overnight. Drain it, cover it with a damp cloth and leave it on the counter for a day. When the tails appear, toss the sprouts with onion, tomato, lemon and a pinch of chaat masala. Two minutes, and a breakfast your ajji would approve of.</p>
+  </div>
+</article>
+
+<article class="gz-post gz-post--lead gz-post--house gz-post--flip" id="house-school-bus">
+  <figure class="gz-post__img gz-post__plate">{% render 'rettro-engraving', name: 'chilla' %}<figcaption>A chilla on the tawa, two minutes a side.</figcaption></figure>
+  <p class="gz-post__meta"><span>Breakfast</span><span>From the Rettro kitchen</span></p>
+  <h2 class="gz-post__title">Ten minutes before the school bus</h2>
+  <p class="gz-post__ex gz-post__deck">Weekday mornings leave no time for fermenting batter. Three breakfasts that are ready before the shoes are on, and still made the old way.</p>
+  <div class="gz-post__body gz-cols gz-cols--3 gz-dropcap">
+    <p>Every parent knows the morning clock: uniforms to iron, a tiffin to pack, one sock that has vanished. In the middle of it all, breakfast is the first thing to suffer, a slice of bread, a biscuit, or nothing at all. Our grandmothers had more time, but they also had a plan. Batter was ground the night before, sprouts were waiting, and the tawa was hot before anyone woke. Rettro does that planning for you.</p>
+    <h3>Moringa dosa, 10 minutes</h3>
+    <p>Whisk one cup of Foxtail Moringa Dosa Mix with about a cup of water into a smooth, pourable batter and let it rest while the tawa heats. Spread it thin, add a few drops of ghee at the edges and fold when the underside turns golden. No fermenting, no overnight soaking. Serve with coconut chutney or a spoon of curd.</p>
+    <h3>Moong chilla, 10 minutes</h3>
+    <p>Mix the Moong &amp; Moringa Chilla Mix with water. Add chopped onion, tomato and coriander if there is time, or skip them if there isn’t. Cook like a thick pancake on a medium tawa, two minutes a side. Roll it around a little paneer for a tiffin that stays soft till lunch.</p>
+    <h3>Michos breakfast bowl, 5 minutes</h3>
+    <p>Half a cup of Michos, warm or cold milk, a sliced banana or a handful of seasonal fruit. That is the whole recipe. The sprouted ragi and jowar keep their crunch long enough for the slowest eater at the table.</p>
+    <h3>A small morning habit</h3>
+    <p>Keep the mix, the tawa and the ladle in the same place every night. When the alarm rings, half the work is already done, and breakfast becomes a ten-minute ritual instead of a daily negotiation.</p>
+  </div>
+  {%- capture rec -%}{% render 'rettro-url', key: 'recipes' %}{%- endcapture -%}
+  {%- assign rec = rec | strip -%}
+  {%- if rec != blank -%}<a class="gz-more" href="{{ rec }}">Full recipes in the Retro Kitchen Gazette</a>{%- endif -%}
+</article>
