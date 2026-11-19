@@ -2176,3 +2176,93 @@ body {
   .gz-sci__sprig { grid-column: 2; width: 84px; margin: 6px 0 0; }
   .gz-sci__pillars--flora .gz-sci__pillar + .gz-sci__pillar::before { top: -12px; }
 }
+
+/* =========================================================
+   1970s masthead (style: seventies): brown-orange-mustard racing stripes run the full
+   width behind the title, so the sides are never empty; the ears become sunburst stickers.
+   ========================================================= */
+.gz-mast.gz-mast--seventies,
+.paper-rich .gz-mast-section .gz-mast.gz-mast--seventies {
+  --s70-brown: #5a3420;
+  --s70-orange: #c8552b;
+  --s70-mustard: #d99a2b;
+  --s70-cream: #f6ead0;
+  padding-top: 22px;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50% + var(--gz-pad));
+  background:
+    repeating-conic-gradient(from -3deg at 50% 46%, rgba(217, 154, 43, .1) 0 6deg, transparent 6deg 12deg),
+    var(--rx-grain),
+    var(--s70-cream);
+  border-bottom: 0;
+}
+.gz-mast-section:has(.gz-mast--seventies) { overflow-x: clip; }
+.gz-mast--seventies .gz-mast__inner { max-width: calc(var(--gz-max) - 2 * var(--gz-pad)); margin: 0 auto; }
+.gz-mast--seventies .gz-mast__top { position: relative; gap: 12px; }
+.gz-mast--seventies .gz-mast__top::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  top: 50%;
+  height: 46px;
+  margin-top: -23px;
+  background: linear-gradient(180deg,
+    var(--s70-brown) 0 12px, transparent 12px 17px,
+    var(--s70-orange) 17px 29px, transparent 29px 34px,
+    var(--s70-mustard) 34px 46px);
+  z-index: 0;
+}
+.gz-mast--seventies .gz-mast__top > * { position: relative; z-index: 1; }
+.gz-mast--seventies .gz-mast__title {
+  padding: 4px clamp(16px, 2.4vw, 34px) 10px;
+  background: var(--s70-cream) var(--rx-grain);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--s70-cream), 0 0 0 5px var(--s70-brown);
+  font: 400 clamp(34px, 5.8vw, 84px) / 1.08 "Shrikhand", "Cooper Black", "Abril Fatface", Georgia, serif;
+  color: var(--s70-brown);
+  letter-spacing: .01em;
+  text-shadow: 2px 2px 0 var(--s70-mustard), 4px 4px 0 var(--s70-orange);
+}
+.gz-mast--seventies .gz-mast__ear { justify-self: center; }
+.gz-mast--seventies .gz-mast__ear p {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(128px, 11vw, 160px);
+  max-width: none;
+  aspect-ratio: 1;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--s70-cream) 0 56%, var(--s70-brown) 56.5% 59%, transparent 59.5%),
+    repeating-conic-gradient(var(--s70-mustard) 0 7.5deg, var(--s70-orange) 7.5deg 15deg);
+  box-shadow: 4px 5px 0 -1px rgba(52, 32, 12, .26);
+  color: var(--s70-brown);
+  font: 600 clamp(10.5px, .85vw, 12.5px) / 1.2 var(--f-gz-cond);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+.gz-mast--seventies .gz-mast__ear--r p { rotate: 8deg; }
+.gz-mast--seventies .gz-mast__motto {
+  margin: 14px 0 10px;
+  font: italic 600 clamp(15px, 1.4vw, 19px) / 1.3 var(--f-gz-serif);
+  color: var(--s70-brown);
+}
+.gz-mast--seventies .gz-mast__motto::before,
+.gz-mast--seventies .gz-mast__motto::after { content: "\2726"; margin: 0 .7em; font-style: normal; color: var(--s70-orange); }
+.gz-mast--seventies .gz-mast__bar {
+  margin: 8px calc(50% - 50vw) 0;
+  padding: 7px calc(50vw - 50% + 2px);
+  border: 0;
+  background: var(--s70-brown);
+  color: var(--s70-cream);
+  box-shadow: 0 5px 0 var(--s70-orange), 0 10px 0 var(--s70-mustard);
+  margin-bottom: 10px;
+}
+@media (max-width: 749px) {
+  .gz-mast--seventies .gz-mast__title { border-radius: 28px; }
+  .gz-mast--seventies .gz-mast__top::before { height: 34px; margin-top: -17px; background: linear-gradient(180deg, var(--s70-brown) 0 9px, transparent 9px 13px, var(--s70-orange) 13px 21px, transparent 21px 25px, var(--s70-mustard) 25px 34px); }
+}
