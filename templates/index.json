@@ -411,6 +411,78 @@
         "line_4",
         "line_5"
       ]
+    },
+    "ask": {
+      "type": "rettro-faq",
+      "settings": {
+        "look": "editor",
+        "eyebrow": "Readers write in",
+        "heading": "Ask the Editor",
+        "text": "<p>Your questions about our mixes and your orders, answered by the Rettro desk.</p>",
+        "open_first": false,
+        "link_label": "Have another question? Write to the Editor",
+        "link": ""
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "What makes Rettro different from other mixes?",
+            "answer": "<p>Our mixes are built on sprouted millets and pulses, with no maida and no refined sugar.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why do you sprout the grains?",
+            "answer": "<p>Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body, and sprouted moong is gentler on the gut.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I make a chilla?",
+            "answer": "<p>Whisk the Moong & Moringa Chilla Mix with water into a pouring batter and rest it for five minutes. Heat a tawa, pour a ladle, spread it thin and drizzle a little oil at the edges. Flip once it lifts easily. Serve hot with curd or green chutney.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I make the pancakes egg-free?",
+            "answer": "<p>Yes. Just add water or milk as shown on the pack.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a pack last after opening?",
+            "answer": "<p>Use within 30 days of opening. Keep the zip-lock closed and store in a cool, dry place.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Is shipping free?",
+            "answer": "<p>Shipping is free on orders above ₹999.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>You’ll get a tracking link by email and SMS once your order ships.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7"
+      ]
     }
   },
   "order": [
@@ -418,6 +490,7 @@
     "teleprinter",
     "newsprint",
     "market",
-    "letters"
+    "letters",
+    "ask"
   ]
 }
