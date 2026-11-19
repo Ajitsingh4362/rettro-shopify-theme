@@ -77,11 +77,11 @@
             {%- endif -%}
           </h1>
 
-          <a class="rx-ad__pack" href="{{ pack_url }}">
+          <a class="rx-ad__pack{% if s.pack == blank %} rx-ad__pack--pouch{% endif %}" href="{{ pack_url }}">
             {%- if s.pack != blank -%}
               {{ s.pack | image_url: width: 900 | image_tag: loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 1360px) 33vw, (min-width: 900px) 33vw, 50vw', alt: s.pack.alt }}
             {%- else -%}
-              <img src="{{ 'rettro-ad-pack.png' | asset_url }}" width="746" height="722" loading="eager" alt="Rettro Moong & Moringa Chilla Mix pack with a bowl of moong">
+              <img src="{{ 'rettro-ad-pack-dosa.png' | asset_url }}" width="301" height="444" loading="eager" alt="Rettro Everyday Protein Dosa Mix pack, Sprouted Foxtail Moringa">
             {%- endif -%}
             {%- if s.pack_stamp != blank -%}<span class="rx-stamp" aria-hidden="true"><span>{{ s.pack_stamp }}</span></span>{%- endif -%}
             <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
@@ -237,7 +237,7 @@
     { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
     { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia" },
     { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
-    { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Moong & Moringa pack." },
+    { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Dosa Mix pouch." },
     { "type": "url", "id": "pack_link", "label": "Pack link" },
     { "type": "text", "id": "pack_stamp", "label": "Stamp shown when the pack is hovered", "default": "Shop now" },
     { "type": "checkbox", "id": "show_foot", "label": "Show text inside the ad, under the photo", "default": false, "info": "Off: the words live in their own \"Rettro newspaper text\" section below the hero, so they change separately from the photos." },

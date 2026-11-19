@@ -968,3 +968,13 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 @media (max-width: 360px) {
   .rx-ed__cols { columns: 1; }
 }
+
+/* Built-in Dosa Mix pouch: a tall pack on its own (no bowl beside it), so it is
+   narrower than the old wide pack image and sits a little further right */
+.rx-ad.is-bare .rx-ad__pack--pouch { top: 50%; left: 60%; width: 30%; }
+.rx-ad__pack--pouch img { filter: drop-shadow(0 calc(8 * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38)); }
+.rx-ad__pack--pouch .rx-stamp { left: -38%; top: 26%; }
+@media (max-width: 520px) {
+  .rx-ad.is-bare .rx-ad__pack--pouch { top: 52%; left: 61%; width: 31%; }
+  .rx-ad__pack--pouch .rx-stamp { left: -64%; top: 40%; }
+}
