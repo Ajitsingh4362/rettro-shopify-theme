@@ -25,6 +25,17 @@
         <div class="gz-spread">
           <nav class="gz-leaf gz-leaf--left gz-leaf--contents" aria-label="{{ s.index_title | escape }}">
             <p class="gz-leaf__run"><span>{{ s.folio }}</span></p>
+            {%- if s.welcome_text != blank -%}
+              <div class="gz-contents__welcome">
+                <div class="gz-contents__plates" aria-hidden="true">
+                  <span>{% render 'rettro-engraving', name: 'dosa' %}</span>
+                  <span>{% render 'rettro-engraving', name: 'pancake' %}</span>
+                </div>
+                {%- if s.welcome_title != blank -%}<p class="gz-contents__wtitle">{{ s.welcome_title }}</p>{%- endif -%}
+                <p class="gz-contents__wtext">{{ s.welcome_text }}</p>
+                {%- if s.welcome_sign != blank -%}<p class="gz-hand gz-contents__wsign">{{ s.welcome_sign }}</p>{%- endif -%}
+              </div>
+            {%- endif -%}
             <div class="gz-contents">
               <p class="gz-contents__title">{{ s.index_title }}</p>
               <ol class="gz-contents__list" role="list">
@@ -36,6 +47,17 @@
               {%- if s.index_note != blank -%}<p class="gz-hand gz-cook__note">{{ s.index_note }}</p>{%- endif -%}
               <div class="gz-contents__art">{% render 'rettro-engraving', name: 'mortar' %}</div>
             </div>
+            {%- if s.show_measures -%}
+              <aside class="gz-measures" aria-label="{{ s.measures_title | escape }}">
+                <p class="gz-measures__title">{{ s.measures_title }}</p>
+                <dl class="gz-measures__list">
+                  <div><dt>1 cup</dt><dd>240 ml</dd></div>
+                  <div><dt>1 tablespoon</dt><dd>15 ml</dd></div>
+                  <div><dt>1 teaspoon</dt><dd>5 ml</dd></div>
+                  <div><dt>Tawa</dt><dd>medium heat</dd></div>
+                </dl>
+              </aside>
+            {%- endif -%}
             <p class="gz-leaf__num">{{ first }}</p>
           </nav>
         {%- assign p = 1 -%}
@@ -134,6 +156,11 @@
     { "type": "checkbox", "id": "show_index", "label": "Show contents list", "default": true },
     { "type": "text", "id": "index_title", "label": "Contents title", "default": "In this issue" },
     { "type": "text", "id": "index_note", "label": "Handwritten note under contents", "default": "every one ready before the school bus" },
+    { "type": "text", "id": "welcome_title", "label": "Contents page: note title", "default": "A word from the kitchen" },
+    { "type": "textarea", "id": "welcome_text", "label": "Contents page: note", "default": "Every recipe in this issue was cooked on an ordinary home tawa, timed with a kitchen clock, and eaten by the people who tested it. No special tools, no fuss: a bowl, a ladle and ten minutes before school." },
+    { "type": "text", "id": "welcome_sign", "label": "Contents page: handwritten sign-off", "default": "— from the Rettro kitchen" },
+    { "type": "checkbox", "id": "show_measures", "label": "Contents page: show measures box", "default": true },
+    { "type": "text", "id": "measures_title", "label": "Measures box title", "default": "Measures used in this book" },
     { "type": "text", "id": "folio", "label": "Running head, left pages", "default": "The Retro Kitchen Gazette" },
     { "type": "text", "id": "folio_right", "label": "Running head, right pages", "default": "Breakfasts of the house" },
     { "type": "number", "id": "first_page", "label": "First page number", "default": 12 },
