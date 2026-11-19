@@ -101,6 +101,7 @@
     </article>
 
     {%- comment -%} Right: "Doctor speaks" expert column {%- endcomment -%}
+    {%- if s.doc_style == 'classic' -%}
     <aside class="rx-doc" aria-labelledby="DocTitle-{{ section.id }}">
       {%- if s.doc_kicker != blank -%}<p class="rx-doc__kicker">{{ s.doc_kicker }}</p>{%- endif -%}
 
@@ -158,6 +159,63 @@
         </ul>
       {%- endif -%}
     </aside>
+    {%- else -%}
+    <aside class="rx-doc rx-doc--ed" aria-labelledby="DocTitle-{{ section.id }}">
+      {%- if s.doc_kicker != blank -%}<p class="rx-doc__kicker">{{ s.doc_kicker }}</p>{%- endif -%}
+
+      <header class="rx-ed__head">
+        <h2 class="rx-doc__title" id="DocTitle-{{ section.id }}">{{ s.doc_title | newline_to_br }}</h2>
+        <figure class="rx-ed__mug{% if s.doc_newsprint %} is-print{% endif %}">
+          <span class="rx-ed__frame">
+            {%- if s.doc_image != blank -%}
+              {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-ed__photo', loading: 'lazy', widths: '250, 380, 500', sizes: '180px', alt: s.doc_name }}
+            {%- else -%}
+              <img class="rx-ed__photo" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Portrait of {{ s.doc_name | escape }}">
+            {%- endif -%}
+          </span>
+          <figcaption>
+            {%- if s.doc_name != blank -%}<span class="rx-ed__name">{{ s.doc_name }}</span>{%- endif -%}
+            {%- if s.doc_role != blank -%}<span class="rx-ed__role">{{ s.doc_role }}</span>{%- endif -%}
+            {%- if s.doc_location != blank -%}<span class="rx-ed__loc">{{ s.doc_location }}</span>{%- endif -%}
+          </figcaption>
+        </figure>
+        {%- if s.rating > 0 or s.rating_label != blank -%}
+          <div class="rx-ed__verdict">
+            {%- if s.rating > 0 -%}<div class="rx-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
+            {%- if s.rating_label != blank -%}<p class="rx-doc__badge">{{ s.rating_label }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </header>
+
+      <div class="rx-ed__cols" style="--cols: {{ s.doc_columns | default: 3 }}">
+        <p class="rx-ed__lede">&ldquo;{{ s.quote }}&rdquo;</p>
+        {%- if s.doc_body != blank -%}<div class="rx-ed__more">{{ s.doc_body }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- if s.doc_notes != blank -%}<h3 class="rx-ed__sub">{{ s.doc_notes }}</h3>{%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            <p class="rx-ed__point" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 80 | image_tag: class: 'rx-ed__icon', loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {%- assign icon_file = 'rettro-ic-' | append: b.icon | append: '.png' -%}
+                <img class="rx-ed__icon" src="{{ icon_file | asset_url }}" width="98" height="98" loading="lazy" alt="">
+              {%- endif -%}
+              <strong>{{ b.title }}</strong> {{ b.text }}
+            </p>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <a class="rx-doc__pack rx-ed__pack" href="{{ s.doc_pack_link | default: pack_url }}">
+        {%- if s.doc_pack != blank -%}
+          {{ s.doc_pack | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '240px', alt: s.doc_pack.alt }}
+        {%- else -%}
+          <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
+        {%- endif -%}
+      </a>
+    </aside>
+    {%- endif -%}
 
   </div>
 </section>
@@ -189,10 +247,22 @@
     { "type": "url", "id": "button_link", "label": "Button link" },
 
     { "type": "header", "content": "Doctor column (right)" },
+    {
+      "type": "select", "id": "doc_style", "label": "Column style", "default": "columns",
+      "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" } ]
+    },
+    {
+      "type": "select", "id": "doc_columns", "label": "Text columns", "default": "3",
+      "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" } ],
+      "info": "Editorial style. Phones show fewer columns."
+    },
+    { "type": "checkbox", "id": "doc_newsprint", "label": "Print the doctor's photo in newsprint", "default": true, "info": "Sepia halftone, like a columnist's photo in an old paper. Best with a real photograph." },
     { "type": "text", "id": "doc_kicker", "label": "Column title", "default": "Expert Medical Testimonial" },
     { "type": "textarea", "id": "doc_title", "label": "Heading", "default": "What an eminent\nDoctor x says\nabout this Chilla" },
     { "type": "image_picker", "id": "avatar", "label": "Small round photo beside quote" },
     { "type": "textarea", "id": "quote", "label": "Quote", "default": "After a thorough review of the ingredients and nutritional profile, I confidently recommend this Sprouted Moong & Moringa Chilla Mix. In a field dominated by processed and nutrient-poor options, this mix stands out as a genuine, health-forward choice for my patients. It provides dense nutrition without compromise." },
+    { "type": "richtext", "id": "doc_body", "label": "More of the doctor's opinion (optional)", "info": "Editorial style. Runs on after the quote in the same columns." },
+    { "type": "text", "id": "doc_notes", "label": "Heading above the benefits", "default": "The doctor's notes" },
     { "type": "image_picker", "id": "doc_image", "label": "Doctor portrait", "info": "Leave empty for the built-in watercolour portrait." },
     { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.5, "default": 4.5 },
     { "type": "text", "id": "rating_label", "label": "Label under stars", "default": "Recommended" },

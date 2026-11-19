@@ -865,3 +865,98 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 @media (max-width: 520px) {
   .rx-ad.is-bare .rx-ad__pack { top: 60%; left: 50%; width: 48%; }
 }
+
+/* =========================================================
+   Doctor column as a newspaper editorial: headline and columnist's photo on top,
+   the opinion set in narrow justified columns like an Indian broadsheet
+   ========================================================= */
+.rx-doc--ed { padding-top: calc(5 * var(--px)); }
+.rx-ed__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(150 * var(--px));
+  grid-template-areas: "title mug" "verdict mug";
+  column-gap: calc(14 * var(--px));
+  align-items: start;
+  margin-top: calc(12 * var(--px));
+  padding-bottom: calc(12 * var(--px));
+  border-bottom: 1px solid rgba(74, 58, 42, .7);
+}
+.rx-doc--ed .rx-doc__title { grid-area: title; margin: 0; font-size: max(21px, calc(34 * var(--px))); line-height: 1; }
+.rx-ed__verdict { grid-area: verdict; display: flex; align-items: center; gap: calc(8 * var(--px)); margin-top: calc(10 * var(--px)); }
+.rx-ed__verdict .rx-stars, .rx-ed__verdict .rx-doc__badge { margin: 0; translate: none; }
+.rx-ed__mug { grid-area: mug; margin: 0; }
+.rx-ed__frame {
+  display: block;
+  position: relative;
+  padding: calc(4 * var(--px));
+  background: #efe3cb;
+  border: 1px solid #3b2f24;
+  outline: 1px solid #3b2f24;
+  outline-offset: calc(-7 * var(--px));
+  box-shadow: 3px 4px 0 rgba(52, 32, 12, .22);
+}
+.rx-ed__photo { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 15%; }
+.rx-ed__mug.is-print .rx-ed__photo { filter: grayscale(1) sepia(.5) contrast(1.22) brightness(1.03); mix-blend-mode: multiply; }
+.rx-ed__mug.is-print .rx-ed__frame::after { /* halftone screen */
+  content: "";
+  position: absolute;
+  inset: calc(4 * var(--px));
+  background-image: radial-gradient(circle, rgba(25, 20, 15, .6) 28%, transparent 32%);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: .3;
+  pointer-events: none;
+}
+.rx-ed__mug figcaption { display: grid; gap: 1px; margin-top: calc(7 * var(--px)); text-align: center; }
+.rx-ed__name { font: 700 max(12px, calc(13.5 * var(--px))) / 1.15 var(--f-rx-serif); font-variation-settings: "wdth" 62, "opsz" 14; color: #2b231b; }
+.rx-ed__role, .rx-ed__loc { font: 400 max(9px, calc(10 * var(--px))) / 1.2 var(--f-rx-serif); font-variation-settings: "wdth" 55, "opsz" 10; color: #3d3228; }
+.rx-ed__role { text-transform: uppercase; letter-spacing: .02em; }
+.rx-ed__loc { font-style: italic; }
+
+.rx-ed__cols {
+  columns: var(--cols, 3);
+  column-gap: calc(12 * var(--px));
+  column-rule: 1px solid rgba(74, 58, 42, .45);
+  margin-top: calc(12 * var(--px));
+  font: 400 max(12.5px, calc(13.6 * var(--px))) / 1.38 var(--f-rx-serif);
+  font-variation-settings: "wdth" 62, "opsz" 12;
+  color: #2f251c;
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+.rx-ed__cols p { margin: 0 0 .6em; }
+.rx-ed__lede { font-style: italic; }
+.rx-ed__lede::first-letter {
+  float: left;
+  margin: .02em .06em 0 0;
+  font: normal 800 3.3em / .82 var(--f-rx-serif);
+  font-variation-settings: "wdth" 70, "opsz" 48;
+  color: #2b231b;
+}
+.rx-ed__more p:last-child { margin-bottom: .6em; }
+.rx-ed__sub {
+  break-after: avoid;
+  margin: .5em 0 .4em;
+  padding: 3px 0 2px;
+  border-top: 2px solid #4a3a2a;
+  border-bottom: 1px solid #4a3a2a;
+  text-align: center;
+  font: 700 max(11px, calc(12 * var(--px))) / 1.2 var(--f-rx-serif);
+  font-variation-settings: "wdth" 60, "opsz" 12;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #2b231b;
+}
+.rx-ed__point { break-inside: avoid; text-align: left; }
+.rx-ed__icon { float: left; width: calc(28 * var(--px)); min-width: 22px; height: auto; margin: 0 calc(5 * var(--px)) 0 calc(-2 * var(--px)); }
+.rx-ed__point strong { display: block; font-weight: 700; color: #261e16; }
+.rx-ed__pack { margin: calc(4 * var(--px)) auto 0; }
+
+@media (max-width: 520px) {
+  .rx-ed__cols { columns: min(var(--cols, 3), 2); }
+  .rx-ed__head { grid-template-columns: minmax(0, 1fr) 34%; }
+}
+@media (max-width: 360px) {
+  .rx-ed__cols { columns: 1; }
+}
