@@ -44,6 +44,46 @@
           {%- endfor -%}
         </ol>
         {% render 'rettro-stamp', top: 'From the', middle: 'Archives', bottom: 'Rettro', tone: 'red', class: 'gz-chron__seal' %}
+
+        {%- if s.ledger_rows != blank -%}
+          {%- assign rows = s.ledger_rows | newline_to_br | split: '<br />' -%}
+          <div class="gz-chron__box gz-ledger">
+            <p class="gz-chron__boxtitle">{{ s.ledger_title }}</p>
+            {%- if s.ledger_note != blank -%}<p class="gz-ledger__note">{{ s.ledger_note }}</p>{%- endif -%}
+            <table class="gz-ledger__table">
+              <thead><tr><th scope="col">Grain</th><th scope="col">Goes into</th></tr></thead>
+              <tbody>
+                {%- for r in rows -%}
+                  {%- assign cells = r | strip | split: '|' -%}
+                  {%- if cells.size > 1 -%}
+                    <tr>
+                      <th scope="row">{{ cells[0] | strip }}{%- if cells.size > 2 -%}<span lang="hi">{{ cells[1] | strip }}</span>{%- endif -%}</th>
+                      <td>{{ cells.last | strip }}</td>
+                    </tr>
+                  {%- endif -%}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+
+        {%- if s.promise_lines != blank -%}
+          {%- assign lines = s.promise_lines | newline_to_br | split: '<br />' -%}
+          <div class="gz-chron__box gz-promise">
+            <p class="gz-chron__boxtitle">{{ s.promise_title }}</p>
+            <ol class="gz-promise__list" role="list">
+              {%- for l in lines -%}{%- assign ll = l | strip -%}{%- if ll != blank -%}<li>{{ ll }}</li>{%- endif -%}{%- endfor -%}
+            </ol>
+            {%- if s.promise_sign != blank -%}<p class="gz-hand gz-promise__sign">{{ s.promise_sign }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if s.show_bijuka -%}
+          <figure class="gz-chron__field">
+            {% render 'rettro-engraving', name: 'bijuka' %}
+            {%- if s.bijuka_caption != blank -%}<figcaption>{{ s.bijuka_caption }}</figcaption>{%- endif -%}
+          </figure>
+        {%- endif -%}
       </aside>
     {%- endif -%}
   </div>
@@ -64,7 +104,16 @@
     { "type": "richtext", "id": "body", "label": "Story (before the pull quote)", "default": "<p>Rettro began in a home kitchen with one question: why is the healthy breakfast always the slow one?</p>" },
     { "type": "text", "id": "pull_quote", "label": "Pull quote", "default": "Our grandparents ate ragi, jowar and moong without calling them superfoods." },
     { "type": "richtext", "id": "body_2", "label": "Story (after the pull quote)" },
-    { "type": "text", "id": "archive_title", "label": "Archive column title", "default": "From the archives" }
+    { "type": "text", "id": "archive_title", "label": "Archive column title", "default": "From the archives" },
+    { "type": "header", "content": "Archive column: more to read" },
+    { "type": "text", "id": "ledger_title", "label": "Ledger title", "default": "The storeroom ledger" },
+    { "type": "text", "id": "ledger_note", "label": "Ledger note", "default": "What we soak, sprout and roast, and where it ends up." },
+    { "type": "textarea", "id": "ledger_rows", "label": "Ledger rows", "info": "One per line: Grain | Hindi name | What it goes into", "default": "Foxtail millet | कंगनी | Moringa dosa mix\nMoong | मूंग | Chilla mix\nMoringa leaf | सहजन | Dosa and chilla mixes\nRagi | रागी | Michos cereal\nJowar | ज्वार | Michos cereal\nPeanut | मूंगफली | Signature pancake mix\nSweet potato | शकरकंद | Golden pancake mix" },
+    { "type": "text", "id": "promise_title", "label": "Promise title", "default": "The Rettro promise" },
+    { "type": "textarea", "id": "promise_lines", "label": "Promise lines", "info": "One per line", "default": "Every grain sprouted the old way\nNothing a grandmother would not recognise\nNo maida, no refined sugar\nTested on our own children first" },
+    { "type": "text", "id": "promise_sign", "label": "Promise sign-off", "default": "— the Rettro family" },
+    { "type": "checkbox", "id": "show_bijuka", "label": "Show scarecrow drawing", "default": true },
+    { "type": "text", "id": "bijuka_caption", "label": "Scarecrow caption", "default": "Still keeping watch over the fields." }
   ],
   "blocks": [
     {
