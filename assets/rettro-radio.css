@@ -1083,4 +1083,16 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-ed__icon.rx-hand { width: calc(34 * var(--px)); min-width: 26px; height: auto; aspect-ratio: 1; margin: calc(-2 * var(--px)) calc(6 * var(--px)) 0 calc(-3 * var(--px)); }
 .rx-benefit__icon.rx-hand { height: auto; aspect-ratio: 1; margin: 0; }
 .rx-benefit.is-plain { grid-template-columns: minmax(0, 1fr); }
-.rx-doc__pack.is-photo img { mix-blend-mode: multiply; width: auto; max-width: 100%; max-height: calc(300 * var(--px)); margin: 0 auto; }
+.rx-doc__pack.is-photo img { mix-blend-mode: multiply; }
+/* The product picture takes the room left at the foot of the editorial column, so no blank paper is left under it */
+.rx-doc--ed .rx-ed__pack {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(210 * var(--px));
+  margin: calc(10 * var(--px)) 0 0;
+}
+.rx-doc--ed .rx-ed__pack img { width: 100%; height: 100%; max-height: calc(420 * var(--px)); object-fit: contain; object-position: 50% 100%; }

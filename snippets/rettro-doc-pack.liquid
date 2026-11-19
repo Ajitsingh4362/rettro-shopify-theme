@@ -20,6 +20,6 @@
   {%- elsif photo -%}
     {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: product.featured_image.alt | default: product.title }}
   {%- else -%}
-    <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
+    <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="1248" height="900" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
   {%- endif -%}
 </a>
