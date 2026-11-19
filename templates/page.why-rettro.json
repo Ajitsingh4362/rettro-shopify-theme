@@ -3,7 +3,7 @@
     "masthead": {
       "type": "rettro-masthead",
       "settings": {
-        "style": "seventies",
+        "style": "broadsheet",
         "title": "The Ingredient Gazette",
         "ear_left": "Special edition:\nthe science supplement",
         "ear_right": "No maida.\nNo refined sugar.",
