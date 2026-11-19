@@ -1860,3 +1860,58 @@ body {
   .gz-ask__item { margin-bottom: 12px; padding-bottom: 10px; }
   .gz-ask__a { font-size: 15px; text-align: left; }
 }
+
+/* Free delivery coupon under the rate list: fills the space beside the shopkeeper's desk */
+.gz-dukaan__left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.gz-coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: 14px clamp(14px, 1.8vw, 22px);
+  background: #f8f0dd var(--rx-grain);
+  border: 2px dashed var(--gz-ink);
+}
+.gz-coupon__cut { position: absolute; top: -13px; left: 18px; padding: 0 4px; font-size: 20px; line-height: 1; background: var(--gz-paper); }
+.gz-coupon__stamp {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  border: 3px double var(--gz-red);
+  color: var(--gz-red);
+  font: 400 26px / 1 var(--f-gz-ad);
+  text-transform: uppercase;
+  rotate: -12deg;
+}
+.gz-coupon__hi { margin: 0; font: 400 18px / 1.2 var(--f-hi); color: var(--gz-red); }
+.gz-coupon__title { margin: 2px 0 0; font: 400 clamp(24px, 2.2vw, 32px) / 1 var(--f-gz-ad); text-transform: uppercase; text-shadow: var(--gz-misreg); }
+.gz-coupon__text { margin: 5px 0 0; font: italic 400 14.5px / 1.35 var(--f-gz-serif); }
+.gz-coupon__btn {
+  padding: 10px 16px;
+  background: var(--gz-ink);
+  color: #f3ead6;
+  font: 600 13px / 1 var(--f-gz-cond);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--gz-red);
+}
+.gz-coupon__btn:hover { background: var(--gz-red); box-shadow: 2px 2px 0 var(--gz-ink); }
+.gz-coupon__btn:focus-visible { outline: 2px dashed var(--gz-red); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .gz-coupon { grid-template-columns: auto minmax(0, 1fr); }
+  .gz-coupon__stamp { width: 64px; font-size: 20px; }
+  .gz-coupon__btn { grid-column: 1 / -1; text-align: center; }
+}
+/* Wide pages without the stories column: keep the lead letter's photo from growing so tall
+   that its column runs far below the other two */
+.gz-letters.is-compact .gz-cl--lg .gz-cl__photo { max-width: 380px; margin-inline: auto; }
+@media (min-width: 1500px) {
+  .gz-letters.is-compact .gz-cl--md .gz-cl__photo { width: 54%; }
+  .gz-letters.is-compact .gz-cl--sm .gz-cl__photo { width: 48%; }
+}

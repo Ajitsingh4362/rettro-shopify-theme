@@ -25,7 +25,10 @@
             "place": "Pune Parent",
             "stat": "60% of urban Indians fall short on protein",
             "stat_source": "ETHealthworld",
-            "stamp_mid": "Pune"
+            "stamp_mid": "Pune",
+            "note": "Michos is our multigrain cereal of sprouted ragi and jowar, slow-roasted so the bowl stays crunchy in milk. Ragi is one of the richest cereal sources of calcium, and there is no maida and no refined sugar.",
+            "note_shop": "michos",
+            "note_link_label": "See Michos cereals"
           }
         },
         "letter_2": {
