@@ -1,0 +1,67 @@
+{%- liquid
+  assign mins = ''
+  for tag in article.tags
+    assign p = tag | slice: 0, 5 | downcase
+    if p == 'time:'
+      assign mins = tag | slice: 5, 30 | strip
+    endif
+  endfor
+  assign is_recipe = false
+  if blog.handle == 'recipes' or article.tags contains 'recipe' or article.tags contains 'Recipe'
+    assign is_recipe = true
+  endif
+  assign ing = article.metafields.custom.ingredients
+  assign met = article.metafields.custom.method
+  assign split_ok = false
+  if is_recipe and ing == blank and article.content contains '<hr'
+    assign parts = article.content | replace: '<hr />', '<hr>' | replace: '<hr/>', '<hr>' | split: '<hr>'
+    assign split_ok = true
+  endif
+-%}
+<article class="gz-article{% if is_recipe %} gz-article--recipe{% endif %}">
+  <div class="gz-sheet gz-article__sheet">
+    <nav class="gz-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Base station</a><span aria-hidden="true">/</span><a href="{{ blog.url }}">{{ blog.title }}</a></nav>
+    <p class="gz-article__kicker">{% if is_recipe %}{{ section.settings.recipe_kicker }}{% else %}{{ section.settings.kicker }}{% endif %}</p>
+    <h1 class="gz-article__title">{{ article.title }}</h1>
+    {%- if article.excerpt != blank -%}<p class="gz-article__deck">{{ article.excerpt | strip_html }}</p>{%- endif -%}
+    <p class="gz-dateline gz-article__line">
+      <span>{% if article.author != blank %}By {{ article.author }}{% else %}By the Editor{% endif %}</span>
+      <span>{{ article.published_at | date: '%A, %B %-d, %Y' }}</span>
+      <span>{% if mins != blank %}Ready in {{ mins }}{% else %}{{ blog.title }}{% endif %}</span>
+    </p>
+
+    {%- if article.image -%}
+      <figure class="gz-article__fig{% if is_recipe %} gz-article__fig--dish{% endif %}">
+        <span class="gz-ht {% if is_recipe %}gz-ht--none{% else %}gz-ht--sepia{% endif %}">{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 1000px) 900px, 100vw', alt: article.image.alt | default: article.title }}</span>
+        {%- if article.image.alt != blank -%}<figcaption>{{ article.image.alt }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endif -%}
+
+    {%- if is_recipe and ing != blank -%}
+      <div class="gz-recipe__cols gz-article__recipe">
+        <div class="gz-recipe__ing"><h2 class="gz-recipe__sub">Ingredients</h2><div class="gz-ing">{{ ing | metafield_tag }}</div></div>
+        <div class="gz-recipe__method"><h2 class="gz-recipe__sub">Method</h2><div class="gz-method">{{ met | metafield_tag }}</div></div>
+      </div>
+      {%- if article.content != blank -%}<div class="gz-rte gz-article__body">{{ article.content }}</div>{%- endif -%}
+    {%- elsif split_ok -%}
+      <div class="gz-recipe__cols gz-article__recipe">
+        <div class="gz-recipe__ing gz-ing gz-rte">{{ parts[0] }}</div>
+        <div class="gz-recipe__method gz-method gz-rte">{%- for part in parts offset: 1 -%}{{ part }}{%- endfor -%}</div>
+      </div>
+    {%- else -%}
+      <div class="gz-rte gz-article__body gz-cols gz-cols--2 gz-dropcap">{{ article.content }}</div>
+    {%- endif -%}
+
+    <p class="gz-article__end"><a class="gz-more gz-more--back" href="{{ blog.url }}">Back to {{ blog.title }}</a></p>
+  </div>
+</article>
+{% schema %}
+{
+  "name": "Blog post",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Label above the headline", "default": "Our Weekly Herald" },
+    { "type": "text", "id": "recipe_kicker", "label": "Label above recipe headlines", "default": "The Retro Kitchen Gazette" },
+    { "type": "paragraph", "content": "Recipes (blog 'recipes' or tag 'recipe') print in two columns: ingredients left, method right. Fill the article metafields custom.ingredients and custom.method, or separate the two parts of the post with a horizontal line." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+{%- comment -%}
+  Product card printed as a standalone vintage newspaper advertisement (Rettro Dukan).
+  Usage: {% render 'rettro-product-card', product: product %}
+  Badges are automatic (see rettro-badges). Optional override: product tags like "b:High Fibre".
+  Optional product metafield custom.tagline replaces the ad copy.
+  Picture: Theme settings > Shop look > Product card picture.
+    photo_art (default) the uploaded product photo, with a small 70s "serving suggestion" illustration in the corner
+    art_pack            the illustration large, with the product photo pasted on
+    photo               the product photo only
+  Pass art: false to force the photo only. Tag a product art:none to hide its illustration.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign ptype = product.type
+  assign t = product.title | downcase
+  if ptype == blank
+    if t contains 'combo'
+      assign ptype = 'Combo Pack'
+    elsif t contains 'pancake'
+      assign ptype = 'Pancake Mix'
+    elsif t contains 'dosa'
+      assign ptype = 'Dosa Mix'
+    elsif t contains 'chilla'
+      assign ptype = 'Chilla Mix'
+    elsif t contains 'michos' or t contains 'cereal'
+      assign ptype = 'Cereal'
+    else
+      assign ptype = 'Rettro'
+    endif
+  endif
+  assign desc = product.metafields.custom.tagline.value | default: ''
+  if desc == blank
+    assign raw = product.description | strip_html | strip
+    if raw contains '('
+      assign first = raw | split: '(' | first | strip
+      assign desc = first | truncatewords: 18, '' | append: '…'
+    else
+      assign desc = raw | truncatewords: 20, '…'
+    endif
+  endif
+  assign card_style = settings.card_style | default: 'photo_art'
+  assign show_art = true
+  if art == false or card_style == 'photo' or product.featured_media == blank
+    assign show_art = false
+  endif
+  assign art_svg = ''
+  if show_art
+    capture art_svg
+      render 'rettro-food-art', product: product
+    endcapture
+    assign art_svg = art_svg | strip
+  endif
+  assign price = product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+-%}
+<article class="gz-pad">
+  <p class="gz-pad__kicker"><span>{{ ptype }}</span></p>
+  <a class="gz-pad__media{% if art_svg != blank %} has-art has-art--{{ card_style }}{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if art_svg != blank and card_style == 'art_pack' -%}
+      <span class="gz-pad__art">{{ art_svg }}</span>
+      <span class="gz-pad__pack">{{ product.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '(min-width: 1100px) 120px, 18vw', alt: product.title }}</span>
+    {%- elsif product.featured_media -%}
+      {{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 600, 700', sizes: '(min-width: 1100px) 280px, (min-width: 700px) 33vw, 50vw', alt: product.title, class: 'gz-pad__photo' }}
+      {%- if art_svg != blank -%}
+        <span class="gz-pad__vignette">{{ art_svg }}<span class="gz-pad__sugg">Serving suggestion</span></span>
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}
+    {%- endif -%}
+    <span class="gz-burst"><small>{% if product.price_varies %}From{% else %}Only{% endif %}</small>{{ price }}</span>
+    {%- if product.compare_at_price > product.price -%}<span class="gz-pad__save">Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span>{%- endif -%}
+  </a>
+  <h3 class="gz-pad__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  {%- if desc != blank -%}<p class="gz-pad__copy">{{ desc }}</p>{%- endif -%}
+
+  {% render 'rettro-badges', product: product, limit: 3, extra_class: 'gz-pad__points' %}
+
+  <div class="gz-pad__foot">
+    <p class="gz-pad__price">
+      {{ price }}
+      {%- if product.compare_at_price > product.price -%} <s>{{ product.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s>{%- endif -%}
+    </p>
+    {%- if product.available == false -%}
+      <span class="gz-btn gz-btn--sm is-off">Sold out</span>
+    {%- elsif product.has_only_default_variant -%}
+      {%- form 'product', product, class: 'gz-pad__form js-ajax-cart' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="gz-btn gz-btn--sm">Add to cart</button>
+      {%- endform -%}
+    {%- else -%}
+      <a class="gz-btn gz-btn--sm" href="{{ product.url }}">Choose size</a>
+    {%- endif -%}
+  </div>
+  <p class="gz-pad__fine">Advt. Price incl. of all taxes.</p>
+</article>

@@ -1,0 +1,183 @@
+{%- liquid
+  assign s = section.settings
+  assign pack_url = s.pack_link | default: routes.all_products_collection_url
+  assign rating_pct = s.rating | times: 20
+-%}
+<section class="rx-hero" id="Hero-{{ section.id }}">
+  <div class="rx-hero__sheet">
+
+    {%- comment -%} Left: 90s newspaper advertisement {%- endcomment -%}
+    <article class="rx-ad">
+      <div class="rx-ad__strip" aria-hidden="true" style="background-image: url('{{ 'rettro-news-strip.jpg' | asset_url }}');"></div>
+      <div class="rx-ad__body">
+        <div class="rx-ad__top">
+          <div class="rx-ad__logo">
+            {%- if s.ad_logo != blank -%}
+              {{ s.ad_logo | image_url: width: 500 | image_tag: alt: shop.name, widths: '200, 350, 500', sizes: '(min-width: 900px) 200px, 100px' }}
+            {%- else -%}
+              <img src="{{ 'rettro-ad-logo.png' | asset_url }}" width="680" height="601" alt="{{ shop.name | escape }}">
+            {%- endif -%}
+          </div>
+          {%- if s.note != blank -%}<p class="rx-ad__note">{{ s.note | newline_to_br }}</p>{%- endif -%}
+        </div>
+
+        <div class="rx-ad__stage{% if s.photo != blank and s.photo_newsprint %} is-newsprint{% endif %}">
+          {%- if s.photo != blank -%}
+            {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 830px, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
+          {%- else -%}
+            <img class="rx-ad__photo" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
+          {%- endif -%}
+
+          <h1 class="rx-ad__headline">
+            {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+            {%- if s.show_brush -%}
+              <svg class="rx-ad__brush" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M2 32Q90 14 197 1.5l1.4 4Q92 37 5 39z"/>
+                <path d="M30 30.5Q105 17 190 5" fill="none" stroke="#f3e4c6" stroke-width=".8" stroke-linecap="round" stroke-dasharray="18 7 30 5 12 9" opacity=".35"/>
+              </svg>
+            {%- endif -%}
+          </h1>
+
+          <a class="rx-ad__pack" href="{{ pack_url }}">
+            {%- if s.pack != blank -%}
+              {{ s.pack | image_url: width: 900 | image_tag: loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 1360px) 445px, (min-width: 900px) 33vw, 50vw', alt: s.pack.alt }}
+            {%- else -%}
+              <img src="{{ 'rettro-ad-pack.png' | asset_url }}" width="746" height="722" loading="eager" alt="Rettro Moong & Moringa Chilla Mix pack with a bowl of moong">
+            {%- endif -%}
+            {%- if s.pack_stamp != blank -%}<span class="rx-stamp" aria-hidden="true"><span>{{ s.pack_stamp }}</span></span>{%- endif -%}
+            <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
+          </a>
+        </div>
+
+        <div class="rx-ad__foot">
+          {%- if s.tagline != blank -%}<p class="rx-ad__tag">{{ s.tagline | newline_to_br }}</p>{%- endif -%}
+          {%- if s.text != blank -%}<div class="rx-ad__text">{{ s.text }}</div>{%- endif -%}
+          {%- if s.button_label != blank -%}
+            <a class="rx-ad__btn" href="{{ s.button_link | default: pack_url }}">{{ s.button_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+
+    {%- comment -%} Right: "Doctor speaks" expert column {%- endcomment -%}
+    <aside class="rx-doc" aria-labelledby="DocTitle-{{ section.id }}">
+      {%- if s.doc_kicker != blank -%}<p class="rx-doc__kicker">{{ s.doc_kicker }}</p>{%- endif -%}
+
+      <div class="rx-doc__grid">
+        <div class="rx-doc__main">
+          <h2 class="rx-doc__title" id="DocTitle-{{ section.id }}">{{ s.doc_title | newline_to_br }}</h2>
+          <blockquote class="rx-doc__quote">
+            {%- if s.avatar != blank -%}
+              {{ s.avatar | image_url: width: 160, height: 160, crop: 'center' | image_tag: class: 'rx-doc__avatar', loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <img class="rx-doc__avatar" src="{{ 'rettro-doctor-avatar.jpg' | asset_url }}" width="142" height="142" loading="lazy" alt="">
+            {%- endif -%}
+            <p>&ldquo;{{ s.quote }}&rdquo;</p>
+          </blockquote>
+        </div>
+
+        <div class="rx-doc__side">
+          {%- if s.doc_image != blank -%}
+            {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-doc__portrait', loading: 'lazy', widths: '250, 380, 500', sizes: '200px', alt: s.doc_name }}
+          {%- else -%}
+            <img class="rx-doc__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.doc_name | escape }}">
+          {%- endif -%}
+          {%- if s.rating > 0 -%}
+            <div class="rx-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>
+          {%- endif -%}
+          {%- if s.rating_label != blank -%}<p class="rx-doc__badge">{{ s.rating_label }}</p>{%- endif -%}
+          {%- if s.doc_name != blank -%}<p class="rx-doc__name">{{ s.doc_name }}</p>{%- endif -%}
+          {%- if s.doc_role != blank -%}<p class="rx-doc__role">{{ s.doc_role }}</p>{%- endif -%}
+          {%- if s.doc_location != blank -%}<p class="rx-doc__loc">{{ s.doc_location }}</p>{%- endif -%}
+        </div>
+      </div>
+
+      <a class="rx-doc__pack" href="{{ s.doc_pack_link | default: pack_url }}">
+        {%- if s.doc_pack != blank -%}
+          {{ s.doc_pack | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '240px', alt: s.doc_pack.alt }}
+        {%- else -%}
+          <img src="{{ 'rettro-doctor-pack.png' | asset_url }}" width="420" height="300" loading="lazy" alt="Moong & Moringa Chilla Mix with moringa leaves, moong and spices">
+        {%- endif -%}
+      </a>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="rx-doc__benefits" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            <li class="rx-benefit" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 120 | image_tag: class: 'rx-benefit__icon', loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {%- assign icon_file = 'rettro-ic-' | append: b.icon | append: '.png' -%}
+                <img class="rx-benefit__icon" src="{{ icon_file | asset_url }}" width="98" height="98" loading="lazy" alt="">
+              {%- endif -%}
+              <p><strong>{{ b.title }}</strong> {{ b.text }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </aside>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro hero",
+  "class": "rx-hero-section",
+  "settings": [
+    { "type": "header", "content": "Newspaper ad (left)" },
+    { "type": "image_picker", "id": "ad_logo", "label": "Ad logo", "info": "Leave empty for the built-in blue Rettro logo." },
+    { "type": "textarea", "id": "note", "label": "Slanted note (top right)", "default": "Good food...\nfor a brighter\ntomorrow" },
+    { "type": "image_picker", "id": "photo", "label": "Photo", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px, subject on the right so the headline has room on the left." },
+    { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photo in newsprint style", "default": true, "info": "Turns an uploaded colour photo into sepia halftone like an old newspaper." },
+    { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia" },
+    { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
+    { "type": "image_picker", "id": "pack", "label": "Product pack", "info": "Transparent PNG. Leave empty for the built-in Moong & Moringa pack." },
+    { "type": "url", "id": "pack_link", "label": "Pack link" },
+    { "type": "text", "id": "pack_stamp", "label": "Stamp shown when the pack is hovered", "default": "Shop now" },
+    { "type": "textarea", "id": "tagline", "label": "Italic line", "default": "Wholesome nutrition\nfor growing minds\nand strong bodies." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label (optional)", "info": "The design has no button. Add a label here if you want one under the text." },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+
+    { "type": "header", "content": "Doctor column (right)" },
+    { "type": "text", "id": "doc_kicker", "label": "Column title", "default": "Expert Medical Testimonial" },
+    { "type": "textarea", "id": "doc_title", "label": "Heading", "default": "What an eminent\nDoctor x says\nabout this Chilla" },
+    { "type": "image_picker", "id": "avatar", "label": "Small round photo beside quote" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "After a thorough review of the ingredients and nutritional profile, I confidently recommend this Sprouted Moong & Moringa Chilla Mix. In a field dominated by processed and nutrient-poor options, this mix stands out as a genuine, health-forward choice for my patients. It provides dense nutrition without compromise." },
+    { "type": "image_picker", "id": "doc_image", "label": "Doctor portrait", "info": "Leave empty for the built-in watercolour portrait." },
+    { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.5, "default": 4.5 },
+    { "type": "text", "id": "rating_label", "label": "Label under stars", "default": "Recommended" },
+    { "type": "text", "id": "doc_name", "label": "Doctor name", "default": "Dr. Ashok Sharma, M.D." },
+    { "type": "text", "id": "doc_role", "label": "Doctor title", "default": "Verified Medical Practitioner" },
+    { "type": "text", "id": "doc_location", "label": "Location", "default": "Location: Mumbai" },
+    { "type": "image_picker", "id": "doc_pack", "label": "Product picture in column" },
+    { "type": "url", "id": "doc_pack_link", "label": "Product picture link" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "muscle", "options": [ { "value": "muscle", "label": "Muscle" }, { "value": "gut", "label": "Gut" }, { "value": "leaf", "label": "Leaf" } ] },
+        { "type": "image_picker", "id": "image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "title", "label": "Bold lead", "default": "Excellent protein + fiber." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro hero",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "muscle", "title": "Excellent protein + fiber.", "text": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar." } },
+        { "type": "benefit", "settings": { "icon": "gut", "title": "Sprouted legumes = better digestion.", "text": "Sprouted moong improves protein digestibility and reduces anti-nutrients — gentler on the gut." } },
+        { "type": "benefit", "settings": { "icon": "leaf", "title": "Clean, real-food ingredients.", "text": "Whole moong, moringa & spices. No refined flour, no preservatives, no artificial additives." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

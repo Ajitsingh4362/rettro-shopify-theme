@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="gz-mast-section">
+  <div class="gz-sheet">
+    {% render 'rettro-masthead', style: s.style, title: s.title, ear_left: s.ear_left, ear_right: s.ear_right, edition: s.edition, price: s.price, show_date: s.show_date, motto: s.motto, headline: s.headline, deck: s.deck %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newspaper masthead",
+  "class": "gz-mast-wrap",
+  "settings": [
+    {
+      "type": "select", "id": "style", "label": "Style", "default": "broadsheet",
+      "options": [
+        { "value": "broadsheet", "label": "Broadsheet (old-English title)" },
+        { "value": "journal", "label": "Botanist’s journal" },
+        { "value": "cookbook", "label": "Cookbook" },
+        { "value": "chronicle", "label": "Historical chronicle" },
+        { "value": "telegraph", "label": "Telegraph" },
+        { "value": "ledger", "label": "Shop classifieds" }
+      ]
+    },
+    { "type": "text", "id": "title", "label": "Title", "default": "The Harvest Wire" },
+    { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Source stories\nfrom India’s fields" },
+    { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "Weather: dry and\ngood for sprouting" },
+    { "type": "text", "id": "motto", "label": "Motto under title" },
+    { "type": "text", "id": "edition", "label": "Left of date", "default": "Vol. 1, No. 1" },
+    { "type": "checkbox", "id": "show_date", "label": "Show today’s date", "default": true },
+    { "type": "text", "id": "price", "label": "Right of date", "default": "Price ₹10" },
+    { "type": "textarea", "id": "headline", "label": "Lead headline (optional)" },
+    { "type": "text", "id": "deck", "label": "Sub-headline (optional)" }
+  ],
+  "presets": [ { "name": "Newspaper masthead" } ]
+}
+{% endschema %}

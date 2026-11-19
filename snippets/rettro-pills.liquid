@@ -1,0 +1,10 @@
+{%- comment -%} Built-in category buttons used on Shop and category pages. {%- endcomment -%}
+{%- assign cats = 'shop:All products|pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos' | split: '|' -%}
+<ul class="r-pills" role="list">
+  {%- for item in cats -%}
+    {%- assign parts = item | split: ':' -%}
+    {%- capture url -%}{% render 'rettro-url', key: parts[0] %}{%- endcapture -%}
+    {%- capture act -%}{% render 'rettro-active', key: parts[0] %}{%- endcapture -%}
+    <li><a class="r-pill r-pill--link {{ act | strip }}" href="{{ url | strip }}">{{ parts[1] }}</a></li>
+  {%- endfor -%}
+</ul>

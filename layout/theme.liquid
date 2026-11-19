@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_red }}">
+    {%- liquid
+      assign doc_title = page_title
+      if template.name == 'collection' and template.suffix != blank
+        assign view_titles = 'why-rettro:The Harvest Wire|nutrition-science:The Botanist’s Field Guide|our-story:The Heritage Chronicles|recipes:The Retro Kitchen Gazette|testimonials:Parent Telegraph|contact:Write to the Editor|faq:Ask the Editor|pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos' | split: '|'
+        for vt in view_titles
+          assign parts = vt | split: ':'
+          if parts[0] == template.suffix
+            assign doc_title = parts[1]
+          endif
+        endfor
+      endif
+    -%}
+    <link rel="canonical" href="{{ canonical_url }}{% if template.name == 'collection' and template.suffix != blank %}?view={{ template.suffix }}{% endif %}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'rettro-favicon.png' | asset_url }}">
+    {%- endif -%}
+    <title>
+      {{ doc_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless doc_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {% render 'rettro-meta' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;800&family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,300..900;1,8..144,50..150,300..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400..700&family=Tiro+Devanagari+Hindi&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --paper: {{ settings.color_paper }};
+        --ink: {{ settings.color_ink }};
+        --red: {{ settings.color_red }};
+        --card: {{ settings.color_card }};
+      }
+    </style>
+    {{ 'rettro.css' | asset_url | stylesheet_tag }}
+    {{ 'rettro-radio.css' | asset_url | stylesheet_tag }}
+    {{ 'rettro-gazette.css' | asset_url | stylesheet_tag }}
+    {{ 'rettro-print70.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'rettro.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'rettro-radio.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'rettro-gazette.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}{% if settings.paper_texture != 'plain' %} paper-rich{% endif %}">
+    <a class="r-skip" href="#MainContent">Skip to content</a>
+    {%- render 'rettro-print-defs' -%}
+    {% section 'rettro-header' %}
+    <main id="MainContent" class="r-main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% section 'rettro-footer' %}
+
+    <div class="r-toast gz-toast" id="RettroToast" role="status" aria-live="polite" hidden>
+      <p class="r-toast__msg" data-toast-msg></p>
+      <a class="r-toast__link" href="{{ routes.cart_url }}">View cart</a>
+    </div>
+
+    <script>
+      window.rettro = {
+        cartUrl: {{ routes.cart_url | json }},
+        cartAddUrl: {{ routes.cart_add_url | json }},
+        cartChangeUrl: {{ routes.cart_change_url | json }}
+      };
+    </script>
+  </body>
+</html>

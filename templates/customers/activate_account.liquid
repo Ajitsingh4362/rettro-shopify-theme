@@ -1,0 +1,12 @@
+<section class="r-section r-account">
+  <div class="r-wrap r-account__wrap">
+    <h1 class="r-phero__title">Activate your account</h1>
+    {%- form 'activate_customer_password', class: 'r-form' -%}
+      {%- if form.errors -%}<div class="r-form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label>Password<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+      <label>Confirm password<input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+      <button class="r-btn r-btn--block" type="submit" name="activate">Activate account</button>
+      <button class="r-btn r-btn--ghost r-btn--block" type="submit" name="decline">Decline</button>
+    {%- endform -%}
+  </div>
+</section>

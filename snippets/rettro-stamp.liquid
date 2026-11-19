@@ -1,0 +1,32 @@
+{%- comment -%}
+  Inked rubber stamp.
+  {% render 'rettro-stamp', top: 'Verified', middle: 'Pune', bottom: 'Parent', tone: 'red', class: '' %}
+  tone: red (default) | ink | blue
+{%- endcomment -%}
+{%- liquid
+  assign mid = middle | default: ''
+  assign mid_size = 22
+  if mid.size > 9
+    assign mid_size = 15
+  elsif mid.size > 6
+    assign mid_size = 18
+  endif
+-%}
+<span class="gz-stamp gz-stamp--{{ tone | default: 'red' }} {{ class }}" aria-hidden="true">
+  <svg viewBox="0 0 120 120" focusable="false">
+    <g filter="url(#gz-rough)" fill="currentColor">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <circle cx="60" cy="60" r="51.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      {%- if top != blank -%}
+        <text class="gz-stamp__arc"><textPath href="#gz-arc-top" startOffset="50%" text-anchor="middle">{{ top }}</textPath></text>
+      {%- endif -%}
+      {%- if bottom != blank -%}
+        <text class="gz-stamp__arc"><textPath href="#gz-arc-bot" startOffset="50%" text-anchor="middle">{{ bottom }}</textPath></text>
+      {%- endif -%}
+      {%- if mid != blank -%}
+        <path d="M14 47.5h92M14 73h92" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        <text class="gz-stamp__mid" x="60" y="67.5" text-anchor="middle" style="font-size: {{ mid_size }}px">{{ mid }}</text>
+      {%- endif -%}
+    </g>
+  </svg>
+</span>

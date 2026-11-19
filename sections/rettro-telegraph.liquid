@@ -1,0 +1,110 @@
+{%- liquid
+  assign s = section.settings
+  assign letters = section.blocks | where: 'type', 'letter'
+  assign grams = section.blocks | where: 'type', 'telegram'
+  capture contact_url
+    render 'rettro-url', key: 'contact'
+  endcapture
+-%}
+<section class="gz-tele" id="Tele-{{ section.id }}">
+  <div class="gz-sheet gz-tele__sheet">
+    {%- if letters.size > 0 -%}
+      <div class="gz-tele__letters">
+        <h2 class="gz-sechead"><span>{{ s.heading }}</span></h2>
+        {%- if s.intro != blank -%}<p class="gz-tele__intro">{{ s.intro }}</p>{%- endif -%}
+        <div class="gz-tele__cols">
+          {%- for block in letters -%}
+            {%- assign b = block.settings -%}
+            <article class="gz-mail" {{ block.shopify_attributes }}>
+              {%- if b.headline != blank -%}<h3 class="gz-mail__head">{{ b.headline }}</h3>{%- endif -%}
+              {%- if b.photo != blank -%}
+                <figure class="gz-mail__photo"><span class="gz-ht gz-ht--black">{{ b.photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 600', sizes: '(min-width: 900px) 25vw, 90vw', alt: b.name }}</span></figure>
+              {%- endif -%}
+              <p class="gz-mail__sal">{{ b.salutation }}</p>
+              <div class="gz-mail__body">{{ b.body }}</div>
+              <p class="gz-mail__sig">{{ b.name }}{% if b.place != blank %}<span>{{ b.place }}</span>{% endif %}</p>
+              {%- if b.verified -%}
+                {%- assign stamp_word = b.stamp | default: 'Parent' -%}
+                {% render 'rettro-stamp', top: 'Verified', middle: stamp_word, bottom: 'Buyer', tone: 'red', class: 'gz-mail__stamp' %}
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if grams.size > 0 -%}
+      <div class="gz-tele__grams">
+        <h2 class="gz-sechead"><span>{{ s.tele_heading }}</span></h2>
+        <div class="gz-tele__gramgrid">
+          {%- for block in grams -%}
+            {%- assign b = block.settings -%}
+            <article class="gz-gram" {{ block.shopify_attributes }}>
+              <header class="gz-gram__top">
+                <p class="gz-gram__dept">{{ s.tele_department }}</p>
+                <p class="gz-gram__word">Telegram</p>
+              </header>
+              <dl class="gz-gram__meta">
+                <div><dt>From</dt><dd>{{ b.from }}</dd></div>
+                <div><dt>Station</dt><dd>{{ b.place }}</dd></div>
+                <div><dt>To</dt><dd>{{ s.tele_to }}</dd></div>
+              </dl>
+              <p class="gz-gram__msg">{{ b.message | upcase }}</p>
+              {% render 'rettro-stamp', top: 'Delivered', middle: b.place, bottom: 'Telegraph', tone: 'blue', class: 'gz-gram__stamp' %}
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if s.cta_label != blank -%}
+      <div class="gz-tele__cta">
+        <p>{{ s.cta_text }}</p>
+        <a class="gz-btn" href="{{ s.cta_link | default: contact_url | strip }}">{{ s.cta_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Parent Telegraph",
+  "class": "gz-tele-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Letters heading", "default": "Letters to the Editor" },
+    { "type": "text", "id": "intro", "label": "Intro", "default": "Every week parents write in about breakfast at their table. A few of this week’s letters, printed with permission." },
+    { "type": "text", "id": "tele_heading", "label": "Telegrams heading", "default": "Telegrams received this week" },
+    { "type": "text", "id": "tele_department", "label": "Telegram department line", "default": "Rettro Posts & Telegraphs" },
+    { "type": "text", "id": "tele_to", "label": "Telegrams addressed to", "default": "The Editor, Rettro" },
+    { "type": "text", "id": "cta_text", "label": "Text before button", "default": "Has Rettro made it to your table? Write to the editor — your letter may appear in the next edition." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Write a letter" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Empty = the built-in Write to the Editor page." }
+  ],
+  "blocks": [
+    {
+      "type": "letter",
+      "name": "Letter",
+      "settings": [
+        { "type": "text", "id": "headline", "label": "Headline", "default": "Breakfast, settled" },
+        { "type": "text", "id": "salutation", "label": "Salutation", "default": "Dear Editor," },
+        { "type": "richtext", "id": "body", "label": "Letter", "default": "<p>My kids love the pancakes and I love that they are nutritious and easy to make. Finally a brand that understands real family needs!</p>" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Ananya" },
+        { "type": "text", "id": "place", "label": "Place", "default": "Bengaluru" },
+        { "type": "image_picker", "id": "photo", "label": "Photo (optional)" },
+        { "type": "checkbox", "id": "verified", "label": "Show ‘Verified buyer’ stamp", "default": false },
+        { "type": "text", "id": "stamp", "label": "Word in the middle of the stamp", "default": "Parent" }
+      ]
+    },
+    {
+      "type": "telegram",
+      "name": "Telegram",
+      "settings": [
+        { "type": "text", "id": "from", "label": "From", "default": "Sneha" },
+        { "type": "text", "id": "place", "label": "Station (city)", "default": "Hyderabad" },
+        { "type": "textarea", "id": "message", "label": "Message", "default": "Michos with warm milk is my office breakfast stop keeps me full till lunch stop" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Parent Telegraph", "blocks": [ { "type": "letter" }, { "type": "telegram" } ] } ]
+}
+{% endschema %}

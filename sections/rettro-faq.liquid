@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-faq">
+  <div class="r-wrap r-faq__wrap">
+    <div class="r-faq__head">
+      {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="r-h3 r-h3--lg">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="r-rte">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <div class="r-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="r-acc" {{ block.shopify_attributes }}{% if forloop.first and s.open_first %} open{% endif %}>
+          <summary>{{ block.settings.question }}{% render 'rettro-icon', name: 'plus' %}</summary>
+          <div class="r-acc__body r-rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first question", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Is it safe for kids?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. Our mixes have no maida, no refined sugar and no preservatives, and are suitable for children above 2 years.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Rettro FAQ", "blocks": [ { "type": "question" } ] } ]
+}
+{% endschema %}

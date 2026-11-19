@@ -1,0 +1,186 @@
+{%- liquid
+  assign s = section.settings
+  assign letters = section.blocks | where: 'type', 'letter'
+  assign stories = section.blocks | where: 'type', 'story'
+  assign side_on = false
+  if s.show_side and stories.size > 0
+    assign side_on = true
+  endif
+-%}
+<section class="gz-letters{% if side_on %} has-side{% else %} is-compact{% endif %}" id="Letters-{{ section.id }}">
+  <div class="gz-sheet gz-letters__sheet">
+
+    <div class="gz-letters__main">
+      {%- if s.heading != blank -%}
+        <h2 class="gz-voices">
+          <span class="gz-voices__hand" aria-hidden="true">&#9758;</span>
+          <span class="gz-voices__text">{{ s.heading }}</span>
+          {%- if s.show_mortar -%}<span class="gz-voices__icon">{% render 'rettro-engraving', name: 'mortar' %}</span>{%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      <div class="gz-letters__list">
+        {%- for block in letters -%}
+          {%- assign b = block.settings -%}
+          <article class="gz-letter gz-letter--{{ b.layout }}" {{ block.shopify_attributes }}>
+            {%- if b.layout == 'across' -%}<h3 class="gz-letter__head">{{ b.headline | newline_to_br }}</h3>{%- endif -%}
+            <div class="gz-letter__grid">
+              <figure class="gz-letter__photo">
+                {%- if b.photo != blank -%}
+                  <span class="gz-ht gz-ht--{{ b.ink }}">
+                    {{ b.photo | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 500, 700, 900', sizes: '(min-width: 1100px) 330px, (min-width: 700px) 40vw, 90vw', alt: b.photo.alt | default: b.name }}
+                  </span>
+                {%- elsif b.builtin != 'none' -%}
+                  {%- assign pf = 'rettro-' | append: b.builtin | append: '.jpg' -%}
+                  <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
+                {%- endif -%}
+                {%- if b.stamp_mid != blank -%}
+                  {% render 'rettro-stamp', top: 'Verified', middle: b.stamp_mid, bottom: 'Parent', tone: 'ink', class: 'gz-letter__stamp' %}
+                {%- endif -%}
+              </figure>
+              <div class="gz-letter__text">
+                {%- unless b.layout == 'across' -%}<h3 class="gz-letter__head">{{ b.headline | newline_to_br }}</h3>{%- endunless -%}
+                <blockquote class="gz-letter__quote"><p>&ldquo;{{ b.quote }}&rdquo;</p></blockquote>
+                <p class="gz-letter__sig">&mdash; {{ b.name }}{% if b.place != blank %},<br>{{ b.place }}{% endif %}</p>
+                {%- if b.stat != blank -%}
+                  <p class="gz-letter__stat">{{ b.stat }}{% if b.stat_source != blank %} &mdash; {{ b.stat_source }}{% endif %}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if s.footer_line != blank -%}
+        <div class="gz-letters__foot">
+          <p class="gz-letters__line">{{ s.footer_line }}</p>
+          {%- if s.seal_mid != blank -%}
+            {% render 'rettro-stamp', top: s.seal_top, middle: s.seal_mid, bottom: s.seal_bottom, tone: 'red', class: 'gz-letters__seal' %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if side_on -%}
+      <div class="gz-letters__side">
+        {%- for block in stories -%}
+          {%- assign b = block.settings -%}
+          <article class="gz-story" {{ block.shopify_attributes }}>
+            {%- if b.masthead != blank -%}
+              <header class="gz-story__mast">
+                <p class="gz-story__title">{{ b.masthead }}</p>
+                {%- if b.dateline != blank -%}<p class="gz-dateline"><span>{{ 'now' | date: '%A, %B %-d, %Y' }}</span><span>{{ b.dateline }}</span></p>{%- endif -%}
+              </header>
+            {%- endif -%}
+            <h2 class="gz-story__head">{{ b.headline | newline_to_br }}</h2>
+            {%- if b.deck != blank -%}<p class="gz-story__deck">{{ b.deck }}</p>{%- endif -%}
+
+            {%- if b.image != blank or b.builtin != 'none' -%}
+              <div class="gz-story__figs{% if b.side_pack != 'none' %} has-pack{% endif %}">
+                <figure class="gz-story__fig">
+                  {%- if b.image != blank -%}
+                    <span class="gz-ht gz-ht--sepia">{{ b.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption }}</span>
+                  {%- else -%}
+                    {%- case b.builtin -%}
+                      {%- when 'michos' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-hero.jpg' | asset_url }}" width="2400" height="1299" loading="lazy" alt="{{ b.caption | escape }}"></span>
+                      {%- when 'ritual' -%}<span class="gz-ht gz-ht--printed"><img src="{{ 'rettro-ritual.jpg' | asset_url }}" width="384" height="388" loading="lazy" alt="{{ b.caption | escape }}"></span>
+                      {%- when 'grains' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-grains.jpg' | asset_url }}" width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}"></span>
+                    {%- endcase -%}
+                  {%- endif -%}
+                  {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
+                </figure>
+                {%- if b.side_pack != 'none' -%}
+                  <figure class="gz-story__pack">
+                    <img src="{{ 'rettro-ad-pack.png' | asset_url }}" width="746" height="722" loading="lazy" alt="">
+                    {%- if b.side_caption != blank -%}<figcaption>{{ b.side_caption }}</figcaption>{%- endif -%}
+                  </figure>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            {%- if b.body != blank -%}<div class="gz-story__body gz-cols gz-cols--{{ b.columns }}">{{ b.body }}</div>{%- endif -%}
+            {%- if b.show_seal -%}
+              {% render 'rettro-stamp', top: 'A Quality Product', middle: 'Rettro', bottom: 'Nutrition', tone: 'ink', class: 'gz-story__seal' %}
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Voices & letters",
+  "class": "gz-letters-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Voices from across India" },
+    { "type": "checkbox", "id": "show_mortar", "label": "Show mortar drawing beside heading", "default": true },
+    { "type": "checkbox", "id": "show_side", "label": "Show stories column on the right", "default": true, "info": "Needs at least one \"Story\" block. Without it, letters sit side by side." },
+    { "type": "header", "content": "Bottom line and seal" },
+    { "type": "text", "id": "footer_line", "label": "Bottom line", "default": "A product by Rettro Nutrition — Timeliness & Purity" },
+    { "type": "text", "id": "seal_top", "label": "Seal, top", "default": "Official Rettro" },
+    { "type": "text", "id": "seal_mid", "label": "Seal, middle", "default": "Gazette" },
+    { "type": "text", "id": "seal_bottom", "label": "Seal, bottom", "default": "2024 Ed." }
+  ],
+  "blocks": [
+    {
+      "type": "letter",
+      "name": "Parent letter",
+      "settings": [
+        { "type": "textarea", "id": "headline", "label": "Headline", "default": "Mr. Nagawkar’s story — Pune parent rejoices" },
+        { "type": "select", "id": "layout", "label": "Headline position", "default": "beside", "options": [ { "value": "beside", "label": "Beside the photo" }, { "value": "across", "label": "Across the top" } ] },
+        { "type": "image_picker", "id": "photo", "label": "Family photo" },
+        {
+          "type": "select", "id": "ink", "label": "Print your photo in", "default": "maroon",
+          "options": [ { "value": "maroon", "label": "Maroon and blue halftone" }, { "value": "blue", "label": "Blue halftone" }, { "value": "black", "label": "Black newsprint halftone" }, { "value": "none", "label": "Original colours" } ]
+        },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo", "default": "parent-1",
+          "options": [ { "value": "parent-1", "label": "Nagawkar family" }, { "value": "parent-2", "label": "Hegde family" }, { "value": "parent-3", "label": "Pawar family" }, { "value": "none", "label": "None" } ],
+          "info": "Used when no photo is uploaded."
+        },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Mr. Suraj Nagawkar" },
+        { "type": "text", "id": "place", "label": "Place line", "default": "Pune Parent" },
+        { "type": "text", "id": "stat", "label": "Fact under the letter", "default": "60% of urban Indians fall short on protein" },
+        { "type": "text", "id": "stat_source", "label": "Fact source", "default": "ETHealthworld" },
+        { "type": "text", "id": "stamp_mid", "label": "City on the ‘Verified parent’ stamp", "default": "Pune", "info": "Leave empty to hide the stamp." }
+      ]
+    },
+    {
+      "type": "story",
+      "name": "Story (right column)",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "masthead", "label": "Masthead (optional)", "default": "The Nutrient Gazette" },
+        { "type": "text", "id": "dateline", "label": "Text after the date", "default": "Special edition: the science of crunch" },
+        { "type": "textarea", "id": "headline", "label": "Headline", "default": "Sprouted ragi & jowar: the powerhouse unveiled!" },
+        { "type": "text", "id": "deck", "label": "Sub-headline", "default": "Botanical precision and culinary innovation" },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Printed in sepia halftone." },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo", "default": "michos",
+          "options": [ { "value": "michos", "label": "Michos with bowls" }, { "value": "ritual", "label": "Hand-whisking batter" }, { "value": "grains", "label": "Millet and grains" }, { "value": "none", "label": "None" } ]
+        },
+        { "type": "text", "id": "caption", "label": "Photo caption", "default": "Michos: sprouted millets, roasted for crunch." },
+        { "type": "select", "id": "side_pack", "label": "Pack beside the photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "moong", "label": "Moong & Moringa Chilla Mix" } ] },
+        { "type": "text", "id": "side_caption", "label": "Pack caption" },
+        { "type": "richtext", "id": "body", "label": "Story", "default": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p>" },
+        { "type": "select", "id": "columns", "label": "Text columns", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" } ] },
+        { "type": "checkbox", "id": "show_seal", "label": "Show ‘A Quality Product’ stamp", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Voices & letters",
+      "blocks": [
+        { "type": "letter" },
+        { "type": "letter", "settings": { "headline": "Mrs. Hegde’s pancake choice — Parbhani parent", "builtin": "parent-2", "quote": "My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.", "name": "Mrs. Sarika Hegde", "place": "Parbhani Parent", "stat": "70% of Indians fall short on fibre", "stat_source": "Happy Tummy Survey", "stamp_mid": "Parbhani" } },
+        { "type": "story" }
+      ]
+    }
+  ]
+}
+{% endschema %}

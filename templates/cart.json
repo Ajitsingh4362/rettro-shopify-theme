@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "market": {
+      "type": "rettro-market",
+      "settings": {
+        "heading": "While you’re at the counter",
+        "kicker": "The Rettro Market",
+        "source": "collection",
+        "limit": 8,
+        "per_page": "4",
+        "show_buy": true,
+        "fine_print": "*Price incl. of all taxes.",
+        "show_daily": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "market"
+  ]
+}

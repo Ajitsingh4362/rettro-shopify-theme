@@ -1,0 +1,82 @@
+{%- assign s = section.settings -%}
+<section class="gz-chron" id="Chron-{{ section.id }}">
+  <div class="gz-sheet gz-chron__sheet">
+    <article class="gz-chron__main">
+      {%- if s.kicker != blank -%}<p class="gz-chron__kicker">{{ s.kicker }}</p>{%- endif -%}
+      <h2 class="gz-chron__head">{{ s.headline }}</h2>
+      {%- if s.deck != blank -%}<p class="gz-chron__deck">{{ s.deck }}</p>{%- endif -%}
+      {%- if s.byline != blank -%}<p class="gz-chron__by">{{ s.byline }}</p>{%- endif -%}
+
+      {%- if s.image != blank or s.builtin != 'none' -%}
+        <figure class="gz-chron__fig">
+          <span class="gz-ht gz-ht--sepia">
+            {%- if s.image != blank -%}
+              {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 1000px) 62vw, 92vw', alt: s.caption }}
+            {%- else -%}
+              {%- case s.builtin -%}
+                {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" width="616" height="522" alt="{{ s.caption | escape }}">
+                {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" width="1352" height="440" alt="{{ s.caption | escape }}">
+                {%- when 'adphoto' -%}<img src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" alt="{{ s.caption | escape }}">
+              {%- endcase -%}
+            {%- endif -%}
+          </span>
+          {%- if s.caption != blank -%}<figcaption>{{ s.caption }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endif -%}
+
+      <div class="gz-chron__body gz-cols gz-cols--3 gz-dropcap">
+        {{ s.body }}
+        {%- if s.pull_quote != blank -%}<blockquote class="gz-pull gz-pull--wide"><p>{{ s.pull_quote }}</p></blockquote>{%- endif -%}
+        {{ s.body_2 }}
+      </div>
+    </article>
+
+    {%- if section.blocks.size > 0 -%}
+      <aside class="gz-chron__archive" aria-labelledby="Archive-{{ section.id }}">
+        <p class="gz-chron__archtitle" id="Archive-{{ section.id }}">{{ s.archive_title }}</p>
+        <ol class="gz-chron__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="gz-dispatch" {{ block.shopify_attributes }}>
+              <p class="gz-dispatch__date">{{ block.settings.date }}</p>
+              <h3 class="gz-dispatch__head">{{ block.settings.headline }}</h3>
+              <div class="gz-dispatch__text">{{ block.settings.text }}</div>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {% render 'rettro-stamp', top: 'From the', middle: 'Archives', bottom: 'Rettro', tone: 'red', class: 'gz-chron__seal' %}
+      </aside>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Heritage chronicle",
+  "class": "gz-chron-section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small heading", "default": "Our story" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "A mother’s kitchen experiment" },
+    { "type": "text", "id": "deck", "label": "Sub-headline", "default": "How one question about breakfast became Rettro" },
+    { "type": "text", "id": "byline", "label": "Byline", "default": "By the Editor" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Printed in sepia halftone." },
+    { "type": "select", "id": "builtin", "label": "Built-in photo", "default": "family", "options": [ { "value": "family", "label": "Mother and daughter" }, { "value": "adphoto", "label": "Mother and son at the table" }, { "value": "field", "label": "Millet field" }, { "value": "none", "label": "None" } ] },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "Breakfast, tested on the toughest critics we know." },
+    { "type": "richtext", "id": "body", "label": "Story (before the pull quote)", "default": "<p>Rettro began in a home kitchen with one question: why is the healthy breakfast always the slow one?</p>" },
+    { "type": "text", "id": "pull_quote", "label": "Pull quote", "default": "Our grandparents ate ragi, jowar and moong without calling them superfoods." },
+    { "type": "richtext", "id": "body_2", "label": "Story (after the pull quote)" },
+    { "type": "text", "id": "archive_title", "label": "Archive column title", "default": "From the archives" }
+  ],
+  "blocks": [
+    {
+      "type": "entry",
+      "name": "Archive dispatch",
+      "settings": [
+        { "type": "text", "id": "date", "label": "Date or period", "default": "Day one" },
+        { "type": "text", "id": "headline", "label": "Headline", "default": "The first pancake" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A sprouted millet pancake that our children actually asked for again.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Heritage chronicle", "blocks": [ { "type": "entry" } ] } ]
+}
+{% endschema %}

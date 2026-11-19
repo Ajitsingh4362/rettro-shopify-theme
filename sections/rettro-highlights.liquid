@@ -1,0 +1,147 @@
+{%- liquid
+  assign s = section.settings
+  capture why_url
+    if s.why_link != blank
+      echo s.why_link
+    else
+      render 'rettro-url', key: 'our-story'
+    endif
+  endcapture
+  capture sci_url
+    if s.sci_link != blank
+      echo s.sci_link
+    else
+      render 'rettro-url', key: 'nutrition-science'
+    endif
+  endcapture
+  capture pack_url
+    if s.pack_link != blank
+      echo s.pack_link
+    else
+      render 'rettro-url', key: 'recipes'
+    endif
+  endcapture
+-%}
+<section class="r-section r-highlights">
+  <div class="r-wrap r-highlights__grid">
+
+    <div class="r-hl r-hl--why">
+      <div class="r-hl__copy">
+        <p class="r-eyebrow">{{ s.why_eyebrow }}</p>
+        <h2 class="r-h3">{{ s.why_heading }}</h2>
+        <div class="r-hl__text">{{ s.why_text }}</div>
+        {%- if s.why_link_label != blank -%}<a class="r-textlink" href="{{ why_url | strip }}">{{ s.why_link_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+      </div>
+      <div class="r-hl__art">
+        {%- if s.why_image != blank -%}
+          {{ s.why_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 1100px) 220px, 45vw', alt: s.why_image.alt }}
+        {%- else -%}
+          {% render 'rettro-builtin', name: 'grains', class: 'r-blend', alt: 'Millets, grains and leaves' %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="r-hl r-hl--sci">
+      <p class="r-eyebrow">{{ s.sci_eyebrow }}</p>
+      <ul class="r-benefits" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="r-ring">{% render 'rettro-icon', name: block.settings.icon %}</span>
+            <span><strong>{{ block.settings.title }}</strong>{{ block.settings.text }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.sci_link_label != blank -%}<a class="r-textlink" href="{{ sci_url | strip }}">{{ s.sci_link_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+
+    <div class="r-hl r-hl--pack">
+      <p class="r-eyebrow">{{ s.pack_eyebrow }}</p>
+      <div class="r-hl__photo">
+        {%- if s.pack_image != blank -%}
+          {{ s.pack_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 1100px) 260px, 90vw', alt: s.pack_image.alt }}
+        {%- else -%}
+          {% render 'rettro-builtin', name: 'pancakes', alt: 'Honey poured over a stack of millet pancakes with berries' %}
+        {%- endif -%}
+      </div>
+      <p class="r-hl__small">{{ s.pack_text }}</p>
+      {%- if s.pack_link_label != blank -%}<a class="r-textlink" href="{{ pack_url | strip }}">{{ s.pack_link_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+
+    <figure class="r-hl r-hl--love">
+      <p class="r-eyebrow">{{ s.love_eyebrow }}</p>
+      <blockquote class="r-quote">{{ s.quote }}</blockquote>
+      <p class="r-stars" aria-label="{{ s.stars }} out of 5 stars">
+        {%- for i in (1..s.stars) -%}{% render 'rettro-icon', name: 'star' %}{%- endfor -%}
+      </p>
+      <figcaption class="r-hl__small">{{ s.author | newline_to_br }}</figcaption>
+      <div class="r-hl__portrait">
+        {%- if s.love_image != blank -%}
+          {{ s.love_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 1100px) 260px, 60vw', alt: s.love_image.alt }}
+        {%- else -%}
+          {% render 'rettro-builtin', name: 'family', alt: 'A mother and daughter enjoying a Rettro breakfast' %}
+        {%- endif -%}
+      </div>
+    </figure>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro highlights",
+  "settings": [
+    { "type": "header", "content": "Column 1 — Why Rettro" },
+    { "type": "text", "id": "why_eyebrow", "label": "Small text", "default": "Why Rettro exists" },
+    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Good nutrition should be simple, honest and for everyone." },
+    { "type": "richtext", "id": "why_text", "label": "Text", "default": "<p>We believe in time-tested ingredients, real nutrition and foods that fit into everyday life. No fads. No shortcuts. Just thoughtfully crafted products that help you and your family build stronger, healthier tomorrows.</p>" },
+    { "type": "image_picker", "id": "why_image", "label": "Image (grains, cut-out works best)" },
+    { "type": "text", "id": "why_link_label", "label": "Link label", "default": "Our story" },
+    { "type": "url", "id": "why_link", "label": "Link" },
+    { "type": "header", "content": "Column 2 — Nutrition science" },
+    { "type": "text", "id": "sci_eyebrow", "label": "Small text", "default": "Nutrition science, real benefits" },
+    { "type": "text", "id": "sci_link_label", "label": "Link label", "default": "Learn more" },
+    { "type": "url", "id": "sci_link", "label": "Link" },
+    { "type": "header", "content": "Column 3 — Pack to plate" },
+    { "type": "text", "id": "pack_eyebrow", "label": "Small text", "default": "From pack to plate in 3–5 minutes" },
+    { "type": "image_picker", "id": "pack_image", "label": "Image" },
+    { "type": "text", "id": "pack_text", "label": "Text", "default": "Convenient. Nutritious. Delicious. Made for busy mornings." },
+    { "type": "text", "id": "pack_link_label", "label": "Link label", "default": "See recipes" },
+    { "type": "url", "id": "pack_link", "label": "Link" },
+    { "type": "header", "content": "Column 4 — Review" },
+    { "type": "text", "id": "love_eyebrow", "label": "Small text", "default": "Loved by families" },
+    { "type": "textarea", "id": "quote", "label": "Review", "default": "My kids love the pancakes and I love that they are nutritious and easy to make. Finally a brand that understands real family needs!" },
+    { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "textarea", "id": "author", "label": "Name / city", "default": "– A happy parent\nBengaluru" },
+    { "type": "image_picker", "id": "love_image", "label": "Photo" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "sprout",
+          "options": [
+            { "value": "leaf", "label": "Leaf" }, { "value": "wheat", "label": "Wheat" }, { "value": "sprout", "label": "Sprout" },
+            { "value": "grain", "label": "Seeds" }, { "value": "no", "label": "No / free from" }, { "value": "box", "label": "Box" },
+            { "value": "flame", "label": "Energy" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Sprouted millets" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Better nutrient absorption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro highlights",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "sprout", "title": "Sprouted millets", "text": "Better nutrient absorption" } },
+        { "type": "benefit", "settings": { "icon": "leaf", "title": "Plant protein", "text": "Supports muscle health" } },
+        { "type": "benefit", "settings": { "icon": "wheat", "title": "Dietary fibre", "text": "Supports gut health" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

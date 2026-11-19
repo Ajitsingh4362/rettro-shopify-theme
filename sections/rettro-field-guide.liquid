@@ -1,0 +1,99 @@
+{%- liquid
+  assign s = section.settings
+  assign roman = 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII' | split: ','
+-%}
+<section class="gz-field" id="Field-{{ section.id }}">
+  <div class="gz-sheet gz-field__sheet">
+    {%- if s.intro != blank -%}
+      <div class="gz-field__intro">
+        <div class="gz-field__introtext">{{ s.intro }}</div>
+        {%- if s.signature != blank -%}<p class="gz-hand gz-field__sig">{{ s.signature }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign notes = b.notes | strip | newline_to_br | split: '<br />'
+        assign facts = b.facts | strip | newline_to_br | split: '<br />'
+      -%}
+      <article class="gz-plate{% cycle '', ' gz-plate--flip' %}" {{ block.shopify_attributes }}>
+        <figure class="gz-plate__fig">
+          <span class="gz-plate__tape" aria-hidden="true"></span>
+          <p class="gz-plate__no">Plate {{ roman[forloop.index0] }}</p>
+          <div class="gz-plate__art">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 40vw, 90vw', alt: b.common }}
+            {%- else -%}
+              {% render 'rettro-engraving', name: b.art %}
+            {%- endif -%}
+          </div>
+          <figcaption><em>{{ b.common }}</em>{% if b.latin != blank %} &mdash; <i>{{ b.latin }}</i>{% endif %}</figcaption>
+          {%- if notes.size > 0 -%}
+            <ul class="gz-plate__notes" role="list">
+              {%- for n in notes -%}{%- assign nn = n | strip -%}{%- if nn != blank -%}<li class="gz-hand">{{ nn }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </figure>
+
+        <div class="gz-plate__text">
+          {%- if b.family != blank -%}<p class="gz-plate__family">{{ b.family }}</p>{%- endif -%}
+          <h2 class="gz-plate__name">{{ b.common }}</h2>
+          {%- if b.latin != blank -%}<p class="gz-plate__latin">{{ b.latin }}</p>{%- endif -%}
+          <div class="gz-plate__body gz-rte">{{ b.body }}</div>
+          {%- if facts.size > 0 -%}
+            <table class="gz-plate__facts">
+              {%- if b.facts_note != blank -%}<caption>{{ b.facts_note }}</caption>{%- endif -%}
+              <tbody>
+                {%- for row in facts -%}
+                  {%- assign cells = row | split: '|' -%}
+                  {%- if cells.size > 1 -%}<tr><th scope="row">{{ cells[0] | strip }}</th><td>{{ cells[1] | strip }}</td></tr>{%- endif -%}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+
+    {%- if s.disclaimer != blank -%}
+      <div class="gz-field__foot">
+        <p class="gz-fine">{{ s.disclaimer }}</p>
+        {% render 'rettro-stamp', top: 'Field Notes', middle: 'Rettro', bottom: 'Kitchen Lab', tone: 'blue', class: 'gz-field__seal' %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Botanist’s field guide",
+  "class": "gz-field-section",
+  "settings": [
+    { "type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>These pages are kept like a field botanist’s log. Each plate shows one ingredient as it grows, then explains in plain words what it brings to a Rettro breakfast — and why we sprout, dry or mill it the way we do.</p>" },
+    { "type": "text", "id": "signature", "label": "Handwritten signature", "default": "— notes from the Rettro kitchen" },
+    { "type": "textarea", "id": "disclaimer", "label": "Fine print", "default": "Values are approximate, per 100 g of the raw ingredient, from published Indian food composition data. They describe the ingredient, not a finished Rettro product. For exact nutrition, read the table printed on each pack." }
+  ],
+  "blocks": [
+    {
+      "type": "plate",
+      "name": "Plate",
+      "settings": [
+        {
+          "type": "select", "id": "art", "label": "Watercolour plate", "default": "sprout",
+          "options": [ { "value": "sprout", "label": "Sprouting seeds" }, { "value": "moringa", "label": "Moringa leaves" }, { "value": "millet", "label": "Finger millet" }, { "value": "peas", "label": "Peas" }, { "value": "bowl", "label": "Bowl of moong" } ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Your own illustration (optional)" },
+        { "type": "text", "id": "common", "label": "Common name", "default": "Sprouted moong" },
+        { "type": "text", "id": "latin", "label": "Botanical name", "default": "Vigna radiata" },
+        { "type": "text", "id": "family", "label": "Family", "default": "Family Fabaceae" },
+        { "type": "textarea", "id": "notes", "label": "Handwritten notes (one per line)", "default": "soak 8 hrs, sprout 24 hrs\ntail 2–3 mm = just right\ndried low & slow, then milled" },
+        { "type": "richtext", "id": "body", "label": "Observation", "default": "<p>Whole moong is soaked overnight and kept moist until a short white tail appears. In that day the seed starts using its own stores: enzymes break down part of the starch and the anti-nutrients that bind minerals.</p>" },
+        { "type": "textarea", "id": "facts", "label": "Data table (Label | value, one per line)", "default": "Protein | about 22–24 g\nDietary fibre | about 16–17 g\nIron | about 4 mg" },
+        { "type": "text", "id": "facts_note", "label": "Table note", "default": "Approx. per 100 g, whole dry moong" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Botanist’s field guide", "blocks": [ { "type": "plate" } ] } ]
+}
+{% endschema %}

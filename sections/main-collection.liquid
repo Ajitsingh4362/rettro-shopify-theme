@@ -1,0 +1,82 @@
+{%- liquid
+  assign s = section.settings
+  assign pills = s.pill_menu
+  assign heading = s.heading | default: collection.title
+  assign is_all = false
+  if collection.handle == 'all'
+    assign is_all = true
+    assign heading = s.heading | default: 'Rettro Dukan'
+  endif
+-%}
+<section class="gz-dukaan gz-dukaan--shop">
+  <div class="gz-sheet">
+    {%- if is_all -%}
+      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, motto: s.motto, edition: s.edition, show_date: true, price: s.price %}
+    {%- else -%}
+      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, motto: s.collection_motto, edition: s.edition, show_date: true, price: s.price %}
+    {%- endif -%}
+
+    {%- if collection.description != blank -%}
+      <div class="gz-dukaan__intro gz-rte">{{ collection.description }}</div>
+    {%- elsif is_all and s.intro != blank -%}
+      <div class="gz-dukaan__intro gz-rte">{{ s.intro }}</div>
+    {%- endif -%}
+
+    <div class="gz-dukaan__bar">
+      <p class="gz-dukaan__label">Departments</p>
+      {%- if pills != blank -%}
+        <ul class="r-pills" role="list">
+          {%- for link in pills.links -%}
+            <li><a class="r-pill r-pill--link{% if link.active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        {% render 'rettro-pills' %}
+      {%- endif -%}
+      <div class="r-sort gz-dukaan__sort">
+        <label for="SortBy">Sort</label>
+        <select id="SortBy" data-sort>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    {%- paginate collection.products by s.per_page -%}
+      <p class="gz-dukaan__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'advertisement', 'advertisements' }} in this edition</p>
+      <div class="gz-dukaan__grid{% if s.feature_first %} has-feature{% endif %}">
+        {%- for product in collection.products -%}
+          {% render 'rettro-product-card', product: product %}
+        {%- else -%}
+          <div class="gz-empty">
+            <p class="gz-empty__head">No advertisements in this column yet.</p>
+            <a class="gz-btn" href="{{ routes.all_products_collection_url }}">See every product</a>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro Dukan (shop)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Title", "info": "Empty = collection name ('Rettro Dukan' for all products)" },
+    { "type": "text", "id": "title_hi", "label": "Hindi line above the title", "default": "रेट्रो दुकान" },
+    { "type": "text", "id": "motto", "label": "Line under the title (all products)", "default": "Classified advertisements for the Indian breakfast table" },
+    { "type": "text", "id": "collection_motto", "label": "Line under the title (other collections)", "default": "From the pages of Rettro Dukan" },
+    { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Free shipping\nabove ₹999" },
+    { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "No maida.\nNo refined sugar." },
+    { "type": "text", "id": "edition", "label": "Left of date", "default": "Shop edition" },
+    { "type": "text", "id": "price", "label": "Right of date", "default": "Open all hours" },
+    { "type": "richtext", "id": "intro", "label": "Intro text on all products", "default": "<p>Pancake mixes, dosa and chilla mixes and millet cereal — made with sprouted millets, with no maida and no refined sugar.</p>" },
+    { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true },
+    { "type": "link_list", "id": "pill_menu", "label": "Departments menu (optional)", "info": "Without a menu, the built-in Rettro categories are shown." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

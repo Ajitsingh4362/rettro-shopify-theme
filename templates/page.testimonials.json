@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "telegraph",
+        "title": "Parent Telegraph",
+        "ear_left": "Letters &\ntelegrams",
+        "ear_right": "From parents\nacross India",
+        "motto": "Reader opinion, printed with permission",
+        "edition": "Testimonials",
+        "show_date": true,
+        "price": "Price ₹10",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "telegraph": {
+      "type": "rettro-telegraph",
+      "settings": {},
+      "blocks": {
+        "letter_1": {
+          "type": "letter",
+          "settings": {
+            "headline": "Michos, approved by the pediatrician",
+            "salutation": "Dear Editor,",
+            "body": "<p>My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it.</p>",
+            "name": "Mr. Suraj Nagawkar",
+            "place": "Pune",
+            "verified": true,
+            "stamp": "Pune"
+          }
+        },
+        "letter_2": {
+          "type": "letter",
+          "settings": {
+            "headline": "Three boxes, all ticked",
+            "salutation": "Dear Editor,",
+            "body": "<p>My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.</p>",
+            "name": "Mrs. Sarika Hegde",
+            "place": "Parbhani",
+            "verified": true,
+            "stamp": "Parbhani"
+          }
+        },
+        "letter_3": {
+          "type": "letter",
+          "settings": {
+            "headline": "A breakfast standard",
+            "salutation": "Dear Editor,",
+            "body": "<p>My 7-year-old Ansh enjoys every bite. Real nutrition without unnecessary additives — a reliable, nutritious breakfast in our home.</p>",
+            "name": "Mrs. Prajakta Pawar",
+            "place": "Pune",
+            "verified": true,
+            "stamp": "Pune"
+          }
+        },
+        "letter_4": {
+          "type": "letter",
+          "settings": {
+            "headline": "Finally, a brand for families",
+            "salutation": "Dear Editor,",
+            "body": "<p>My kids love the pancakes and I love that they are nutritious and easy to make. Finally a brand that understands real family needs!</p>",
+            "name": "Ananya",
+            "place": "Bengaluru",
+            "verified": false,
+            "stamp": "Parent"
+          }
+        },
+        "letter_5": {
+          "type": "letter",
+          "settings": {
+            "headline": "Sunday dosa, solved",
+            "salutation": "Dear Editor,",
+            "body": "<p>The moringa dosa mix is now our Sunday breakfast. Crisp, green and nobody misses the plain dosa.</p>",
+            "name": "Rahul",
+            "place": "Pune",
+            "verified": false,
+            "stamp": "Parent"
+          }
+        },
+        "telegram_6": {
+          "type": "telegram",
+          "settings": {
+            "from": "Sneha",
+            "place": "Hyderabad",
+            "message": "Michos with warm milk is my five minute office breakfast stop keeps me full till lunch stop"
+          }
+        },
+        "telegram_7": {
+          "type": "telegram",
+          "settings": {
+            "from": "Rahul",
+            "place": "Pune",
+            "message": "Moringa dosa now our Sunday breakfast stop crisp and green stop nobody misses plain dosa stop"
+          }
+        },
+        "telegram_8": {
+          "type": "telegram",
+          "settings": {
+            "from": "Ananya",
+            "place": "Bengaluru",
+            "message": "Kids finished pancakes before school bus stop asking for more stop"
+          }
+        }
+      },
+      "block_order": [
+        "letter_1",
+        "letter_2",
+        "letter_3",
+        "letter_4",
+        "letter_5",
+        "telegram_6",
+        "telegram_7",
+        "telegram_8"
+      ]
+    }
+  },
+  "order": [
+    "masthead",
+    "telegraph"
+  ]
+}

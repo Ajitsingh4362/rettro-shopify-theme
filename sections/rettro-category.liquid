@@ -1,0 +1,67 @@
+{%- comment -%}
+  Category page that works without creating a collection:
+  shows every product whose title, type or tags contain one of the keywords.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign kws = s.keywords | downcase | split: ','
+  assign source = collections['all']
+  assign found = 0
+-%}
+<section class="gz-dukaan gz-category">
+  <div class="gz-sheet">
+    {% render 'rettro-masthead', style: 'ledger', title: s.heading, title_hi: 'रेट्रो दुकान', ear_left: s.ear_left, ear_right: s.ear_right, motto: s.eyebrow, edition: 'Rettro Dukan', show_date: true, price: 'Shop edition' %}
+    {%- if s.text != blank -%}<div class="gz-dukaan__intro gz-rte">{{ s.text }}</div>{%- endif -%}
+    <div class="gz-dukaan__bar">
+      <p class="gz-dukaan__label">Departments</p>
+      {% render 'rettro-pills' %}
+    </div>
+    {%- capture cards -%}
+      {%- for product in source.products limit: 50 -%}
+        {%- liquid
+          assign tag_text = product.tags | join: ' '
+          assign hay = product.title | append: ' ' | append: product.type | append: ' ' | append: tag_text | downcase
+          assign hit = false
+          for kw in kws
+            assign k = kw | strip
+            if k != blank and hay contains k
+              assign hit = true
+            endif
+          endfor
+        -%}
+        {%- if hit -%}
+          {%- assign found = found | plus: 1 -%}
+          {% render 'rettro-product-card', product: product %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if found > 0 -%}
+      <p class="gz-dukaan__count">{{ found }} {{ found | pluralize: 'advertisement', 'advertisements' }} in this column</p>
+      <div class="gz-dukaan__grid">{{ cards }}</div>
+    {%- else -%}
+      <div class="gz-empty">
+        <p class="gz-empty__head">{{ s.empty_text }}</p>
+      </div>
+      <div class="gz-dukaan__grid">
+        {%- for product in source.products limit: 8 -%}{% render 'rettro-product-card', product: product %}{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro category",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Line under the title", "default": "From the pages of Rettro Dukan" },
+    { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Free shipping\nabove ₹999" },
+    { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "No maida.\nNo refined sugar." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pancake Mixes" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "keywords", "label": "Show products whose name, type or tags contain", "default": "pancake", "info": "Comma separated, e.g. dosa, chilla" },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" } ] },
+    { "type": "text", "id": "empty_text", "label": "Message when nothing matches", "default": "New mixes in this range are coming soon. Meanwhile, here's what's in the kitchen today." }
+  ],
+  "presets": [{ "name": "Rettro category" }]
+}
+{% endschema %}

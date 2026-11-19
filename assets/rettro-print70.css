@@ -1,0 +1,402 @@
+/* =========================================================
+   RETTRO PRINT 70 — depth, texture and the 1970s food-ad layer.
+   Loaded after rettro-gazette.css.
+   - Hindi type (Tiro Devanagari Hindi)
+   - "Rich" paper: fold creases, darker page edges, pasted-on cards  (body.paper-rich)
+   - Illustrated product cards and the product-page "serving suggestion" panel
+   - Recipes as a two-page cookbook spread
+   ========================================================= */
+:root {
+  --f-hi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Mangal", serif;
+  --p70-mustard: #d99a2b;
+  --p70-orange: #c8552b;
+  --p70-brown: #5a3420;
+  --p70-cream: #f6ead0;
+  --p70-shadow: rgba(52, 32, 12, .26);
+  /* fold creases: a dark valley with a pale ridge beside it */
+  --p70-fold-v: linear-gradient(90deg, transparent calc(50% - 1px), rgba(70, 45, 15, .16) calc(50% - 1px), rgba(70, 45, 15, .16) 50%, rgba(255, 250, 235, .45) 50%, rgba(255, 250, 235, .45) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  --p70-fold-h: linear-gradient(180deg, transparent 699px, rgba(70, 45, 15, .12) 699px, rgba(70, 45, 15, .12) 700px, rgba(255, 250, 235, .4) 700px, rgba(255, 250, 235, .4) 702px, transparent 702px);
+  /* coarse halftone used as a light printing screen */
+  --p70-screen: radial-gradient(rgba(34, 28, 23, .2) 32%, transparent 34%) 0 0 / 4px 4px;
+}
+
+/* ---------- Hindi type ---------- */
+.r-hi, .gz-mast__hi, .gz-recipe__hi { font-family: var(--f-hi); font-variation-settings: normal; }
+.rx-nav__link .r-hi { font-size: 1.04em; letter-spacing: 0; }
+.r-drawer .r-hi { font-size: 1.05em; }
+.gz-mast__hi {
+  display: block;
+  margin: 0 0 .1em;
+  font-size: clamp(20px, 2.6vw, 34px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gz-red);
+  text-shadow: none;
+}
+
+/* =========================================================
+   RICH PAPER — shop, product and recipe pages
+   ========================================================= */
+.paper-rich .gz-dukaan,
+.paper-rich .gz-pdp,
+.paper-rich .gz-cook--book {
+  position: relative;
+  background-color: #e6d6b4;
+  background-image: var(--p70-fold-v), var(--p70-fold-h), var(--rx-grain), var(--rx-mottle);
+  background-size: 100% 100%, 100% 1400px, auto, auto;
+  box-shadow: inset 0 0 140px rgba(110, 70, 20, .24), inset 0 10px 18px -12px rgba(60, 35, 10, .5);
+}
+/* ink set-off: a faint, mirrored ghost of the previous sheet */
+.paper-rich .gz-dukaan::before,
+.paper-rich .gz-cook--book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgba(34, 28, 23, .028) 22px 23px),
+    radial-gradient(ellipse 30% 18% at 82% 12%, rgba(120, 70, 20, .1), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 12% 64%, rgba(120, 70, 20, .08), transparent 70%);
+  mix-blend-mode: multiply;
+}
+.paper-rich .gz-dukaan > *, .paper-rich .gz-cook--book > * { position: relative; }
+.paper-rich .gz-mast { box-shadow: 0 1px 0 rgba(255, 250, 235, .5), 0 8px 14px -12px rgba(60, 35, 10, .45); }
+
+/* Every other newsprint page (home sections below the radio hero, Ingredients, Our Story,
+   Journal, field guide, testimonials, cart, search, pages): the same folds, burnt edges
+   and set-off, layered over each section's own paper colour. The radio header and the
+   homepage hero are left exactly as they are. */
+.paper-rich :is(.gz-market, .gz-letters, .gz-wire, .gz-chron, .gz-tele, .gz-herald, .gz-search, .gz-depts, .gz-cart, .gz-article, .gz-page, .gz-404, .gz-expert, .gz-cook:not(.gz-cook--book), .r-related) {
+  position: relative;
+  background-image: var(--p70-fold-v), var(--p70-fold-h), var(--rx-grain), var(--rx-mottle);
+  background-size: 100% 100%, 100% 1400px, auto, auto;
+  box-shadow: inset 0 0 120px rgba(110, 70, 20, .2), inset 0 10px 16px -12px rgba(60, 35, 10, .45);
+}
+.paper-rich .gz-field { box-shadow: inset 0 0 120px rgba(110, 70, 20, .18), inset 0 10px 16px -12px rgba(60, 35, 10, .45); }
+.paper-rich .gz-foot { box-shadow: inset 0 14px 22px -14px rgba(60, 35, 10, .5); }
+.paper-rich .gz-mast-section .gz-mast { background-image: var(--rx-grain), radial-gradient(ellipse at 50% 0%, rgba(255, 252, 240, .6), transparent 70%); }
+
+/* Boxed print pieces (market ads, letters, contents boxes, coupons, order tally):
+   pasted onto the sheet with a printed offset shadow and sun-browned edges */
+.paper-rich :is(.gz-ad, .gz-letter, .gz-cook__index, .gz-tally, .gz-dept, .gz-coupon, .gz-expert__panel) {
+  box-shadow: inset 0 0 24px rgba(150, 100, 40, .18), 4px 5px 0 -1px var(--p70-shadow), 0 16px 22px -18px rgba(40, 22, 6, .5);
+}
+.paper-rich .gz-pdp__ad { box-shadow: inset 0 0 50px rgba(150, 100, 40, .16), 6px 8px 0 -2px var(--p70-shadow), 0 26px 34px -24px rgba(40, 22, 6, .55); }
+.paper-rich .gz-letter:nth-child(odd) { rotate: -.3deg; }
+.paper-rich .gz-letter:nth-child(even) { rotate: .25deg; }
+
+/* Product cards pasted onto the page, slightly askew, each casting a printed shadow */
+.paper-rich .gz-dukaan__grid { gap: 24px 22px; }
+.paper-rich .gz-pad {
+  background-image: var(--rx-grain), radial-gradient(ellipse at 50% 40%, rgba(255, 252, 240, .7), rgba(255, 252, 240, 0) 70%);
+  box-shadow:
+    inset 0 0 26px rgba(150, 100, 40, .2),
+    5px 6px 0 -1px var(--p70-shadow),
+    0 18px 24px -18px rgba(40, 22, 6, .55);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.paper-rich .gz-pad:nth-child(4n + 1) { --tilt: -.45deg; }
+.paper-rich .gz-pad:nth-child(4n + 2) { --tilt: .35deg; }
+.paper-rich .gz-pad:nth-child(4n + 3) { --tilt: -.2deg; }
+.paper-rich .gz-pad:nth-child(4n) { --tilt: .5deg; }
+.paper-rich .gz-pad:hover,
+.paper-rich .gz-pad:focus-within {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: inset 0 0 26px rgba(150, 100, 40, .2), 8px 10px 0 -1px var(--p70-shadow), 0 26px 30px -20px rgba(40, 22, 6, .6);
+}
+/* a strip of brown paper tape on the featured ad */
+.paper-rich .gz-dukaan__grid.has-feature > .gz-pad:first-child::after {
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 110px; height: 24px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: rgba(214, 186, 132, .78) var(--rx-grain);
+  box-shadow: 0 1px 2px rgba(60, 35, 10, .25);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 13% 2%, 100% 0, 97% 50%, 100% 100%, 6% 100%, 0 92%, 3% 50%);
+}
+.paper-rich .gz-dukaan__bar { background: rgba(243, 234, 214, .55); padding-inline: 12px; }
+
+/* =========================================================
+   ILLUSTRATED PRODUCT CARD
+   photo_art (default): the uploaded product photo stays the hero; a small 1970s
+   "serving suggestion" vignette is pasted in the lower corner, as on old packs.
+   art_pack: the illustration fills a rounded "TV screen" frame and the pack is pasted on top.
+   ========================================================= */
+.gz-food { display: block; width: 100%; height: auto; }
+
+/* photo + vignette */
+.gz-pad__media.has-art--photo_art { margin-bottom: 14px; }
+.gz-pad__media.has-art--photo_art .gz-pad__photo { object-position: 64% 50%; }
+.gz-pad__vignette {
+  position: absolute;
+  left: -6px; bottom: -10px;
+  width: 46%;
+  padding: 4px 4px 0;
+  background: #fbf6ea;
+  border: 1.5px solid var(--gz-ink);
+  box-shadow: 3px 4px 0 var(--p70-shadow);
+  transform: rotate(-3deg);
+  line-height: 0;
+}
+.gz-pad__vignette .gz-food { aspect-ratio: 5 / 4; border-radius: 12px / 10px; border: 1px solid var(--gz-ink); }
+.gz-pad__sugg {
+  display: block;
+  padding: 3px 0 4px;
+  text-align: center;
+  font: italic 400 9.5px / 1.1 var(--f-gz-serif);
+  color: var(--gz-ink-2);
+}
+.gz-pad__media.has-art--photo_art:hover .gz-pad__vignette,
+.gz-pad__media.has-art--photo_art:focus-visible .gz-pad__vignette { transform: rotate(-1deg) scale(1.04); }
+.gz-pad__vignette { transition: transform .3s ease; }
+
+/* big illustration + pack */
+.gz-pad__media.has-art--art_pack { margin: 10px 0 12px; }
+.gz-pad__art {
+  display: block;
+  overflow: hidden;
+  border: 2px solid var(--gz-ink);
+  border-radius: 22px / 18px;
+  box-shadow: inset 0 0 0 4px var(--p70-cream);
+  line-height: 0;
+}
+.gz-pad__art .gz-food { aspect-ratio: 5 / 4; }
+.gz-pad__pack {
+  position: absolute;
+  left: -4px; bottom: -12px;
+  width: 32%;
+  padding: 5px;
+  background: #fbf6ea;
+  border: 1.5px solid var(--gz-ink);
+  box-shadow: 3px 4px 0 var(--p70-shadow);
+  transform: rotate(-4deg);
+}
+.gz-pad__media.has-art--art_pack .gz-pad__pack img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  filter: url(#gz-misreg) saturate(1.1);
+}
+.gz-pad__media.has-art--art_pack .gz-burst { right: -8px; top: -10px; }
+.gz-pad__media.has-art .gz-pad__save { left: auto; right: 8px; bottom: 10px; }
+
+/* Featured (wide) first ad */
+@media (min-width: 760px) {
+  .gz-dukaan__grid.has-feature > .gz-pad:first-child > .gz-pad__media.has-art { align-self: center; }
+  .gz-dukaan__grid.has-feature > .gz-pad:first-child .gz-pad__pack { width: 30%; }
+  .gz-dukaan__grid.has-feature > .gz-pad:first-child .gz-pad__vignette { width: 40%; }
+}
+
+/* =========================================================
+   PRODUCT PAGE — "serving suggestion" panel
+   ========================================================= */
+.gz-serve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  margin: 28px 0 0;
+  padding: 18px;
+  background: #f6eedb var(--rx-grain);
+  border: 2px solid var(--gz-ink);
+  outline: 1px solid var(--gz-ink);
+  outline-offset: -8px;
+}
+.paper-rich .gz-serve { box-shadow: inset 0 0 30px rgba(150, 100, 40, .18), 5px 6px 0 -1px var(--p70-shadow); }
+.gz-serve__art {
+  overflow: hidden;
+  border: 2px solid var(--gz-ink);
+  border-radius: 34px / 28px;
+  box-shadow: inset 0 0 0 5px var(--p70-cream);
+  line-height: 0;
+}
+.gz-serve__text { min-width: 0; text-align: center; }
+.gz-serve__head {
+  margin: 0;
+  font: 400 clamp(34px, 4.6vw, 64px) / .96 var(--f-gz-ad);
+  text-transform: uppercase;
+  color: var(--p70-orange);
+  text-shadow: 2px 2px 0 var(--p70-mustard), var(--gz-misreg);
+  text-wrap: balance;
+}
+.gz-serve__name {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 6px 16px 5px;
+  background: var(--gz-ink);
+  color: var(--p70-cream);
+  font: 600 clamp(15px, 1.4vw, 18px) / 1.2 var(--f-gz-cond);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+.gz-serve__line { max-width: 24em; margin: 14px auto 0; font: italic 400 17px / 1.45 var(--f-gz-serif); }
+.gz-serve__note { margin: 14px 0 0; font: italic 400 11.5px var(--f-gz-serif); opacity: .7; }
+
+/* =========================================================
+   RECIPES — two recipes per spread, like an old Indian cookbook
+   ========================================================= */
+.gz-cook--book .gz-cook__sheet { padding-top: 30px; }
+.gz-book { display: grid; gap: clamp(28px, 4vw, 54px); max-width: 1240px; margin: 0 auto; }
+.gz-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* stacked page edges under the book */
+  box-shadow:
+    0 2px 0 #efe4c9, 0 4px 0 #d9c9a6,
+    0 6px 0 #ece0c3, 0 8px 0 #cdbb94,
+    0 30px 40px -24px rgba(40, 22, 6, .6);
+}
+.gz-leaf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px clamp(18px, 2.8vw, 40px) 54px;
+  background: #f7efdc;
+  background-image: var(--rx-grain);
+  scroll-margin-top: 20px;
+}
+/* gutter: each page darkens towards the spine */
+.gz-leaf--left { background-image: linear-gradient(90deg, rgba(255, 252, 242, 0) 82%, rgba(120, 80, 30, .1) 94%, rgba(70, 40, 10, .26)), var(--rx-grain); }
+.gz-leaf--right { background-image: linear-gradient(270deg, rgba(255, 252, 242, 0) 82%, rgba(120, 80, 30, .1) 94%, rgba(70, 40, 10, .26)), var(--rx-grain); }
+.paper-rich .gz-cook--book .gz-leaf { box-shadow: inset 0 0 50px rgba(150, 100, 40, .14); }
+
+.gz-leaf__run {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gz-rule);
+  font: italic 400 13px var(--f-gz-serif);
+}
+.gz-leaf--right .gz-leaf__run { flex-direction: row-reverse; }
+.gz-leaf__run span:nth-child(2) { font: 600 11.5px var(--f-gz-cond); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--gz-red); }
+.gz-leaf__num {
+  position: absolute;
+  bottom: 18px;
+  margin: 0;
+  font: 600 15px var(--f-gz-cond);
+}
+.gz-leaf--left .gz-leaf__num { left: clamp(18px, 2.8vw, 40px); }
+.gz-leaf--right .gz-leaf__num { right: clamp(18px, 2.8vw, 40px); }
+
+/* Recipe page: colour plate, two-colour headings, boxed ingredients */
+.gz-cook--book .gz-recipe { max-width: none; margin: 0; border: 0; box-shadow: none; }
+.gz-cook--book .gz-recipe__dish {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 7px;
+  background: #fffaf0;
+  border: 1px solid rgba(74, 58, 42, .55);
+  box-shadow: 0 1px 2px rgba(60, 35, 10, .2);
+}
+.gz-cook--book .gz-recipe__dish img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  -webkit-mask: none;
+          mask: none;
+  border-radius: 10px;
+  filter: saturate(.88) sepia(.16) contrast(1.06);
+}
+/* a light printing screen over the photo */
+.gz-cook--book .gz-recipe__dish::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  background: var(--p70-screen);
+  opacity: .32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.gz-cook--book .gz-recipe__titles { margin-bottom: 14px; text-align: center; }
+.gz-cook--book .gz-recipe__title {
+  margin: 0;
+  font: 800 clamp(28px, 3vw, 42px) / 1 var(--f-gz-serif);
+  font-variation-settings: "wdth" 76, "opsz" 72;
+  color: var(--gz-red);
+  text-shadow: var(--gz-misreg);
+  text-wrap: balance;
+}
+.gz-recipe__hi { margin: 4px 0 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; color: var(--gz-ink-2); }
+.gz-cook--book .gz-recipe__meta {
+  justify-content: center;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--gz-rule);
+  border-bottom: 1px solid var(--gz-rule);
+}
+.gz-cook--book .gz-recipe__meta div { padding: 6px 12px; margin: 0; }
+.gz-cook--book .gz-recipe__meta dd { font-size: 14.5px; }
+.gz-cook--book .gz-recipe__ing {
+  margin: 0 0 16px;
+  padding: 12px 16px 10px;
+  border: 0;
+  background: rgba(217, 154, 43, .16);
+  border-left: 4px solid var(--p70-mustard);
+}
+.gz-cook--book .gz-recipe__method { padding: 0; }
+.gz-cook--book .gz-recipe__sub {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px 1px;
+  border: 0;
+  background: var(--gz-red);
+  color: #f7efdc;
+  font-size: 13px;
+}
+.gz-cook--book .gz-ing ul { columns: 2 13em; column-gap: 22px; }
+.gz-cook--book .gz-ing li { break-inside: avoid; padding: 5px 0; font-size: 14.5px; border-bottom-style: dotted; }
+.gz-cook--book .gz-method li { font-size: 15px; line-height: 1.5; margin-bottom: .5em; }
+.gz-cook--book .gz-method li::before { color: var(--gz-red); font-size: 17px; }
+.gz-cook--book .gz-recipe__tip { font-size: 22px; }
+.gz-cook--book .gz-more { margin-top: 10px; }
+
+/* Contents page */
+.gz-leaf--contents { justify-content: flex-start; }
+.gz-contents { margin: auto 0; padding: 10px 0; }
+.gz-contents__title {
+  margin: 0 0 14px;
+  text-align: center;
+  font: 400 clamp(30px, 3.4vw, 46px) / 1 var(--f-gz-ad);
+  text-transform: uppercase;
+  color: var(--gz-red);
+  text-shadow: 2px 2px 0 rgba(217, 154, 43, .55);
+}
+.gz-contents__list { margin: 0; padding: 0; list-style: none; border-top: 4px double var(--gz-rule); }
+.gz-contents__list a { display: flex; align-items: baseline; gap: 8px; padding: 10px 0; border-bottom: 1px dotted var(--gz-rule); text-decoration: none; }
+.gz-contents__list a:hover .gz-cook__dish, .gz-contents__list a:focus-visible .gz-cook__dish { text-decoration: underline; }
+.gz-contents__pg { font: 600 16px var(--f-gz-cond); }
+.gz-contents__art { width: 120px; margin: 18px auto 0; opacity: .85; }
+
+/* Kitchen notes page (fills an odd last page) */
+.gz-notes__title { margin: 0 0 10px; text-align: center; font: italic 600 26px var(--f-gz-serif); }
+.gz-notes__lines {
+  flex: 1 1 auto;
+  min-height: 320px;
+  background: repeating-linear-gradient(180deg, transparent 0 33px, rgba(36, 71, 122, .32) 33px 34px);
+  border-left: 2px solid rgba(155, 35, 24, .35);
+}
+.gz-notes__hand { margin: -230px 0 0 24px; font-size: 26px; transform: rotate(-2deg); }
+
+@media (max-width: 899px) {
+  .gz-spread { grid-template-columns: minmax(0, 1fr); box-shadow: none; gap: 20px; }
+  .gz-leaf { box-shadow: 0 2px 0 #d9c9a6, 0 18px 26px -18px rgba(40, 22, 6, .5) !important; }
+  .gz-leaf--left, .gz-leaf--right { background-image: var(--rx-grain); }
+  .gz-leaf--notes { display: none; }
+  .gz-serve { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-rich .gz-pad, .gz-pad__vignette { transition: none; }
+}

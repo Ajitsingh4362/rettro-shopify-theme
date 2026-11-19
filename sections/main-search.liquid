@@ -1,0 +1,41 @@
+<section class="gz-search">
+  <div class="gz-sheet">
+    {% render 'rettro-masthead', style: 'ledger', title: section.settings.title, motto: section.settings.motto, edition: 'Rettro Dukan', show_date: true, price: 'Search desk' %}
+    <form action="{{ routes.search_url }}" method="get" role="search" class="gz-search__form">
+      <label class="gz-search__label" for="SearchPage">Look up</label>
+      <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="pancake, dosa, millet, ragi…">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="gz-btn" type="submit">Search</button>
+    </form>
+    {%- if search.performed -%}
+      <p class="gz-dukaan__count">{{ search.results_count }} {{ search.results_count | pluralize: 'entry', 'entries' }} for “{{ search.terms | escape }}”</p>
+      {%- paginate search.results by 16 -%}
+        <div class="gz-dukaan__grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'rettro-product-card', product: item %}
+            {%- else -%}
+              <a class="gz-clip" href="{{ item.url }}">
+                <span class="gz-clip__type">{% if item.object_type == 'article' %}From the Herald{% else %}Notice{% endif %}</span>
+                <span class="gz-clip__title">{{ item.title }}</span>
+                <span class="gz-clip__text">{{ item.content | strip_html | truncatewords: 26 }}</span>
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            <div class="gz-empty"><p class="gz-empty__head">Nothing in today’s edition matches.</p><p>Try “pancake”, “dosa” or “millet”.</p></div>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "The Classified Index" },
+    { "type": "text", "id": "motto", "label": "Line under title", "default": "Look up any mix, recipe or story" }
+  ]
+}
+{% endschema %}

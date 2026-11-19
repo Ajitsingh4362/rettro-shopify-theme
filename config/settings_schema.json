@@ -1,0 +1,127 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Rettro",
+    "theme_version": "1.0.0",
+    "theme_author": "Rettro",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Page background",
+        "default": "#F3EAD8"
+      },
+      {
+        "type": "color",
+        "id": "color_card",
+        "label": "Card background",
+        "default": "#FBF6EC"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Text",
+        "default": "#1E1915"
+      },
+      {
+        "type": "color",
+        "id": "color_red",
+        "label": "Brand red (buttons, accents)",
+        "default": "#8B1A16"
+      }
+    ]
+  },
+  {
+    "name": "Store",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 x 32px PNG"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping above (₹)",
+        "default": 999,
+        "info": "Cart page shows a progress bar towards this amount. Set 0 to hide it."
+      }
+    ]
+  },
+  {
+    "name": "Brand logos",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The official RETTRO logo (scarecrow triangle, Rettro, Timeless Nutrition) is already built into the theme. Upload here only to replace it with a different file."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Logo for dark backgrounds (cream/light ink)",
+        "info": "Used on the dark radio header. Transparent PNG or SVG, at least 900px wide."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "Logo for paper backgrounds (dark ink)",
+        "info": "Used in the mobile menu and footer. Transparent PNG or SVG, at least 900px wide."
+      }
+    ]
+  },
+  {
+    "name": "Shop look",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_style",
+        "label": "Product card picture",
+        "default": "photo_art",
+        "options": [
+          {
+            "value": "photo_art",
+            "label": "Product photo + small illustration"
+          },
+          {
+            "value": "art_pack",
+            "label": "Big illustration + pack pasted on"
+          },
+          {
+            "value": "photo",
+            "label": "Product photo only"
+          }
+        ],
+        "info": "The product photo is always the one uploaded in Shopify. The 1970s illustration is picked from the product name (dosa, chilla, banana, choco, raisin, Michos, otherwise pancakes). Override with a product tag such as art:dosa, or art:none."
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_art",
+        "label": "Illustration on product pages",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "paper_texture",
+        "label": "Paper texture",
+        "default": "rich",
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain newsprint"
+          },
+          {
+            "value": "rich",
+            "label": "Aged newsprint with folds and ink"
+          }
+        ],
+        "info": "Rich adds fold creases, darker page edges and printed depth to cards across the shop, product and recipe pages."
+      }
+    ]
+  }
+]

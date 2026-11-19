@@ -1,0 +1,286 @@
+{%- comment -%}
+  --t: needle position across the slot (0-1). 0.5032 sits on the 80 kHz mark, as in the design.
+  --g: centre of the gold underline across the stations (0-1).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign menu = s.menu
+  if menu == blank
+    assign menu = linklists['main-menu']
+  endif
+  assign builtin_nav = 'home:Home|shop:Shop|why-rettro:Ingredients|recipes:Recipes|journal:Journal|our-story:Our Story' | split: '|'
+  assign shop_children = 'pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos' | split: '|'
+
+  assign tuned = -1
+  if s.nav_source == 'shopify'
+    assign nav_count = menu.links.size
+    for link in menu.links
+      if tuned == -1
+        if link.active or link.child_active
+          assign tuned = forloop.index0
+        endif
+      endif
+    endfor
+  else
+    assign nav_count = builtin_nav.size
+    for item in builtin_nav
+      assign parts = item | split: ':'
+      capture act
+        render 'rettro-active', key: parts[0]
+      endcapture
+      if parts[0] == 'shop'
+        for child in shop_children
+          assign cparts = child | split: ':'
+          capture cact
+            render 'rettro-active', key: cparts[0]
+          endcapture
+          if cact contains 'is-active'
+            assign act = 'is-active'
+          endif
+        endfor
+      endif
+      if tuned == -1 and act contains 'is-active'
+        assign tuned = forloop.index0
+      endif
+    endfor
+  endif
+
+  assign n = nav_count | at_least: 1
+  assign t = 0.5032
+  assign g = 0.5
+  if tuned >= 0
+    assign g = tuned | plus: 0.5 | divided_by: n | round: 4
+    if s.needle_rest == 'page'
+      assign t = g | times: 0.96 | plus: 0.01 | round: 4
+    endif
+  endif
+-%}
+
+{%- if s.show_announcement and s.announcement != blank -%}
+  <div class="r-announce">
+    <div class="r-wrap r-announce__inner">
+      <p class="r-announce__text">{{ s.announcement }}</p>
+      {%- if s.announcement_right != blank -%}
+        <p class="r-announce__right">{% render 'rettro-icon', name: 'pin' %}<span>{{ s.announcement_right }}</span></p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<header class="rx-radio{% if tuned < 0 %} no-station{% endif %}" data-radio data-rest="{{ t }}" data-sound-default="{{ s.sound_default }}" style="--t: {{ t }}; --g: {{ g }}; --n: {{ n }};">
+  <div class="rx-radio__inner">
+    <button class="rx-burger" type="button" aria-controls="RettroDrawer" aria-expanded="false" data-drawer-open>
+      {% render 'rettro-icon', name: 'menu' %}<span class="r-vh">Open menu</span>
+    </button>
+
+    <a class="rx-brand" href="{{ routes.root_url }}">
+      {%- assign hdr_logo = s.logo | default: settings.logo_light -%}
+      {%- if hdr_logo != blank -%}
+        {{ hdr_logo | image_url: width: 900 | image_tag: class: 'rx-brand__img', alt: shop.name, widths: '300, 600, 900', sizes: '(min-width: 900px) 320px, 170px' }}
+      {%- elsif s.logo_style == 'text' -%}
+        <span class="rx-brand__word">{{ s.logo_text | default: shop.name }}</span>
+      {%- else -%}
+        <img class="rx-brand__img" src="{{ 'rettro-radio-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}">
+      {%- endif -%}
+      {%- if s.brand_tagline != blank and s.logo_style == 'text' -%}
+        <span class="rx-brand__tag">{{ s.brand_tagline }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="rx-dial">
+      <div class="rx-dial__scale" aria-hidden="true">
+        <span class="rx-dial__unit" style="--x: 5.3%">AM</span>
+        <span style="--x: 18.9%">54</span>
+        <span style="--x: 26.4%">60</span>
+        <span style="--x: 36.2%">70</span>
+        <span style="--x: 44.6%">80</span>
+        <span style="--x: 53.9%">100</span>
+        <span style="--x: 63.1%">120</span>
+        <span style="--x: 71.9%">140</span>
+        <span style="--x: 79.7%">160</span>
+        <span class="rx-dial__unit" style="--x: 88.8%">kHz</span>
+      </div>
+      <div class="rx-dial__ticks" aria-hidden="true"></div>
+
+      <div class="rx-dial__band">
+        <div class="rx-dial__slot" aria-hidden="true"></div>
+        <div class="rx-dial__needle" aria-hidden="true"></div>
+
+        <nav class="rx-nav" aria-label="Main">
+          <span class="rx-nav__glow" aria-hidden="true"></span>
+          <ul class="rx-nav__list" role="list">
+            {%- if s.nav_source == 'shopify' -%}
+              {%- for link in menu.links -%}
+                <li class="rx-nav__item{% if link.links.size > 0 %} has-sub{% endif %}{% if forloop.index0 == tuned %} is-tuned{% endif %}">
+                  <a href="{{ link.url }}" class="rx-nav__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                  {%- if link.links.size > 0 -%}
+                    <ul class="rx-nav__sub" role="list">
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for item in builtin_nav -%}
+                {%- assign parts = item | split: ':' -%}
+                {%- capture url -%}{% render 'rettro-url', key: parts[0] %}{%- endcapture -%}
+                {%- capture act -%}{% render 'rettro-active', key: parts[0] %}{%- endcapture -%}
+                {%- assign act = act | strip -%}
+                <li class="rx-nav__item{% if parts[0] == 'shop' %} has-sub{% endif %}{% if forloop.index0 == tuned %} is-tuned{% endif %}">
+                  <a href="{{ url | strip }}" class="rx-nav__link{% if forloop.index0 == tuned %} is-active{% endif %}"{% if act == 'is-active' %} aria-current="page"{% endif %}>{%- if parts[0] == 'shop' and s.shop_label_hi != blank -%}<span class="r-hi" lang="hi">{{ s.shop_label_hi }}</span> / {% endif -%}{{ parts[1] }}</a>
+                  {%- if parts[0] == 'shop' -%}
+                    <ul class="rx-nav__sub" role="list">
+                      {%- for child in shop_children -%}
+                        {%- assign cparts = child | split: ':' -%}
+                        {%- capture curl -%}{% render 'rettro-url', key: cparts[0] %}{%- endcapture -%}
+                        {%- capture cact -%}{% render 'rettro-active', key: cparts[0] %}{%- endcapture -%}
+                        <li><a href="{{ curl | strip }}"{% if cact contains 'is-active' %} aria-current="page"{% endif %}>{{ cparts[1] }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="rx-knobset rx-knobset--vol">
+      <svg class="rx-knobset__label" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <path id="RxArcVol" d="M12 69 A48 48 0 0 1 108 69" fill="none"/>
+        <text><textPath href="#RxArcVol" startOffset="50%" text-anchor="middle">{{ s.left_knob_label }}</textPath></text>
+      </svg>
+      <button class="rx-knob" type="button" data-radio-sound aria-pressed="false" title="Tuning sound">
+        <span class="rx-knob__face"></span><span class="rx-knob__shine"></span>
+        <span class="r-vh">Tuning sound</span>
+      </button>
+    </div>
+
+    <div class="rx-knobset rx-knobset--tune" aria-hidden="true">
+      <svg class="rx-knobset__label" viewBox="0 0 120 120" focusable="false">
+        <path id="RxArcTune" d="M12 69 A48 48 0 0 1 108 69" fill="none"/>
+        <text><textPath href="#RxArcTune" startOffset="50%" text-anchor="middle">{{ s.right_knob_label }}</textPath></text>
+      </svg>
+      <span class="rx-knob rx-knob--tune"><span class="rx-knob__face"></span><span class="rx-knob__shine"></span></span>
+    </div>
+
+    {%- if s.show_tools -%}
+    <div class="rx-tools">
+      <details class="rx-search" data-search>
+        <summary class="rx-key">{% render 'rettro-icon', name: 'search' %}<span class="rx-key__label">Search</span></summary>
+        <form class="rx-search__form" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="r-vh" for="HeaderSearch">Search products</label>
+          <input id="HeaderSearch" type="search" name="q" placeholder="Search pancake mix, dosa, millets…" value="{{ search.terms | escape }}">
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="r-btn r-btn--sm">Search</button>
+        </form>
+      </details>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="rx-key rx-key--account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          {% render 'rettro-icon', name: 'user' %}<span class="rx-key__label">{% if customer %}Account{% else %}Log in{% endif %}</span>
+        </a>
+      {%- endif -%}
+      <a class="rx-key rx-key--cart" href="{{ routes.cart_url }}">
+        {% render 'rettro-icon', name: 'cart' %}<span class="rx-key__label">Cart</span>
+        <span class="rx-lamp" data-cart-count{% if cart.item_count == 0 %} data-empty{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+    {%- endif -%}
+  </div>
+</header>
+
+<div class="r-drawer" id="RettroDrawer" hidden data-drawer>
+  <div class="r-drawer__scrim" data-drawer-close></div>
+  <div class="r-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="r-drawer__head">
+      {%- if settings.logo_dark != blank -%}
+        {{ settings.logo_dark | image_url: width: 600 | image_tag: class: 'r-drawer__logo', alt: shop.name }}
+      {%- else -%}
+        <img class="r-drawer__logo" src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}">
+      {%- endif -%}
+      <button class="r-iconbtn" type="button" data-drawer-close>{% render 'rettro-icon', name: 'close' %}<span class="r-vh">Close menu</span></button>
+    </div>
+    <form class="r-drawer__search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="r-vh" for="DrawerSearch">Search products</label>
+      <input id="DrawerSearch" type="search" name="q" placeholder="Search products">
+      <button type="submit" class="r-iconbtn">{% render 'rettro-icon', name: 'search' %}<span class="r-vh">Search</span></button>
+    </form>
+    <ul class="r-drawer__list" role="list">
+      {%- if s.nav_source == 'shopify' -%}
+        {%- for link in menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.active %} class="is-active"{% endif %}>{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <ul role="list">
+                {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for item in builtin_nav -%}
+          {%- assign parts = item | split: ':' -%}
+          {%- capture url -%}{% render 'rettro-url', key: parts[0] %}{%- endcapture -%}
+          <li>
+            <a href="{{ url | strip }}"{% if forloop.index0 == tuned %} class="is-active"{% endif %}>{%- if parts[0] == 'shop' and s.shop_label_hi != blank -%}<span class="r-hi" lang="hi">{{ s.shop_label_hi }}</span> / {% endif -%}{{ parts[1] }}</a>
+            {%- if parts[0] == 'shop' -%}
+              <ul role="list">
+                {%- for child in shop_children -%}
+                  {%- assign cparts = child | split: ':' -%}
+                  {%- capture curl -%}{% render 'rettro-url', key: cparts[0] %}{%- endcapture -%}
+                  <li><a href="{{ curl | strip }}">{{ cparts[1] }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="r-drawer__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'rettro-icon', name: 'user' %} {% if customer %}My account{% else %}Log in{% endif %}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "r-header-section",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    {
+      "type": "select", "id": "logo_style", "label": "Logo", "default": "builtin",
+      "options": [ { "value": "builtin", "label": "Official Rettro logo" }, { "value": "text", "label": "Text" } ],
+      "info": "An uploaded logo image below always wins."
+    },
+    { "type": "text", "id": "logo_text", "label": "Logo text", "default": "Rettro" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image (optional)", "info": "Leave empty to use Theme settings > Brand logos. Use a light (cream) logo on a transparent PNG. It sits on the dark radio panel." },
+    { "type": "text", "id": "brand_tagline", "label": "Tagline under text logo", "default": "The future has memory", "info": "Shown only with the Text logo. The image logo already reads Timeless Nutrition." },
+    { "type": "header", "content": "Radio" },
+    { "type": "text", "id": "left_knob_label", "label": "Left knob label", "default": "VOLUME" },
+    { "type": "text", "id": "right_knob_label", "label": "Right knob label", "default": "TUNING" },
+    { "type": "checkbox", "id": "sound_default", "label": "Play tuning static by default", "default": false, "info": "Visitors switch the static sound on or off with the left knob. Their choice is remembered." },
+    {
+      "type": "select", "id": "needle_rest", "label": "Needle position when a page loads", "default": "design",
+      "options": [ { "value": "design", "label": "On 80 kHz, as in the design" }, { "value": "page", "label": "On the current page's station" } ],
+      "info": "The needle always slides to a station when a visitor points at it."
+    },
+    { "type": "checkbox", "id": "show_tools", "label": "Show Search, Log in and Cart keys", "default": true, "info": "The design has no keys here. Untick to match it exactly; shoppers then reach the cart from the pop-up that appears after adding a product." },
+    { "type": "header", "content": "Navigation" },
+    {
+      "type": "select", "id": "nav_source", "label": "Menu", "default": "builtin",
+      "options": [ { "value": "builtin", "label": "Built-in Rettro menu (6 stations)" }, { "value": "shopify", "label": "Shopify menu chosen below" } ],
+      "info": "Built-in order: Home, Shop, Ingredients, Recipes, Journal, Our Story. The radio dial looks best with 5 to 7 top-level links."
+    },
+    { "type": "link_list", "id": "menu", "label": "Shopify menu", "default": "main-menu" },
+    { "type": "text", "id": "shop_label_hi", "label": "Hindi word before Shop (built-in menu)", "default": "दुकान", "info": "Shown as दुकान / Shop. Leave empty for just Shop." },
+    { "type": "header", "content": "Announcement bar" },
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar above the radio", "default": false },
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "Free shipping on orders above ₹999  |  No maida  |  Real ingredients" },
+    { "type": "text", "id": "announcement_right", "label": "Right side text" }
+  ]
+}
+{% endschema %}

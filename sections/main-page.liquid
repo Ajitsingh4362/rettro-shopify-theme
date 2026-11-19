@@ -1,0 +1,20 @@
+<section class="gz-page">
+  <div class="gz-sheet gz-page__sheet">
+    {%- if section.settings.show_title -%}
+      <p class="gz-article__kicker">{{ section.settings.kicker }}</p>
+      <h1 class="gz-article__title">{{ page.title }}</h1>
+    {%- endif -%}
+    <div class="gz-rte gz-page__body{% if section.settings.columns %} gz-cols gz-cols--2{% endif %}">{{ page.content }}</div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Page content",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
+    { "type": "text", "id": "kicker", "label": "Label above the title", "default": "Notice" },
+    { "type": "checkbox", "id": "columns", "label": "Print text in two columns", "default": false, "info": "Leave off for policies and long tables." }
+  ],
+  "presets": [ { "name": "Page content" } ]
+}
+{% endschema %}

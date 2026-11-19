@@ -1,0 +1,30 @@
+<section class="r-section r-account">
+  <div class="r-wrap r-account__wrap">
+    <div id="Login">
+      <h1 class="r-phero__title">Log in</h1>
+      {%- form 'customer_login', class: 'r-form' -%}
+        {%- if form.errors -%}<div class="r-form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label>Email<input type="email" name="customer[email]" autocomplete="email" required></label>
+        <label>Password<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+        <button class="r-btn r-btn--block" type="submit">Log in</button>
+        <p class="r-account__links"><a href="#Recover" data-toggle-recover>Forgot your password?</a> · <a href="{{ routes.account_register_url }}">Create account</a></p>
+      {%- endform -%}
+    </div>
+    <div id="Recover" class="r-account__recover">
+      <h2 class="r-h3">Reset your password</h2>
+      <p>We'll email you a link to set a new password.</p>
+      {%- form 'recover_customer_password', class: 'r-form' -%}
+        {%- if form.posted_successfully? -%}<p class="r-form__ok">Check your email for the reset link.</p>{%- endif -%}
+        {%- if form.errors -%}<div class="r-form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <button class="r-btn r-btn--block" type="submit">Send reset link</button>
+      {%- endform -%}
+    </div>
+    {%- if shop.checkout.guest_login -%}
+      <div class="r-account__guest">
+        <h2 class="r-h3">Continue as guest</h2>
+        {%- form 'guest_login' -%}<button class="r-btn r-btn--ghost r-btn--block" type="submit">Continue to checkout</button>{%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>

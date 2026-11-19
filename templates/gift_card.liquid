@@ -1,0 +1,26 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your {{ gift_card.balance | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }} gift card – {{ shop.name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  {{ 'rettro.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="r-section r-giftcard">
+    <div class="r-wrap r-account__wrap r-summary">
+      <p class="r-brand__word">{{ shop.name }}</p>
+      <h1 class="r-h3">Your gift card</h1>
+      <p class="r-price r-price--lg">{{ gift_card.balance | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}<p class="r-form__err">This gift card is no longer active.</p>{%- endif -%}
+      {%- if gift_card.expires_on -%}<p>Valid until {{ gift_card.expires_on | date: '%d %B %Y' }}</p>{%- endif -%}
+      <p>Use this code at checkout:</p>
+      <p class="r-giftcard__code">{{ gift_card.code | format_code }}</p>
+      <a class="r-btn r-btn--block" href="{{ shop.url }}">Start shopping</a>
+      {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" class="r-textlink">Add to Apple Wallet</a>{%- endif -%}
+    </div>
+  </main>
+</body>
+</html>

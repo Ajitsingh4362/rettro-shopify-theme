@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-ig r-tone--{{ s.tone }}">
+  <div class="r-wrap">
+    {%- if s.heading != blank or s.eyebrow != blank -%}
+      <div class="r-headrow r-headrow--center">
+        <div>
+          {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="r-h2">{{ s.heading }}</h2>{%- endif -%}
+          {%- if s.text != blank -%}<div class="r-ig__intro">{{ s.text }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if s.numbered -%}<ol class="r-ig__list r-ig__list--{{ s.columns }} r-ig__list--steps" role="list">{%- else -%}<ul class="r-ig__list r-ig__list--{{ s.columns }}" role="list">{%- endif -%}
+      {%- for block in section.blocks -%}
+        <li class="r-ig__item" {{ block.shopify_attributes }}>
+          {%- if s.numbered -%}
+            <span class="r-ig__num">{{ forloop.index }}</span>
+          {%- else -%}
+            <span class="r-ring r-ring--lg">{% render 'rettro-icon', name: block.settings.icon %}</span>
+          {%- endif -%}
+          <h3 class="r-ig__title">{{ block.settings.title }}</h3>
+          <div class="r-ig__text">{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    {%- if s.numbered -%}</ol>{%- else -%}</ul>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro icon grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "What goes in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real ingredients, nothing to hide" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "3", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "checkbox", "id": "numbered", "label": "Show as numbered steps", "default": false, "info": "Use for step-by-step content like 'How to make'." },
+    { "type": "select", "id": "tone", "label": "Background", "default": "paper", "options": [ { "value": "paper", "label": "Paper" }, { "value": "card", "label": "Light card" }, { "value": "red", "label": "Brand red" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "wheat", "label": "Wheat" }, { "value": "sprout", "label": "Sprout" }, { "value": "grain", "label": "Seeds" }, { "value": "no", "label": "No / free from" }, { "value": "box", "label": "Box" }, { "value": "clock", "label": "Clock" }, { "value": "heart", "label": "Heart" }, { "value": "family", "label": "Family" }, { "value": "truck", "label": "Delivery" }, { "value": "shield", "label": "Shield" }, { "value": "bowl", "label": "Bowl" }, { "value": "flame", "label": "Energy" }, { "value": "star", "label": "Star" }, { "value": "sparkle", "label": "Sparkle" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Sprouted millets" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sprouting wakes the grain up, so your body absorbs more of its iron and calcium.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro icon grid",
+      "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" } ]
+    }
+  ]
+}
+{% endschema %}

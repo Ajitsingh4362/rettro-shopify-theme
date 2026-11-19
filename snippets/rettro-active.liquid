@@ -1,0 +1,32 @@
+{%- comment -%} Outputs "is-active" when the current page matches the key. {%- endcomment -%}
+{%- liquid
+  assign on = false
+  case key
+    when 'home'
+      if template.name == 'index'
+        assign on = true
+      endif
+    when 'shop'
+      if template.name == 'collection' and template.suffix == blank and collection.handle == 'all'
+        assign on = true
+      endif
+      if template.name == 'product' or template.name == 'list-collections'
+        assign on = true
+      endif
+    else
+      if template.suffix == key or collection.handle == key or page.handle == key
+        assign on = true
+      endif
+      if template.name == 'blog' or template.name == 'article'
+        if key == 'recipes' and blog.handle == 'recipes'
+          assign on = true
+        endif
+        if key == 'journal' and blog.handle != 'recipes'
+          assign on = true
+        endif
+      endif
+  endcase
+  if on
+    echo 'is-active'
+  endif
+-%}

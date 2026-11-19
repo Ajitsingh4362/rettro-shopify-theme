@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "broadsheet",
+        "title": "The Harvest Wire",
+        "ear_left": "Source stories\nfrom India’s fields",
+        "ear_right": "Weather: dry and\ngood for sprouting",
+        "motto": "Where every grain in the pack comes from",
+        "edition": "Our Grains",
+        "show_date": true,
+        "price": "Price ₹10",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "wire": {
+      "type": "rettro-wire",
+      "settings": {
+        "show_index": true,
+        "index_title": "In this edition"
+      },
+      "blocks": {
+        "report_1": {
+          "type": "report",
+          "settings": {
+            "place": "Tumakuru, Karnataka —",
+            "headline": "Finger millet returns to the breakfast table",
+            "deck": "The grain that raised generations of South Indian children is back in fashion — and back in the kitchen",
+            "builtin": "grains",
+            "art": "millet",
+            "caption": "Ragi, jowar and moong: the grains of the Deccan, before sprouting.",
+            "body": "<p>For centuries ragi was the everyday grain of southern Karnataka. It grows on thin, rain-fed soil where rice will not, it stores for years without spoiling, and in many homes it was the first food a baby ate, as a sprouted-ragi porridge.</p><p>Then polished rice and wheat flour arrived in every ration shop, and ragi became a poor man’s grain. A generation grew up without it.</p><p>The tide has turned. Doctors talk about its calcium, nutritionists about its fibre, and the government has made millets a national priority. Farmers who kept growing ragi for their own families are finding buyers in the city again.</p><p>For a breakfast brand, ragi has one more virtue: once sprouted and roasted, it turns nutty and sweet, the flavour behind the crunch of a bowl of Michos.</p>",
+            "quote": "It grows where rice will not, and keeps for years in the store room.",
+            "byline": "From our correspondent in the Deccan"
+          }
+        },
+        "report_2": {
+          "type": "report",
+          "settings": {
+            "place": "Nagaur, Rajasthan —",
+            "headline": "The quiet rise of moong",
+            "deck": "A desert pulse that asks for little water",
+            "builtin": "none",
+            "art": "bowl",
+            "caption": "Whole green moong, before soaking.",
+            "body": "<p>Moong is sown after the first rains and harvested in about ten weeks, which makes it a favourite of dryland farmers in western Rajasthan. Whole, green and unpolished, it is the pulse grandmothers sprout for a child recovering from fever.</p><p>Sprouted moong is the backbone of Rettro’s chilla: soaked, sprouted, dried and milled before it ever meets a tawa.</p>",
+            "quote": "",
+            "byline": "From our correspondent"
+          }
+        },
+        "report_3": {
+          "type": "report",
+          "settings": {
+            "place": "Dindigul, Tamil Nadu —",
+            "headline": "Moringa: the tree in every courtyard",
+            "deck": "Drumstick leaves move from the sambar pot to the breakfast mix",
+            "builtin": "none",
+            "art": "moringa",
+            "caption": "Moringa leaves are picked young and shade-dried.",
+            "body": "<p>Few South Indian homes are without a drumstick tree by the back door. Its pods go into sambar, its leaves into poriyal and thoran. Tamil Nadu grows more moringa than any other state.</p><p>Shade-drying keeps the leaf green. Milled fine, it gives Rettro’s dosa and chilla their colour and a gentle, spinach-like taste.</p>",
+            "quote": "",
+            "byline": "From our correspondent"
+          }
+        },
+        "report_4": {
+          "type": "report",
+          "settings": {
+            "place": "Solapur, Maharashtra —",
+            "headline": "Jowar, the grain of the Deccan plateau",
+            "deck": "Bhakri country keeps its oldest staple",
+            "builtin": "none",
+            "art": "sprout",
+            "caption": "Jowar grain sprouting on a damp cloth.",
+            "body": "<p>The black-soil plains around Solapur have grown rabi jowar for generations. It is the grain of the Maharashtrian bhakri, naturally gluten-free and easy on the stomach.</p><p>Sprouted and roasted with ragi, it gives Michos its light, airy crunch.</p>",
+            "quote": "",
+            "byline": "From our correspondent"
+          }
+        }
+      },
+      "block_order": [
+        "report_1",
+        "report_2",
+        "report_3",
+        "report_4"
+      ]
+    }
+  },
+  "order": [
+    "masthead",
+    "wire"
+  ]
+}

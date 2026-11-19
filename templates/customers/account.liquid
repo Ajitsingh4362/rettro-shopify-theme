@@ -1,0 +1,41 @@
+<section class="r-section r-account">
+  <div class="r-wrap">
+    <div class="r-headrow">
+      <div><p class="r-eyebrow">My account</p><h1 class="r-phero__title">Namaste, {{ customer.first_name | default: customer.email }}</h1></div>
+      <a class="r-textlink" href="{{ routes.account_logout_url }}">Log out</a>
+    </div>
+    <div class="r-account__grid">
+      <div>
+        <h2 class="r-h3">Order history</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="r-compare__scroll">
+              <table class="r-table">
+                <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Payment</th><th scope="col">Delivery</th><th scope="col">Total</th></tr></thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | date: '%d %b %Y' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+          {%- else -%}
+            <p>You haven't placed any orders yet. <a href="{{ routes.all_products_collection_url }}">Start shopping</a>.</p>
+          {%- endif -%}
+          {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <aside class="r-summary">
+        <h2 class="r-h3">Default address</h2>
+        {%- if customer.default_address -%}<p>{{ customer.default_address | format_address }}</p>{%- else -%}<p>No address saved yet.</p>{%- endif -%}
+        <a class="r-textlink" href="{{ routes.account_addresses_url }}">Manage addresses ({{ customer.addresses_count }}) {% render 'rettro-icon', name: 'arrow' %}</a>
+      </aside>
+    </div>
+  </div>
+</section>

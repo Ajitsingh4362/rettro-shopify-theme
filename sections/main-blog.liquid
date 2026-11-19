@@ -1,0 +1,94 @@
+{%- liquid
+  assign s = section.settings
+  assign is_recipes = false
+  if blog.handle == 'recipes'
+    assign is_recipes = true
+  endif
+  if is_recipes
+    assign m_style = 'cookbook'
+    assign m_title = s.recipes_title
+    assign m_motto = s.recipes_motto
+  else
+    assign m_style = 'broadsheet'
+    assign m_title = s.journal_title
+    assign m_motto = s.journal_motto
+  endif
+-%}
+<section class="gz-herald{% if is_recipes %} is-recipes{% endif %}">
+  <div class="gz-sheet">
+    {% render 'rettro-masthead', style: m_style, title: m_title, ear_left: s.ear_left, ear_right: s.ear_right, motto: m_motto, edition: blog.title, show_date: true, price: s.price %}
+
+    {%- if blog.all_tags.size > 0 -%}
+      <nav class="gz-herald__sections" aria-label="Sections">
+        <p class="gz-dukaan__label">Sections</p>
+        <ul class="r-pills" role="list">
+          <li><a class="r-pill r-pill--link{% unless current_tags %} is-active{% endunless %}" href="{{ blog.url }}">All</a></li>
+          {%- for tag in blog.all_tags -%}
+            {%- assign p = tag | slice: 0, 5 | downcase -%}
+            {%- unless p == 'time:' -%}
+              <li><a class="r-pill r-pill--link{% if current_tags contains tag %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a></li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- paginate blog.articles by 13 -%}
+      <div class="gz-herald__grid">
+        {%- for article in blog.articles -%}
+          {%- liquid
+            assign mins = ''
+            for tag in article.tags
+              assign p = tag | slice: 0, 5 | downcase
+              if p == 'time:'
+                assign mins = tag | slice: 5, 30 | strip
+              endif
+            endfor
+            assign lead = false
+            if forloop.first and paginate.current_page == 1
+              assign lead = true
+            endif
+          -%}
+          <article class="gz-post{% if lead %} gz-post--lead{% endif %}">
+            {%- if article.image -%}
+              <a class="gz-post__img" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+                <span class="gz-ht {% if is_recipes %}gz-ht--none{% else %}gz-ht--black{% endif %}">{{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 1000px) 40vw, 92vw', alt: article.title }}</span>
+              </a>
+            {%- endif -%}
+            <p class="gz-post__meta">
+              <span>{{ article.published_at | date: '%d %b %Y' }}</span>
+              {%- if mins != blank -%}<span>Ready in {{ mins }}</span>{%- endif -%}
+            </p>
+            <h2 class="gz-post__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+            {%- if lead -%}
+              <div class="gz-post__ex gz-cols gz-cols--2 gz-dropcap"><p>{{ article.excerpt_or_content | strip_html | truncatewords: 90 }}</p></div>
+            {%- else -%}
+              <p class="gz-post__ex">{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
+            {%- endif -%}
+            <a class="gz-more" href="{{ article.url }}">{% if is_recipes %}Read the recipe{% else %}Continue reading{% endif %}<span class="r-vh">: {{ article.title }}</span></a>
+          </article>
+        {%- else -%}
+          <div class="gz-empty">
+            <p class="gz-empty__head">This edition is still at the press.</p>
+            <p>Add a post in Shopify admin → Content → Blog posts and it will appear here.</p>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Blog / recipes list",
+  "settings": [
+    { "type": "text", "id": "journal_title", "label": "Journal masthead", "default": "Our Weekly Herald" },
+    { "type": "text", "id": "journal_motto", "label": "Journal line under masthead", "default": "The weekly print supplement of Rettro" },
+    { "type": "text", "id": "recipes_title", "label": "Recipes blog masthead (blog handle 'recipes')", "default": "The Retro Kitchen Gazette" },
+    { "type": "text", "id": "recipes_motto", "label": "Recipes line under masthead", "default": "Breakfasts in ten minutes or less" },
+    { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Printed every\nweek" },
+    { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "Free with\nevery order" },
+    { "type": "text", "id": "price", "label": "Right of date", "default": "Price ₹10" }
+  ]
+}
+{% endschema %}

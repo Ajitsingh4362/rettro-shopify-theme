@@ -1,0 +1,204 @@
+{%- liquid
+  assign s = section.settings
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured = current_variant.featured_media | default: product.featured_media
+  assign ptype = product.type | default: s.kicker
+  assign price = current_variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+-%}
+<section class="gz-pdp" data-product data-section="{{ section.id }}">
+  <div class="gz-sheet gz-pdp__sheet">
+    <nav class="gz-crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Base station</a><span aria-hidden="true">/</span>
+      <a href="{{ routes.all_products_collection_url }}">Rettro Dukan</a><span aria-hidden="true">/</span>
+      {%- if collection and collection.handle != 'all' -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span aria-hidden="true">/</span>{%- endif -%}
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <article class="gz-pdp__ad">
+      <p class="gz-pdp__kicker"><span>{{ s.kicker }}</span></p>
+
+      <div class="gz-pdp__grid">
+        <div class="gz-pdp__gallery r-gallery" data-gallery>
+          <div class="gz-pdp__main r-gallery__main">
+            {%- if featured -%}
+              {{ featured.preview_image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '500, 800, 1000, 1200', sizes: '(min-width: 1000px) 46vw, 92vw', alt: product.title, class: 'r-gallery__img' }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}
+            {%- endif -%}
+            <span class="gz-burst gz-burst--lg"><small>Only</small><span data-price-current>{{ price }}</span></span>
+            {%- if s.stamp_text != blank -%}
+              {%- assign stamp_lines = s.stamp_text | newline_to_br | split: '<br />' -%}
+              {% render 'rettro-stamp', top: stamp_lines[0], middle: stamp_lines[1], bottom: stamp_lines[2], tone: 'red', class: 'gz-pdp__stamp' %}
+            {%- endif -%}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <ul class="gz-pdp__thumbs" role="list">
+              {%- for media in product.media -%}
+                <li>
+                  <button type="button" class="r-gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" data-media-id="{{ media.id }}" data-src="{{ media.preview_image | image_url: width: 1200 }}" data-srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1200 }} 1200w" aria-label="Show image {{ forloop.index }}">
+                    {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        <div class="gz-pdp__info">
+          <p class="gz-pdp__type">{{ ptype }}</p>
+          <h1 class="gz-pdp__title">{{ product.title }}</h1>
+          {%- if s.tagline != blank -%}<p class="gz-pdp__tag">{{ s.tagline }}</p>{%- endif -%}
+
+          {% render 'rettro-badges', product: product, limit: 6, extra_class: 'gz-pdp__points' %}
+
+          {%- form 'product', product, id: 'ProductForm', class: 'gz-coupon js-ajax-cart' -%}
+            <p class="gz-coupon__head"><span aria-hidden="true">&#9986;</span> {{ s.coupon_title }}</p>
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+            <p class="gz-coupon__price">
+              <span>Price</span>
+              <strong data-price-current>{{ price }}</strong>
+              <s data-price-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s>
+              <small>Inclusive of all taxes</small>
+            </p>
+
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <fieldset class="gz-coupon__opt">
+                  <legend>{{ option.name }}</legend>
+                  <div class="gz-coupon__vals">
+                    {%- for value in option.values -%}
+                      <label class="gz-tick">
+                        <input type="radio" name="option{{ option.position }}" value="{{ value | escape }}" data-option-index="{{ option.position | minus: 1 }}"{% if option.selected_value == value %} checked{% endif %}>
+                        <span>{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            <div class="gz-coupon__buy">
+              <div class="r-qty gz-qty">
+                <button type="button" data-qty-minus aria-label="Decrease quantity">{% render 'rettro-icon', name: 'minus' %}</button>
+                <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" data-qty-input>
+                <button type="button" data-qty-plus aria-label="Increase quantity">{% render 'rettro-icon', name: 'plus' %}</button>
+              </div>
+              <button type="submit" class="gz-btn gz-btn--lg gz-coupon__add" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
+                <span data-add-label>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+              </button>
+            </div>
+            {%- if s.show_dynamic_checkout -%}<div class="gz-coupon__checkout">{{ form | payment_button }}</div>{%- endif -%}
+            <p class="r-form__err gz-coupon__err" data-cart-error hidden></p>
+          {%- endform -%}
+
+          {%- assign pts = section.blocks | where: 'type', 'point' -%}
+          {%- if pts.size > 0 -%}
+            <ul class="gz-pdp__trust" role="list">
+              {%- for block in pts -%}
+                <li {{ block.shopify_attributes }}>{% render 'rettro-icon', name: block.settings.icon %}{{ block.settings.text }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}<div class="gz-pdp__app">{% render block %}</div>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if settings.pdp_art and s.show_art -%}
+        {%- capture pdp_art -%}{% render 'rettro-food-art', product: product %}{%- endcapture -%}
+        {%- assign pdp_art = pdp_art | strip -%}
+        {%- if pdp_art != blank -%}
+          <figure class="gz-serve">
+            <div class="gz-serve__art">{{ pdp_art }}</div>
+            <figcaption class="gz-serve__text">
+              {%- if s.serve_headline != blank -%}<p class="gz-serve__head">{{ s.serve_headline | newline_to_br }}</p>{%- endif -%}
+              <p class="gz-serve__name">{{ product.title }}</p>
+              {%- if s.serve_line != blank -%}<p class="gz-serve__line">{{ s.serve_line }}</p>{%- endif -%}
+              <p class="gz-serve__note">Serving suggestion</p>
+            </figcaption>
+          </figure>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="gz-pdp__copy">
+          <h2 class="gz-pdp__copyhead">{{ s.copy_heading }}</h2>
+          <div class="gz-rte gz-cols gz-cols--2">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+
+      <div class="gz-pdp__notes">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            {%- liquid
+              assign key = block.settings.metafield_key | strip
+              assign body = block.settings.content
+              if key != blank and product.metafields.custom[key] != blank
+                assign body = product.metafields.custom[key] | metafield_tag
+              endif
+            -%}
+            {%- if body != blank -%}
+              <details class="gz-note" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.title }}<span aria-hidden="true"></span></summary>
+                <div class="gz-note__body gz-rte">{{ body }}</div>
+              </details>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if s.fine != blank -%}<p class="gz-fine gz-pdp__fine">{{ s.fine }}</p>{%- endif -%}
+      <span class="gz-ad__advt" aria-hidden="true">Advt.</span>
+    </article>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Label at the top of the ad", "default": "The Rettro Market" },
+    { "type": "text", "id": "tagline", "label": "Tagline under the name", "default": "Good food for a brighter tomorrow." },
+    { "type": "text", "id": "coupon_title", "label": "Order coupon title", "default": "Clip this coupon and order today" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button", "default": true },
+    { "type": "textarea", "id": "stamp_text", "label": "Stamp on product image (3 lines: top, middle, bottom)", "default": "No maida\nZero\nRefined sugar" },
+    { "type": "header", "content": "70s illustration" },
+    { "type": "checkbox", "id": "show_art", "label": "Show the illustrated panel", "default": true, "info": "Also needs Theme settings > Shop look > Illustration on product pages. The scene is picked from the product name, or a product tag like art:dosa." },
+    { "type": "textarea", "id": "serve_headline", "label": "Panel headline", "default": "Ready in minutes.\nGone in seconds." },
+    { "type": "text", "id": "serve_line", "label": "Panel line under the product name", "default": "Made with sprouted millets. No maida, no refined sugar." },
+    { "type": "text", "id": "copy_heading", "label": "Heading above the description", "default": "What’s in the pack" },
+    { "type": "textarea", "id": "fine", "label": "Fine print at the bottom of the ad", "default": "Nutrition values as printed on the pack. Images are for illustration; serving suggestion only. Store in a cool, dry place." }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Trust point",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Delivery" }, { "value": "clock", "label": "Clock" }, { "value": "shield", "label": "Shield" },
+            { "value": "leaf", "label": "Leaf" }, { "value": "heart", "label": "Heart" }, { "value": "box", "label": "Box" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping above ₹999" }
+      ]
+    },
+    { "type": "@app" },
+    {
+      "type": "accordion",
+      "name": "Dropdown",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Ingredients" },
+        { "type": "richtext", "id": "content", "label": "Content (same for all products)" },
+        { "type": "text", "id": "metafield_key", "label": "Per-product metafield key (optional)", "info": "e.g. 'ingredients'. If a product has the metafield custom.ingredients filled in, that text is shown instead of the content above." }
+      ]
+    }
+  ]
+}
+{% endschema %}

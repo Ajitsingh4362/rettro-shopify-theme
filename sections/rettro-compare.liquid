@@ -1,0 +1,51 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-compare">
+  <div class="r-wrap">
+    <div class="r-headrow r-headrow--center">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="r-h2">{{ s.heading }}</h2>
+      </div>
+    </div>
+    <div class="r-compare__scroll">
+      <table class="r-compare__table">
+        <thead>
+          <tr><th scope="col"><span class="r-vh">Feature</span></th><th scope="col" class="r-compare__us">{{ s.us_label }}</th><th scope="col">{{ s.them_label }}</th></tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.feature }}</th>
+              <td class="r-compare__us">{% render 'rettro-icon', name: 'check' %}{{ block.settings.us }}</td>
+              <td>{{ block.settings.them }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "The difference" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Rettro vs a typical packaged mix" },
+    { "type": "text", "id": "us_label", "label": "Our column", "default": "Rettro" },
+    { "type": "text", "id": "them_label", "label": "Other column", "default": "Typical mix" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Base flour" },
+        { "type": "text", "id": "us", "label": "Rettro", "default": "Sprouted millets" },
+        { "type": "text", "id": "them", "label": "Other", "default": "Refined wheat (maida)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Rettro comparison", "blocks": [ { "type": "row" } ] } ]
+}
+{% endschema %}

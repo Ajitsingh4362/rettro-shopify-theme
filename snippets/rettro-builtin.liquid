@@ -1,0 +1,31 @@
+{%- comment -%}
+  Built-in Rettro photo stored in theme assets.
+  Usage: {% render 'rettro-builtin', name: 'grains', class: 'x', loading: 'lazy', alt: '' %}
+  Names: hero grains pancakes family field farm r-bowl r-peanut r-sweetpotato r-dosa r-chilla
+{%- endcomment -%}
+{%- liquid
+  assign w = 800
+  assign h = 600
+  case name
+    when 'hero'
+      assign w = 2400
+      assign h = 1299
+    when 'grains'
+      assign w = 540
+      assign h = 1008
+    when 'pancakes'
+      assign w = 720
+      assign h = 600
+    when 'family'
+      assign w = 616
+      assign h = 522
+    when 'field'
+      assign w = 1352
+      assign h = 440
+    when 'r-bowl', 'r-peanut', 'r-sweetpotato', 'r-dosa', 'r-chilla'
+      assign w = 472
+      assign h = 312
+  endcase
+  assign file = 'rettro-' | append: name | append: '.jpg'
+-%}
+<img src="{{ file | asset_url }}" width="{{ w }}" height="{{ h }}" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ loading | default: 'lazy' }}"{% if loading == 'eager' %} fetchpriority="high"{% endif %} decoding="async">

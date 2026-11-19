@@ -1,0 +1,16 @@
+<section class="r-section r-account">
+  <div class="r-wrap r-account__wrap">
+    <h1 class="r-phero__title">Create account</h1>
+    {%- form 'create_customer', class: 'r-form' -%}
+      {%- if form.errors -%}<div class="r-form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="r-form__row">
+        <label>First name<input type="text" name="customer[first_name]" autocomplete="given-name"></label>
+        <label>Last name<input type="text" name="customer[last_name]" autocomplete="family-name"></label>
+      </div>
+      <label>Email<input type="email" name="customer[email]" autocomplete="email" required></label>
+      <label>Password<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+      <button class="r-btn r-btn--block" type="submit">Create account</button>
+      <p class="r-account__links">Already have an account? <a href="{{ routes.account_login_url }}">Log in</a></p>
+    {%- endform -%}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_paper": "#F3EAD8",
+      "color_card": "#FBF6EC",
+      "color_ink": "#1E1915",
+      "color_red": "#8B1A16",
+      "free_shipping_threshold": 999,
+      "pdp_art": true,
+      "paper_texture": "rich",
+      "card_style": "photo_art"
+    }
+  }
+}

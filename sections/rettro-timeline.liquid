@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-timeline">
+  <div class="r-wrap">
+    <div class="r-headrow r-headrow--center">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="r-h2">{{ s.heading }}</h2>
+      </div>
+    </div>
+    <ol class="r-timeline__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="r-timeline__year">{{ block.settings.year }}</span>
+          <h3 class="r-ig__title">{{ block.settings.title }}</h3>
+          <div class="r-ig__text">{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro timeline",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Our journey" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How Rettro grew" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Milestone",
+      "settings": [
+        { "type": "text", "id": "year", "label": "Year", "default": "2023" },
+        { "type": "text", "id": "title", "label": "Title", "default": "A kitchen experiment" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>The first batch of millet pancake mix, tested on our own children.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Rettro timeline", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] } ]
+}
+{% endschema %}

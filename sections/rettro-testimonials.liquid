@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-testi">
+  <div class="r-wrap">
+    <div class="r-headrow r-headrow--center">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="r-h2">{{ s.heading }}</h2>
+      </div>
+    </div>
+    <ul class="r-testi__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="r-testi__item" {{ block.shopify_attributes }}>
+          <p class="r-stars" aria-label="{{ block.settings.rating }} out of 5 stars">{%- for i in (1..block.settings.rating) -%}{% render 'rettro-icon', name: 'star' %}{%- endfor -%}</p>
+          <blockquote class="r-quote">{{ block.settings.quote }}</blockquote>
+          <p class="r-testi__who"><strong>{{ block.settings.name }}</strong>{% if block.settings.place != blank %}, {{ block.settings.place }}{% endif %}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Loved by families" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What parents are saying" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 9,
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "The pancakes are ready before the school bus arrives, and my son finishes the plate." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Priya" },
+        { "type": "text", "id": "place", "label": "City", "default": "Bengaluru" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Rettro reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+}
+{% endschema %}

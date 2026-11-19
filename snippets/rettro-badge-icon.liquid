@@ -1,0 +1,21 @@
+{%- comment -%} Picks an icon from a badge label. Usage: {% render 'rettro-badge-icon', label: 'High Fibre' %} {%- endcomment -%}
+{%- liquid
+  assign l = label | downcase
+  assign icon = 'leaf'
+  if l contains 'protein'
+    assign icon = 'grain'
+  elsif l contains 'fibre' or l contains 'fiber'
+    assign icon = 'wheat'
+  elsif l contains 'maida' or l contains 'sugar' or l contains 'no '
+    assign icon = 'no'
+  elsif l contains 'millet' or l contains 'sprout'
+    assign icon = 'sprout'
+  elsif l contains 'nutrient' or l contains 'vitamin' or l contains 'iron'
+    assign icon = 'box'
+  elsif l contains 'min'
+    assign icon = 'clock'
+  elsif l contains 'energy' or l contains 'magnesium'
+    assign icon = 'flame'
+  endif
+-%}
+<span class="r-ring">{% render 'rettro-icon', name: icon %}</span>

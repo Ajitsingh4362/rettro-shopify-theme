@@ -1,0 +1,51 @@
+{%- comment -%}
+  Product badges. Uses tags that start with "b:" (e.g. "b:High Fibre") if present,
+  otherwise picks badges automatically from the product title, type and description.
+  Usage: {% render 'rettro-badges', product: product, limit: 2, extra_class: '' %}
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 2
+  assign labels = ''
+  for tag in product.tags
+    assign prefix = tag | slice: 0, 2 | downcase
+    if prefix == 'b:'
+      assign label = tag | slice: 2, 60 | strip
+      assign labels = labels | append: label | append: '|'
+    endif
+  endfor
+  if labels == blank
+    assign hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.description | strip_html | downcase
+    if hay contains '24g'
+      assign labels = labels | append: '24g Protein|'
+    elsif hay contains 'protein'
+      assign labels = labels | append: 'Plant Protein|'
+    endif
+    if hay contains 'fibre' or hay contains 'fiber'
+      assign labels = labels | append: 'High Fibre|'
+    endif
+    if hay contains 'maida'
+      assign labels = labels | append: 'No Maida|'
+    endif
+    if hay contains 'refined sugar' or hay contains 'no sugar' or hay contains 'sugar free'
+      assign labels = labels | append: 'No Refined Sugar|'
+    endif
+    if hay contains 'millet'
+      assign labels = labels | append: 'Sprouted Millets|'
+    endif
+    if hay contains 'moringa' or hay contains 'magnesium'
+      assign labels = labels | append: 'Rich in Nutrients|'
+    endif
+    unless labels contains 'Protein'
+      assign labels = labels | append: 'Plant Protein|'
+    endunless
+    unless labels contains 'Maida'
+      assign labels = labels | append: 'No Maida|'
+    endunless
+  endif
+  assign list = labels | split: '|'
+-%}
+<ul class="r-badges {{ extra_class }}" role="list">
+  {%- for label in list limit: max -%}
+    {%- if label != blank -%}<li>{% render 'rettro-badge-icon', label: label %}<span>{{ label }}</span></li>{%- endif -%}
+  {%- endfor -%}
+</ul>

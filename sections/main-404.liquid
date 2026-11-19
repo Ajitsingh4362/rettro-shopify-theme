@@ -1,0 +1,21 @@
+<section class="gz-404">
+  <div class="gz-sheet gz-404__sheet">
+    <p class="gz-404__flash">Stop press</p>
+    <h1 class="gz-404__head">{{ section.settings.heading }}</h1>
+    <p class="gz-404__deck">{{ section.settings.text }}</p>
+    <div class="gz-404__links">
+      <a class="gz-btn" href="{{ routes.all_products_collection_url }}">Go to Rettro Dukan</a>
+      <a class="gz-btn gz-btn--ghost" href="{{ routes.root_url }}">Back to the front page</a>
+    </div>
+    {% render 'rettro-stamp', top: 'Page', middle: '404', bottom: 'Not found', tone: 'red', class: 'gz-404__stamp' %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Headline", "default": "This page missed today’s edition" },
+    { "type": "text", "id": "text", "label": "Text", "default": "The link may be old or mistyped. The shop and the front page are both still on the stands." }
+  ]
+}
+{% endschema %}

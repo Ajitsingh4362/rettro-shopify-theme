@@ -1,0 +1,53 @@
+<section class="r-trust{% if section.settings.boxed %} r-trust--boxed{% endif %}">
+  <div class="r-wrap">
+    <ul class="r-trust__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="r-trust__item" {{ block.shopify_attributes }}>
+          <span class="r-ring r-ring--lg">{% render 'rettro-icon', name: block.settings.icon %}</span>
+          <span class="r-trust__text">{{ block.settings.line_1 }}{% if block.settings.line_2 != blank %}<br>{{ block.settings.line_2 }}{% endif %}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro trust bar",
+  "settings": [
+    { "type": "checkbox", "id": "boxed", "label": "Add top and bottom rules", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Point",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "leaf",
+          "options": [
+            { "value": "leaf", "label": "Leaf" }, { "value": "wheat", "label": "Wheat" }, { "value": "sprout", "label": "Sprout" },
+            { "value": "grain", "label": "Seeds" }, { "value": "no", "label": "No / free from" }, { "value": "box", "label": "Box" },
+            { "value": "clock", "label": "Clock" }, { "value": "heart", "label": "Heart" }, { "value": "family", "label": "Family" },
+            { "value": "truck", "label": "Delivery" }, { "value": "shield", "label": "Shield" }, { "value": "bowl", "label": "Bowl" },
+            { "value": "flame", "label": "Energy" }, { "value": "star", "label": "Star" }
+          ]
+        },
+        { "type": "text", "id": "line_1", "label": "Line 1", "default": "Plant" },
+        { "type": "text", "id": "line_2", "label": "Line 2", "default": "Protein" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "leaf", "line_1": "Plant", "line_2": "Protein" } },
+        { "type": "item", "settings": { "icon": "wheat", "line_1": "High", "line_2": "Dietary Fibre" } },
+        { "type": "item", "settings": { "icon": "sprout", "line_1": "Sprouted", "line_2": "Millets" } },
+        { "type": "item", "settings": { "icon": "no", "line_1": "No", "line_2": "Maida" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

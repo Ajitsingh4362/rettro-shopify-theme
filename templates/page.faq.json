@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "broadsheet",
+        "title": "Ask the Editor",
+        "ear_left": "Questions from\nour readers",
+        "ear_right": "Answered by\nthe Rettro desk",
+        "motto": "Frequently asked questions",
+        "edition": "FAQs",
+        "show_date": true,
+        "price": "Price ₹10",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "faq": {
+      "type": "rettro-faq",
+      "settings": {
+        "eyebrow": "Products",
+        "heading": "About our mixes"
+      },
+      "blocks": {
+        "f1_1": {
+          "type": "question",
+          "settings": {
+            "question": "What makes Rettro different from other mixes?",
+            "answer": "<p>Our mixes are built on sprouted millets and pulses, with no maida and no refined sugar.</p>"
+          }
+        },
+        "f1_2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a pack last after opening?",
+            "answer": "<p>Use within 30 days of opening. Keep the zip-lock closed and store in a cool, dry place.</p>"
+          }
+        },
+        "f1_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I make the pancakes egg-free?",
+            "answer": "<p>Yes. Just add water or milk as shown on the pack.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1_1",
+        "f1_2",
+        "f1_3"
+      ]
+    },
+    "faq2": {
+      "type": "rettro-faq",
+      "settings": {
+        "eyebrow": "Orders",
+        "heading": "Shipping & payments",
+        "open_first": false
+      },
+      "blocks": {
+        "f2_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is shipping free?",
+            "answer": "<p>Shipping is free on orders above ₹999.</p>"
+          }
+        },
+        "f2_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>You'll get a tracking link by email and SMS once your order ships.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f2_1",
+        "f2_2"
+      ]
+    }
+  },
+  "order": [
+    "masthead",
+    "faq",
+    "faq2"
+  ]
+}

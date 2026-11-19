@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-richtext r-tone--{{ s.tone }}">
+  <div class="r-wrap r-richtext__wrap">
+    {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="r-h3 r-h3--lg">{{ s.heading }}</h2>{%- endif -%}
+    <div class="r-rte">{{ s.text }}</div>
+    {%- if s.button_label != blank -%}<a class="r-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro rich text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Food that keeps its promise" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every Rettro pack lists every ingredient on the front. If we wouldn't serve it at our own table, it doesn't go in the mix.</p>" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "paper", "options": [ { "value": "paper", "label": "Paper" }, { "value": "card", "label": "Light card" }, { "value": "red", "label": "Brand red" } ] },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Rettro rich text" }]
+}
+{% endschema %}

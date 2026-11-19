@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "main": {
+      "type": "rettro-category",
+      "settings": {
+        "heading": "Pancake Mixes",
+        "eyebrow": "From the pages of Rettro Dukan",
+        "keywords": "pancake",
+        "text": "<p>Sprouted millet pancake mixes with no maida and no refined sugar. Whisk, pour and flip.</p>",
+        "columns": "4"
+      }
+    },
+    "letters": {
+      "type": "rettro-letters",
+      "settings": {
+        "heading": "Voices from across India",
+        "show_mortar": true,
+        "show_side": false,
+        "footer_line": ""
+      },
+      "blocks": {
+        "letter_1": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mr. Nagawkar’s story — Pune parent rejoices",
+            "layout": "beside",
+            "ink": "maroon",
+            "builtin": "parent-1",
+            "quote": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it.",
+            "name": "Mr. Suraj Nagawkar",
+            "place": "Pune Parent",
+            "stat": "60% of urban Indians fall short on protein",
+            "stat_source": "ETHealthworld",
+            "stamp_mid": "Pune"
+          }
+        },
+        "letter_2": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Hegde’s pancake choice — Parbhani parent",
+            "layout": "beside",
+            "ink": "blue",
+            "builtin": "parent-2",
+            "quote": "My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.",
+            "name": "Mrs. Sarika Hegde",
+            "place": "Parbhani Parent",
+            "stat": "70% of Indians fall short on fibre",
+            "stat_source": "Happy Tummy Survey",
+            "stamp_mid": "Parbhani"
+          }
+        },
+        "letter_3": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Pawar’s breakfast standard — Pune parent",
+            "layout": "across",
+            "ink": "blue",
+            "builtin": "parent-3",
+            "quote": "My 7-year-old Ansh enjoys every bite. Real nutrition without unnecessary additives — a reliable, nutritious breakfast in our home.",
+            "name": "Mrs. Prajakta Pawar",
+            "place": "Pune Parent",
+            "stat": "Nearly 1 in 3 people globally fall short on magnesium",
+            "stat_source": "Lancet Global Health",
+            "stamp_mid": "Pune"
+          }
+        }
+      },
+      "block_order": [
+        "letter_1",
+        "letter_2",
+        "letter_3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "letters"
+  ]
+}

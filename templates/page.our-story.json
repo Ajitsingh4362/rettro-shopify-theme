@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "chronicle",
+        "title": "The Heritage Chronicles",
+        "ear_left": "Est. in a\nhome kitchen",
+        "ear_right": "The future\nhas memory",
+        "motto": "Timeless nutrition for modern lives",
+        "edition": "Our Story",
+        "show_date": true,
+        "price": "Collector’s edition",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "chronicle": {
+      "type": "rettro-chronicle",
+      "settings": {
+        "kicker": "Our story",
+        "headline": "A mother’s kitchen experiment",
+        "deck": "How one question about breakfast became Rettro",
+        "byline": "By the Editor",
+        "builtin": "family",
+        "caption": "Breakfast, tested on the toughest critics we know.",
+        "body": "<p>Rettro began in a home kitchen with one question: why is the healthy breakfast always the slow one?</p><p>Weekday mornings meant choosing between quick and nourishing. Packaged mixes were fast but full of maida and sugar. Traditional recipes were wholesome but took an hour — soaking the moong the night before, grinding the batter, waiting for it to rise.</p><p>So we started sprouting, roasting and grinding millets ourselves, and tested every mix on the toughest critics we know: our kids. If they left the plate clean and asked for it again the next day, the recipe stayed.</p>",
+        "pull_quote": "Our grandparents ate ragi, jowar and moong without calling them superfoods.",
+        "body_2": "<p>Those grains were never really lost. They were waiting in the storeroom while breakfast got faster and emptier. We sprout and slow-roast them the old way, then turn them into mixes you can cook in five minutes.</p><p>Every pack lists exactly what is inside, and nothing that a grandmother would not recognise. That is the promise in our name: the future has memory.</p><p>We want every Indian family to have a breakfast that is quick, honest and genuinely good for them — made from the grains this country has always grown.</p>",
+        "archive_title": "From the archives"
+      },
+      "blocks": {
+        "entry_1": {
+          "type": "entry",
+          "settings": {
+            "date": "Day one",
+            "headline": "The first pancake",
+            "text": "<p>A sprouted millet pancake that our children actually asked for again.</p>"
+          }
+        },
+        "entry_2": {
+          "type": "entry",
+          "settings": {
+            "date": "The weeks after",
+            "headline": "Friends and family",
+            "text": "<p>Neighbours started asking for packs. Their feedback shaped every recipe.</p>"
+          }
+        },
+        "entry_3": {
+          "type": "entry",
+          "settings": {
+            "date": "The first batch",
+            "headline": "Sprouting at scale",
+            "text": "<p>Soaking, sprouting, drying and slow-roasting moved from a home kitchen to small production batches — with the same steps.</p>"
+          }
+        },
+        "entry_4": {
+          "type": "entry",
+          "settings": {
+            "date": "Today",
+            "headline": "Rettro",
+            "text": "<p>Pancake mixes, dosa and chilla mixes and Michos cereal, shipped across India.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "entry_1",
+        "entry_2",
+        "entry_3",
+        "entry_4"
+      ]
+    }
+  },
+  "order": [
+    "masthead",
+    "chronicle"
+  ]
+}

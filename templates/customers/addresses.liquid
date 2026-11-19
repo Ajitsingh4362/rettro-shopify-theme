@@ -1,0 +1,45 @@
+<section class="r-section r-account">
+  <div class="r-wrap">
+    <a class="r-textlink" href="{{ routes.account_url }}">{% render 'rettro-icon', name: 'chevron-left' %} Back to account</a>
+    <h1 class="r-phero__title">Your addresses</h1>
+    <div class="r-account__grid">
+      <ul class="r-addresses" role="list">
+        {%- for address in customer.addresses -%}
+          <li class="r-summary">
+            {%- if address == customer.default_address -%}<p class="r-eyebrow">Default</p>{%- endif -%}
+            <p>{{ address | format_address }}</p>
+            <form method="post" action="{{ address.url }}" onsubmit="return confirm('Delete this address?');">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="r-btn r-btn--ghost r-btn--sm">Delete</button>
+            </form>
+          </li>
+        {%- else -%}
+          <li><p>No addresses saved yet.</p></li>
+        {%- endfor -%}
+      </ul>
+      <div class="r-summary">
+        <h2 class="r-h3">Add a new address</h2>
+        {%- form 'customer_address', customer.new_address, class: 'r-form' -%}
+          {%- if form.errors -%}<div class="r-form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="r-form__row">
+            <label>First name<input type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></label>
+            <label>Last name<input type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></label>
+          </div>
+          <label>Address<input type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1" required></label>
+          <label>Apartment, landmark<input type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></label>
+          <div class="r-form__row">
+            <label>City<input type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2" required></label>
+            <label>PIN code<input type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code" required></label>
+          </div>
+          <div class="r-form__row">
+            <label>Country<select name="address[country]" data-default="{{ form.country | default: 'India' }}">{{ all_country_option_tags }}</select></label>
+            <label>State<input type="text" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></label>
+          </div>
+          <label>Phone<input type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></label>
+          <label class="r-check">{{ form.set_as_default_checkbox }} Set as default address</label>
+          <button class="r-btn r-btn--block" type="submit">Save address</button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>

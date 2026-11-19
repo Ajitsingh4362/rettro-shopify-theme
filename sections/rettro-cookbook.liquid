@@ -1,0 +1,171 @@
+{%- comment -%}
+  Kitchen Gazette recipes, printed as an old Indian cookbook: two recipes per spread,
+  left and right pages with a gutter, running heads and page numbers.
+  When the contents list is on, it takes the first left-hand page. An odd page out at the end
+  gets a ruled "Kitchen notes" page so every spread is complete. On phones the pages stack.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign has_index = false
+  if s.show_index and section.blocks.size > 1
+    assign has_index = true
+  endif
+  assign pages = section.blocks.size
+  if has_index
+    assign pages = pages | plus: 1
+  endif
+  assign odd = pages | modulo: 2
+  assign first = s.first_page | default: 1
+  assign p = 0
+-%}
+<section class="gz-cook gz-cook--book" id="Cook-{{ section.id }}">
+  <div class="gz-sheet gz-cook__sheet">
+    <div class="gz-book">
+      {%- if has_index -%}
+        <div class="gz-spread">
+          <nav class="gz-leaf gz-leaf--left gz-leaf--contents" aria-label="{{ s.index_title | escape }}">
+            <p class="gz-leaf__run"><span>{{ s.folio }}</span></p>
+            <div class="gz-contents">
+              <p class="gz-contents__title">{{ s.index_title }}</p>
+              <ol class="gz-contents__list" role="list">
+                {%- for block in section.blocks -%}
+                  {%- assign pn = forloop.index | plus: first -%}
+                  <li><a href="#recipe-{{ block.id }}"><span class="gz-cook__dish">{{ block.settings.title }}</span><span class="gz-leader" aria-hidden="true"></span><span class="gz-contents__pg">{{ pn }}</span></a></li>
+                {%- endfor -%}
+              </ol>
+              {%- if s.index_note != blank -%}<p class="gz-hand gz-cook__note">{{ s.index_note }}</p>{%- endif -%}
+              <div class="gz-contents__art">{% render 'rettro-engraving', name: 'mortar' %}</div>
+            </div>
+            <p class="gz-leaf__num">{{ first }}</p>
+          </nav>
+        {%- assign p = 1 -%}
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign side = p | modulo: 2
+          assign pn = p | plus: first
+          assign shop_url = ''
+          if b.product != blank
+            assign shop_url = b.product.url
+          elsif b.shop_category != blank
+            capture shop_url
+              render 'rettro-url', key: b.shop_category
+            endcapture
+            assign shop_url = shop_url | strip
+          endif
+        -%}
+        {%- if side == 0 -%}<div class="gz-spread">{%- endif -%}
+        <article class="gz-leaf gz-leaf--{% if side == 0 %}left{% else %}right{% endif %} gz-recipe" id="recipe-{{ block.id }}" {{ block.shopify_attributes }}>
+          <p class="gz-leaf__run"><span>{% if side == 0 %}{{ s.folio }}{% else %}{{ s.folio_right | default: s.folio }}{% endif %}</span><span>Recipe No. {{ forloop.index }}</span></p>
+
+          <figure class="gz-recipe__dish">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 520px, 92vw', alt: b.title }}
+            {%- elsif b.builtin == 'pancakes' -%}
+              <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="720" height="600" loading="lazy" alt="{{ b.title | escape }}">
+            {%- else -%}
+              {%- assign rf = 'rettro-r-' | append: b.builtin | append: '.jpg' -%}
+              <img src="{{ rf | asset_url }}" width="472" height="312" loading="lazy" alt="{{ b.title | escape }}">
+            {%- endif -%}
+          </figure>
+
+          <header class="gz-recipe__titles">
+            <h2 class="gz-recipe__title">{{ b.title }}</h2>
+            {%- if b.title_hi != blank -%}<p class="gz-recipe__hi" lang="hi">{{ b.title_hi }}</p>{%- endif -%}
+            <dl class="gz-recipe__meta">
+              {%- if b.time != blank -%}<div><dt>Ready in</dt><dd>{{ b.time }}</dd></div>{%- endif -%}
+              {%- if b.serves != blank -%}<div><dt>Yield</dt><dd>{{ b.serves }}</dd></div>{%- endif -%}
+              {%- if b.made_with != blank -%}<div><dt>Made with</dt><dd>{% if shop_url != blank %}<a href="{{ shop_url }}">{{ b.made_with }}</a>{% else %}{{ b.made_with }}{% endif %}</dd></div>{%- endif -%}
+            </dl>
+          </header>
+
+          <div class="gz-recipe__ing">
+            <h3 class="gz-recipe__sub">Ingredients</h3>
+            <div class="gz-ing">{{ b.ingredients }}</div>
+          </div>
+          <div class="gz-recipe__method">
+            <h3 class="gz-recipe__sub">Method</h3>
+            <div class="gz-method">{{ b.method }}</div>
+            {%- if b.tip != blank -%}<p class="gz-hand gz-recipe__tip">{{ b.tip }}</p>{%- endif -%}
+            {%- if b.product != blank and b.product.available -%}
+              <div class="gz-recipe__buy">
+                {%- if b.product.has_only_default_variant -%}
+                  {%- form 'product', b.product, class: 'js-ajax-cart' -%}
+                    <input type="hidden" name="id" value="{{ b.product.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="gz-btn">Add the mix to cart &mdash; {{ b.product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</button>
+                  {%- endform -%}
+                {%- else -%}
+                  <a class="gz-btn" href="{{ b.product.url }}">Choose the mix</a>
+                {%- endif -%}
+              </div>
+            {%- elsif shop_url != blank -%}
+              <a class="gz-more" href="{{ shop_url }}">Shop the mix</a>
+            {%- endif -%}
+          </div>
+          <p class="gz-leaf__num">{{ pn }}</p>
+        </article>
+        {%- assign p = p | plus: 1 -%}
+        {%- assign after = p | modulo: 2 -%}
+        {%- if after == 0 -%}</div>{%- endif -%}
+      {%- endfor -%}
+
+      {%- if odd == 1 -%}
+          <aside class="gz-leaf gz-leaf--right gz-leaf--notes" aria-label="{{ s.notes_title | escape }}">
+            <p class="gz-leaf__run"><span>{{ s.folio_right | default: s.folio }}</span></p>
+            <p class="gz-notes__title">{{ s.notes_title }}</p>
+            <div class="gz-notes__lines" aria-hidden="true"></div>
+            {%- if s.notes_text != blank -%}<p class="gz-hand gz-notes__hand">{{ s.notes_text }}</p>{%- endif -%}
+            <p class="gz-leaf__num">{{ pages | plus: first }}</p>
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kitchen Gazette recipes",
+  "class": "gz-cook-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_index", "label": "Show contents list", "default": true },
+    { "type": "text", "id": "index_title", "label": "Contents title", "default": "In this issue" },
+    { "type": "text", "id": "index_note", "label": "Handwritten note under contents", "default": "every one ready before the school bus" },
+    { "type": "text", "id": "folio", "label": "Running head, left pages", "default": "The Retro Kitchen Gazette" },
+    { "type": "text", "id": "folio_right", "label": "Running head, right pages", "default": "Breakfasts of the house" },
+    { "type": "number", "id": "first_page", "label": "First page number", "default": 12 },
+    { "type": "text", "id": "notes_title", "label": "Blank page title", "default": "Kitchen notes", "info": "Shown on the last right-hand page when the recipes don't fill it." },
+    { "type": "text", "id": "notes_text", "label": "Handwritten line on the blank page", "default": "add a spoon of ghee for Sunday" }
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Recipe",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Dish", "default": "Moringa dosa" },
+        { "type": "text", "id": "title_hi", "label": "Dish name in Hindi (optional)", "info": "Printed under the English name, e.g. मूंग चीला" },
+        { "type": "image_picker", "id": "image", "label": "Photo of the finished dish", "info": "Printed as a colour plate with a cream border and a light halftone screen." },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo", "default": "dosa",
+          "options": [ { "value": "dosa", "label": "Dosa" }, { "value": "chilla", "label": "Chilla" }, { "value": "peanut", "label": "Peanut pancakes" }, { "value": "sweetpotato", "label": "Sweet potato pancakes" }, { "value": "bowl", "label": "Breakfast bowl" }, { "value": "pancakes", "label": "Pancakes with syrup" } ]
+        },
+        { "type": "text", "id": "time", "label": "Time", "default": "10 mins" },
+        { "type": "text", "id": "serves", "label": "Yield", "default": "Makes 4 dosas" },
+        { "type": "text", "id": "made_with", "label": "Made with", "default": "Foxtail Moringa Dosa Mix" },
+        { "type": "product", "id": "product", "label": "Product (adds a buy button)" },
+        {
+          "type": "select", "id": "shop_category", "label": "Or link to category", "default": "dosa-chilla",
+          "options": [ { "value": "pancake-mixes", "label": "Pancake Mixes" }, { "value": "dosa-chilla", "label": "Dosa & Chilla" }, { "value": "michos", "label": "Michos" }, { "value": "shop", "label": "All products" } ]
+        },
+        { "type": "richtext", "id": "ingredients", "label": "Ingredients (bulleted list)", "default": "<ul><li>1 cup Rettro Foxtail Moringa Dosa Mix</li><li>About 1 cup water</li><li>Oil or ghee for the tawa</li></ul>" },
+        { "type": "richtext", "id": "method", "label": "Method (numbered list)", "default": "<ol><li>Whisk the mix with water into a smooth batter. Rest for 5 minutes.</li><li>Heat the tawa well, pour a ladle of batter and spread thin.</li><li>Drizzle oil around the edges, cook until crisp, fold and serve.</li></ol>" },
+        { "type": "text", "id": "tip", "label": "Cook’s note (handwritten)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kitchen Gazette recipes", "blocks": [ { "type": "recipe" } ] } ]
+}
+{% endschema %}

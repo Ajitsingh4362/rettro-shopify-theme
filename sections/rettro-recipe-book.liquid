@@ -1,0 +1,96 @@
+<section class="r-section r-book">
+  {%- if section.settings.note != blank -%}<div class="r-wrap"><p class="r-book__note">{{ section.settings.note }}</p></div>{%- endif -%}
+  <div class="r-wrap">
+    <ul class="r-book__index" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="#{{ block.settings.title | handleize }}" class="r-recipe__link">
+            <span class="r-recipe__img">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 900px) 20vw, 45vw', alt: block.settings.title }}
+              {%- elsif block.settings.builtin != 'none' -%}
+                {%- assign bname = 'r-' | append: block.settings.builtin -%}
+                {% render 'rettro-builtin', name: bname, alt: block.settings.title %}
+              {%- endif -%}
+            </span>
+            <span class="r-recipe__title">{{ block.settings.title }}</span>
+            <span class="r-recipe__time">{% render 'rettro-icon', name: 'clock' %}{{ block.settings.time }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- for block in section.blocks -%}
+      <article class="r-book__recipe" id="{{ block.settings.title | handleize }}">
+        <div class="r-book__photo">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '500, 750, 1000', sizes: '(min-width: 900px) 40vw, 100vw', alt: block.settings.title }}
+          {%- elsif block.settings.builtin != 'none' -%}
+            {%- assign bname = 'r-' | append: block.settings.builtin -%}
+            {% render 'rettro-builtin', name: bname, alt: block.settings.title %}
+          {%- endif -%}
+        </div>
+        <div class="r-book__body">
+          <p class="r-eyebrow">Recipe {{ forloop.index }} of {{ forloop.length }}</p>
+          <h2 class="r-h3 r-h3--lg">{{ block.settings.title }}</h2>
+          <ul class="r-book__meta" role="list">
+            <li>{% render 'rettro-icon', name: 'clock' %}{{ block.settings.time }}</li>
+            {%- if block.settings.serves != blank -%}<li>{% render 'rettro-icon', name: 'family' %}{{ block.settings.serves }}</li>{%- endif -%}
+            {%- if block.settings.made_with != blank -%}<li>{% render 'rettro-icon', name: 'leaf' %}{{ block.settings.made_with }}</li>{%- endif -%}
+          </ul>
+          <div class="r-book__cols">
+            <div>
+              <h3 class="r-book__h">You'll need</h3>
+              <div class="r-rte">{{ block.settings.ingredients }}</div>
+            </div>
+            <div>
+              <h3 class="r-book__h">Method</h3>
+              <div class="r-rte r-book__steps">{{ block.settings.method }}</div>
+            </div>
+          </div>
+          {%- if block.settings.tip != blank -%}<p class="r-book__tip"><strong>Tip:</strong> {{ block.settings.tip }}</p>{%- endif -%}
+          {%- capture shop_url -%}{%- if block.settings.shop_link != blank -%}{{ block.settings.shop_link }}{%- else -%}{% render 'rettro-url', key: block.settings.shop_category %}{%- endif -%}{%- endcapture -%}
+          <a class="r-btn r-btn--sm" href="{{ shop_url | strip }}">Shop the mix {% render 'rettro-icon', name: 'arrow' %}</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro recipe book",
+  "settings": [
+    { "type": "text", "id": "note", "label": "Note above recipes", "default": "Water and milk quantities are a guide — follow the ratio printed on your pack." }
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Recipe",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Michos breakfast bowl" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo (used if no photo)", "default": "bowl",
+          "options": [
+            { "value": "none", "label": "None" }, { "value": "bowl", "label": "Breakfast bowl" }, { "value": "peanut", "label": "Peanut banana pancakes" },
+            { "value": "sweetpotato", "label": "Sweet potato pancakes" }, { "value": "dosa", "label": "Moringa dosa" }, { "value": "chilla", "label": "Moong chilla" }
+          ]
+        },
+        { "type": "text", "id": "time", "label": "Time", "default": "5 mins" },
+        { "type": "text", "id": "serves", "label": "Serves", "default": "Serves 1" },
+        { "type": "text", "id": "made_with", "label": "Made with", "default": "Michos Millet Protein Cereal" },
+        { "type": "richtext", "id": "ingredients", "label": "Ingredients", "default": "<ul><li>Rettro mix</li></ul>" },
+        { "type": "richtext", "id": "method", "label": "Method", "default": "<ol><li>Mix and cook.</li></ol>" },
+        { "type": "text", "id": "tip", "label": "Tip" },
+        {
+          "type": "select", "id": "shop_category", "label": "'Shop the mix' goes to", "default": "shop",
+          "options": [ { "value": "shop", "label": "All products" }, { "value": "pancake-mixes", "label": "Pancake Mixes" }, { "value": "dosa-chilla", "label": "Dosa & Chilla" }, { "value": "michos", "label": "Michos" } ]
+        },
+        { "type": "url", "id": "shop_link", "label": "Or a custom link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Rettro recipe book", "blocks": [ { "type": "recipe" } ] } ]
+}
+{% endschema %}

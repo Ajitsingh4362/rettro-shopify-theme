@@ -1,0 +1,86 @@
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  if threshold > 0
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+  endif
+-%}
+<section class="gz-cart">
+  <div class="gz-sheet">
+    {% render 'rettro-masthead', style: 'ledger', title: section.settings.title, motto: section.settings.motto, edition: 'Rettro Dukan', show_date: true, price: 'Order desk' %}
+
+    {%- if cart.item_count == 0 -%}
+      <div class="gz-empty gz-empty--big">
+        <p class="gz-empty__head">Your order slip is blank.</p>
+        <p>Start with a pancake mix — it’s ready in five minutes.</p>
+        <a class="gz-btn gz-btn--lg" href="{{ routes.all_products_collection_url }}">Go to Rettro Dukan</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="gz-cart__grid" data-cart-form>
+        <div class="gz-slip">
+          <p class="gz-slip__head"><span>Order slip</span><span>Qty</span><span>Amount</span></p>
+          <ul class="gz-slip__list" role="list">
+            {%- for item in cart.items -%}
+              <li class="gz-line">
+                <a class="gz-line__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}{%- endif -%}
+                </a>
+                <div class="gz-line__info">
+                  <a class="gz-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}<p class="gz-line__meta">{{ item.variant.title }}</p>{%- endunless -%}
+                  {%- for prop in item.properties -%}{%- unless prop.last == blank -%}<p class="gz-line__meta">{{ prop.first }}: {{ prop.last }}</p>{%- endunless -%}{%- endfor -%}
+                  <p class="gz-line__meta">{{ item.final_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }} each</p>
+                  {%- for d in item.line_level_discount_allocations -%}<p class="gz-line__disc">{{ d.discount_application.title }} (−{{ d.amount | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }})</p>{%- endfor -%}
+                  <a class="gz-line__remove" href="{{ item.url_to_remove }}">Strike off</a>
+                </div>
+                <div class="r-qty gz-qty gz-qty--sm">
+                  <button type="button" data-qty-minus aria-label="Decrease quantity">{% render 'rettro-icon', name: 'minus' %}</button>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.product.title | escape }}" data-qty-input data-cart-qty>
+                  <button type="button" data-qty-plus aria-label="Increase quantity">{% render 'rettro-icon', name: 'plus' %}</button>
+                </div>
+                <p class="gz-line__total">{{ item.final_line_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <label class="gz-slip__note">Note to the dispatcher (optional)
+            <textarea name="note" rows="3" placeholder="Delivery instructions, gift message…">{{ cart.note }}</textarea>
+          </label>
+        </div>
+
+        <aside class="gz-tally">
+          <p class="gz-tally__head">The tally</p>
+          {%- if threshold > 0 -%}
+            <div class="gz-meter">
+              {%- if remaining > 0 -%}
+                <p>Add <strong>{{ remaining | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</strong> more and postage is on us.</p>
+              {%- else -%}
+                <p><strong>Postage paid.</strong> Your order ships free.</p>
+              {%- endif -%}
+              <div class="gz-meter__bar" role="progressbar" aria-label="Progress towards free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span style="width: {{ pct }}%"></span></div>
+            </div>
+          {%- endif -%}
+          {%- for d in cart.cart_level_discount_applications -%}
+            <p class="gz-tally__row"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span></p>
+          {%- endfor -%}
+          <p class="gz-tally__row gz-tally__row--total"><span>Subtotal</span><span>{{ cart.total_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span></p>
+          <p class="gz-fine">Taxes included. Shipping and discount codes are added at checkout.</p>
+          <button type="submit" name="checkout" class="gz-btn gz-btn--lg gz-btn--block">Checkout</button>
+          <button type="submit" name="update" class="gz-btn gz-btn--ghost gz-btn--block" data-cart-update>Update order slip</button>
+          <a class="gz-more" href="{{ routes.all_products_collection_url }}">Keep browsing Rettro Dukan</a>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Your Order Slip" },
+    { "type": "text", "id": "motto", "label": "Line under title", "default": "Check the tally, then send it to the press" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "market": {
+      "type": "rettro-market",
+      "settings": {
+        "heading": "Advertisements",
+        "kicker": "The Rettro Market",
+        "source": "blocks",
+        "per_page": "2",
+        "show_buy": true,
+        "fine_print": "*Per serving, as printed on pack.",
+        "show_daily": false
+      },
+      "blocks": {
+        "ad_1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "dosa",
+            "headline": "Dosa special",
+            "box_title": "Breakfast special",
+            "product_name": "Sprouted Foxtail Moringa Dosa",
+            "points": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes",
+            "art": "dosa",
+            "tagline": "A perfect flip, every time!",
+            "category": "dosa-chilla"
+          }
+        },
+        "ad_2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "New!\nPancake\nfeast",
+            "box_title": "Gourmet selection",
+            "product_name": "Original Rettro Sprouted Pancake Mix",
+            "points": "18g plant protein\nZero refined sugar\nLow gluten\nReady in 10 minutes",
+            "art": "pancake",
+            "tagline": "A family favourite!",
+            "category": "pancake-mixes"
+          }
+        },
+        "ad_3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "chilla",
+            "headline": "The\nchilla\ntradition",
+            "box_title": "Ancient grain",
+            "product_name": "Sprouted Mung Bean Chilla Mix",
+            "points": "21g plant protein\nIron rich\nGluten free (oats)\nReady in 7 minutes",
+            "art": "chilla",
+            "tagline": "The taste of home",
+            "category": "dosa-chilla"
+          }
+        },
+        "ad_4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Cereal\nbreakthrough",
+            "box_title": "Nutrient packed",
+            "product_name": "Original Michos Multigrain Cereal",
+            "points": "15g plant protein\nRich in omega-3\nZero added nonsense\nReady in 2 minutes",
+            "art": "cereal",
+            "tagline": "The modern way to eat ancient",
+            "category": "michos"
+          }
+        }
+      },
+      "block_order": [
+        "ad_1",
+        "ad_2",
+        "ad_3",
+        "ad_4"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "market"
+  ]
+}

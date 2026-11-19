@@ -1,0 +1,327 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rettro-hero",
+      "settings": {},
+      "blocks": {
+        "benefit_protein": {
+          "type": "benefit",
+          "settings": {
+            "icon": "muscle",
+            "title": "Excellent protein + fiber.",
+            "text": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar."
+          }
+        },
+        "benefit_digest": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gut",
+            "title": "Sprouted legumes = better digestion.",
+            "text": "Sprouted moong improves protein digestibility and reduces anti-nutrients — gentler on the gut."
+          }
+        },
+        "benefit_clean": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Clean, real-food ingredients.",
+            "text": "Whole moong, moringa & spices. No refined flour, no preservatives, no artificial additives."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_protein",
+        "benefit_digest",
+        "benefit_clean"
+      ]
+    },
+    "market": {
+      "type": "rettro-market",
+      "settings": {
+        "heading": "",
+        "kicker": "The Rettro Market",
+        "source": "blocks",
+        "limit": 8,
+        "per_page": "4",
+        "show_buy": true,
+        "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
+        "show_daily": true
+      },
+      "blocks": {
+        "ad_1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "dosa",
+            "headline": "Dosa special",
+            "box_title": "Breakfast special",
+            "product_name": "Sprouted Foxtail Moringa Dosa",
+            "points": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes",
+            "art": "dosa",
+            "tagline": "A perfect flip, every time!",
+            "category": "dosa-chilla"
+          }
+        },
+        "ad_2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "New!\nPancake\nfeast",
+            "box_title": "Gourmet selection",
+            "product_name": "Original Rettro Sprouted Pancake Mix",
+            "points": "18g plant protein\nZero refined sugar\nLow gluten\nReady in 10 minutes",
+            "art": "pancake",
+            "tagline": "A family favourite!",
+            "category": "pancake-mixes"
+          }
+        },
+        "ad_3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "chilla",
+            "headline": "The\nchilla\ntradition",
+            "box_title": "Ancient grain",
+            "product_name": "Sprouted Mung Bean Chilla Mix",
+            "points": "21g plant protein\nIron rich\nGluten free (oats)\nReady in 7 minutes",
+            "art": "chilla",
+            "tagline": "The taste of home",
+            "category": "dosa-chilla"
+          }
+        },
+        "ad_4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Cereal\nbreakthrough",
+            "box_title": "Nutrient packed",
+            "product_name": "Original Michos Multigrain Cereal",
+            "points": "15g plant protein\nRich in omega-3\nZero added nonsense\nReady in 2 minutes",
+            "art": "cereal",
+            "tagline": "The modern way to eat ancient",
+            "category": "michos"
+          }
+        },
+        "finding_5": {
+          "type": "finding",
+          "settings": {
+            "title": "From seed to strength",
+            "text": "Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body.",
+            "art": "sprout",
+            "caption": "Sprouted foxtail",
+            "latin": "Setaria italica",
+            "note": "enzymes switched on!"
+          }
+        },
+        "finding_6": {
+          "type": "finding",
+          "settings": {
+            "title": "The complete protein paradigm",
+            "text": "Millets are short of lysine; pulses are rich in it. Cooked together, as in a dosa or chilla, each covers the other’s gap.",
+            "art": "bowl",
+            "caption": "Urad dal",
+            "latin": "Vigna mungo",
+            "note": "lysine-rich"
+          }
+        },
+        "finding_7": {
+          "type": "finding",
+          "settings": {
+            "title": "Leaf power: moringa",
+            "text": "Drumstick leaves are a traditional source of vitamins A and C, calcium and iron. Shade-dried and milled, they turn our dosa and chilla mixes green.",
+            "art": "moringa",
+            "caption": "Moringa leaves",
+            "latin": "Moringa oleifera",
+            "note": "the courtyard tree"
+          }
+        },
+        "finding_8": {
+          "type": "finding",
+          "settings": {
+            "title": "Plant protein formulas",
+            "text": "Pea protein blends smoothly into batters and is naturally rich in lysine, so it pairs well with millets in a single serving.",
+            "art": "peas",
+            "caption": "Garden pea",
+            "latin": "Pisum sativum",
+            "note": "smooth, no grit"
+          }
+        },
+        "ad_x1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "moong",
+            "headline": "The green chilla",
+            "box_title": "Kitchen classic",
+            "product_name": "Sprouted Moong & Moringa Chilla Mix",
+            "points": "24g plant protein per serving\nSprouted moong\nNo preservatives\nReady in 7 minutes",
+            "art": "chilla",
+            "tagline": "Green, crisp and filling",
+            "category": "dosa-chilla"
+          }
+        },
+        "ad_x2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "Peanut\nbutter\nmornings",
+            "box_title": "Tiffin favourite",
+            "product_name": "Signature Peanut Pancake Mix",
+            "points": "Plant protein\nNo maida\nNo refined sugar\nMakes 6 pancakes",
+            "art": "pancake",
+            "tagline": "Stacks up for school",
+            "category": "pancake-mixes"
+          }
+        },
+        "ad_x3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "Golden\nhour\nstacks",
+            "box_title": "Weekend special",
+            "product_name": "Golden Sweet Potato Pancake Mix",
+            "points": "High fibre\nNo maida\nNo refined sugar\nReady in 10 minutes",
+            "art": "pancake",
+            "tagline": "Soft till lunch",
+            "category": "pancake-mixes"
+          }
+        },
+        "ad_x4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Two-minute\ncrunch",
+            "box_title": "Office breakfast",
+            "product_name": "Michos Millet Protein Cereal",
+            "points": "Sprouted ragi & jowar\nStays crunchy in milk\nNo refined sugar\nReady in 2 minutes",
+            "art": "cereal",
+            "tagline": "Full till lunch",
+            "category": "michos"
+          }
+        }
+      },
+      "block_order": [
+        "ad_1",
+        "ad_2",
+        "ad_3",
+        "ad_4",
+        "ad_x1",
+        "ad_x2",
+        "ad_x3",
+        "ad_x4",
+        "finding_5",
+        "finding_6",
+        "finding_7",
+        "finding_8"
+      ]
+    },
+    "letters": {
+      "type": "rettro-letters",
+      "settings": {
+        "heading": "Voices from across India",
+        "show_mortar": true,
+        "show_side": true,
+        "footer_line": "",
+        "seal_top": "Official Rettro",
+        "seal_mid": "Gazette",
+        "seal_bottom": "2024 Ed."
+      },
+      "blocks": {
+        "letter_1": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mr. Nagawkar’s story — Pune parent rejoices",
+            "layout": "beside",
+            "ink": "maroon",
+            "builtin": "parent-1",
+            "quote": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it.",
+            "name": "Mr. Suraj Nagawkar",
+            "place": "Pune Parent",
+            "stat": "60% of urban Indians fall short on protein",
+            "stat_source": "ETHealthworld",
+            "stamp_mid": "Pune"
+          }
+        },
+        "letter_2": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Hegde’s pancake choice — Parbhani parent",
+            "layout": "beside",
+            "ink": "blue",
+            "builtin": "parent-2",
+            "quote": "My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.",
+            "name": "Mrs. Sarika Hegde",
+            "place": "Parbhani Parent",
+            "stat": "70% of Indians fall short on fibre",
+            "stat_source": "Happy Tummy Survey",
+            "stamp_mid": "Parbhani"
+          }
+        },
+        "letter_3": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Pawar’s breakfast standard — Pune parent",
+            "layout": "across",
+            "ink": "blue",
+            "builtin": "parent-3",
+            "quote": "My 7-year-old Ansh enjoys every bite. Real nutrition without unnecessary additives — a reliable, nutritious breakfast in our home.",
+            "name": "Mrs. Prajakta Pawar",
+            "place": "Pune Parent",
+            "stat": "Nearly 1 in 3 people globally fall short on magnesium",
+            "stat_source": "Lancet Global Health",
+            "stamp_mid": "Pune"
+          }
+        },
+        "story_4": {
+          "type": "story",
+          "settings": {
+            "masthead": "The Nutrient Gazette",
+            "dateline": "Special edition: the science of crunch",
+            "headline": "Sprouted ragi & jowar: the powerhouse unveiled!",
+            "deck": "Botanical precision and culinary innovation",
+            "builtin": "michos",
+            "caption": "Michos: sprouted millets, roasted for crunch.",
+            "side_pack": "none",
+            "side_caption": "",
+            "body": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p><p><strong>Why both grains.</strong> Ragi is one of the richest cereal sources of calcium; jowar is naturally gluten-free and gentle on the stomach. Together they make a bowl that is filling without being heavy.</p>",
+            "columns": "2",
+            "show_seal": false
+          }
+        },
+        "story_5": {
+          "type": "story",
+          "settings": {
+            "masthead": "",
+            "dateline": "",
+            "headline": "Rituals of nourishment uncovered",
+            "deck": "Traditional kitchen practices as the new science of gut health.",
+            "builtin": "ritual",
+            "caption": "Hand-whisking moringa and sprouted moong — an act of care for a modern wellness journey.",
+            "side_pack": "moong",
+            "side_caption": "The base of daily vitality: Moong & Moringa Chilla Mix.",
+            "body": "<p>Long before anyone said “gut health”, Indian kitchens soaked, sprouted and fermented. Moong was left overnight in a damp cloth; dosa batter rose on the warm kitchen shelf. These slow steps made pulses and grains easier to digest.</p><p>Rettro keeps the slow steps and skips the wait. The moong in our Chilla Mix is sprouted before it is milled, and moringa goes in as whole dried leaf. At home you add water, whisk and pour.</p><p>The result is a high-protein, high-fibre breakfast that tastes the way chilla always has — ready in about seven minutes.</p>",
+            "columns": "3",
+            "show_seal": true
+          }
+        }
+      },
+      "block_order": [
+        "letter_1",
+        "letter_2",
+        "letter_3",
+        "story_4",
+        "story_5"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "market",
+    "letters"
+  ]
+}

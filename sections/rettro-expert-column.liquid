@@ -1,0 +1,54 @@
+{%- liquid
+  assign s = section.settings
+  assign rating_pct = s.rating | times: 20
+-%}
+<section class="gz-expert" id="Expert-{{ section.id }}">
+  <div class="gz-sheet">
+    <article class="gz-expert__panel">
+      <p class="gz-expert__kicker"><span>{{ s.kicker }}</span></p>
+      <div class="gz-expert__grid">
+        <aside class="gz-expert__who">
+          {%- if s.portrait != blank -%}
+            {{ s.portrait | image_url: width: 500 | image_tag: class: 'gz-expert__portrait', loading: 'lazy', widths: '250, 400, 500', sizes: '220px', alt: s.name }}
+          {%- elsif s.builtin -%}
+            <img class="gz-expert__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.name | escape }}">
+          {%- endif -%}
+          {%- if s.rating > 0 -%}<div class="gz-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
+          {%- if s.rating_label != blank -%}<p class="gz-expert__badge">{{ s.rating_label }}</p>{%- endif -%}
+          <p class="gz-expert__name">{{ s.name }}</p>
+          {%- if s.role != blank -%}<p class="gz-expert__role">{{ s.role }}</p>{%- endif -%}
+          {%- if s.location != blank -%}<p class="gz-expert__loc">{{ s.location }}</p>{%- endif -%}
+        </aside>
+        <div class="gz-expert__col">
+          <h2 class="gz-expert__head">{{ s.heading | newline_to_br }}</h2>
+          <div class="gz-expert__body gz-cols gz-cols--3 gz-cols--strict">{{ s.body }}</div>
+          {%- if s.sign != blank -%}<p class="gz-hand gz-expert__sign">{{ s.sign }}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- if s.fine != blank -%}<p class="gz-fine gz-expert__fine">{{ s.fine }}</p>{%- endif -%}
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Doctor speaks column",
+  "class": "gz-expert-section",
+  "settings": [
+    { "type": "paragraph", "content": "A vintage magazine advice column. The text flows down column 1, into column 2 and finishes in column 3." },
+    { "type": "text", "id": "kicker", "label": "Column title", "default": "Doctor speaks" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "A doctor’s note on the breakfast plate" },
+    { "type": "richtext", "id": "body", "label": "Column text", "default": "<p>Most of the young patients I see are not short of calories. They are short of protein, fibre and minerals at breakfast. Refined-flour breads and sugary cereals fill the plate, but not the gaps.</p><p>Sprouted pulses and millets are a sensible answer. Sprouting reduces the anti-nutrients that bind iron and zinc, and moong brings protein that keeps a child full until lunch. A chilla or dosa made from such a mix is also a familiar food, which matters: children eat what tastes like home.</p><p>I ask parents to read a label the way they would read a prescription. Look for whole grains and pulses at the top of the ingredient list, no maida, and little or no added sugar. A mix that meets that standard can be part of a balanced breakfast.</p>" },
+    { "type": "text", "id": "sign", "label": "Handwritten sign-off", "default": "— eat well, eat early" },
+    { "type": "image_picker", "id": "portrait", "label": "Portrait" },
+    { "type": "checkbox", "id": "builtin", "label": "Use built-in watercolour portrait", "default": true, "info": "Used when no portrait is uploaded." },
+    { "type": "text", "id": "name", "label": "Name", "default": "Dr. Ashok Sharma, M.D." },
+    { "type": "text", "id": "role", "label": "Title", "default": "Verified Medical Practitioner" },
+    { "type": "text", "id": "location", "label": "Location", "default": "Mumbai" },
+    { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.5, "default": 4.5 },
+    { "type": "text", "id": "rating_label", "label": "Label under stars", "default": "Recommended" },
+    { "type": "text", "id": "fine", "label": "Fine print", "default": "General guidance only. Speak to your own doctor about your child’s diet." }
+  ],
+  "presets": [ { "name": "Doctor speaks column" } ]
+}
+{% endschema %}

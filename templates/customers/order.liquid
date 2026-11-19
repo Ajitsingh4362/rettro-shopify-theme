@@ -1,0 +1,39 @@
+<section class="r-section r-account">
+  <div class="r-wrap">
+    <a class="r-textlink" href="{{ routes.account_url }}">{% render 'rettro-icon', name: 'chevron-left' %} Back to account</a>
+    <h1 class="r-phero__title">Order {{ order.name }}</h1>
+    <p>Placed on {{ order.created_at | date: '%d %B %Y, %I:%M %p' }}</p>
+    {%- if order.cancelled -%}<p class="r-form__err">This order was cancelled on {{ order.cancelled_at | date: '%d %B %Y' }}.</p>{%- endif -%}
+    <div class="r-account__grid">
+      <div class="r-compare__scroll">
+        <table class="r-table">
+          <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Qty</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            {%- for line in order.line_items -%}
+              <tr>
+                <td>{{ line.title | link_to: line.product.url }}{% if line.fulfillment %}<br><small>Shipped {{ line.fulfillment.created_at | date: '%d %b' }}{% if line.fulfillment.tracking_url %} · <a href="{{ line.fulfillment.tracking_url }}" target="_blank" rel="noopener">Track</a>{% endif %}</small>{% endif %}</td>
+                <td>{{ line.final_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td>
+                <td>{{ line.quantity }}</td>
+                <td>{{ line.final_line_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="3">Subtotal</th><td>{{ order.line_items_subtotal_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td></tr>
+            {%- for s in order.shipping_methods -%}<tr><th scope="row" colspan="3">Shipping ({{ s.title }})</th><td>{{ s.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td></tr>{%- endfor -%}
+            {%- for t in order.tax_lines -%}<tr><th scope="row" colspan="3">{{ t.title }} ({{ t.rate_percentage }}%)</th><td>{{ t.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</td></tr>{%- endfor -%}
+            <tr><th scope="row" colspan="3">Total</th><td><strong>{{ order.total_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</strong></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <aside class="r-summary">
+        <h2 class="r-h3">Shipping address</h2>
+        <p>{{ order.shipping_address | format_address }}</p>
+        <p>Delivery: {{ order.fulfillment_status_label }}</p>
+        <h2 class="r-h3">Billing address</h2>
+        <p>{{ order.billing_address | format_address }}</p>
+        <p>Payment: {{ order.financial_status_label }}</p>
+      </aside>
+    </div>
+  </div>
+</section>

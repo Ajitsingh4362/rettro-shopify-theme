@@ -1,0 +1,120 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "cookbook",
+        "title": "The Retro Kitchen Gazette",
+        "ear_left": "Tested in a\nhome kitchen",
+        "ear_right": "Ready in ten\nminutes or less",
+        "motto": "Breakfast recipes, set the old-fashioned way",
+        "edition": "Recipes",
+        "show_date": true,
+        "price": "Price ₹10",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "book": {
+      "type": "rettro-cookbook",
+      "settings": {
+        "show_index": true,
+        "index_title": "In this issue",
+        "index_note": "every one ready before the school bus",
+        "folio": "The Retro Kitchen Gazette",
+        "folio_right": "Breakfasts of the house",
+        "first_page": 12,
+        "notes_title": "Kitchen notes",
+        "notes_text": "add a spoon of ghee for Sunday"
+      },
+      "blocks": {
+        "recipe_1": {
+          "type": "recipe",
+          "settings": {
+            "title": "Moringa dosa",
+            "builtin": "dosa",
+            "time": "10 mins",
+            "serves": "Makes 4 dosas",
+            "made_with": "Foxtail Moringa Dosa Mix",
+            "shop_category": "dosa-chilla",
+            "ingredients": "<ul><li>1 cup Rettro Foxtail Moringa Dosa Mix</li><li>About 1 cup water — enough for a dosa-batter consistency</li><li>Oil or ghee for the tawa</li><li>Coconut chutney or sambar to serve</li></ul>",
+            "method": "<ol><li>Whisk the mix with water into a smooth batter. Rest for 5 minutes.</li><li>Heat the tawa well. Sprinkle a few drops of water — it should sizzle.</li><li>Pour a ladle of batter in the centre and spread it thin in circles.</li><li>Drizzle oil around the edges and cook until golden and crisp, about 2 minutes.</li><li>Fold and serve hot with chutney.</li></ol>",
+            "tip": "Wipe the tawa with a damp cloth between dosas for an even, thin spread.",
+            "title_hi": "मोरिंगा डोसा"
+          }
+        },
+        "recipe_2": {
+          "type": "recipe",
+          "settings": {
+            "title": "Moong chilla",
+            "builtin": "chilla",
+            "time": "10 mins",
+            "serves": "Makes 4 chillas",
+            "made_with": "Moong & Moringa Chilla Mix",
+            "shop_category": "dosa-chilla",
+            "ingredients": "<ul><li>1 cup Rettro Moong & Moringa Chilla Mix</li><li>¾ to 1 cup water</li><li>¼ cup finely chopped onion, tomato and coriander (optional)</li><li>1 green chilli, chopped (optional)</li><li>Oil for the tawa</li><li>Green chutney or curd to serve</li></ul>",
+            "method": "<ol><li>Mix the batter with water and stir in the vegetables. Rest for 2 minutes.</li><li>Pour a ladle onto a hot, greased tawa and spread slightly thick.</li><li>Cook for about 2 minutes per side, until golden spots appear.</li><li>Serve hot with chutney.</li></ol>",
+            "tip": "Add grated paneer on top before flipping for extra protein.",
+            "title_hi": "मूंग चीला"
+          }
+        },
+        "recipe_3": {
+          "type": "recipe",
+          "settings": {
+            "title": "Peanut banana pancakes",
+            "builtin": "peanut",
+            "time": "10 mins",
+            "serves": "Makes 6 small pancakes",
+            "made_with": "Signature Peanut Pancake Mix",
+            "shop_category": "pancake-mixes",
+            "ingredients": "<ul><li>1 cup Rettro Signature Peanut Pancake Mix</li><li>¾ cup milk or water</li><li>1 ripe banana — half mashed, half sliced</li><li>1 tsp ghee or butter for the pan</li><li>Honey and chopped peanuts to serve</li></ul>",
+            "method": "<ol><li>Whisk the mix, milk and mashed banana into a thick, pourable batter. Rest for 2 minutes.</li><li>Heat a non-stick tawa on medium and brush it with ghee.</li><li>Pour 2–3 tbsp of batter per pancake. Cook until bubbles appear on top, about 1–2 minutes.</li><li>Flip and cook for 1 more minute.</li><li>Stack, top with banana slices, honey and peanuts.</li></ol>",
+            "tip": "If the batter feels too thick, add a splash of milk.",
+            "title_hi": "मूंगफली केला पैनकेक"
+          }
+        },
+        "recipe_4": {
+          "type": "recipe",
+          "settings": {
+            "title": "Sweet potato pancakes",
+            "builtin": "sweetpotato",
+            "time": "10 mins",
+            "serves": "Makes 6 small pancakes",
+            "made_with": "Golden Sweet Potato Pancake Mix",
+            "shop_category": "pancake-mixes",
+            "ingredients": "<ul><li>1 cup Rettro Golden Sweet Potato Pancake Mix</li><li>¾ cup milk or water</li><li>½ tsp cinnamon (optional)</li><li>1 tsp ghee for the pan</li><li>Curd, berries or nut butter to serve</li></ul>",
+            "method": "<ol><li>Whisk the mix with milk and cinnamon into a smooth batter. Rest for 2 minutes.</li><li>Heat a greased tawa on low-medium — sweet potato browns quickly.</li><li>Pour small rounds and cook until the edges set, then flip.</li><li>Serve warm with curd and berries.</li></ol>",
+            "tip": "Make mini pancakes for a tiffin box — they stay soft till lunch.",
+            "title_hi": "शकरकंद पैनकेक"
+          }
+        },
+        "recipe_5": {
+          "type": "recipe",
+          "settings": {
+            "title": "Michos breakfast bowl",
+            "builtin": "bowl",
+            "time": "5 mins",
+            "serves": "Serves 1",
+            "made_with": "Michos Millet Protein Cereal",
+            "shop_category": "michos",
+            "ingredients": "<ul><li>½ cup Rettro Michos</li><li>¾ cup milk — warm or cold (or curd, or any plant milk)</li><li>½ banana, sliced</li><li>A few strawberries or blueberries</li><li>1 tsp honey (optional)</li><li>A pinch of cinnamon (optional)</li></ul>",
+            "method": "<ol><li>Add Michos to a bowl.</li><li>Pour the milk over it and let it sit for a minute.</li><li>Top with banana and berries.</li><li>Drizzle honey, dust with cinnamon and eat while it's still crunchy.</li></ol>",
+            "tip": "For an overnight version, soak Michos in milk in the fridge and add fruit in the morning.",
+            "title_hi": "मिचोस नाश्ता कटोरी"
+          }
+        }
+      },
+      "block_order": [
+        "recipe_1",
+        "recipe_2",
+        "recipe_3",
+        "recipe_4",
+        "recipe_5"
+      ]
+    }
+  },
+  "order": [
+    "masthead",
+    "book"
+  ]
+}

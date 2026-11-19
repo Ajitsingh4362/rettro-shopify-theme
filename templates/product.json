@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "pb_1": {
+          "type": "point",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping above ₹999"
+          }
+        },
+        "pb_2": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "text": "Ready in 3–5 minutes"
+          }
+        },
+        "pb_3": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "text": "Made in small batches"
+          }
+        },
+        "pb_4": {
+          "type": "accordion",
+          "settings": {
+            "title": "Ingredients",
+            "metafield_key": "ingredients",
+            "content": "<p>The full ingredient list is printed on the front of every pack.</p>"
+          }
+        },
+        "pb_5": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to make",
+            "metafield_key": "how_to_make",
+            "content": "<ol><li>Mix the batter with water or milk as shown on the pack.</li><li>Rest for 2 minutes while the tawa heats.</li><li>Cook on a hot greased tawa for 1–2 minutes each side.</li></ol>"
+          }
+        },
+        "pb_6": {
+          "type": "accordion",
+          "settings": {
+            "title": "Nutrition facts",
+            "metafield_key": "nutrition",
+            "content": "<p>See the nutrition table on the back of the pack.</p>"
+          }
+        },
+        "pb_7": {
+          "type": "accordion",
+          "settings": {
+            "title": "Storage & shelf life",
+            "metafield_key": "",
+            "content": "<p>Store in a cool, dry place and close the zip-lock after use. Best before date is printed on the pack.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pb_1",
+        "pb_2",
+        "pb_3",
+        "pb_4",
+        "pb_5",
+        "pb_6",
+        "pb_7"
+      ]
+    },
+    "expert": {
+      "type": "rettro-expert-column",
+      "settings": {}
+    },
+    "related": {
+      "type": "rettro-related",
+      "settings": {
+        "eyebrow": "Also in Rettro Dukan",
+        "heading": "You may also like",
+        "limit": 4
+      }
+    },
+    "letters": {
+      "type": "rettro-letters",
+      "settings": {
+        "heading": "Voices from across India",
+        "show_mortar": true,
+        "show_side": false,
+        "footer_line": ""
+      },
+      "blocks": {
+        "letter_1": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mr. Nagawkar’s story — Pune parent rejoices",
+            "layout": "beside",
+            "ink": "maroon",
+            "builtin": "parent-1",
+            "quote": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it.",
+            "name": "Mr. Suraj Nagawkar",
+            "place": "Pune Parent",
+            "stat": "60% of urban Indians fall short on protein",
+            "stat_source": "ETHealthworld",
+            "stamp_mid": "Pune"
+          }
+        },
+        "letter_2": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Hegde’s pancake choice — Parbhani parent",
+            "layout": "beside",
+            "ink": "blue",
+            "builtin": "parent-2",
+            "quote": "My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.",
+            "name": "Mrs. Sarika Hegde",
+            "place": "Parbhani Parent",
+            "stat": "70% of Indians fall short on fibre",
+            "stat_source": "Happy Tummy Survey",
+            "stamp_mid": "Parbhani"
+          }
+        },
+        "letter_3": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Pawar’s breakfast standard — Pune parent",
+            "layout": "across",
+            "ink": "blue",
+            "builtin": "parent-3",
+            "quote": "My 7-year-old Ansh enjoys every bite. Real nutrition without unnecessary additives — a reliable, nutritious breakfast in our home.",
+            "name": "Mrs. Prajakta Pawar",
+            "place": "Pune Parent",
+            "stat": "Nearly 1 in 3 people globally fall short on magnesium",
+            "stat_source": "Lancet Global Health",
+            "stamp_mid": "Pune"
+          }
+        }
+      },
+      "block_order": [
+        "letter_1",
+        "letter_2",
+        "letter_3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "expert",
+    "related",
+    "letters"
+  ]
+}

@@ -1,0 +1,69 @@
+{%- comment -%}
+  Shared print effects for the newsprint sections. Rendered once in theme.liquid.
+  - #gz-misreg   cyan and magenta plates printed slightly out of register around dark edges (product packs)
+  - #gz-rough    worn rubber-stamp edges
+  - #gz-wash     watercolour wash with granulation and darker dried edges (botanical plates)
+  - #gz-ink-*    single-ink colour for halftone photos (black, sepia, maroon, blue)
+  - patterns     engraving hatch, cross-hatch and stipple used by the line drawings
+  - ad70-dot*   halftone screens for the 70s food illustrations
+  - arcs         text paths shared by every rubber stamp
+{%- endcomment -%}
+<svg class="gz-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="gz-misreg" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 .55  0 0 0 0 .8  -.12 -.24 -.04 .4 0" result="c"/>
+      <feOffset in="c" dx="-1.5" dy=".6" result="cs"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .85  0 0 0 0 .1  0 0 0 0 .45  -.12 -.24 -.04 .4 0" result="m"/>
+      <feOffset in="m" dx="1.3" dy="-.5" result="ms"/>
+      <feBlend in="cs" in2="SourceGraphic" mode="multiply" result="b1"/>
+      <feBlend in="ms" in2="b1" mode="multiply" result="b2"/>
+      <feComposite in="b2" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <filter id="gz-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="11" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+
+    <filter id="gz-wash" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="2" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.35" result="gm"/>
+      <feComposite in="d" in2="gm" operator="in" result="gr"/>
+      <feMorphology in="d" operator="erode" radius="1.4" result="er"/>
+      <feComposite in="d" in2="er" operator="out" result="edge"/>
+      <feMerge><feMergeNode in="gr"/><feMergeNode in="edge"/></feMerge>
+    </filter>
+
+    <filter id="gz-pen" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.1"/>
+    </filter>
+
+    <filter id="gz-ink-black" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".14 1"/><feFuncG type="table" tableValues=".11 1"/><feFuncB type="table" tableValues=".09 1"/></feComponentTransfer></filter>
+    <filter id="gz-ink-sepia" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".26 1"/><feFuncG type="table" tableValues=".17 1"/><feFuncB type="table" tableValues=".1 1"/></feComponentTransfer></filter>
+    <filter id="gz-ink-maroon" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".46 1"/><feFuncG type="table" tableValues=".12 1"/><feFuncB type="table" tableValues=".15 1"/></feComponentTransfer></filter>
+    <filter id="gz-ink-blue" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".1 1"/><feFuncG type="table" tableValues=".27 1"/><feFuncB type="table" tableValues=".38 1"/></feComponentTransfer></filter>
+
+    <pattern id="gz-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0V3.2" stroke="#221c17" stroke-width=".75"/>
+    </pattern>
+    <pattern id="gz-hatch-x" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0V3.4M0 0H3.4" stroke="#221c17" stroke-width=".65"/>
+    </pattern>
+    <pattern id="gz-stipple" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1.2" r=".55" fill="#221c17"/><circle cx="3.6" cy="3.4" r=".45" fill="#221c17"/>
+    </pattern>
+
+    <!-- 70s food-ad halftones (snippets/rettro-food-art) -->
+    <pattern id="ad70-dot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.25" fill="#221c17"/></pattern>
+    <pattern id="ad70-dot-lt" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.1" fill="#f6ead0"/></pattern>
+
+    <path id="gz-arc-top" d="M22 60A38 38 0 0 1 98 60"/>
+    <path id="gz-arc-bot" d="M12 60A48 48 0 0 0 108 60"/>
+  </defs>
+</svg>

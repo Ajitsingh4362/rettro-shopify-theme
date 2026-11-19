@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign has_img = false
+  if s.image != blank or s.builtin != 'none'
+    assign has_img = true
+  endif
+  if s.builtin == blank
+    assign has_img = false
+    if s.image != blank
+      assign has_img = true
+    endif
+  endif
+-%}
+<section class="r-phero{% if has_img %} r-phero--image{% endif %}">
+  <div class="r-wrap r-phero__wrap">
+    <div class="r-phero__copy">
+      {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="r-phero__title">{{ s.heading | default: page.title }}</h1>
+      {%- if s.text != blank -%}<div class="r-phero__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank -%}<a class="r-btn" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+    {%- if has_img -%}
+      <div class="r-phero__media{% if s.image == blank %} r-phero__media--{{ s.builtin }}{% endif %}">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 50vw, 100vw', alt: s.image.alt }}
+        {%- else -%}
+          {% render 'rettro-builtin', name: s.builtin, loading: 'eager', class: 'r-blend', alt: '' %}
+        {%- endif -%}
+        {%- if s.script_text != blank -%}<p class="r-hero__script r-hero__script--sm">{{ s.script_text | newline_to_br }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro page banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Rettro" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "builtin", "label": "Built-in photo (used if no image)", "default": "none",
+      "options": [
+        { "value": "none", "label": "None" }, { "value": "grains", "label": "Millets & grains" }, { "value": "pancakes", "label": "Pancakes with honey" },
+        { "value": "family", "label": "Mother & daughter" }, { "value": "r-bowl", "label": "Breakfast bowl" }, { "value": "r-peanut", "label": "Peanut pancakes" },
+        { "value": "r-sweetpotato", "label": "Sweet potato pancakes" }, { "value": "r-dosa", "label": "Moringa dosa" }, { "value": "r-chilla", "label": "Moong chilla" },
+        { "value": "hero", "label": "Michos hero photo" }
+      ]
+    },
+    { "type": "textarea", "id": "script_text", "label": "Handwritten text on image" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Rettro page banner" }]
+}
+{% endschema %}

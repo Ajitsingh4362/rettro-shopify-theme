@@ -1,0 +1,114 @@
+{%- liquid
+  assign s = section.settings
+  assign blog = s.blog
+  if blog == blank
+    assign blog = blogs['recipes']
+  endif
+  capture recipes_url
+    render 'rettro-url', key: 'recipes'
+  endcapture
+  assign recipes_url = recipes_url | strip
+  assign use_blog = false
+  if blog != blank and blog.articles_count > 0
+    assign use_blog = true
+  endif
+-%}
+<section class="r-section r-recipes">
+  <div class="r-wrap r-recipes__wrap">
+    <div class="r-recipes__intro">
+      <p class="r-eyebrow">{{ s.eyebrow }}</p>
+      <h2 class="r-h3 r-h3--lg">{{ s.heading }}</h2>
+      <p>{{ s.text }}</p>
+      {%- if s.link_label != blank -%}
+        <a class="r-textlink" href="{% if s.link != blank %}{{ s.link }}{% else %}{{ recipes_url }}{% endif %}">{{ s.link_label }} {% render 'rettro-icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    <div class="r-carousel" data-carousel>
+      <button class="r-carousel__btn r-carousel__btn--prev" type="button" data-carousel-prev>{% render 'rettro-icon', name: 'chevron-left' %}<span class="r-vh">Previous</span></button>
+      <ul class="r-carousel__track" role="list" data-carousel-track>
+        {%- if use_blog -%}
+          {%- for article in blog.articles limit: s.limit -%}
+            {%- assign mins = '' -%}
+            {%- for tag in article.tags -%}
+              {%- assign p = tag | slice: 0, 5 | downcase -%}
+              {%- if p == 'time:' -%}{%- assign mins = tag | slice: 5, 30 | strip -%}{%- endif -%}
+            {%- endfor -%}
+            <li class="r-recipe">
+              <a href="{{ article.url }}">
+                <span class="r-recipe__img">
+                  {%- if article.image -%}
+                    {{ article.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 375, 500', sizes: '180px', alt: article.title }}
+                  {%- else -%}<span class="r-hint">{% if request.design_mode %}Photo{% endif %}</span>{%- endif -%}
+                </span>
+                <span class="r-recipe__title">{{ article.title }}</span>
+                {%- if mins != blank -%}<span class="r-recipe__time">{% render 'rettro-icon', name: 'clock' %}{{ mins }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            <li class="r-recipe" {{ block.shopify_attributes }}>
+              <a href="{% if block.settings.link != blank %}{{ block.settings.link }}{% else %}{{ recipes_url }}#{{ block.settings.title | handleize }}{% endif %}">
+                <span class="r-recipe__img">
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 375, 500', sizes: '180px', alt: block.settings.title }}
+                  {%- elsif block.settings.builtin != 'none' -%}
+                    {%- assign bname = 'r-' | append: block.settings.builtin -%}
+                    {% render 'rettro-builtin', name: bname, alt: block.settings.title %}
+                  {%- else -%}<span class="r-hint">{% if request.design_mode %}Photo{% endif %}</span>{%- endif -%}
+                </span>
+                <span class="r-recipe__title">{{ block.settings.title }}</span>
+                {%- if block.settings.time != blank -%}<span class="r-recipe__time">{% render 'rettro-icon', name: 'clock' %}{{ block.settings.time }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      <button class="r-carousel__btn r-carousel__btn--next" type="button" data-carousel-next>{% render 'rettro-icon', name: 'chevron-right' %}<span class="r-vh">Next</span></button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro recipes",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Recipes & inspiration" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real food. Real stories." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Simple, delicious recipes for everyday meals." },
+    { "type": "blog", "id": "blog", "label": "Recipes blog", "info": "Uses the blog called 'Recipes' if empty. Add a tag like 'time:10 mins' to a post to show cooking time. If the blog has no posts, the recipe blocks below are shown." },
+    { "type": "range", "id": "limit", "label": "Recipes to show", "min": 3, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore all recipes" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Recipe",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo (used if no image)", "default": "bowl",
+          "options": [
+            { "value": "none", "label": "None" }, { "value": "bowl", "label": "Breakfast bowl" }, { "value": "peanut", "label": "Peanut banana pancakes" },
+            { "value": "sweetpotato", "label": "Sweet potato pancakes" }, { "value": "dosa", "label": "Moringa dosa" }, { "value": "chilla", "label": "Moong chilla" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Michos breakfast bowl" },
+        { "type": "text", "id": "time", "label": "Time", "default": "5 mins" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to open this recipe on the Recipes page." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rettro recipes",
+      "blocks": [
+        { "type": "recipe", "settings": { "builtin": "bowl", "title": "Michos breakfast bowl", "time": "5 mins" } },
+        { "type": "recipe", "settings": { "builtin": "peanut", "title": "Peanut banana pancakes", "time": "10 mins" } },
+        { "type": "recipe", "settings": { "builtin": "sweetpotato", "title": "Sweet potato pancakes", "time": "10 mins" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+{%- liquid
+  assign s = section.settings
+  assign col1 = 'home:Base Station:A1|shop:Rettro Dukan:A2|why-rettro:The Harvest Wire:A3|recipes:The Retro Kitchen Gazette:A4|journal:Our Weekly Herald:A5|nutrition-science:The Botanist’s Field Guide:A6|testimonials:Parent Telegraph:A7|our-story:The Heritage Chronicles:A8' | split: '|'
+  assign col2 = 'shop:All advertisements|pancake-mixes:Pancake Mixes|dosa-chilla:Dosa & Chilla|michos:Michos|contact:Write to the Editor|faq:Ask the Editor' | split: '|'
+-%}
+<footer class="gz-foot">
+  {%- if s.banner != blank -%}
+    <div class="gz-foot__banner">
+      <div class="gz-sheet gz-foot__bannerin">
+        <p>{{ s.banner }}</p>
+        {%- if s.seal_mid != blank -%}{% render 'rettro-stamp', top: s.seal_top, middle: s.seal_mid, bottom: s.seal_bottom, tone: 'red', class: 'gz-foot__seal' %}{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="gz-sheet gz-foot__grid">
+    <div class="gz-foot__brand">
+      <a class="gz-foot__logo" href="{{ routes.root_url }}">
+        {%- if settings.logo_dark != blank -%}
+          {{ settings.logo_dark | image_url: width: 900 | image_tag: loading: 'lazy', alt: shop.name, widths: '300, 600, 900' }}
+        {%- else -%}
+          <img src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}" loading="lazy">
+        {%- endif -%}
+      </a>
+      {%- if s.about != blank -%}<div class="gz-foot__about">{{ s.about }}</div>{%- endif -%}
+      <ul class="gz-foot__contact" role="list">
+        {%- if s.email != blank -%}<li>{% render 'rettro-icon', name: 'mail' %}<a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
+        {%- if s.phone != blank -%}<li>{% render 'rettro-icon', name: 'phone' %}<a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>{%- endif -%}
+      </ul>
+      <ul class="gz-foot__social" role="list">
+        {%- if s.instagram != blank -%}<li><a href="{{ s.instagram }}" target="_blank" rel="noopener">{% render 'rettro-icon', name: 'instagram' %}<span class="r-vh">Instagram</span></a></li>{%- endif -%}
+        {%- if s.facebook != blank -%}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener">{% render 'rettro-icon', name: 'facebook' %}<span class="r-vh">Facebook</span></a></li>{%- endif -%}
+        {%- if s.youtube != blank -%}<li><a href="{{ s.youtube }}" target="_blank" rel="noopener">{% render 'rettro-icon', name: 'youtube' %}<span class="r-vh">YouTube</span></a></li>{%- endif -%}
+        {%- if s.whatsapp != blank -%}<li><a href="https://wa.me/{{ s.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{% render 'rettro-icon', name: 'whatsapp' %}<span class="r-vh">WhatsApp</span></a></li>{%- endif -%}
+      </ul>
+    </div>
+
+    <nav class="gz-foot__col" aria-label="{{ s.menu_1_title | escape }}">
+      <h2 class="gz-foot__title">{{ s.menu_1_title }}</h2>
+      <ul class="gz-foot__index" role="list">
+        {%- if s.menu_1 != blank -%}
+          {%- for link in s.menu_1.links -%}<li><a href="{{ link.url }}"><span>{{ link.title }}</span></a></li>{%- endfor -%}
+        {%- else -%}
+          {%- for item in col1 -%}
+            {%- assign parts = item | split: ':' -%}
+            {%- capture url -%}{% render 'rettro-url', key: parts[0] %}{%- endcapture -%}
+            <li><a href="{{ url | strip }}"><span>{{ parts[1] }}</span><span class="gz-leader" aria-hidden="true"></span><i>{{ parts[2] }}</i></a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <nav class="gz-foot__col" aria-label="{{ s.menu_2_title | escape }}">
+      <h2 class="gz-foot__title">{{ s.menu_2_title }}</h2>
+      <ul class="gz-foot__links" role="list">
+        {%- if s.menu_2 != blank -%}
+          {%- for link in s.menu_2.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- for item in col2 -%}
+            {%- assign parts = item | split: ':' -%}
+            {%- capture url -%}{% render 'rettro-url', key: parts[0] %}{%- endcapture -%}
+            <li><a href="{{ url | strip }}">{{ parts[1] }}</a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="gz-foot__coupon">
+      <p class="gz-foot__scissor" aria-hidden="true">&#9986;</p>
+      <h2 class="gz-foot__title">{{ s.news_title }}</h2>
+      <p>{{ s.news_text }}</p>
+      {%- form 'customer', id: 'FooterNewsletter', class: 'gz-sub' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="gz-sub__ok">Subscribed. Your first edition is on its way.</p>
+        {%- else -%}
+          <label class="gz-sub__label" for="FooterEmail">Email address</label>
+          <input id="FooterEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="name@example.com">
+          <button class="gz-btn gz-btn--sm" type="submit">Subscribe</button>
+          {%- if form.errors -%}<p class="gz-sub__err">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+
+  <div class="gz-sheet gz-foot__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ s.logo_text | default: shop.name }}. {{ s.copyright }}</p>
+    <ul class="gz-foot__policies" role="list">
+      {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+    </ul>
+    {%- if s.show_payment -%}
+      <ul class="gz-foot__pay" role="list">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "logo_text", "label": "Brand name", "default": "Rettro" },
+    { "type": "richtext", "id": "about", "label": "About text", "default": "<p>Printed and published by Rettro Nutrition. Traditional grains, sprouted millets and honest ingredients — made for quick, everyday Indian breakfasts.</p>" },
+    { "type": "header", "content": "Banner and seal" },
+    { "type": "text", "id": "banner", "label": "Banner line", "default": "A product by Rettro Nutrition — Timeliness & Purity" },
+    { "type": "text", "id": "seal_top", "label": "Seal, top", "default": "Official Rettro" },
+    { "type": "text", "id": "seal_mid", "label": "Seal, middle", "default": "Gazette" },
+    { "type": "text", "id": "seal_bottom", "label": "Seal, bottom", "default": "2024 Ed." },
+    { "type": "header", "content": "Link columns" },
+    { "type": "paragraph", "content": "Column 1 lists every section of the paper; column 2 lists the shop and help pages. Pick a Shopify menu only if you want to replace them." },
+    { "type": "text", "id": "menu_1_title", "label": "Column 1 heading", "default": "Index of this edition" },
+    { "type": "link_list", "id": "menu_1", "label": "Column 1 menu (optional)" },
+    { "type": "text", "id": "menu_2_title", "label": "Column 2 heading", "default": "Rettro Dukan & help" },
+    { "type": "link_list", "id": "menu_2", "label": "Column 2 menu (optional)" },
+    { "type": "header", "content": "Newsletter coupon" },
+    { "type": "text", "id": "news_title", "label": "Heading", "default": "Subscribe to the Herald" },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "One quick recipe a week, plus early access to new mixes. Free, and you can cancel any time." },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "header", "content": "Social links" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "youtube", "label": "YouTube" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "info": "With country code, e.g. 919876543210" },
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "Good food, stronger tomorrows." },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+  ]
+}
+{% endschema %}

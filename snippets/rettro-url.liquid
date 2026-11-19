@@ -1,0 +1,42 @@
+{%- comment -%}
+  Returns the URL for a built-in Rettro destination. Works with zero setup:
+  if a real collection/page/blog exists it is used, otherwise a built-in theme page (?view=) is used.
+  Usage: {% render 'rettro-url', key: 'why-rettro' %}
+{%- endcomment -%}
+{%- liquid
+  assign all_url = routes.all_products_collection_url
+  case key
+    when 'home'
+      echo routes.root_url
+    when 'shop'
+      echo all_url
+    when 'pancake-mixes', 'dosa-chilla', 'michos'
+      assign c = collections[key]
+      if c != blank and c.products_count > 0
+        echo c.url
+      else
+        echo all_url | append: '?view=' | append: key
+      endif
+    when 'journal'
+      assign b = blogs['journal']
+      if b != blank and b.articles_count > 0
+        echo b.url
+      else
+        echo routes.root_url | append: '/blogs/news' | replace: '//', '/'
+      endif
+    when 'recipes'
+      assign b = blogs['recipes']
+      if b != blank and b.articles_count > 0
+        echo b.url
+      else
+        echo all_url | append: '?view=recipes'
+      endif
+    else
+      assign p = pages[key]
+      if p != blank and p.template_suffix == key
+        echo p.url
+      else
+        echo all_url | append: '?view=' | append: key
+      endif
+  endcase
+-%}

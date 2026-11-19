@@ -1,0 +1,94 @@
+{%- liquid
+  assign s = section.settings
+  assign pages = 'A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12' | split: ','
+-%}
+<section class="gz-wire" id="Wire-{{ section.id }}">
+  <div class="gz-sheet gz-wire__sheet">
+    {%- if s.show_index and section.blocks.size > 1 -%}
+      <nav class="gz-wire__index" aria-label="{{ s.index_title | escape }}">
+        <p class="gz-wire__indextitle">{{ s.index_title }}</p>
+        <ol role="list">
+          {%- for block in section.blocks -%}
+            <li><a href="#report-{{ block.id }}"><span>{{ block.settings.headline }}</span><i>{{ pages[forloop.index0] }}</i></a></li>
+          {%- endfor -%}
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="gz-wire__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="gz-report{% if forloop.first %} gz-report--lead{% endif %}" id="report-{{ block.id }}" {{ block.shopify_attributes }}>
+          <h2 class="gz-report__head">{{ b.headline }}</h2>
+          {%- if b.deck != blank -%}<p class="gz-report__deck">{{ b.deck }}</p>{%- endif -%}
+
+          {%- if b.image != blank or b.builtin != 'none' -%}
+            <figure class="gz-report__fig">
+              <span class="gz-ht gz-ht--black">
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 1000px) 50vw, 92vw', alt: b.caption | default: b.headline }}
+                {%- else -%}
+                  {%- case b.builtin -%}
+                    {%- when 'grains' -%}<img src="{{ 'rettro-grains.jpg' | asset_url }}" width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" width="1352" height="440" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'farm' -%}<img src="{{ 'rettro-farm.png' | asset_url }}" width="559" height="288" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" width="616" height="522" loading="lazy" alt="{{ b.caption | escape }}">
+                  {%- endcase -%}
+                {%- endif -%}
+              </span>
+              {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
+            </figure>
+          {%- elsif b.art != 'none' -%}
+            <figure class="gz-report__fig gz-report__fig--art">{% render 'rettro-engraving', name: b.art %}{%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}</figure>
+          {%- endif -%}
+
+          <div class="gz-report__body gz-cols{% if forloop.first %} gz-cols--3 gz-dropcap{% endif %}">
+            {%- if b.place != blank -%}<p class="gz-report__place">{{ b.place }}</p>{%- endif -%}
+            {{ b.body }}
+            {%- if b.quote != blank -%}<blockquote class="gz-pull"><p>{{ b.quote }}</p></blockquote>{%- endif -%}
+          </div>
+          {%- if b.byline != blank -%}<p class="gz-report__by">{{ b.byline }}</p>{%- endif -%}
+          {%- if b.link_label != blank -%}<a class="gz-more" href="{{ b.link | default: routes.all_products_collection_url }}">{{ b.link_label }}</a>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Harvest Wire reports",
+  "class": "gz-wire-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_index", "label": "Show ‘In this edition’ index", "default": true },
+    { "type": "text", "id": "index_title", "label": "Index title", "default": "In this edition" }
+  ],
+  "blocks": [
+    {
+      "type": "report",
+      "name": "News report",
+      "settings": [
+        { "type": "text", "id": "place", "label": "Dateline (place)", "default": "Tumakuru, Karnataka —" },
+        { "type": "text", "id": "headline", "label": "Headline", "default": "Finger millet returns to the breakfast table" },
+        { "type": "text", "id": "deck", "label": "Sub-headline", "default": "The grain that raised generations of South Indian children is back in fashion" },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Printed as a black newsprint halftone." },
+        {
+          "type": "select", "id": "builtin", "label": "Built-in photo", "default": "none",
+          "options": [ { "value": "grains", "label": "Millets and grains" }, { "value": "field", "label": "Millet field" }, { "value": "farm", "label": "Farm engraving" }, { "value": "family", "label": "Family breakfast" }, { "value": "none", "label": "None" } ]
+        },
+        {
+          "type": "select", "id": "art", "label": "Drawing (when there is no photo)", "default": "millet",
+          "options": [ { "value": "millet", "label": "Finger millet" }, { "value": "sprout", "label": "Sprouts" }, { "value": "moringa", "label": "Moringa" }, { "value": "peas", "label": "Peas" }, { "value": "bowl", "label": "Bowl of moong" }, { "value": "none", "label": "None" } ]
+        },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "richtext", "id": "body", "label": "Report", "default": "<p>Write the story of where this grain grows, who grows it and how it reaches the pack.</p>" },
+        { "type": "text", "id": "quote", "label": "Pull quote (optional)" },
+        { "type": "text", "id": "byline", "label": "Byline", "default": "From our correspondent" },
+        { "type": "text", "id": "link_label", "label": "Link label (optional)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Harvest Wire reports", "blocks": [ { "type": "report" }, { "type": "report" }, { "type": "report" } ] } ]
+}
+{% endschema %}

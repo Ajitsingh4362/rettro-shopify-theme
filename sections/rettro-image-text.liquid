@@ -1,0 +1,48 @@
+{%- assign s = section.settings -%}
+<section class="r-section r-it r-tone--{{ s.tone }}">
+  <div class="r-wrap r-it__wrap{% if s.image_position == 'right' %} r-it__wrap--flip{% endif %}">
+    <div class="r-it__media">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 900px) 45vw, 100vw', alt: s.image.alt }}
+      {%- elsif s.builtin != 'none' and s.builtin != blank -%}
+        {% render 'rettro-builtin', name: s.builtin, alt: s.heading %}
+      {%- else -%}
+        <div class="r-hint">{% if request.design_mode %}Photo upload karo{% endif %}</div>
+      {%- endif -%}
+      {%- if s.stamp_text != blank -%}<p class="r-stamp">{{ s.stamp_text | newline_to_br }}</p>{%- endif -%}
+    </div>
+    <div class="r-it__copy">
+      {%- if s.eyebrow != blank -%}<p class="r-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="r-h3 r-h3--lg">{{ s.heading }}</h2>{%- endif -%}
+      <div class="r-rte">{{ s.text }}</div>
+      {%- if s.button_label != blank -%}<a class="r-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }} {% render 'rettro-icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rettro image + text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "builtin", "label": "Built-in photo (used if no image)", "default": "grains",
+      "options": [
+        { "value": "none", "label": "None" }, { "value": "grains", "label": "Millets & grains" }, { "value": "pancakes", "label": "Pancakes with honey" },
+        { "value": "family", "label": "Mother & daughter" }, { "value": "r-bowl", "label": "Breakfast bowl" }, { "value": "r-peanut", "label": "Peanut pancakes" },
+        { "value": "r-sweetpotato", "label": "Sweet potato pancakes" }, { "value": "r-dosa", "label": "Moringa dosa" }, { "value": "r-chilla", "label": "Moong chilla" },
+        { "value": "hero", "label": "Michos hero photo" }
+      ]
+    },
+    { "type": "select", "id": "image_position", "label": "Image position", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "select", "id": "tone", "label": "Background", "default": "paper", "options": [ { "value": "paper", "label": "Paper" }, { "value": "card", "label": "Light card" }, { "value": "red", "label": "Brand red" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Small text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made the way our grandmothers cooked" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sprouted millets, roasted pulses and whole spices — the same ingredients Indian kitchens have trusted for generations, ready in minutes.</p>" },
+    { "type": "textarea", "id": "stamp_text", "label": "Stamp on image" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Rettro image + text" }]
+}
+{% endschema %}

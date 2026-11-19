@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "masthead": {
+      "type": "rettro-masthead",
+      "settings": {
+        "style": "journal",
+        "title": "The Botanist’s Field Guide",
+        "ear_left": "Plates & field\nnotes",
+        "ear_right": "Science &\nresearch",
+        "motto": "what each ingredient brings to the plate",
+        "edition": "Science & Research",
+        "show_date": true,
+        "price": "Kitchen lab edition",
+        "headline": "",
+        "deck": ""
+      }
+    },
+    "guide": {
+      "type": "rettro-field-guide",
+      "settings": {},
+      "blocks": {
+        "plate_1": {
+          "type": "plate",
+          "settings": {
+            "art": "sprout",
+            "common": "Sprouted moong",
+            "latin": "Vigna radiata",
+            "family": "Family Fabaceae",
+            "notes": "soak 8 hrs, sprout 24 hrs\ntail 2–3 mm = just right\ndried low & slow, then milled",
+            "body": "<p>Whole moong is soaked overnight and kept moist until a short white tail appears. In that day the seed starts using its own stores: enzymes break down part of the starch, and the phytic acid that binds iron and zinc begins to fall.</p><p>We dry the sprouts before they grow any further, then mill them. That flour is the base of our chilla mix.</p>",
+            "facts": "Protein | about 22–24 g\nDietary fibre | about 16–17 g\nIron | about 4 mg",
+            "facts_note": "Approx. per 100 g, whole dry moong"
+          }
+        },
+        "plate_2": {
+          "type": "plate",
+          "settings": {
+            "art": "moringa",
+            "common": "Moringa leaf",
+            "latin": "Moringa oleifera",
+            "family": "Family Moringaceae",
+            "notes": "picked young\nshade-dried, never sun\ntastes faintly of spinach",
+            "body": "<p>The drumstick tree grows in courtyards across South India, and its leaves have long gone into sambar and thoran. They are a traditional source of vitamins A and C, calcium and iron.</p><p>Drying in the shade keeps the colour and much of the goodness. The powdered leaf goes straight into our dosa and chilla mixes.</p>",
+            "facts": "Calcium | about 440 mg\nVitamin C | about 220 mg\nBeta-carotene | about 6.8 mg",
+            "facts_note": "Approx. per 100 g, fresh leaves"
+          }
+        },
+        "plate_3": {
+          "type": "plate",
+          "settings": {
+            "art": "millet",
+            "common": "Finger millet (ragi)",
+            "latin": "Eleusine coracana",
+            "family": "Family Poaceae",
+            "notes": "5–7 finger-like spikes\nthe calcium grain\nsprouted ragi = ragi malt",
+            "body": "<p>Ragi has fed Karnataka and the Deccan for centuries and, as sprouted ragi malt, was the first food for many Indian babies. Among cereals it is one of the richest plant sources of calcium.</p><p>Sprouting softens its slightly bitter edge and makes the grain easier to digest. Roasted afterwards, it turns nutty — the flavour you taste in Michos.</p>",
+            "facts": "Calcium | about 340–360 mg\nDietary fibre | about 11 g\nProtein | about 7 g",
+            "facts_note": "Approx. per 100 g, whole grain"
+          }
+        },
+        "plate_4": {
+          "type": "plate",
+          "settings": {
+            "art": "peas",
+            "common": "Garden pea",
+            "latin": "Pisum sativum",
+            "family": "Family Fabaceae",
+            "notes": "dried, hulled, milled\nprotein lifted from starch\nsmooth — no grit",
+            "body": "<p>Dried yellow peas are milled and the protein is separated from the starch to make a pale, fine powder. It brings lysine, the amino acid most cereals are short of, which is why it pairs so well with millets.</p><p>It also blends without lumps, so a batter stays smooth enough for a thin dosa.</p>",
+            "facts": "",
+            "facts_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "plate_1",
+        "plate_2",
+        "plate_3",
+        "plate_4"
+      ]
+    },
+    "expert": {
+      "type": "rettro-expert-column",
+      "settings": {}
+    }
+  },
+  "order": [
+    "masthead",
+    "guide",
+    "expert"
+  ]
+}

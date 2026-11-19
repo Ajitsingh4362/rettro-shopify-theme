@@ -1,0 +1,26 @@
+<section class="r-section r-related" data-related data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="r-wrap">
+      <div class="r-headrow">
+        <div>
+          <p class="r-eyebrow">{{ section.settings.eyebrow }}</p>
+          <h2 class="r-h2">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+      <div class="r-grid r-grid--4">
+        {%- for rec in recommendations.products -%}{% render 'rettro-product-card', product: rec %}{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Pairs well with" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}
