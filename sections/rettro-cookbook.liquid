@@ -149,8 +149,62 @@
           <aside class="gz-leaf gz-leaf--right gz-leaf--notes" aria-label="{{ s.notes_title | escape }}">
             <p class="gz-leaf__run"><span>{{ s.folio_right | default: s.folio }}</span></p>
             <p class="gz-notes__title">{{ s.notes_title }}</p>
-            <div class="gz-notes__lines" aria-hidden="true"></div>
-            {%- if s.notes_text != blank -%}<p class="gz-hand gz-notes__hand">{{ s.notes_text }}</p>{%- endif -%}
+            <div class="gz-notes__lines">
+              {%- if s.notes_text != blank -%}
+                {%- comment -%}
+                  Written in red pen on the ruled lines. One note per line; an empty line skips a rule.
+                  "# " starts a heading, "[x] " / "[ ] " a ticked / open item, *words* get a wavy underline, ~words~ are struck out.
+                {%- endcomment -%}
+                <ul class="gz-notes__pen" role="list">
+                  {%- assign note_lines = s.notes_text | newline_to_br | split: '<br />' -%}
+                  {%- for raw in note_lines -%}
+                    {%- liquid
+                      assign line = raw | strip
+                      assign kind = ''
+                      if line == blank
+                        assign kind = 'is-blank'
+                      elsif line contains '# '
+                        assign first2 = line | slice: 0, 2
+                        if first2 == '# '
+                          assign kind = 'is-head'
+                          assign line = line | remove_first: '# '
+                        endif
+                      endif
+                      assign first4 = line | slice: 0, 4
+                      if first4 == '[x] ' or first4 == '[X] '
+                        assign kind = 'is-done'
+                        assign line = line | slice: 4, 400
+                      elsif first4 == '[ ] '
+                        assign kind = 'is-todo'
+                        assign line = line | slice: 4, 400
+                      endif
+                      assign parts = line | escape | split: '*'
+                    -%}
+                    <li class="gz-notes__line {{ kind }}">
+                      {%- for part in parts -%}
+                        {%- assign odd_part = forloop.index0 | modulo: 2 -%}
+                        {%- assign strike = part | split: '~' -%}
+                        {%- capture piece -%}{%- for sp in strike -%}{%- assign so = forloop.index0 | modulo: 2 -%}{%- if so == 1 -%}<s>{{ sp }}</s>{%- else -%}{{ sp }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+                        {%- if odd_part == 1 -%}<u>{{ piece }}</u>{%- else -%}{{ piece }}{%- endif -%}
+                      {%- endfor -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+              {%- if s.notes_doodle -%}
+                <svg class="gz-notes__doodle" viewBox="0 0 260 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M58 150c22 8 120 9 146-1M52 148c-3 6 4 12 30 15c40 5 106 3 126-6c8-4 6-9 2-11"/>
+                  <path d="M204 152c12-2 22 2 22 7s-10 7-20 4"/>
+                  <path d="M76 140c-4-6 2-11 14-12c26-2 62-2 84 1c10 2 12 8 6 11c-20 6-82 6-104 0z"/>
+                  <path d="M80 128c-3-6 3-10 14-11c24-2 56-2 76 1c9 2 10 7 4 10"/>
+                  <path d="M84 116c-3-6 3-9 13-10c22-2 50-2 68 1c8 2 9 7 3 9c-16 5-66 5-84 0z"/>
+                  <path d="M98 108c14 4 46 4 62-1M120 106c4 5 0 9 5 13M146 105c-2 5 3 9-1 13" stroke-width="1.6"/>
+                  <path d="M104 92c-6-8 6-12 0-20s6-12 0-20M128 88c-6-8 6-12 0-20s6-12 0-20M152 92c-6-8 6-12 0-20s6-12 0-20" stroke-width="1.8"/>
+                  <path d="M196 60c8-14 34-16 44-4" stroke-width="1.8"/><path d="M234 50l7 7-10 2" stroke-width="1.8"/>
+                  <path d="M30 186c40-6 150-8 210-2" stroke-width="1.4" stroke-dasharray="2 6"/>
+                </g><text x="186" y="40" fill="currentColor" stroke="none" font-size="30" font-weight="700" transform="rotate(-8 186 40)">Sunday!</text></svg>
+              {%- endif -%}
+            </div>
             <p class="gz-leaf__num">{{ pages | plus: first }}</p>
           </aside>
         </div>
@@ -179,7 +233,8 @@
     { "type": "text", "id": "folio_right", "label": "Running head, right pages", "default": "Breakfasts of the house" },
     { "type": "number", "id": "first_page", "label": "First page number", "default": 12 },
     { "type": "text", "id": "notes_title", "label": "Blank page title", "default": "Kitchen notes", "info": "Shown on the last right-hand page when the recipes don't fill it." },
-    { "type": "text", "id": "notes_text", "label": "Handwritten line on the blank page", "default": "add a spoon of ghee for Sunday" }
+    { "type": "checkbox", "id": "notes_doodle", "label": "Red-pen doodle under the notes", "default": true },
+    { "type": "textarea", "id": "notes_text", "label": "Handwritten notes on the blank page (red pen)", "default": "add a spoon of ghee for Sunday", "info": "One note per line. # heading, [x] ticked, [ ] to buy, *underlined*, ~struck out~. An empty line skips a rule." }
   ],
   "blocks": [
     {
