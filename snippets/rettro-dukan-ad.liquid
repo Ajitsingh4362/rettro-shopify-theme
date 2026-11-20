@@ -1,0 +1,53 @@
+{%- comment -%}
+  A product printed as a Rettro Dukan newspaper advertisement, the same ad the home page carousel prints.
+  When an Advertisement block is about this product, that block's headline, box, points, drawing, tagline and
+  pack picture are used, so the ad on the Dukan page is the ad the visitor saw on the home page,
+  now with the price and Add to cart. Otherwise the ad is set from the product itself.
+  Params: product, block (matching Advertisement block or blank), index (0-based, for the layout rhythm),
+          kicker, show_buy, fine
+{%- endcomment -%}
+{%- liquid
+  assign alt_key = ''
+  if block.type == 'ad'
+    assign b = block.settings
+    assign alt_key = b.product_name | default: b.headline | handleize
+    capture attrs
+      echo 'data-advt="' | append: product.handle | append: '" data-advt-alt="' | append: alt_key | append: '" '
+      echo block.shopify_attributes
+    endcapture
+  else
+    capture attrs
+      echo 'data-advt="' | append: product.handle | append: '"'
+    endcapture
+  endif
+-%}
+{%- if block.type == 'ad' -%}
+  {% render 'rettro-ad', product: product, image: b.image, pack: b.pack, pack_first: true, layout: b.layout, kicker: kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: product.url, show_buy: show_buy, fine: fine, attrs: attrs %}
+{%- else -%}
+  {%- liquid
+    assign t = product.title | downcase
+    assign art = 'cereal'
+    if t contains 'dosa'
+      assign art = 'dosa'
+    elsif t contains 'chilla'
+      assign art = 'chilla'
+    elsif t contains 'pancake'
+      assign art = 'pancake'
+    endif
+    assign lay = 'side'
+    assign m = index | modulo: 4
+    if m == 0
+      assign lay = 'banner'
+    endif
+    capture badge_html
+      render 'rettro-badges', product: product, limit: 4
+    endcapture
+    assign pts = badge_html | replace: '</li>', '|' | strip_html | strip
+    assign tag = product.metafields.custom.tagline.value | default: ''
+    assign head = product.title
+    if lay == 'side'
+      assign head = product.title | replace: ' & ', '_AND_' | replace: ' ', '|' | replace: '_AND_', ' & '
+    endif
+  -%}
+  {% render 'rettro-ad', product: product, layout: lay, kicker: kicker, headline: head, box_title: product.type, points: pts, art: art, tagline: tag, show_buy: show_buy, fine: fine, attrs: attrs %}
+{%- endif -%}

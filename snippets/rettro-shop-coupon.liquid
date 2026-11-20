@@ -1,0 +1,12 @@
+{%- comment -%} Free delivery coupon on the Dukan page. Params: s (section settings), threshold (rupees) {%- endcomment -%}
+{%- assign threshold_money = threshold | times: 100 | money_without_trailing_zeros -%}
+<aside class="gz-coupon" aria-label="{{ s.coupon_title | replace: '[amount]', threshold_money | escape }}">
+  <span class="gz-coupon__cut" aria-hidden="true">&#9986;</span>
+  <p class="gz-coupon__stamp" aria-hidden="true"><span>Free</span></p>
+  <div class="gz-coupon__body">
+    {%- if s.coupon_hi != blank -%}<p class="gz-coupon__hi" lang="hi">{{ s.coupon_hi }}</p>{%- endif -%}
+    <p class="gz-coupon__title">{{ s.coupon_title | replace: '[amount]', threshold_money }}</p>
+    {%- if s.coupon_text != blank -%}<p class="gz-coupon__text">{{ s.coupon_text | replace: '[amount]', threshold_money }}</p>{%- endif -%}
+  </div>
+  <a class="gz-coupon__btn" href="{{ routes.cart_url }}">{{ s.coupon_link_label | default: 'See my basket' }}</a>
+</aside>

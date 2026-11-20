@@ -1,0 +1,38 @@
+{%- comment -%}
+  Finds the shop product an advertisement is about, so the home page and the Dukan page agree on it.
+  Echoes the product handle, or nothing.
+  Params: product (a product picked on the ad, wins), name (the ad's "Product name in box"), pool (products to search; default all products)
+  A product matches when its title contains every word of the name, leaving out small words like "mix" and "the".
+{%- endcomment -%}
+{%- liquid
+  assign hit = ''
+  if product != blank
+    assign hit = product.handle
+  else
+    assign src = pool | default: collections['all'].products
+    assign skip = ',mix,the,and,with,rettro,for,of,a,'
+    assign words = name | downcase | replace: '&', ' ' | replace: ',', ' ' | replace: '-', ' ' | split: ' '
+    for p in src limit: 50
+      assign t = p.title | downcase | replace: '-', ' '
+      assign ok = true
+      assign cnt = 0
+      for w in words
+        assign ww = w | strip
+        assign key = ',' | append: ww | append: ','
+        if ww.size < 2 or skip contains key
+          continue
+        endif
+        assign cnt = cnt | plus: 1
+        unless t contains ww
+          assign ok = false
+          break
+        endunless
+      endfor
+      if ok and cnt > 0
+        assign hit = p.handle
+        break
+      endif
+    endfor
+  endif
+  echo hit
+-%}

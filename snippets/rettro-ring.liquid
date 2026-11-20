@@ -1,0 +1,22 @@
+{%- comment -%}
+  The Rettro Dukan's circular ad carousel (one ad in front), shared by the home page Dukan and the Dukan page.
+  Params: ads (rendered ads), direction ('ltr' | 'rtl'), autoplay, interval, label, class
+{%- endcomment -%}
+{%- comment -%} Left-to-right: the next ad waits on the left, so the left hand reads "Next" {%- endcomment -%}
+{%- assign ltr = true -%}
+{%- if direction == 'rtl' -%}{%- assign ltr = false -%}{%- endif -%}
+<div class="gz-ring{% if class != blank %} {{ class }}{% endif %}" data-ring data-autoplay="{{ autoplay }}" data-interval="{{ interval }}" data-direction="{% if ltr %}ltr{% else %}rtl{% endif %}" aria-roledescription="carousel" aria-label="{{ label | escape }}">
+  <div class="gz-ring__stage" data-ring-stage>
+    {{ ads }}
+  </div>
+  <div class="gz-ring__bar" data-ring-bar hidden>
+    <button type="button" class="gz-deck__btn" data-ring-prev><span aria-hidden="true">&#9756;</span> {% if ltr %}Next{% else %}Previous{% endif %}</button>
+    <div class="gz-ring__mid">
+      <p class="gz-deck__folio" aria-live="polite" data-ring-folio></p>
+      {%- if autoplay -%}
+        <button type="button" class="gz-ring__toggle" data-ring-toggle aria-pressed="false"><span aria-hidden="true">&#10074;&#10074;</span> Pause</button>
+      {%- endif -%}
+    </div>
+    <button type="button" class="gz-deck__btn" data-ring-next>{% if ltr %}Previous{% else %}Next{% endif %} <span aria-hidden="true">&#9758;</span></button>
+  </div>
+</div>

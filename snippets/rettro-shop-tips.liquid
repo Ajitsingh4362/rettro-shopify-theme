@@ -1,0 +1,10 @@
+{%- comment -%} "From the shopkeeper's desk" on the Dukan page. Params: s (section settings), id, class {%- endcomment -%}
+<aside class="gz-tips{% if class != blank %} {{ class }}{% endif %}" aria-labelledby="Tips-{{ id }}">
+  <p class="gz-tips__title" id="Tips-{{ id }}">{{ s.tips_title }}</p>
+  <ol class="gz-tips__list" role="list">
+    {%- assign tips = s.tips | newline_to_br | split: '<br />' -%}
+    {%- for t in tips -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<li>{{ tt }}</li>{%- endif -%}{%- endfor -%}
+  </ol>
+  <div class="gz-tips__art">{% render 'rettro-engraving', name: 'mortar' %}</div>
+  {%- if s.tips_sign != blank -%}<p class="gz-hand gz-tips__sign">{{ s.tips_sign }}</p>{%- endif -%}
+</aside>
