@@ -137,6 +137,7 @@
               <a class="gz-more" href="{{ shop_url }}">Shop the mix</a>
             {%- endif -%}
           </div>
+          {%- if b.scene == 'chulha' -%}{% render 'rettro-chulha', caption: b.scene_caption, caption_hi: 'मिट्टी का चूल्हा' %}{%- endif -%}
           <p class="gz-leaf__num">{{ pn }}</p>
         </article>
         {%- assign p = p | plus: 1 -%}
@@ -192,6 +193,12 @@
           "type": "select", "id": "builtin", "label": "Built-in photo", "default": "dosa",
           "options": [ { "value": "dosa", "label": "Dosa" }, { "value": "chilla", "label": "Chilla" }, { "value": "peanut", "label": "Peanut pancakes" }, { "value": "sweetpotato", "label": "Sweet potato pancakes" }, { "value": "banana", "label": "Banana choco-raisin pancakes" }, { "value": "bowl", "label": "Breakfast bowl" }, { "value": "pancakes", "label": "Pancakes with syrup" } ]
         },
+        {
+          "type": "select", "id": "scene", "label": "Drawing at the foot of the page", "default": "none",
+          "options": [ { "value": "none", "label": "None" }, { "value": "chulha", "label": "Mitti ka chulha with smoke (animated)" } ],
+          "info": "Fills the empty paper under the recipe; hidden when there is no room."
+        },
+        { "type": "text", "id": "scene_caption", "label": "Drawing caption", "default": "Fig. 1 — The morning tawa on a clay chulha, the way it was done at home" },
         { "type": "text", "id": "time", "label": "Time", "default": "10 mins" },
         { "type": "text", "id": "serves", "label": "Yield", "default": "Makes 4 dosas" },
         { "type": "text", "id": "made_with", "label": "Made with", "default": "Foxtail Moringa Dosa Mix" },
