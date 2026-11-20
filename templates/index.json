@@ -119,7 +119,7 @@
           "type": "ad",
           "settings": {
             "layout": "side",
-            "pack": "pancake",
+            "pack": "banana",
             "headline": "New!\nPancake\nfeast",
             "box_title": "Gourmet selection",
             "product_name": "Banana Choco-Raisins Pancake Mix",
@@ -238,7 +238,7 @@
           "type": "ad",
           "settings": {
             "layout": "side",
-            "pack": "pancake",
+            "pack": "sweetpotato",
             "headline": "Golden\nhour\nstacks",
             "box_title": "Weekend special",
             "product_name": "Golden Sweet Potato Pancake Mix",
