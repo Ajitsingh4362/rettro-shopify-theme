@@ -1,0 +1,27 @@
+{%- comment -%}
+  The shop product behind a built-in pack key, so its real product photograph can be shown.
+  Echoes the product handle if that product is in the shop, or nothing.
+  Keys: dosa, chilla, moong, pancake, peanut, sweetpotato, banana, michos.
+  The handles are the products on rettro.in.
+{%- endcomment -%}
+{%- liquid
+  case key
+    when 'dosa'
+      assign h = 'sprouted-foxtail-moringa-dosa'
+    when 'chilla', 'moong'
+      assign h = 'sprouted-moong-moringa-chilla'
+    when 'pancake', 'peanut'
+      assign h = 'signature-peanut-pancake'
+    when 'sweetpotato'
+      assign h = 'golden-sweet-potato-pancake'
+    when 'banana'
+      assign h = 'banana-choco-raisins-pancake'
+    when 'michos'
+      assign h = 'millet-protein-cereal'
+    else
+      assign h = ''
+  endcase
+  if h != '' and all_products[h].featured_media != blank
+    echo h
+  endif
+-%}

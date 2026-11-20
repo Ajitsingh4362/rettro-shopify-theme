@@ -469,7 +469,7 @@
       stage.__heroResize = function () { clearTimeout(rt); rt = setTimeout(fit, 150); };
       window.addEventListener('resize', stage.__heroResize);
     }
-    if (reduce || Math.max(pics.length, msgs.length) < 2) return;
+    if (reduce || Math.max(pics.length, msgs.length, packs.length) < 2) return;
     Array.prototype.forEach.call(pics, function (p, k) { if (k) { p.loading = 'eager'; p.setAttribute('aria-hidden', 'true'); } });
     Array.prototype.forEach.call(packs, function (p) { var im = p.querySelector('img'); if (im) im.loading = 'eager'; });
     var tick = 0, packOn = 0, every = (parseInt(stage.getAttribute('data-interval'), 10) || 4) * 1000;

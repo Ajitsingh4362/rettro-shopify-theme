@@ -1,0 +1,46 @@
+{%- comment -%}
+  A Rettro pack, shown with its real product photograph from the shop, so the packaging,
+  labels and colours are exactly the client's own. When the product or its photo is missing
+  (or Theme settings > Shop look > Product pictures is set to cut-out pouches), the built-in
+  cut-out pouch is used instead.
+  Params: key (dosa | chilla | moong | pancake | peanut | sweetpotato | banana | michos),
+          product (optional, wins over key), width, sizes, loading, alt, class (on the <img>)
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  if p == blank or p.featured_media == blank
+    capture h
+      render 'rettro-pack-product', key: key
+    endcapture
+    assign h = h | strip
+    if h != blank
+      assign p = all_products[h]
+    else
+      assign p = nil
+    endif
+  endif
+  assign w = width | default: 900
+  assign ld = loading | default: 'lazy'
+  assign use_photo = false
+  if settings.product_pictures != 'pouch' and p.featured_media != blank
+    assign use_photo = true
+  endif
+-%}
+{%- if use_photo -%}
+  {%- liquid
+    assign a = alt | default: p.featured_media.alt | default: p.title
+    assign cls = 'is-photo ' | append: class | strip
+  -%}
+  {{ p.featured_media | image_url: width: w | image_tag: loading: ld, widths: '300, 450, 600, 900, 1200', sizes: sizes, alt: a, class: cls }}
+{%- else -%}
+  {%- liquid
+    assign f = key
+    if key == 'moong'
+      assign f = 'chilla'
+    elsif key == 'peanut' or key == 'sweetpotato' or key == 'banana'
+      assign f = 'pancake'
+    endif
+    assign f = 'rettro-pouch-' | append: f | append: '.png'
+  -%}
+  <img class="is-pouch {{ class }}" src="{{ f | asset_url }}" width="588" height="880" loading="{{ ld }}" alt="{{ alt | escape }}">
+{%- endif -%}

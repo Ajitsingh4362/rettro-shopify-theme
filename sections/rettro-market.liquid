@@ -35,6 +35,10 @@
               {%- liquid
                 assign b = block.settings
                 assign ad_link = b.link
+                assign ad_photo = ''
+                if b.product != blank
+                  assign ad_photo = b.product
+                endif
                 if ad_link == blank and s.link_to == 'dukan'
                   capture ad_key
                     render 'rettro-ad-match', product: b.product, name: b.product_name
@@ -44,6 +48,9 @@
                     assign ad_key = b.product_name | default: b.headline | handleize
                   endif
                   assign ad_link = routes.all_products_collection_url | append: '#advt-' | append: ad_key
+                  if ad_photo == '' and all_products[ad_key].featured_media != blank
+                    assign ad_photo = all_products[ad_key]
+                  endif
                 elsif ad_link == blank and b.product == blank
                   capture ad_link
                     render 'rettro-url', key: b.category
@@ -51,7 +58,13 @@
                   assign ad_link = ad_link | strip
                 endif
               -%}
-              {% render 'rettro-ad', product: b.product, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
+              {%- liquid
+                assign ad_product = b.product
+                if s.link_to == 'dukan'
+                  assign ad_product = ''
+                endif
+              -%}
+              {% render 'rettro-ad', product: ad_product, photo_of: ad_photo, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
             {%- endfor -%}
           {%- endif -%}
       {%- endcapture -%}

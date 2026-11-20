@@ -1,6 +1,6 @@
 {%- comment -%}
   One "The Rettro Dukan" newspaper advertisement.
-  Params: product, image, pack (built-in key), pack_first (the built-in pack before the product photo), layout ('banner' | 'side'), kicker, headline (one line per row, or rows separated by |),
+  Params: product, photo_of (a product whose photo is shown when no product is given), image, pack (built-in key), layout ('banner' | 'side'), kicker, headline (one line per row, or rows separated by |),
           box_title, product_name, points (one per line, or separated by |), art, tagline, link, show_buy, fine, attrs
 {%- endcomment -%}
 {%- liquid
@@ -29,22 +29,25 @@
 
   <a class="gz-ad__pack" href="{{ href }}" tabindex="-1" aria-hidden="true">
     {%- liquid
-      assign use_pack = false
+      comment
+        The real product photograph from the shop wherever there is one, so the pack looks exactly as it does on the shelf.
+        Order: an uploaded pack photo, then the ad's product (or photo_of), then the shop product behind the built-in pack key,
+        then the built-in cut-out pouch. Theme settings > Shop look > Product pictures can put the cut-out pouches first.
+      endcomment
+      assign pic_product = product | default: photo_of
+      assign has_pack = false
       if pack != blank and pack != 'none'
-        if product.featured_media == blank or pack_first
-          assign use_pack = true
-        endif
+        assign has_pack = true
       endif
     -%}
     {%- if image != blank -%}
       {{ image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 450, 600', sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '' }}
-    {%- elsif product.featured_media and use_pack == false -%}
-      {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 450, 600', sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '' }}
-    {%- elsif use_pack -%}
-      {%- case pack -%}
-        {%- when 'moong' -%}<img class="is-pouch" src="{{ 'rettro-pouch-chilla.png' | asset_url }}" width="590" height="880" loading="lazy" alt="">
-        {%- else -%}{%- assign pfile = 'rettro-pouch-' | append: pack | append: '.png' -%}<img class="is-pouch" src="{{ pfile | asset_url }}" width="588" height="880" loading="lazy" alt="">
-      {%- endcase -%}
+    {%- elsif has_pack and settings.product_pictures == 'pouch' -%}
+      {% render 'rettro-pack-picture', key: pack, width: 600, sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '' %}
+    {%- elsif pic_product.featured_media != blank -%}
+      {% render 'rettro-pack-picture', product: pic_product, key: pack, width: 600, sizes: '(min-width: 1100px) 200px, (min-width: 700px) 26vw, 44vw', alt: '' %}
+    {%- elsif has_pack -%}
+      {% render 'rettro-pack-picture', key: pack, width: 600, sizes: '(min-width: 1100px) 200px, (min-width: 700px) 26vw, 44vw', alt: '' %}
     {%- endif -%}
   </a>
 

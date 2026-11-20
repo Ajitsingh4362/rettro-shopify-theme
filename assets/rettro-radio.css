@@ -1108,3 +1108,27 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-doc__pack.has-note:hover img { transform: translateY(-3px) rotate(-1deg); }
 .rx-doc__pack.has-note img { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
 .rx-doc__pack img { filter: drop-shadow(0 calc(8 * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38)); }
+
+/* Real product photographs as the hero pack and in the doctor column: a photo pasted onto the
+   page with a white border, in true colour, instead of a cut-out pouch. Square crop keeps the pack
+   (centred in the shop's photos) large. */
+.rx-ad.is-bare .rx-ad__pack--photo,
+.rx-ad__pack--photo { top: 52%; left: 63%; width: 30%; }
+.rx-ad__pack--photo .rx-ad__packimg { transform-origin: 50% 50%; }
+.rx-ad__pack--photo img.is-photo,
+.rx-doc__pack img.is-photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: calc(6 * var(--px, 1px));
+  background: #fffdf7;
+  border: 1px solid rgba(40, 25, 10, .45);
+  box-shadow: 0 calc(8 * var(--px, 1px)) calc(14 * var(--px, 1px)) rgba(40, 25, 10, .32);
+  rotate: 2.5deg;
+}
+.rx-ad__pack--photo .rx-stamp { left: -30%; top: 18%; }
+.rx-doc--ed .rx-ed__pack img.is-photo { height: auto; max-height: none; }
+.rx-doc--ed .rx-ed__pack.has-note img.is-photo { aspect-ratio: 1; width: calc(190 * var(--px)); align-self: center; }
+@media (max-width: 520px) {
+  .rx-ad.is-bare .rx-ad__pack--photo, .rx-ad__pack--photo { top: 55%; left: 60%; width: 36%; }
+  .rx-ad__pack--photo .rx-stamp { left: -46%; top: 30%; }
+}

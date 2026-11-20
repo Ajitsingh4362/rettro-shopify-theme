@@ -22,7 +22,7 @@
   endif
 -%}
 {%- if block.type == 'ad' -%}
-  {% render 'rettro-ad', product: product, image: b.image, pack: b.pack, pack_first: true, layout: b.layout, kicker: kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: product.url, show_buy: show_buy, fine: fine, attrs: attrs %}
+  {% render 'rettro-ad', product: product, image: b.image, pack: b.pack, layout: b.layout, kicker: kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: product.url, show_buy: show_buy, fine: fine, attrs: attrs %}
 {%- else -%}
   {%- liquid
     assign t = product.title | downcase

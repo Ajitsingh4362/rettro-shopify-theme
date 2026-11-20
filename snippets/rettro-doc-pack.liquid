@@ -1,8 +1,8 @@
 {%- comment -%}
   The product picture in the doctor column.
-  An uploaded picture wins; otherwise the built-in Everyday Protein Chilla Mix pouch, cut out like the hero pack.
-  The product (chosen in the editor, or found by name) only sets where the picture links and the price,
-  because store photos come with their own wall and table behind the pack.
+  An uploaded picture wins; otherwise the real photograph of the product (chosen in the editor, found by name,
+  or the shop's Moong & Moringa Chilla Mix), so the pack is exactly as on the shelf.
+  The built-in cut-out Chilla Mix pouch is only used when there is no such product photo.
   With note: true (the editorial column) the pouch sits beside a small shop note, so the column has no empty paper on either side.
   {% render 'rettro-doc-pack', s: section.settings, product: doc_prod, fallback_url: pack_url, class: '', note: false %}
 {%- endcomment -%}
@@ -23,7 +23,7 @@
   {%- if s.doc_pack != blank -%}
     {{ s.doc_pack | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '260px', alt: s.doc_pack.alt }}
   {%- else -%}
-    <img src="{{ 'rettro-pouch-chilla.png' | asset_url }}" width="590" height="880" loading="lazy" alt="Rettro Everyday Protein Chilla Mix pack, Sprouted Moong & Moringa">
+    {% render 'rettro-pack-picture', product: product, key: 'chilla', width: 900, sizes: '260px', alt: 'Rettro Everyday Protein Chilla Mix pack, Sprouted Moong & Moringa' %}
   {%- endif -%}
   {%- if note -%}
     <span class="rx-ed__packnote">

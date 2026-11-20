@@ -448,7 +448,6 @@ body {
   max-height: 210px;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: url(#gz-misreg) saturate(1.12);
 }
 .gz-ad__pack img.is-printed, .gz-story__pack img.is-printed {
   -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
@@ -638,7 +637,7 @@ body {
 .gz-story__figs.has-pack { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px; align-items: end; }
 .gz-story__fig, .gz-story__pack { margin: 0; }
 .gz-story__fig figcaption, .gz-story__pack figcaption { margin-top: 4px; font: italic 400 12px / 1.3 var(--f-gz-serif); }
-.gz-story__pack img { width: 100%; mix-blend-mode: multiply; filter: url(#gz-misreg); }
+.gz-story__pack img { width: 100%; mix-blend-mode: multiply; }
 .gz-story__body { font-size: 13.5px; line-height: 1.45; hyphenate-limit-chars: 6 3 2; }
 .gz-story__seal { float: right; width: 80px; margin: 8px 0 0 8px; transform: rotate(-6deg); }
 
@@ -1050,7 +1049,6 @@ body {
   aspect-ratio: 1;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: url(#gz-misreg) saturate(1.12);
 }
 .gz-burst {
   position: absolute;
@@ -1115,12 +1113,12 @@ body {
 .gz-pdp__kicker span { display: block; padding: 4px 10px; border: 2px solid var(--gz-ink); font: 500 clamp(18px, 2.2vw, 28px) / 1.1 var(--f-gz-serif); font-variation-settings: "wdth" 88; }
 .gz-pdp__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 44px); padding-top: 20px; }
 .gz-pdp__main { position: relative; }
-.gz-pdp__main img, .gz-pdp__main .gz-placeholder { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; filter: url(#gz-misreg) saturate(1.15); }
+.gz-pdp__main img, .gz-pdp__main .gz-placeholder { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: normal; background: #fff; border: 1px solid var(--gz-rule); }
 .gz-pdp__stamp { position: absolute; left: 3%; bottom: 4%; width: clamp(96px, 11vw, 132px); transform: rotate(-14deg); }
 .gz-pdp__thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .gz-pdp__thumbs button { display: block; width: 68px; padding: 3px; border: 1px solid var(--gz-rule); background: var(--gz-paper-hi); cursor: pointer; }
 .gz-pdp__thumbs button.is-active { outline: 2px solid var(--gz-ink); outline-offset: 1px; }
-.gz-pdp__thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+.gz-pdp__thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
 .gz-pdp__info { min-width: 0; }
 .gz-pdp__type { margin: 0 0 6px; font: 600 13px var(--f-gz-cond); letter-spacing: .16em; text-transform: uppercase; color: var(--gz-red); }
 .gz-pdp__title { margin: 0; font: 400 clamp(40px, 5.6vw, 82px) / .94 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .005em; text-shadow: var(--gz-misreg); }
@@ -2465,3 +2463,24 @@ body {
   .gz-tips--strip .gz-tips__art { justify-self: center; width: 90px; }
   .gz-tips--strip .gz-tips__sign { text-align: center; }
 }
+
+/* =========================================================
+   Real product photographs. The packs are shown exactly as photographed, in true colour:
+   no print filters, no blending into the paper, set in a plain photo plate like a
+   photograph pasted into a newspaper ad.
+   ========================================================= */
+img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
+.gz-ad__pack img.is-photo {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--gz-ink);
+  box-shadow: 2px 3px 0 rgba(40, 25, 10, .18);
+}
+.gz-ad--banner .gz-ad__pack img.is-photo { max-width: 230px; margin-inline: auto; }
+.gz-story__pack img.is-photo { aspect-ratio: 1; object-fit: cover; padding: 4px; background: #fff; border: 1px solid var(--gz-ink); }
+.gz-story__fig .gz-photo-plain { display: block; }
+.gz-story__fig .gz-photo-plain img { display: block; width: 100%; height: auto; padding: 5px; background: #fff; border: 1px solid var(--gz-ink); }

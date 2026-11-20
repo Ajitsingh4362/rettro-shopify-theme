@@ -184,7 +184,6 @@
   aspect-ratio: 3 / 4;
   object-fit: contain;
   mix-blend-mode: normal;
-  filter: url(#gz-misreg) saturate(1.1);
 }
 .gz-pad__media.has-art--art_pack .gz-burst { right: -8px; top: -10px; }
 .gz-pad__media.has-art .gz-pad__save { left: auto; right: 8px; bottom: 10px; }

@@ -13,7 +13,8 @@
             "product_name": "Sprouted Foxtail Moringa Dosa",
             "points": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes",
             "art": "dosa",
-            "tagline": "A perfect flip, every time!"
+            "tagline": "A perfect flip, every time!",
+            "product": "sprouted-foxtail-moringa-dosa"
           }
         },
         "ad_2": {
@@ -23,36 +24,11 @@
             "pack": "pancake",
             "headline": "New!\nPancake\nfeast",
             "box_title": "Gourmet selection",
-            "product_name": "Original Rettro Sprouted Pancake Mix",
-            "points": "18g plant protein\nZero refined sugar\nLow gluten\nReady in 10 minutes",
+            "product_name": "Banana Choco-Raisins Pancake Mix",
+            "points": "24g plant protein\nSweet potato & choco-raisin\nNo maida\nNo refined sugar",
             "art": "pancake",
-            "tagline": "A family favourite!"
-          }
-        },
-        "ad_3": {
-          "type": "ad",
-          "settings": {
-            "layout": "side",
-            "pack": "chilla",
-            "headline": "The\nchilla\ntradition",
-            "box_title": "Ancient grain",
-            "product_name": "Sprouted Mung Bean Chilla Mix",
-            "points": "21g plant protein\nIron rich\nGluten free (oats)\nReady in 7 minutes",
-            "art": "chilla",
-            "tagline": "The taste of home"
-          }
-        },
-        "ad_4": {
-          "type": "ad",
-          "settings": {
-            "layout": "side",
-            "pack": "michos",
-            "headline": "Cereal\nbreakthrough",
-            "box_title": "Nutrient packed",
-            "product_name": "Original Michos Multigrain Cereal",
-            "points": "15g plant protein\nRich in omega-3\nZero added nonsense\nReady in 2 minutes",
-            "art": "cereal",
-            "tagline": "The modern way to eat ancient"
+            "tagline": "A family favourite!",
+            "product": "banana-choco-raisins-pancake"
           }
         },
         "ad_x1": {
@@ -63,9 +39,10 @@
             "headline": "The green chilla",
             "box_title": "Kitchen classic",
             "product_name": "Sprouted Moong & Moringa Chilla Mix",
-            "points": "24g plant protein per serving\nSprouted moong\nNo preservatives\nReady in 7 minutes",
+            "points": "24g plant protein per 100g\nSprouted moong\nNo preservatives\nReady in 7 minutes",
             "art": "chilla",
-            "tagline": "Green, crisp and filling"
+            "tagline": "Green, crisp and filling",
+            "product": "sprouted-moong-moringa-chilla"
           }
         },
         "ad_x2": {
@@ -78,7 +55,8 @@
             "product_name": "Signature Peanut Pancake Mix",
             "points": "Plant protein\nNo maida\nNo refined sugar\nMakes 6 pancakes",
             "art": "pancake",
-            "tagline": "Stacks up for school"
+            "tagline": "Stacks up for school",
+            "product": "signature-peanut-pancake"
           }
         },
         "ad_x3": {
@@ -91,7 +69,8 @@
             "product_name": "Golden Sweet Potato Pancake Mix",
             "points": "High fibre\nNo maida\nNo refined sugar\nReady in 10 minutes",
             "art": "pancake",
-            "tagline": "Soft till lunch"
+            "tagline": "Soft till lunch",
+            "product": "golden-sweet-potato-pancake"
           }
         },
         "ad_x4": {
@@ -104,15 +83,14 @@
             "product_name": "Michos Millet Protein Cereal",
             "points": "Sprouted ragi & jowar\nStays crunchy in milk\nNo refined sugar\nReady in 2 minutes",
             "art": "cereal",
-            "tagline": "Full till lunch"
+            "tagline": "Full till lunch",
+            "product": "millet-protein-cereal"
           }
         }
       },
       "block_order": [
         "ad_1",
         "ad_2",
-        "ad_3",
-        "ad_4",
         "ad_x1",
         "ad_x2",
         "ad_x3",

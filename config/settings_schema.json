@@ -101,6 +101,23 @@
       },
       {
         "type": "select",
+        "id": "product_pictures",
+        "label": "Product pictures",
+        "default": "photo",
+        "options": [
+          {
+            "value": "photo",
+            "label": "Real product photographs from the shop"
+          },
+          {
+            "value": "pouch",
+            "label": "Built-in cut-out pouches"
+          }
+        ],
+        "info": "Wherever a Rettro pack appears (Dukan ads, hero, doctor column, letters), the product's own first photo is used, so packaging, labels and colours are exactly as on the shelf. The cut-out pouches are only used when a product or its photo is missing."
+      },
+      {
+        "type": "select",
         "id": "card_style",
         "label": "Product card picture",
         "default": "art_pack",

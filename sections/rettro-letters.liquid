@@ -232,7 +232,7 @@
                     <span class="gz-ht gz-ht--sepia">{{ b.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption }}</span>
                   {%- else -%}
                     {%- case b.builtin -%}
-                      {%- when 'michos' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-hero.jpg' | asset_url }}" width="2400" height="1299" loading="lazy" alt="{{ b.caption | escape }}"></span>
+                      {%- when 'michos' -%}<span class="gz-photo-plain">{% render 'rettro-pack-picture', key: 'michos', width: 800, sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption %}</span>
                       {%- when 'ritual' -%}<span class="gz-ht gz-ht--printed"><img src="{{ 'rettro-ritual.jpg' | asset_url }}" width="384" height="388" loading="lazy" alt="{{ b.caption | escape }}"></span>
                       {%- when 'grains' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-grains.jpg' | asset_url }}" width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}"></span>
                     {%- endcase -%}
@@ -241,7 +241,7 @@
                 </figure>
                 {%- if b.side_pack != 'none' -%}
                   <figure class="gz-story__pack">
-                    <img class="is-pouch" src="{{ 'rettro-pouch-chilla.png' | asset_url }}" width="590" height="880" loading="lazy" alt="">
+                    {% render 'rettro-pack-picture', key: 'chilla', width: 600, sizes: '160px', alt: '' %}
                     {%- if b.side_caption != blank -%}<figcaption>{{ b.side_caption }}</figcaption>{%- endif -%}
                   </figure>
                 {%- endif -%}
@@ -358,7 +358,7 @@
         { "type": "image_picker", "id": "image", "label": "Photo", "info": "Printed in sepia halftone." },
         {
           "type": "select", "id": "builtin", "label": "Built-in photo", "default": "michos",
-          "options": [ { "value": "michos", "label": "Michos with bowls" }, { "value": "ritual", "label": "Hand-whisking batter" }, { "value": "grains", "label": "Millet and grains" }, { "value": "none", "label": "None" } ]
+          "options": [ { "value": "michos", "label": "Michos (real product photo)" }, { "value": "ritual", "label": "Hand-whisking batter" }, { "value": "grains", "label": "Millet and grains" }, { "value": "none", "label": "None" } ]
         },
         { "type": "text", "id": "caption", "label": "Photo caption", "default": "Michos: sprouted millets, roasted for crunch." },
         { "type": "select", "id": "side_pack", "label": "Pack beside the photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "moong", "label": "Moong & Moringa Chilla Mix" } ] },
