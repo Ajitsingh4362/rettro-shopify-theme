@@ -27,6 +27,16 @@
             <p class="gz-leaf__run"><span>{{ s.folio }}</span></p>
             {%- if s.welcome_text != blank -%}
               <div class="gz-contents__welcome">
+                {%- if s.cover_photo -%}
+                  <figure class="gz-recipe__dish gz-contents__cover">
+                    {%- if s.cover_image != blank -%}
+                      {{ s.cover_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 900px) 560px, 92vw', alt: s.cover_caption }}
+                    {%- else -%}
+                      <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="1440" height="1200" loading="lazy" alt="{{ s.cover_caption | escape }}">
+                    {%- endif -%}
+                    {%- if s.cover_caption != blank -%}<figcaption>{{ s.cover_caption }}</figcaption>{%- endif -%}
+                  </figure>
+                {%- endif -%}
                 <div class="gz-contents__plates" aria-hidden="true">
                   <span>{% render 'rettro-engraving', name: 'dosa' %}</span>
                   <span>{% render 'rettro-engraving', name: 'pancake' %}</span>
@@ -156,6 +166,9 @@
     { "type": "checkbox", "id": "show_index", "label": "Show contents list", "default": true },
     { "type": "text", "id": "index_title", "label": "Contents title", "default": "In this issue" },
     { "type": "text", "id": "index_note", "label": "Handwritten note under contents", "default": "every one ready before the school bus" },
+    { "type": "checkbox", "id": "cover_photo", "label": "Contents page: colour plate at the top", "default": true },
+    { "type": "image_picker", "id": "cover_image", "label": "Contents page: plate photo", "info": "Empty = the built-in pancake stack with jaggery syrup." },
+    { "type": "text", "id": "cover_caption", "label": "Contents page: plate caption", "default": "Jaggery syrup over a Sunday stack of sprouted-millet pancakes" },
     { "type": "text", "id": "welcome_title", "label": "Contents page: note title", "default": "A word from the kitchen" },
     { "type": "textarea", "id": "welcome_text", "label": "Contents page: note", "default": "Every recipe in this issue was cooked on an ordinary home tawa, timed with a kitchen clock, and eaten by the people who tested it. No special tools, no fuss: a bowl, a ladle and ten minutes before school." },
     { "type": "text", "id": "welcome_sign", "label": "Contents page: handwritten sign-off", "default": "— from the Rettro kitchen" },
