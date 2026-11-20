@@ -107,6 +107,21 @@
             "tip": "For an overnight version, soak Michos in milk in the fridge and add fruit in the morning.",
             "title_hi": "मिचोस नाश्ता कटोरी"
           }
+        },
+        "recipe_6": {
+          "type": "recipe",
+          "settings": {
+            "title": "Banana choco-raisin pancakes",
+            "title_hi": "केला चॉको-किशमिश पैनकेक",
+            "builtin": "banana",
+            "time": "10 mins",
+            "serves": "Makes 6 small pancakes",
+            "made_with": "Banana Choco-Raisins Pancake Mix",
+            "shop_category": "pancake-mixes",
+            "ingredients": "<ul><li>1 cup Rettro Banana Choco-Raisins Pancake Mix</li><li>¾ cup milk or water</li><li>1 tsp ghee for the pan</li><li>Banana slices and a few black raisins to serve</li><li>A thin drizzle of melted dark chocolate (optional)</li></ul>",
+            "method": "<ol><li>Whisk the mix with milk into a smooth, thick batter. Rest for 2 minutes.</li><li>Heat a lightly greased tawa on low-medium heat.</li><li>Pour small rounds and cook until bubbles appear and the edges set, then flip and cook for a minute more.</li><li>Stack, top with banana slices and raisins, and serve warm.</li></ol>",
+            "tip": "Mash half a ripe banana into the batter for even softer pancakes."
+          }
         }
       },
       "block_order": [
@@ -114,6 +129,7 @@
         "recipe_2",
         "recipe_3",
         "recipe_4",
+        "recipe_6",
         "recipe_5"
       ]
     }
