@@ -2393,3 +2393,75 @@ body {
 .gz-ring__toggle:hover, .gz-ring__toggle[aria-pressed="true"] { opacity: 1; }
 .gz-ring__toggle:focus-visible { outline: 2px dashed currentColor; outline-offset: 2px; }
 .gz-ring__toggle[hidden] { display: none; }
+
+/* =========================================================
+   Dukan page: the home page Dukan, continued.
+   The same circular ad carousel and the same ads, now with prices; the rate list stands
+   beside it where the Field Botanist's Daily stands on the home page.
+   ========================================================= */
+.gz-dukaan__sheet { display: grid; margin-top: 14px; border-top: 1px solid var(--gz-rule); border-bottom: 4px double var(--gz-rule); }
+.gz-dukaan__sheet.has-side { grid-template-columns: minmax(0, 776fr) minmax(0, 438fr); }
+.gz-dukaan__main { min-width: 0; padding: 0 clamp(12px, 1.6vw, 20px) 22px; }
+.gz-dukaan__sheet.has-side .gz-dukaan__main { border-right: 1px solid var(--gz-rule); }
+.gz-dukaan__main > .gz-dukaan__count { margin: 12px 0 8px; }
+.gz-dukaan__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 16px clamp(12px, 1.5vw, 20px) 22px; background: #efe5cf var(--rx-grain); }
+.gz-bhav--side { margin-top: 0; }
+.gz-bhav--side .gz-bhav__list { columns: 1; }
+.gz-bhav--side .gz-bhav__head { grid-template-columns: minmax(0, 1fr); }
+.gz-dukaan__side .gz-coupon { margin: 0; }
+.gz-dukaan__side .gz-coupon__cut { background: #efe5cf; }
+@media (min-width: 1000px) {
+  .gz-dukaan__side .gz-coupon { grid-template-columns: auto minmax(0, 1fr); row-gap: 12px; }
+  .gz-dukaan__side .gz-coupon__stamp { width: 66px; font-size: 21px; }
+  .gz-dukaan__side .gz-coupon__title { font-size: clamp(22px, 1.9vw, 28px); }
+  .gz-dukaan__side .gz-coupon__btn { grid-column: 1 / -1; justify-self: stretch; text-align: center; }
+}
+
+/* The shopkeeper's tips, set as a strip under the carousel */
+.gz-tips--strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title art" "list art" "sign art"; gap: 0 18px; margin-top: 20px; rotate: none; }
+.gz-tips--strip .gz-tips__title { grid-area: title; text-align: left; }
+.gz-tips--strip .gz-tips__list { grid-area: list; columns: 2 240px; column-gap: 28px; }
+.gz-tips--strip .gz-tips__list li { break-inside: avoid; }
+.gz-tips--strip .gz-tips__art { grid-area: art; align-self: center; width: 110px; margin: 0; }
+.gz-tips--strip .gz-tips__sign { grid-area: sign; text-align: right; }
+
+/* Arrived from a home page ad: that ad stands in front with a red "From the front page" stamp */
+.gz-ad__seen {
+  position: absolute;
+  z-index: 3;
+  top: -12px; left: -10px;
+  padding: 4px 9px 3px;
+  border: 2px solid var(--gz-red);
+  outline: 1px solid var(--gz-red);
+  outline-offset: 2px;
+  background: var(--gz-paper-hi);
+  color: var(--gz-red);
+  font: 600 11px / 1 var(--f-gz-cond);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.gz-ad.is-arrived .gz-ad__seen { opacity: .92; }
+.gz-ring.is-ready .gz-ring__stage > .gz-ad:not(.is-front) .gz-ad__seen { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gz-ad.is-arrived.is-front { animation: gz-arrive .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+}
+@keyframes gz-arrive { from { translate: 0 18px; } to { translate: 0 0; } }
+
+/* Ads in the row carousel and the grid */
+.gz-dukaan__grid.is-ads { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.gz-shelf__track > .gz-ad { scroll-snap-align: start; }
+
+@media (max-width: 999px) {
+  .gz-dukaan__sheet.has-side { grid-template-columns: minmax(0, 1fr); }
+  .gz-dukaan__sheet.has-side .gz-dukaan__main { border-right: 0; border-bottom: 1px solid var(--gz-rule); }
+  .gz-bhav--side .gz-bhav__list { columns: 2 260px; }
+}
+@media (max-width: 640px) {
+  .gz-tips--strip { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "list" "art" "sign"; }
+  .gz-tips--strip .gz-tips__art { justify-self: center; width: 90px; }
+  .gz-tips--strip .gz-tips__sign { text-align: center; }
+}

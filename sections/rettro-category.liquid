@@ -30,14 +30,26 @@
           endfor
         -%}
         {%- if hit -%}
+          {%- if s.card_look == 'illustrated' -%}
+            {% render 'rettro-product-card', product: product %}
+          {%- else -%}
+            {% render 'rettro-dukan-ad', product: product, index: found, kicker: 'The Rettro Dukan', show_buy: true, fine: '' %}
+          {%- endif -%}
           {%- assign found = found | plus: 1 -%}
-          {% render 'rettro-product-card', product: product %}
         {%- endif -%}
       {%- endfor -%}
     {%- endcapture -%}
     {%- if found > 0 -%}
       <p class="gz-dukaan__count">{{ found }} {{ found | pluralize: 'advertisement', 'advertisements' }} in this column</p>
-      <div class="gz-dukaan__grid">{{ cards }}</div>
+      {%- if s.card_look == 'illustrated' -%}
+        <div class="gz-dukaan__grid">{{ cards }}</div>
+      {%- elsif found > 1 -%}
+        <div class="gz-dukaan__sheet"><div class="gz-dukaan__main">
+          {% render 'rettro-ring', ads: cards, direction: 'ltr', autoplay: true, interval: 4, label: s.heading, class: 'gz-ring--dukaan' %}
+        </div></div>
+      {%- else -%}
+        <div class="gz-dukaan__grid is-ads">{{ cards }}</div>
+      {%- endif -%}
     {%- else -%}
       <div class="gz-empty">
         <p class="gz-empty__head">{{ s.empty_text }}</p>
@@ -57,6 +69,10 @@
     { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Free shipping\nabove ₹999" },
     { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "No maida.\nNo refined sugar." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Pancake Mixes" },
+    {
+      "type": "select", "id": "card_look", "label": "Product look", "default": "ad",
+      "options": [ { "value": "ad", "label": "Newspaper ads in the circular carousel, like the home page Dukan" }, { "value": "illustrated", "label": "Illustrated cards" } ]
+    },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "keywords", "label": "Show products whose name, type or tags contain", "default": "pancake", "info": "Comma separated, e.g. dosa, chilla" },
     { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" } ] },

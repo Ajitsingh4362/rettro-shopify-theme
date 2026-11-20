@@ -8,6 +8,25 @@
     assign is_all = true
     assign heading = s.heading | default: 'Rettro Dukan'
   endif
+
+  comment
+    Advertisement blocks carry the home page ads' copy. Find which shop product each one is about,
+    so a product on this page is printed with the same ad the visitor saw on the home page.
+  endcomment
+  assign ad_blocks = section.blocks | where: 'type', 'ad'
+  assign block_keys = ''
+  for block in ad_blocks
+    capture k
+      render 'rettro-ad-match', product: block.settings.product, name: block.settings.product_name
+    endcapture
+    assign k = k | strip | default: '~'
+    assign block_keys = block_keys | append: '|' | append: k
+  endfor
+  assign block_keys = block_keys | remove_first: '|' | split: '|'
+  assign look = s.card_look | default: 'ad'
+  if s.layout == 'ring'
+    assign look = 'ad'
+  endif
 -%}
 <section class="gz-dukaan gz-dukaan--shop">
   <div class="gz-sheet">
@@ -46,64 +65,85 @@
     </div>
 
     {%- paginate collection.products by s.per_page -%}
-      <p class="gz-dukaan__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'advertisement', 'advertisements' }} in this edition</p>
-      {%- if s.layout == 'carousel' and collection.products.size > 0 -%}
+      {%- capture cards -%}
+        {%- for product in collection.products -%}
+          {%- if look == 'ad' -%}
+            {%- liquid
+              assign ad_block = nil
+              for k in block_keys
+                if k == product.handle
+                  assign ad_block = ad_blocks[forloop.index0]
+                  break
+                endif
+              endfor
+            -%}
+            {% render 'rettro-dukan-ad', product: product, block: ad_block, index: forloop.index0, kicker: s.kicker, show_buy: true, fine: s.fine_print %}
+          {%- else -%}
+            {% render 'rettro-product-card', product: product %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- capture count_line -%}{{ collection.products_count }} {{ collection.products_count | pluralize: 'advertisement', 'advertisements' }} in this edition{%- endcapture -%}
+
+      {%- if collection.products.size == 0 -%}
+        <div class="gz-dukaan__grid">
+          <div class="gz-empty">
+            <p class="gz-empty__head">No advertisements in this column yet.</p>
+            <a class="gz-btn" href="{{ routes.all_products_collection_url }}">See every product</a>
+          </div>
+        </div>
+
+      {%- elsif s.layout == 'ring' -%}
+        {%- liquid
+          assign side_on = false
+          if s.show_bhav and collection.products_count > 1
+            assign side_on = true
+          endif
+          assign threshold = settings.free_shipping_threshold | default: 0
+        -%}
+        <div class="gz-dukaan__sheet{% if side_on %} has-side{% endif %}">
+          <div class="gz-dukaan__main">
+            <p class="gz-dukaan__count">{{ count_line }}</p>
+            {% render 'rettro-ring', ads: cards, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: heading, class: 'gz-ring--dukaan' %}
+            {%- if s.show_tips -%}{%- render 'rettro-shop-tips', s: s, id: section.id, class: 'gz-tips--strip' -%}{%- endif -%}
+          </div>
+          {%- if side_on -%}
+            <aside class="gz-dukaan__side" aria-label="{{ s.bhav_title | escape }}">
+              {% render 'rettro-bhav', products: collection.products, limit: 30, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--side' %}
+              {%- if s.show_coupon and threshold > 0 -%}{%- render 'rettro-shop-coupon', s: s, threshold: threshold -%}{%- endif -%}
+            </aside>
+          {%- endif -%}
+        </div>
+
+      {%- elsif s.layout == 'carousel' -%}
+        <p class="gz-dukaan__count">{{ count_line }}</p>
         <div class="gz-shelf" data-shelf data-autoplay="{{ s.autoplay }}" data-interval="{{ s.interval }}">
-          <div class="gz-dukaan__grid gz-shelf__track" data-shelf-track tabindex="0" role="region" aria-label="{{ heading | escape }}">
-            {%- for product in collection.products -%}
-              {% render 'rettro-product-card', product: product %}
-            {%- endfor -%}
+          <div class="gz-dukaan__grid gz-shelf__track{% if look == 'ad' %} is-ads{% endif %}" data-shelf-track tabindex="0" role="region" aria-label="{{ heading | escape }}">
+            {{ cards }}
           </div>
           <div class="gz-shelf__bar" data-shelf-bar hidden>
             <button type="button" class="gz-deck__btn" data-shelf-prev><span aria-hidden="true">&#9756;</span> Previous</button>
             <button type="button" class="gz-deck__btn" data-shelf-next>Next <span aria-hidden="true">&#9758;</span></button>
           </div>
         </div>
+
       {%- else -%}
-        <div class="gz-dukaan__grid{% if s.feature_first %} has-feature{% endif %}">
-          {%- for product in collection.products -%}
-            {% render 'rettro-product-card', product: product %}
-          {%- else -%}
-            <div class="gz-empty">
-              <p class="gz-empty__head">No advertisements in this column yet.</p>
-              <a class="gz-btn" href="{{ routes.all_products_collection_url }}">See every product</a>
-            </div>
-          {%- endfor -%}
+        <p class="gz-dukaan__count">{{ count_line }}</p>
+        <div class="gz-dukaan__grid{% if look == 'ad' %} is-ads{% elsif s.feature_first %} has-feature{% endif %}">
+          {{ cards }}
         </div>
       {%- endif -%}
       {%- if paginate.pages > 1 -%}{% render 'rettro-pagination', paginate: paginate %}{%- endif -%}
     {%- endpaginate -%}
 
-    {%- if s.show_bhav and collection.products_count > 1 -%}
+    {%- if s.layout != 'ring' and s.show_bhav and collection.products_count > 1 -%}
       <div class="gz-dukaan__after">
         <div class="gz-dukaan__left">
         {% render 'rettro-bhav', products: collection.products, limit: 30, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--shop' %}
         {%- assign threshold = settings.free_shipping_threshold | default: 0 -%}
-        {%- if s.show_coupon and threshold > 0 -%}
-          {%- assign threshold_money = threshold | times: 100 | money_without_trailing_zeros -%}
-          <aside class="gz-coupon" aria-label="{{ s.coupon_title | replace: '[amount]', threshold_money | escape }}">
-            <span class="gz-coupon__cut" aria-hidden="true">&#9986;</span>
-            <p class="gz-coupon__stamp" aria-hidden="true"><span>Free</span></p>
-            <div class="gz-coupon__body">
-              {%- if s.coupon_hi != blank -%}<p class="gz-coupon__hi" lang="hi">{{ s.coupon_hi }}</p>{%- endif -%}
-              <p class="gz-coupon__title">{{ s.coupon_title | replace: '[amount]', threshold_money }}</p>
-              {%- if s.coupon_text != blank -%}<p class="gz-coupon__text">{{ s.coupon_text | replace: '[amount]', threshold_money }}</p>{%- endif -%}
-            </div>
-            <a class="gz-coupon__btn" href="{{ routes.cart_url }}">{{ s.coupon_link_label | default: 'See my basket' }}</a>
-          </aside>
-        {%- endif -%}
+        {%- if s.show_coupon and threshold > 0 -%}{%- render 'rettro-shop-coupon', s: s, threshold: threshold -%}{%- endif -%}
         </div>
-        {%- if s.show_tips -%}
-          <aside class="gz-tips" aria-labelledby="Tips-{{ section.id }}">
-            <p class="gz-tips__title" id="Tips-{{ section.id }}">{{ s.tips_title }}</p>
-            <ol class="gz-tips__list" role="list">
-              {%- assign tips = s.tips | newline_to_br | split: '<br />' -%}
-              {%- for t in tips -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<li>{{ tt }}</li>{%- endif -%}{%- endfor -%}
-            </ol>
-            <div class="gz-tips__art">{% render 'rettro-engraving', name: 'mortar' %}</div>
-            {%- if s.tips_sign != blank -%}<p class="gz-hand gz-tips__sign">{{ s.tips_sign }}</p>{%- endif -%}
-          </aside>
-        {%- endif -%}
+        {%- if s.show_tips -%}{%- render 'rettro-shop-tips', s: s, id: section.id -%}{%- endif -%}
       </div>
     {%- endif -%}
   </div>
@@ -123,15 +163,26 @@
     { "type": "text", "id": "price", "label": "Right of date", "default": "Open all hours" },
     { "type": "richtext", "id": "intro", "label": "Intro text on all products", "default": "<p>Pancake mixes, dosa and chilla mixes and millet cereal — made with sprouted millets, with no maida and no refined sugar.</p>" },
     {
-      "type": "select", "id": "layout", "label": "Show products as", "default": "carousel",
-      "options": [ { "value": "carousel", "label": "Carousel (left to right)" }, { "value": "grid", "label": "Grid" } ]
+      "type": "select", "id": "layout", "label": "Show products as", "default": "ring",
+      "options": [ { "value": "ring", "label": "Circular ad carousel, like the home page Dukan" }, { "value": "carousel", "label": "Row carousel (left to right)" }, { "value": "grid", "label": "Grid" } ],
+      "info": "The circular carousel prints the home page ads, with the rate list beside it."
     },
-    { "type": "checkbox", "id": "autoplay", "label": "Slide on its own", "default": true, "info": "Carousel only. Pauses while the pointer is over a product and stops once a visitor uses the arrows." },
-    { "type": "range", "id": "interval", "label": "Seconds before the next product", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4 },
-    { "type": "checkbox", "id": "feature_first", "label": "Print the first ad twice as wide", "default": true, "info": "Grid only." },
+    {
+      "type": "select", "id": "card_look", "label": "Product look (row carousel and grid)", "default": "ad",
+      "options": [ { "value": "ad", "label": "Newspaper ad, like the home page Dukan" }, { "value": "illustrated", "label": "Illustrated card" } ]
+    },
+    { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Dukan" },
+    { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },
+    {
+      "type": "select", "id": "direction", "label": "Circular carousel direction", "default": "ltr",
+      "options": [ { "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" } ]
+    },
+    { "type": "checkbox", "id": "autoplay", "label": "Turn on its own", "default": true, "info": "Pauses while the pointer is over the front ad and for a few seconds after a visitor turns it by hand. A visitor who comes from a home page ad finds that ad in front." },
+    { "type": "range", "id": "interval", "label": "Seconds before the next ad", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4 },
+    { "type": "checkbox", "id": "feature_first", "label": "Print the first card twice as wide", "default": true, "info": "Grid with illustrated cards only." },
     { "type": "link_list", "id": "pill_menu", "label": "Departments menu (optional)", "info": "Without a menu, the built-in Rettro categories are shown." },
-    { "type": "header", "content": "Under the products" },
-    { "type": "checkbox", "id": "show_bhav", "label": "Show the rate list", "default": true, "info": "Every product in one ruled list with price and Add to cart, like the bazaar-rates column of an old paper." },
+    { "type": "header", "content": "Rate list, coupon and tips" },
+    { "type": "checkbox", "id": "show_bhav", "label": "Show the rate list", "default": true, "info": "Every product in one ruled list with price and Add to cart, like the bazaar-rates column of an old paper. Beside the circular carousel, under the others." },
     { "type": "text", "id": "bhav_title_hi", "label": "Hindi line", "default": "आज का भाव" },
     { "type": "text", "id": "bhav_title", "label": "Title", "default": "Today’s rates at the Rettro Dukan" },
     { "type": "text", "id": "bhav_note", "label": "Note under the list", "default": "Rates per pack, inclusive of all taxes." },
@@ -145,6 +196,43 @@
     { "type": "textarea", "id": "tips", "label": "Tips (one per line)", "default": "New to Rettro? Start with a pancake mix: it wins over the fussiest eater.\nFor school mornings, the dosa and chilla mixes are ready in under ten minutes.\nKeep packs sealed and in a cool, dry place after opening.\nEvery mix is made with sprouted grains and pulses, with no maida and no refined sugar." },
     { "type": "text", "id": "tips_sign", "label": "Handwritten sign-off", "default": "— Rettro Dukan, open all hours" },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "ad",
+      "name": "Advertisement",
+      "limit": 24,
+      "settings": [
+        { "type": "paragraph", "content": "Same as the home page Dukan ads. The ad is printed for the product it names, with its price and Add to cart." },
+        { "type": "product", "id": "product", "label": "Product", "info": "Empty = the product whose title has every word of the product name below." },
+        { "type": "image_picker", "id": "image", "label": "Pack photo (optional)", "info": "Overrides the product photo. Transparent PNG or a pack on a light background." },
+        {
+          "type": "select", "id": "pack", "label": "Built-in pack picture", "default": "dosa",
+          "options": [
+            { "value": "dosa", "label": "Dosa Mix" }, { "value": "pancake", "label": "Pancake Mix" },
+            { "value": "chilla", "label": "Chilla Mix" }, { "value": "michos", "label": "Michos" },
+            { "value": "moong", "label": "Moong & Moringa Chilla Mix" }, { "value": "none", "label": "None" }
+          ],
+          "info": "Used when there is no pack photo or product."
+        },
+        {
+          "type": "select", "id": "layout", "label": "Layout", "default": "side",
+          "options": [ { "value": "banner", "label": "Headline across the top" }, { "value": "side", "label": "Headline beside the pack" } ]
+        },
+        { "type": "textarea", "id": "headline", "label": "Headline (one line per row)", "default": "Dosa special" },
+        { "type": "text", "id": "box_title", "label": "Box label", "default": "Breakfast special" },
+        { "type": "text", "id": "product_name", "label": "Product name in box", "default": "Sprouted Foxtail Moringa Dosa" },
+        { "type": "textarea", "id": "points", "label": "Points (one per line)", "default": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes" },
+        {
+          "type": "select", "id": "art", "label": "Drawing", "default": "dosa",
+          "options": [
+            { "value": "dosa", "label": "Dosa on a tawa" }, { "value": "pancake", "label": "Pancake stack" },
+            { "value": "chilla", "label": "Pan and turner" }, { "value": "cereal", "label": "Cereal bowl" }, { "value": "none", "label": "None" }
+          ]
+        },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "A perfect flip, every time!" }
+      ]
+    }
   ]
 }
 {% endschema %}

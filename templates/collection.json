@@ -2,7 +2,125 @@
   "sections": {
     "main": {
       "type": "main-collection",
-      "settings": {}
+      "blocks": {
+        "ad_1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "dosa",
+            "headline": "Dosa special",
+            "box_title": "Breakfast special",
+            "product_name": "Sprouted Foxtail Moringa Dosa",
+            "points": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes",
+            "art": "dosa",
+            "tagline": "A perfect flip, every time!"
+          }
+        },
+        "ad_2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "New!\nPancake\nfeast",
+            "box_title": "Gourmet selection",
+            "product_name": "Original Rettro Sprouted Pancake Mix",
+            "points": "18g plant protein\nZero refined sugar\nLow gluten\nReady in 10 minutes",
+            "art": "pancake",
+            "tagline": "A family favourite!"
+          }
+        },
+        "ad_3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "chilla",
+            "headline": "The\nchilla\ntradition",
+            "box_title": "Ancient grain",
+            "product_name": "Sprouted Mung Bean Chilla Mix",
+            "points": "21g plant protein\nIron rich\nGluten free (oats)\nReady in 7 minutes",
+            "art": "chilla",
+            "tagline": "The taste of home"
+          }
+        },
+        "ad_4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Cereal\nbreakthrough",
+            "box_title": "Nutrient packed",
+            "product_name": "Original Michos Multigrain Cereal",
+            "points": "15g plant protein\nRich in omega-3\nZero added nonsense\nReady in 2 minutes",
+            "art": "cereal",
+            "tagline": "The modern way to eat ancient"
+          }
+        },
+        "ad_x1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "moong",
+            "headline": "The green chilla",
+            "box_title": "Kitchen classic",
+            "product_name": "Sprouted Moong & Moringa Chilla Mix",
+            "points": "24g plant protein per serving\nSprouted moong\nNo preservatives\nReady in 7 minutes",
+            "art": "chilla",
+            "tagline": "Green, crisp and filling"
+          }
+        },
+        "ad_x2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "Peanut\nbutter\nmornings",
+            "box_title": "Tiffin favourite",
+            "product_name": "Signature Peanut Pancake Mix",
+            "points": "Plant protein\nNo maida\nNo refined sugar\nMakes 6 pancakes",
+            "art": "pancake",
+            "tagline": "Stacks up for school"
+          }
+        },
+        "ad_x3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "Golden\nhour\nstacks",
+            "box_title": "Weekend special",
+            "product_name": "Golden Sweet Potato Pancake Mix",
+            "points": "High fibre\nNo maida\nNo refined sugar\nReady in 10 minutes",
+            "art": "pancake",
+            "tagline": "Soft till lunch"
+          }
+        },
+        "ad_x4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Two-minute\ncrunch",
+            "box_title": "Office breakfast",
+            "product_name": "Michos Millet Protein Cereal",
+            "points": "Sprouted ragi & jowar\nStays crunchy in milk\nNo refined sugar\nReady in 2 minutes",
+            "art": "cereal",
+            "tagline": "Full till lunch"
+          }
+        }
+      },
+      "block_order": [
+        "ad_1",
+        "ad_2",
+        "ad_3",
+        "ad_4",
+        "ad_x1",
+        "ad_x2",
+        "ad_x3",
+        "ad_x4"
+      ],
+      "settings": {
+        "layout": "ring"
+      }
     },
     "letters": {
       "type": "rettro-letters",

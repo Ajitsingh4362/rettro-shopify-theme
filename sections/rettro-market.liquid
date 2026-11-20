@@ -28,40 +28,23 @@
       {%- capture ads_html -%}
           {%- if use_products -%}
             {%- for product in src.products limit: s.limit -%}
-              {%- liquid
-                assign t = product.title | downcase
-                assign art = 'cereal'
-                if t contains 'dosa'
-                  assign art = 'dosa'
-                elsif t contains 'chilla'
-                  assign art = 'chilla'
-                elsif t contains 'pancake'
-                  assign art = 'pancake'
-                endif
-                assign lay = 'side'
-                assign m = forloop.index0 | modulo: 4
-                if m == 0
-                  assign lay = 'banner'
-                endif
-                assign pts = ''
-                capture badge_html
-                  render 'rettro-badges', product: product, limit: 4
-                endcapture
-                assign pts = badge_html | replace: '</li>', '|' | strip_html | strip
-                assign tag = product.metafields.custom.tagline.value | default: ''
-                assign head = product.title
-                if lay == 'side'
-                  assign head = product.title | replace: ' & ', '_AND_' | replace: ' ', '|' | replace: '_AND_', ' & '
-                endif
-              -%}
-              {% render 'rettro-ad', product: product, layout: lay, kicker: s.kicker, headline: head, box_title: product.type, points: pts, art: art, tagline: tag, show_buy: s.show_buy, fine: s.fine_print %}
+              {% render 'rettro-dukan-ad', product: product, index: forloop.index0, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print %}
             {%- endfor -%}
           {%- else -%}
             {%- for block in ads -%}
               {%- liquid
                 assign b = block.settings
                 assign ad_link = b.link
-                if ad_link == blank and b.product == blank
+                if ad_link == blank and s.link_to == 'dukan'
+                  capture ad_key
+                    render 'rettro-ad-match', product: b.product, name: b.product_name
+                  endcapture
+                  assign ad_key = ad_key | strip
+                  if ad_key == blank
+                    assign ad_key = b.product_name | default: b.headline | handleize
+                  endif
+                  assign ad_link = routes.all_products_collection_url | append: '#advt-' | append: ad_key
+                elsif ad_link == blank and b.product == blank
                   capture ad_link
                     render 'rettro-url', key: b.category
                   endcapture
@@ -85,24 +68,8 @@
           </div>
         </div>
       {%- else -%}
-        {%- comment -%} Left-to-right: the next ad waits on the left, so the left hand reads "Next" {%- endcomment -%}
-        {%- assign ltr = true -%}
-        {%- if s.direction == 'rtl' -%}{%- assign ltr = false -%}{%- endif -%}
-        <div class="gz-ring" data-ring data-autoplay="{{ s.autoplay }}" data-interval="{{ s.interval }}" data-direction="{% if ltr %}ltr{% else %}rtl{% endif %}" aria-roledescription="carousel" aria-label="{{ s.heading | default: s.kicker | escape }}">
-          <div class="gz-ring__stage" data-ring-stage>
-            {{ ads_html }}
-          </div>
-          <div class="gz-ring__bar" data-ring-bar hidden>
-            <button type="button" class="gz-deck__btn" data-ring-prev><span aria-hidden="true">&#9756;</span> {% if ltr %}Next{% else %}Previous{% endif %}</button>
-            <div class="gz-ring__mid">
-              <p class="gz-deck__folio" aria-live="polite" data-ring-folio></p>
-              {%- if s.autoplay -%}
-                <button type="button" class="gz-ring__toggle" data-ring-toggle aria-pressed="false"><span aria-hidden="true">&#10074;&#10074;</span> Pause</button>
-              {%- endif -%}
-            </div>
-            <button type="button" class="gz-deck__btn" data-ring-next>{% if ltr %}Previous{% else %}Next{% endif %} <span aria-hidden="true">&#9758;</span></button>
-          </div>
-        </div>
+        {%- assign ring_label = s.heading | default: s.kicker -%}
+        {% render 'rettro-ring', ads: ads_html, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: ring_label %}
       {%- endif -%}
 
       {%- if s.show_strip -%}
@@ -211,6 +178,11 @@
       "type": "select", "id": "per_page", "label": "Ads per page on desktop", "default": "4",
       "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "6", "label": "6" } ],
       "info": "Turn the pages style only. Phones show one ad per page, tablets two."
+    },
+    {
+      "type": "select", "id": "link_to", "label": "Clicking an ad opens", "default": "dukan",
+      "options": [ { "value": "dukan", "label": "The Dukan page, with this ad in front" }, { "value": "category", "label": "The product, or the ad's category" } ],
+      "info": "A custom link on an ad always wins."
     },
     { "type": "checkbox", "id": "show_buy", "label": "Show price and Add to cart", "default": true },
     { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },

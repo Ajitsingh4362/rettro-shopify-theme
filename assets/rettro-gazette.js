@@ -125,7 +125,7 @@
     ring.__ring = true;
 
     var n = ads.length, current = 0, busy = false, timer = null;
-    var DUR = 620;
+    var DUR = 620, holdUntil = 0, arrivedAt = -1;
     /* Direction of travel. rtl: the next ad waits on the right and the row glides left.
        ltr: the next ad waits on the left and the row glides right. */
     var m = ring.getAttribute('data-direction') === 'rtl' ? 1 : -1;
@@ -140,8 +140,11 @@
       return d;
     }
     function nameOf(ad) {
-      var el = ad.querySelector('.gz-ad__name') || ad.querySelector('.gz-ad__head');
-      return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+      var el = ad.querySelector('.gz-ad__name');
+      if (el) return el.textContent.replace(/\s+/g, ' ').trim();
+      /* Headline rows are separate lines: read them with a space between */
+      var rows = ad.querySelectorAll('.gz-ad__head span');
+      return Array.prototype.map.call(rows, function (r) { return r.textContent.trim(); }).join(' ').replace(/\s+/g, ' ').trim();
     }
     function place(ad, o, snap) {
       var a = Math.abs(o);
@@ -191,6 +194,10 @@
         offs[i] = to;
         lock(ad, to === 0);
       });
+      if (arrivedAt > -1 && current !== arrivedAt) {
+        ads[arrivedAt].classList.remove('is-arrived');
+        arrivedAt = -1;
+      }
       ring.classList.add('is-ready');
       if (bar) bar.hidden = false;
       if (folio) {
@@ -227,6 +234,7 @@
     function arm(delay) {
       clearTimeout(timer); timer = null;
       if (!auto || held || !inView) return;
+      delay = Math.max(delay, holdUntil - Date.now());
       timer = setTimeout(function () {
         timer = null;
         if (hover || focusIn || document.hidden) { arm(800); return; }
@@ -312,8 +320,51 @@
     }
 
     ring.__ringGoTo = function (el) { var i = ads.indexOf(el); if (i > -1) { setHeld(true); goTo(i); } };
+
+    /* Came from an ad on the home page (#advt-<product>): that ad waits in front, stamped
+       "From the front page", and the carousel holds still a little longer before turning on. */
+    function arrived() {
+      var m2 = /^#advt-([\w-]+)$/.exec(location.hash || '');
+      if (!m2) return -1;
+      var key = decodeURIComponent(m2[1]).toLowerCase();
+      for (var i = 0; i < n; i++) {
+        var a1 = (ads[i].getAttribute('data-advt') || '').toLowerCase();
+        var a2 = (ads[i].getAttribute('data-advt-alt') || '').toLowerCase();
+        if (key === a1 || (a2 && key === a2)) return i;
+      }
+      return -1;
+    }
+    function markArrived(i) {
+      ads.forEach(function (ad) { ad.classList.remove('is-arrived'); });
+      var ad = ads[i];
+      if (!ad.querySelector('.gz-ad__seen')) {
+        var st = document.createElement('span');
+        st.className = 'gz-ad__seen';
+        st.setAttribute('aria-hidden', 'true');
+        st.textContent = ring.getAttribute('data-seen') || 'From the front page';
+        ad.appendChild(st);
+      }
+      ad.classList.add('is-arrived');
+      arrivedAt = i;
+      holdUntil = Date.now() + Math.max(every * 2, 9000);
+      var r = ring.getBoundingClientRect();
+      if (r.top > window.innerHeight * .55 || r.bottom < 80) {
+        ring.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    }
+    var landed = arrived();
+    if (landed > -1) current = landed;
     if (toggle && auto) setHeld(false);
     render(0);
+    if (landed > -1) {
+      markArrived(landed);
+      if (auto && timer) arm(0);
+    }
+    window.addEventListener('hashchange', function () {
+      var i = arrived();
+      if (i < 0) return;
+      stop(); goTo(i); markArrived(i); arm(0);
+    });
   }
   function initRings(root) { (root || document).querySelectorAll('[data-ring]').forEach(initRing); }
   initRings();
