@@ -32,7 +32,7 @@
                     {%- if s.cover_image != blank -%}
                       {{ s.cover_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 900px) 560px, 92vw', alt: s.cover_caption }}
                     {%- else -%}
-                      <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="1440" height="1200" loading="lazy" alt="{{ s.cover_caption | escape }}">
+                      <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="1229" height="1024" loading="lazy" alt="{{ s.cover_caption | escape }}">
                     {%- endif -%}
                     {%- if s.cover_caption != blank -%}<figcaption>{{ s.cover_caption }}</figcaption>{%- endif -%}
                   </figure>

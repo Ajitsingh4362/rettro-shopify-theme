@@ -2570,5 +2570,5 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 
 /* Recipe book: colour plate at the top of the contents page, like an old cookbook's frontispiece */
 .gz-cook--book .gz-contents__cover { margin: 0 0 14px; }
-.gz-cook--book .gz-contents__cover img { aspect-ratio: 4 / 3; object-position: 50% 62%; }
+.gz-cook--book .gz-contents__cover img { aspect-ratio: 4 / 3; object-position: 50% 0%; }
 .gz-contents__cover figcaption { margin-top: 7px; text-align: center; font: italic 400 13px / 1.35 var(--f-gz-serif); }
