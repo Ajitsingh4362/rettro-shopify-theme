@@ -129,6 +129,19 @@
             -%}
             {%- if img != blank -%}
               {{ img | image_url: width: 1800 | image_tag: class: 'rx-ad__photo', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: img.alt }}
+            {%- elsif s.builtin_more -%}
+              {%- liquid
+                assign file = 'rettro-ad-photo-' | append: n | append: '.jpg'
+                case n
+                  when 2
+                    assign alt = 'A mother and her two sons reading a pack of Rettro Pancake Mix together'
+                  when 3
+                    assign alt = 'A boy reading the back of a Rettro Pancake Mix pack'
+                  else
+                    assign alt = 'A boy in a school tie sitting on a chair holding a Rettro Pancake Mix pack'
+                endcase
+              -%}
+              <img class="rx-ad__photo is-builtin" src="{{ file | asset_url }}" width="1396" height="1136" loading="lazy" alt="{{ alt }}">
             {%- endif -%}
           {%- endfor -%}
 
@@ -183,7 +196,7 @@
                       assign cur_link = routes.all_products_collection_url
                     endif
                   elsif slot != '1'
-                    # Slides 2 to 4 keep photo 1 and bring the Pancake, Chilla and Michos packs forward in turn
+                    # Built-in photos 2 to 4 each bring the next pack forward: Pancake, Chilla, Michos
                     assign pk = 'photo_' | append: slot
                     if s[pk] == blank and s.builtin_more
                       assign si = slot | minus: 1
@@ -374,7 +387,7 @@
     { "type": "image_picker", "id": "photo_4", "label": "Photo 4" },
     { "type": "image_picker", "id": "pack_4", "label": "Pack in front of photo 4" },
     { "type": "header", "content": "Slides" },
-    { "type": "checkbox", "id": "builtin_more", "label": "Turn through the other packs on empty slots", "default": true, "info": "Slides 2 to 4 bring the Pancake, Chilla and Michos packs forward in turn." },
+    { "type": "checkbox", "id": "builtin_more", "label": "Use the built-in Rettro photos for empty slots", "default": true, "info": "Photos 2 to 4 fall back to the family, reading boy and school-tie boy pictures printed in newsprint; each slide brings the Pancake, Chilla and Michos packs forward in turn." },
     { "type": "range", "id": "photo_interval", "label": "Seconds on each slide", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "Photo, pack and headline change together." },
     { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
     { "type": "header", "content": "Headline" },
