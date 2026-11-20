@@ -2484,3 +2484,86 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 .gz-story__pack img.is-photo { aspect-ratio: 1; object-fit: cover; padding: 4px; background: #fff; border: 1px solid var(--gz-ink); }
 .gz-story__fig .gz-photo-plain { display: block; }
 .gz-story__fig .gz-photo-plain img { display: block; width: 100%; height: auto; padding: 5px; background: #fff; border: 1px solid var(--gz-ink); }
+
+/* =========================================================
+   Rettro Product Bulletin: the full product information from rettro.in on the product page,
+   set like a page of an old Indian newspaper
+   ========================================================= */
+.gz-bul { margin: 28px 0 8px; padding: 18px clamp(14px, 2vw, 26px) 22px; background: var(--gz-paper-hi) var(--rx-grain); border: 2px solid var(--gz-ink); outline: 1px solid var(--gz-ink); outline-offset: -6px; }
+.gz-bul__mast { text-align: center; padding-bottom: 10px; border-bottom: 4px double var(--gz-rule); }
+.gz-bul__kick { margin: 0 0 4px; font: 600 12px var(--f-gz-cond); letter-spacing: .16em; text-transform: uppercase; }
+.gz-bul__title { margin: 0; font: 400 clamp(28px, 3.6vw, 48px) / 1 var(--f-gz-ad); text-transform: uppercase; text-shadow: var(--gz-misreg); }
+.gz-bul__title span { font-size: .55em; vertical-align: .3em; }
+.gz-bul__sub { margin: 6px 0 0; font: 600 15px / 1.35 var(--f-gz-serif); }
+.gz-bul__sub em { font-weight: 400; }
+.gz-bul__lead { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 16px 22px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gz-rule); }
+.gz-bul__blurb { margin: 0; font: italic 500 clamp(18px, 1.7vw, 23px) / 1.3 var(--f-gz-serif); }
+.gz-bul__protein { display: grid; justify-items: center; margin: 0; padding: 10px 18px; border: 3px double var(--gz-red); color: var(--gz-red); text-align: center; rotate: -3deg; }
+.gz-bul__protein strong { font: 400 clamp(38px, 4vw, 54px) / 1 var(--f-gz-ad); }
+.gz-bul__protein span { font: 700 11px var(--f-gz-cond); letter-spacing: .08em; text-transform: uppercase; }
+.gz-bul__protein small { margin-top: 3px; font: italic 400 12px var(--f-gz-serif); color: var(--gz-ink); }
+.gz-bul__badges, .gz-bul__clean, .gz-bul__ingr, .gz-bul__pts { list-style: none; margin: 0; padding: 0; }
+.gz-bul__badges li { padding: 4px 0; border-bottom: 1px dotted var(--gz-rule-soft); font: 600 14px var(--f-gz-cond); text-transform: uppercase; letter-spacing: .03em; }
+.gz-bul__badges li::before { content: "\2726  "; color: var(--gz-red); }
+.gz-bul__clean { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--gz-rule); }
+.gz-bul__clean li { padding: 3px 9px 2px; border: 1px solid var(--gz-ink); font: 600 12px var(--f-gz-cond); letter-spacing: .06em; text-transform: uppercase; }
+.gz-bul__clean li::before { content: "\2713  "; }
+.gz-bul__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--gz-rule); }
+.gz-bul__col { padding: 14px 18px 16px 0; }
+.gz-bul__col + .gz-bul__col { padding: 14px 0 16px 18px; border-left: 1px solid var(--gz-rule); }
+.gz-bul__h { margin: 0 0 4px; font: 400 clamp(20px, 1.9vw, 26px) / 1.05 var(--f-gz-ad); text-transform: uppercase; }
+.gz-bul__deck { margin: 0 0 10px; font: italic 400 14.5px / 1.35 var(--f-gz-serif); }
+.gz-bul__ingr { display: flex; flex-wrap: wrap; gap: 6px; }
+.gz-bul__ingr li { padding: 4px 10px; background: var(--gz-paper); border: 1px dashed var(--gz-ink); font: 500 14px var(--f-gz-serif); }
+.gz-bul__note, .gz-bul__src { margin: 10px 0 0; font: italic 400 13.5px / 1.4 var(--f-gz-serif); }
+.gz-bul__why { margin: 0; }
+.gz-bul__why dt { font: 700 15px var(--f-gz-serif); }
+.gz-bul__why dd { margin: 0 0 8px; font: 400 14.5px / 1.4 var(--f-gz-serif); }
+.gz-bul__nutr { padding: 14px 0; border-bottom: 1px solid var(--gz-rule); }
+.gz-bul__scroll { overflow-x: auto; }
+.gz-bul__table { width: 100%; min-width: 560px; border-collapse: collapse; font: 400 14px / 1.3 var(--f-gz-serif); }
+.gz-bul__table th, .gz-bul__table td { padding: 5px 8px; border-bottom: 1px dotted var(--gz-rule-soft); text-align: right; }
+.gz-bul__table th[scope="row"], .gz-bul__table thead th:first-child { text-align: left; font-weight: 600; }
+.gz-bul__table thead th { border-bottom: 2px solid var(--gz-ink); font: 700 12px var(--f-gz-cond); letter-spacing: .06em; text-transform: uppercase; }
+.gz-bul__grp th { padding-top: 10px; text-align: left !important; font: 700 13px var(--f-gz-cond) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--gz-red); }
+.gz-bul__fine { margin: 8px 0 0; font: italic 400 12px / 1.4 var(--f-gz-serif); color: rgba(34, 28, 23, .75); }
+.gz-bul__review { padding-top: 14px; }
+.gz-bul__by { margin: 0 0 8px; font: 400 14px / 1.4 var(--f-gz-serif); }
+.gz-bul__stars { color: #b8860b; letter-spacing: .1em; }
+.gz-bul__quote { margin: 0 0 12px; padding: 4px 0 4px 16px; border-left: 3px solid var(--gz-red); font: italic 500 clamp(17px, 1.5vw, 20px) / 1.35 var(--f-gz-serif); }
+.gz-bul__quote p { margin: 0; }
+.gz-bul__pts { columns: 2 300px; column-gap: 28px; column-rule: 1px solid var(--gz-rule-soft); }
+.gz-bul__pts li { break-inside: avoid; margin: 0 0 9px; font: 400 14.5px / 1.42 var(--f-gz-serif); }
+.gz-bul__fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin-top: 8px; padding: 10px 0; border-top: 1px solid var(--gz-rule); border-bottom: 1px solid var(--gz-rule); font: 400 14px / 1.4 var(--f-gz-serif); }
+.gz-bul__fit p { margin: 0; }
+.gz-bul__verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; margin-top: 12px; }
+.gz-bul__grade { grid-row: span 2; display: grid; place-items: center; width: 70px; aspect-ratio: 1; border: 3px double var(--gz-red); border-radius: 50%; color: var(--gz-red); font: 400 28px / 1 var(--f-gz-ad); rotate: -10deg; }
+.gz-bul__verdict p { margin: 0; font: 400 15px / 1.42 var(--f-gz-serif); }
+.gz-bul__tip { font-size: 19px !important; color: #233a63; }
+@media (max-width: 860px) {
+  .gz-bul__lead { grid-template-columns: minmax(0, 1fr) auto; }
+  .gz-bul__badges { grid-column: 1 / -1; columns: 2; }
+  .gz-bul__cols, .gz-bul__fit { grid-template-columns: minmax(0, 1fr); }
+  .gz-bul__col, .gz-bul__col + .gz-bul__col { padding: 14px 0; border-left: 0; }
+  .gz-bul__col + .gz-bul__col { border-top: 1px solid var(--gz-rule); }
+}
+@media (max-width: 520px) {
+  .gz-bul__lead { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .gz-bul__badges { columns: 1; }
+}
+
+.gz-ad__blurb { margin: 0 0 6px; text-align: center; font: italic 400 clamp(11.5px, 3.6cqi, 14px) / 1.3 var(--f-gz-serif); }
+
+/* Home page Dukan: the Dukan page's name, departments and a way in, above the same carousel */
+.gz-dkhead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "name motto enter" "depts depts depts"; align-items: center; gap: 6px 16px; margin: 0 0 12px; padding: 0 0 10px; border-bottom: 4px double var(--gz-rule); }
+.gz-dkhead__name { grid-area: name; display: grid; color: inherit; text-decoration: none; line-height: 1; }
+.gz-dkhead__hi { font: 400 clamp(17px, 1.6vw, 21px) / 1.2 var(--f-hi, serif); color: var(--gz-red); }
+.gz-dkhead__title { font: 400 clamp(34px, 3.6vw, 52px) / .95 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .015em; text-shadow: var(--gz-misreg); }
+.gz-dkhead__motto { grid-area: motto; margin: 0; font: italic 400 15px / 1.3 var(--f-gz-serif); }
+.gz-dkhead__depts { grid-area: depts; }
+.gz-dkhead__depts .r-pills { gap: 6px; }
+.gz-dkhead__enter { grid-area: enter; padding: 9px 14px 8px; background: var(--gz-ink); color: #f3ead6; font: 600 13px / 1 var(--f-gz-cond); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 2px 2px 0 var(--gz-red); }
+.gz-dkhead__enter:hover { background: var(--gz-red); box-shadow: 2px 2px 0 var(--gz-ink); }
+@media (max-width: 700px) {
+  .gz-dkhead { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name enter" "motto motto" "depts depts"; }
+}

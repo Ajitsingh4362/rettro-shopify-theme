@@ -1,7 +1,7 @@
 {%- comment -%}
   One "The Rettro Dukan" newspaper advertisement.
   Params: product, photo_of (a product whose photo is shown when no product is given), image, pack (built-in key), layout ('banner' | 'side'), kicker, headline (one line per row, or rows separated by |),
-          box_title, product_name, points (one per line, or separated by |), art, tagline, link, show_buy, fine, attrs
+          box_title, product_name, blurb (one-line description), points (one per line, or separated by |), art, tagline, link, show_buy, fine, attrs
 {%- endcomment -%}
 {%- liquid
   assign href = link
@@ -54,6 +54,7 @@
   <div class="gz-ad__box">
     {%- if box_title != blank -%}<p class="gz-ad__boxtitle">{{ box_title }}</p>{%- endif -%}
     {%- if product_name != blank -%}<p class="gz-ad__name">{{ product_name }}</p>{%- endif -%}
+    {%- if blurb != blank -%}<p class="gz-ad__blurb">{{ blurb }}</p>{%- endif -%}
     {%- if pts.size > 0 -%}
       <ul class="gz-ad__points" role="list">
         {%- for p in pts -%}{%- assign pp = p | strip -%}{%- if pp != blank -%}<li>{{ pp }}</li>{%- endif -%}{%- endfor -%}

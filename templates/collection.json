@@ -10,11 +10,12 @@
             "pack": "dosa",
             "headline": "Dosa special",
             "box_title": "Breakfast special",
-            "product_name": "Sprouted Foxtail Moringa Dosa",
-            "points": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes",
+            "product_name": "Foxtail Moringa Dosa Mix",
+            "points": "24g plant protein per 100g\nSprouted millets & black gram\nHigh dietary fibre\nRich in magnesium",
             "art": "dosa",
             "tagline": "A perfect flip, every time!",
-            "product": "sprouted-foxtail-moringa-dosa"
+            "product": "sprouted-foxtail-moringa-dosa",
+            "blurb": "Crispy dosa ready in 5 minutes."
           }
         },
         "ad_2": {
@@ -25,10 +26,11 @@
             "headline": "New!\nPancake\nfeast",
             "box_title": "Gourmet selection",
             "product_name": "Banana Choco-Raisins Pancake Mix",
-            "points": "24g plant protein\nSweet potato & choco-raisin\nNo maida\nNo refined sugar",
+            "points": "24g plant protein per 100g\nSprouted millets\nHigh dietary fibre\nRich in magnesium",
             "art": "pancake",
             "tagline": "A family favourite!",
-            "product": "banana-choco-raisins-pancake"
+            "product": "banana-choco-raisins-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets, banana & choco-raisins — ready in just 5 minutes."
           }
         },
         "ad_x1": {
@@ -38,11 +40,12 @@
             "pack": "moong",
             "headline": "The green chilla",
             "box_title": "Kitchen classic",
-            "product_name": "Sprouted Moong & Moringa Chilla Mix",
-            "points": "24g plant protein per 100g\nSprouted moong\nNo preservatives\nReady in 7 minutes",
+            "product_name": "Moong & Moringa Chilla Mix",
+            "points": "24g plant protein per 100g\nSprouted moong\nHigh dietary fibre\nRich in magnesium",
             "art": "chilla",
             "tagline": "Green, crisp and filling",
-            "product": "sprouted-moong-moringa-chilla"
+            "product": "sprouted-moong-moringa-chilla",
+            "blurb": "High-protein chilla made with sprouted moong & moringa — ready in just 5 minutes."
           }
         },
         "ad_x2": {
@@ -53,10 +56,11 @@
             "headline": "Peanut\nbutter\nmornings",
             "box_title": "Tiffin favourite",
             "product_name": "Signature Peanut Pancake Mix",
-            "points": "Plant protein\nNo maida\nNo refined sugar\nMakes 6 pancakes",
+            "points": "24g plant protein per 100g\nSprouted millets & oats\nHigh dietary fibre\nRich in magnesium",
             "art": "pancake",
             "tagline": "Stacks up for school",
-            "product": "signature-peanut-pancake"
+            "product": "signature-peanut-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets & roasted peanut — ready in just 5 minutes."
           }
         },
         "ad_x3": {
@@ -67,10 +71,11 @@
             "headline": "Golden\nhour\nstacks",
             "box_title": "Weekend special",
             "product_name": "Golden Sweet Potato Pancake Mix",
-            "points": "High fibre\nNo maida\nNo refined sugar\nReady in 10 minutes",
+            "points": "24g plant protein per 100g\nSprouted millets & oats\nHigh dietary fibre\nRich in magnesium",
             "art": "pancake",
             "tagline": "Soft till lunch",
-            "product": "golden-sweet-potato-pancake"
+            "product": "golden-sweet-potato-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets & sweet potato — ready in just 5 minutes."
           }
         },
         "ad_x4": {
@@ -80,11 +85,12 @@
             "pack": "michos",
             "headline": "Two-minute\ncrunch",
             "box_title": "Office breakfast",
-            "product_name": "Michos Millet Protein Cereal",
-            "points": "Sprouted ragi & jowar\nStays crunchy in milk\nNo refined sugar\nReady in 2 minutes",
+            "product_name": "Michos — Millet Banana Choco Bites",
+            "points": "19g plant protein per 100g\nSprouted ragi & jowar\nHigh dietary fibre\nRich in magnesium",
             "art": "cereal",
             "tagline": "Full till lunch",
-            "product": "millet-protein-cereal"
+            "product": "millet-protein-cereal",
+            "blurb": "Crunchy sprouted millet cereal with 19g protein. Just add milk for a power-packed morning."
           }
         }
       },
@@ -97,7 +103,8 @@
         "ad_x4"
       ],
       "settings": {
-        "layout": "ring"
+        "layout": "ring",
+        "direction": "rtl"
       }
     },
     "letters": {

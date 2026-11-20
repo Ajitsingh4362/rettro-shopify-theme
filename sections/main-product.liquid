@@ -130,6 +130,8 @@
         </div>
       {%- endif -%}
 
+      {%- if s.show_bulletin -%}{% render 'rettro-product-bulletin', product: product %}{%- endif -%}
+
       <div class="gz-pdp__notes">
         {%- for block in section.blocks -%}
           {%- if block.type == 'accordion' -%}
@@ -171,6 +173,7 @@
     { "type": "textarea", "id": "serve_headline", "label": "Panel headline", "default": "Ready in minutes.\nGone in seconds." },
     { "type": "text", "id": "serve_line", "label": "Panel line under the product name", "default": "Made with sprouted millets. No maida, no refined sugar." },
     { "type": "text", "id": "copy_heading", "label": "Heading above the description", "default": "What’s in the pack" },
+    { "type": "checkbox", "id": "show_bulletin", "label": "Show the full product information", "default": true, "info": "Key facts, clean-label promises, ingredients, why sprouted, nutrition table and the nutritionist's review, as on the rettro.in product pages (snippets/rettro-product-bulletin.liquid)." },
     { "type": "textarea", "id": "fine", "label": "Fine print at the bottom of the ad", "default": "Nutrition values as printed on the pack. Images are for illustration; serving suggestion only. Store in a cool, dry place." }
   ],
   "blocks": [

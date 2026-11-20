@@ -8,6 +8,21 @@
   if s.source == 'collection' or ads.size == 0
     assign use_products = true
   endif
+  assign same_as_dukan = false
+  if s.source == 'dukan'
+    assign same_as_dukan = true
+    assign use_products = false
+    assign src = collections['all']
+    assign block_keys = ''
+    for block in ads
+      capture k
+        render 'rettro-ad-match', product: block.settings.product, name: block.settings.product_name
+      endcapture
+      assign k = k | strip | default: '~'
+      assign block_keys = block_keys | append: '|' | append: k
+    endfor
+    assign block_keys = block_keys | remove_first: '|' | split: '|'
+  endif
   assign daily_on = false
   if s.show_daily and finds.size > 0
     assign daily_on = true
@@ -21,12 +36,38 @@
   <div class="gz-sheet gz-market__sheet">
 
     <div class="gz-market__main">
-      {%- if s.heading != blank -%}
-        <h2 class="gz-sechead"><span>{{ s.heading }}</span></h2>
+      {%- if s.show_dukan_head -%}
+        <header class="gz-dkhead">
+          <a class="gz-dkhead__name" href="{{ routes.all_products_collection_url }}">
+            <span class="gz-dkhead__hi" lang="hi">रेट्रो दुकान</span>
+            <span class="gz-dkhead__title">Rettro Dukan</span>
+          </a>
+          <p class="gz-dkhead__motto">Classified advertisements for the Indian breakfast table</p>
+          <nav class="gz-dkhead__depts" aria-label="Dukan departments">{% render 'rettro-pills' %}</nav>
+          <a class="gz-dkhead__enter" href="{{ routes.all_products_collection_url }}">Enter the Dukan <span aria-hidden="true">&#9758;</span></a>
+        </header>
       {%- endif -%}
 
       {%- capture ads_html -%}
-          {%- if use_products -%}
+          {%- if same_as_dukan -%}
+            {%- comment -%} The same ads, in the same order, as the Dukan page; clicking one opens the Dukan with it in front {%- endcomment -%}
+            {%- for product in src.products limit: s.limit -%}
+              {%- liquid
+                assign ad_block = nil
+                for k in block_keys
+                  if k == product.handle
+                    assign ad_block = ads[forloop.index0]
+                    break
+                  endif
+                endfor
+                assign to_dukan = product.url
+                if s.link_to == 'dukan'
+                  assign to_dukan = routes.all_products_collection_url | append: '#advt-' | append: product.handle
+                endif
+              -%}
+              {% render 'rettro-dukan-ad', product: product, block: ad_block, index: forloop.index0, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: to_dukan %}
+            {%- endfor -%}
+          {%- elsif use_products -%}
             {%- for product in src.products limit: s.limit -%}
               {% render 'rettro-dukan-ad', product: product, index: forloop.index0, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print %}
             {%- endfor -%}
@@ -70,7 +111,7 @@
       {%- endcapture -%}
 
       {%- if s.style == 'pages' -%}
-        <div class="gz-deck" data-deck data-per="{{ s.per_page }}" aria-roledescription="carousel" aria-label="{{ s.heading | default: s.kicker | escape }}">
+        <div class="gz-deck" data-deck data-per="{{ s.per_page }}" aria-roledescription="carousel" aria-label="{{ s.kicker | escape }}">
           <div class="gz-deck__stage" data-deck-stage>
             {{ ads_html }}
           </div>
@@ -81,7 +122,7 @@
           </div>
         </div>
       {%- else -%}
-        {%- assign ring_label = s.heading | default: s.kicker -%}
+        {%- assign ring_label = s.kicker -%}
         {% render 'rettro-ring', ads: ads_html, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: ring_label %}
       {%- endif -%}
 
@@ -174,15 +215,15 @@
     },
     { "type": "checkbox", "id": "autoplay", "label": "Rotate on its own", "default": true, "info": "Circular style only. Starts as soon as the Dukan comes into view. Pauses while the pointer rests on the front ad, and for a few seconds after a visitor turns it by hand. Visitors can also press Pause." },
     {
-      "type": "select", "id": "direction", "label": "Direction", "default": "ltr",
+      "type": "select", "id": "direction", "label": "Direction", "default": "rtl",
       "options": [ { "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" } ]
     },
     { "type": "range", "id": "interval", "label": "Seconds before the next ad", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
-    { "type": "text", "id": "heading", "label": "Heading above the ads (optional)" },
+    { "type": "checkbox", "id": "show_dukan_head", "label": "Show the Rettro Dukan header", "default": true, "info": "Name, departments and a link into the Dukan above the ads, as on the Dukan page." },
     { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Dukan" },
     {
-      "type": "select", "id": "source", "label": "Ads come from", "default": "blocks",
-      "options": [ { "value": "blocks", "label": "Advertisement blocks below" }, { "value": "collection", "label": "Products in a collection" } ],
+      "type": "select", "id": "source", "label": "Ads come from", "default": "dukan",
+      "options": [ { "value": "dukan", "label": "Same as the Dukan page (shop products, ads from the blocks below)" }, { "value": "blocks", "label": "Advertisement blocks below" }, { "value": "collection", "label": "Products in a collection" } ],
       "info": "With no Advertisement blocks, products from the collection are used."
     },
     { "type": "collection", "id": "collection", "label": "Collection" },
@@ -256,6 +297,7 @@
         { "type": "textarea", "id": "headline", "label": "Headline (one line per row)", "default": "Dosa special" },
         { "type": "text", "id": "box_title", "label": "Box label", "default": "Breakfast special" },
         { "type": "text", "id": "product_name", "label": "Product name in box", "default": "Sprouted Foxtail Moringa Dosa" },
+        { "type": "text", "id": "blurb", "label": "One-line description (optional)", "info": "As on the product page, e.g. Crispy dosa ready in 5 minutes." },
         { "type": "textarea", "id": "points", "label": "Points (one per line)", "default": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes" },
         {
           "type": "select", "id": "art", "label": "Drawing", "default": "dosa",

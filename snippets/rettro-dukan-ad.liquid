@@ -4,7 +4,7 @@
   pack picture are used, so the ad on the Dukan page is the ad the visitor saw on the home page,
   now with the price and Add to cart. Otherwise the ad is set from the product itself.
   Params: product, block (matching Advertisement block or blank), index (0-based, for the layout rhythm),
-          kicker, show_buy, fine
+          kicker, show_buy, fine, link (optional: where the headline and picture go; default the product page)
 {%- endcomment -%}
 {%- liquid
   assign alt_key = ''
@@ -22,7 +22,8 @@
   endif
 -%}
 {%- if block.type == 'ad' -%}
-  {% render 'rettro-ad', product: product, image: b.image, pack: b.pack, layout: b.layout, kicker: kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: product.url, show_buy: show_buy, fine: fine, attrs: attrs %}
+  {%- assign ad_href = link | default: product.url -%}
+  {% render 'rettro-ad', product: product, image: b.image, pack: b.pack, layout: b.layout, kicker: kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, blurb: b.blurb, points: b.points, art: b.art, tagline: b.tagline, link: ad_href, show_buy: show_buy, fine: fine, attrs: attrs %}
 {%- else -%}
   {%- liquid
     assign t = product.title | downcase
@@ -49,5 +50,5 @@
       assign head = product.title | replace: ' & ', '_AND_' | replace: ' ', '|' | replace: '_AND_', ' & '
     endif
   -%}
-  {% render 'rettro-ad', product: product, layout: lay, kicker: kicker, headline: head, box_title: product.type, points: pts, art: art, tagline: tag, show_buy: show_buy, fine: fine, attrs: attrs %}
+  {% render 'rettro-ad', product: product, layout: lay, kicker: kicker, headline: head, box_title: product.type, points: pts, art: art, tagline: tag, link: link, show_buy: show_buy, fine: fine, attrs: attrs %}
 {%- endif -%}

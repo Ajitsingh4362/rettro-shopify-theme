@@ -45,7 +45,7 @@
         <div class="gz-dukaan__grid">{{ cards }}</div>
       {%- elsif found > 1 -%}
         <div class="gz-dukaan__sheet"><div class="gz-dukaan__main">
-          {% render 'rettro-ring', ads: cards, direction: 'ltr', autoplay: true, interval: 4, label: s.heading, class: 'gz-ring--dukaan' %}
+          {% render 'rettro-ring', ads: cards, direction: 'rtl', autoplay: true, interval: 4, label: s.heading, class: 'gz-ring--dukaan' %}
         </div></div>
       {%- else -%}
         <div class="gz-dukaan__grid is-ads">{{ cards }}</div>
