@@ -447,18 +447,16 @@
 
 /* The chulha's fire, smoke and steam move by SVG animation inside snippets/rettro-chulha.liquid */
 
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
 /* Kitchen notes written in red pen on the ruled lines (one note per rule) */
 .gz-notes__lines { --rule: 34px; display: flex; flex-direction: column; padding: 0 6px 0 16px; }
-/* each note is exactly one rule tall, its letters sitting just above the printed line */
-.gz-notes__pen { margin: 0; padding: 0; list-style: none; font: 600 clamp(21px, 1.75vw, 25px) / calc(var(--rule) + 8px) var(--f-gz-hand); color: #b4231b; }
-.gz-notes__line { height: var(--rule); white-space: nowrap; overflow: visible; transform-origin: 0 80%; rotate: -.3deg; }
+/* every written line takes exactly one rule, a long note wraps onto the next rule;
+   the whole list sits a few pixels low so the letters rest on the printed lines */
+.gz-notes__pen { position: relative; top: 5px; margin: 0; padding: 0; list-style: none; font: 600 clamp(21px, 1.75vw, 25px) / var(--rule) var(--f-gz-hand); color: #b4231b; }
+.gz-notes__line { min-height: var(--rule); transform-origin: 0 80%; rotate: -.3deg; }
 .gz-notes__line:nth-child(3n) { rotate: .25deg; padding-left: 4px; }
 .gz-notes__line:nth-child(4n+1) { rotate: -.45deg; }
 .gz-notes__line:nth-child(5n) { padding-left: 10px; }
-.gz-notes__line.is-head { font-size: 1.15em; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; rotate: -.8deg; }
+.gz-notes__line.is-head { font-size: 1.12em; line-height: var(--rule); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; rotate: -.8deg; }
 .gz-notes__line.is-done, .gz-notes__line.is-todo { padding-left: 28px; position: relative; }
 .gz-notes__line.is-done::before, .gz-notes__line.is-todo::before { content: ""; position: absolute; left: 6px; top: 11px; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 2px; rotate: -4deg; }
 .gz-notes__line.is-done::after { content: "\2713"; position: absolute; left: 6px; top: -6px; font-size: 1.25em; font-weight: 700; }
@@ -467,4 +465,3 @@
 .gz-notes__doodle { flex: 1 1 0; min-height: 0; width: 100%; max-height: 300px; margin-top: auto; padding: 6px 4% 4px; color: #b4231b; font-family: var(--f-gz-hand); rotate: -2deg; }
 .gz-notes__pen u { text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .gz-notes__pen s { text-decoration-thickness: 2.5px; }
-@media (max-width: 1200px) { .gz-notes__line { white-space: normal; height: auto; min-height: var(--rule); } }
