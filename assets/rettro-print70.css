@@ -446,30 +446,50 @@
 @container (max-height: 170px) { .gz-chulha > * { display: none; } }
 @media (max-width: 899px) { .gz-chulha { display: none; } }
 
-@media (prefers-reduced-motion: no-preference) {
-  .gz-chulha__flame { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flame 1.1s ease-in-out infinite alternate; }
-  .gz-chulha__flame--2 { animation-duration: .9s; animation-delay: -.3s; }
-  .gz-chulha__flame--3 { animation-duration: 1.3s; animation-delay: -.6s; }
-  .gz-chulha__flame--4 { animation-duration: .7s; animation-delay: -.2s; }
-  .gz-chulha__glow { animation: gz-glow 1.6s ease-in-out infinite alternate; }
-  .gz-chulha__puff { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: gz-puff 6s linear infinite; }
-  .gz-chulha__puff--2 { animation-delay: -1.5s; --dx: -26px; }
-  .gz-chulha__puff--3 { animation-delay: -3s; --dx: 18px; }
-  .gz-chulha__puff--4 { animation-delay: -4.5s; --dx: -10px; }
-  .gz-chulha__wisp { stroke-dasharray: 6 9; animation: gz-wisp 2.4s linear infinite; opacity: .8; }
-  .gz-chulha__wisp--2 { animation-duration: 3s; }
-  .gz-chulha__steam path { stroke-dasharray: 4 6; animation: gz-wisp 1.8s linear infinite; opacity: .7; }
-}
+/* The chulha never goes out: these loops run on every device, also where reduced motion turns the
+   other animations off (rettro.css), hence !important; 
+   only transforms and opacity, so it stays light on the phone */
+.gz-chulha__flame { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flame 1.1s ease-in-out infinite alternate !important; }
+.gz-chulha__flame--back { animation-duration: 1.6s !important; }
+.gz-chulha__flame--2 { animation-duration: .9s !important; animation-delay: -.3s !important; }
+.gz-chulha__flame--3 { animation-duration: 1.3s !important; animation-delay: -.6s !important; }
+.gz-chulha__flame--4 { animation: gz-flame .7s ease-in-out -.2s infinite alternate, gz-flicker .5s steps(2) infinite !important; }
+.gz-chulha__flame--5 { animation-duration: .8s !important; animation-delay: -.5s !important; }
+.gz-chulha__flame--6 { animation-duration: .6s !important; animation-delay: -.1s !important; }
+.gz-chulha__glow, .gz-chulha__floorlight { animation: gz-glow 1.4s ease-in-out infinite alternate !important; }
+.gz-chulha__floorlight { animation-duration: 1.9s !important; }
+.gz-chulha__embers circle { animation: gz-ember 1.2s ease-in-out infinite alternate !important; }
+.gz-chulha__embers circle:nth-child(2n) { animation-duration: .8s !important; }
+.gz-chulha__sparks circle { transform-box: fill-box; opacity: 0; animation: gz-spark 2.4s ease-out infinite !important; animation-delay: calc(var(--i) * -.4s) !important; }
+.gz-chulha__puff { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: gz-puff 8s linear infinite !important; animation-delay: calc(var(--i) * -1s) !important; }
+.gz-chulha__column { stroke-dasharray: 18 10; animation: gz-wisp 3.2s linear infinite !important; }
+.gz-chulha__wisp { stroke-dasharray: 6 9; animation: gz-wisp 2.4s linear infinite !important; opacity: .8; }
+.gz-chulha__wisp--2 { animation-duration: 3s !important; }
+.gz-chulha__wisp--3 { animation-duration: 2.7s !important; opacity: .55; }
+.gz-chulha__steam path { stroke-dasharray: 4 6; animation: gz-wisp 1.8s linear infinite !important; opacity: .7; }
+.gz-chulha__sizzle circle { transform-box: fill-box; transform-origin: 50% 50%; animation: gz-sizzle 1.3s ease-out infinite !important; animation-delay: calc(var(--i) * -.27s) !important; }
 @keyframes gz-flame {
-  0% { transform: scale(1, .86) skewX(-3deg); }
-  50% { transform: scale(.94, 1.06) skewX(3deg); }
-  100% { transform: scale(1.04, .94) skewX(-1deg); }
+  0% { transform: scale(1, .84) skewX(-4deg); }
+  50% { transform: scale(.93, 1.08) skewX(3deg); }
+  100% { transform: scale(1.05, .93) skewX(-1deg); }
 }
-@keyframes gz-glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes gz-flicker { 50% { opacity: .75; } }
+@keyframes gz-glow { from { opacity: .45; } to { opacity: 1; } }
+@keyframes gz-ember { from { opacity: .45; } to { opacity: 1; } }
+@keyframes gz-spark {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--sx, 0), -46px); opacity: 0; }
+}
 @keyframes gz-puff {
-  0% { transform: translate(0, 0) scale(.45); opacity: 0; }
-  12% { opacity: .95; }
-  70% { opacity: .7; }
-  100% { transform: translate(var(--dx, 12px), -125px) scale(1.7); opacity: 0; }
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  8% { opacity: .95; }
+  65% { opacity: .75; }
+  100% { transform: translate(var(--dx, 12px), -135px) scale(var(--s, 1.7)); opacity: 0; }
 }
-@keyframes gz-wisp { to { stroke-dashoffset: -30; } }
+@keyframes gz-wisp { to { stroke-dashoffset: -28; } }
+@keyframes gz-sizzle {
+  0% { transform: scale(.3); opacity: 0; }
+  40% { opacity: .9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
