@@ -111,6 +111,7 @@
             <aside class="gz-dukaan__side" aria-label="{{ s.bhav_title | escape }}">
               {% render 'rettro-bhav', products: collection.products, limit: 30, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--side' %}
               {%- if s.show_coupon and threshold > 0 -%}{%- render 'rettro-shop-coupon', s: s, threshold: threshold -%}{%- endif -%}
+              {%- if s.show_bailgadi -%}{% render 'rettro-bailgadi', caption: 'Your basket, on its way', caption_hi: 'आपका सामान, रास्ते में' %}{%- endif -%}
             </aside>
           {%- endif -%}
         </div>
@@ -191,6 +192,7 @@
     { "type": "text", "id": "coupon_title", "label": "Coupon: headline", "default": "Free delivery above [amount]", "info": "[amount] shows your free shipping amount." },
     { "type": "text", "id": "coupon_text", "label": "Coupon: small print", "default": "Fill your basket from the rates above. No coupon to cut out, we promise." },
     { "type": "text", "id": "coupon_link_label", "label": "Coupon: button", "default": "See my basket" },
+    { "type": "checkbox", "id": "show_bailgadi", "label": "Bullock cart under the coupon (animated)", "default": true, "info": "Circular carousel layout. Fills the empty paper in the rate-list column; hidden when there is no room." },
     { "type": "checkbox", "id": "show_tips", "label": "Show the shopkeeper’s tips beside it", "default": true },
     { "type": "text", "id": "tips_title", "label": "Tips title", "default": "From the shopkeeper’s desk" },
     { "type": "textarea", "id": "tips", "label": "Tips (one per line)", "default": "New to Rettro? Start with a pancake mix: it wins over the fussiest eater.\nFor school mornings, the dosa and chilla mixes are ready in under ten minutes.\nKeep packs sealed and in a cool, dry place after opening.\nEvery mix is made with sprouted grains and pulses, with no maida and no refined sugar." },
