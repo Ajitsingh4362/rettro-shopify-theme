@@ -38,9 +38,15 @@
       assign desc = raw | truncatewords: 20, '…'
     endif
   endif
-  assign card_style = settings.card_style | default: 'art_pack'
+  assign card_style = settings.card_style | default: 'photo'
   assign show_art = true
-  if art == false or card_style == 'photo'
+  if art == false
+    assign show_art = false
+  elsif card_style == 'photo' and product.featured_media != blank
+    comment
+      Photo only: the shop's own product photograph fills the card. A product with no photo yet
+      still gets its illustration, so the card is never a blank box.
+    endcomment
     assign show_art = false
   endif
   assign art_svg = ''

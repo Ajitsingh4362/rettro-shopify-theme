@@ -120,7 +120,7 @@
         "type": "select",
         "id": "card_style",
         "label": "Product card picture",
-        "default": "art_pack",
+        "default": "photo",
         "options": [
           {
             "value": "photo_art",
@@ -135,7 +135,7 @@
             "label": "Product photo only"
           }
         ],
-        "info": "The product photo is always the one uploaded in Shopify. The 1970s illustration is picked from the product name (dosa, chilla, banana, choco, raisin, Michos, otherwise pancakes). Override with a product tag such as art:dosa, or art:none."
+        "info": "The product photo is always the one uploaded in Shopify. The 1970s illustration is picked from the product name (dosa, chilla, banana, choco, raisin, Michos, otherwise pancakes). Override with a product tag such as art:dosa, or art:none. With 'Product photo only', a product that has no photo yet still gets its illustration instead of a blank box."
       },
       {
         "type": "checkbox",
