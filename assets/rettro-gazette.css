@@ -2655,10 +2655,14 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 .gz-glance__title { display: inline-block; margin: 2px 0 0; padding: 0 14px; font: 400 clamp(30px, 4vw, 52px) / 1 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .02em; text-shadow: var(--gz-misreg); }
 .gz-glance__title::before, .gz-glance__title::after { content: "\2756"; display: inline-block; margin: 0 .45em; font: 400 .42em / 1 var(--f-gz-serif); vertical-align: middle; color: var(--gz-red); }
 .gz-glance__note { margin: 6px 0 0; font: italic 400 15px / 1.4 var(--f-gz-serif); }
-.gz-dukaan__grid.gz-glance__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); padding: 0; }
+/* a fixed number of cards per row (4 on laptops, 5 on big screens); a short last row sits in the middle */
+.gz-dukaan__grid.gz-glance__grid { --cols: 3; --gx: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px var(--gx); padding: 0; }
+.gz-glance__grid > .gz-pad { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); }
+@media (min-width: 1000px) { .gz-dukaan__grid.gz-glance__grid { --cols: 4; } }
+@media (min-width: 1500px) { .gz-dukaan__grid.gz-glance__grid { --cols: 5; } }
 .gz-glance .gz-pad__copy { display: none; }
 @media (max-width: 600px) {
-  .gz-dukaan__grid.gz-glance__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .gz-dukaan__grid.gz-glance__grid { --cols: 2; --gx: 10px; gap: 14px var(--gx); }
   .gz-glance .gz-pad { padding: 10px 8px 8px; }
   .gz-glance .gz-pad__kicker span { font-size: 12px; }
   .gz-glance .gz-pad__points, .gz-glance .gz-pad__fine { display: none; }
