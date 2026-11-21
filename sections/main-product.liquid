@@ -120,10 +120,11 @@
           if serve_img == blank
             comment
               Paintings shipped with the theme, matched on the product name or handle: 'words to look for:file key'.
+              Banana Choco-Raisins is matched on 'choco raisin', not 'banana', so Michos (millet banana choco bites) is not caught.
               To add one, put assets/rettro-serve-<key>.jpg (1280x1024) in the theme and add a pair here.
             endcomment
             assign serve_t = product.title | append: ' ' | append: product.handle | downcase | replace: '-', ' '
-            assign serve_map = 'sweet potato:sweetpotato|sweetpotato:sweetpotato|peanut:peanut' | split: '|'
+            assign serve_map = 'sweet potato:sweetpotato|sweetpotato:sweetpotato|peanut:peanut|choco raisin:banana' | split: '|'
             for pair in serve_map
               assign kv = pair | split: ':'
               if serve_t contains kv[0]
