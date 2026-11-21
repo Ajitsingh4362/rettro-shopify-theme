@@ -118,10 +118,19 @@
           assign serve_file = ''
           assign serve_alt = 'Serving suggestion: ' | append: product.title
           if serve_img == blank
-            assign serve_t = product.title | append: ' ' | append: product.handle | downcase
-            if serve_t contains 'sweet potato' or serve_t contains 'sweet-potato' or serve_t contains 'sweetpotato'
-              assign serve_file = 'rettro-serve-sweetpotato.jpg'
-            endif
+            comment
+              Paintings shipped with the theme, matched on the product name or handle: 'words to look for:file key'.
+              To add one, put assets/rettro-serve-<key>.jpg (1280x1024) in the theme and add a pair here.
+            endcomment
+            assign serve_t = product.title | append: ' ' | append: product.handle | downcase | replace: '-', ' '
+            assign serve_map = 'sweet potato:sweetpotato|sweetpotato:sweetpotato|peanut:peanut' | split: '|'
+            for pair in serve_map
+              assign kv = pair | split: ':'
+              if serve_t contains kv[0]
+                assign serve_file = 'rettro-serve-' | append: kv[1] | append: '.jpg'
+                break
+              endif
+            endfor
           endif
         -%}
         {%- capture pdp_art -%}
