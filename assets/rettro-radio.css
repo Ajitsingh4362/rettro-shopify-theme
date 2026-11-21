@@ -26,10 +26,18 @@
   position: relative;
   z-index: 30;
   color: var(--rx-cream);
+  --rx-plinth: calc(14 * var(--px));
   background-color: #332d26;
+  /* the cabinet stands on a teak plinth with a brass trim line, so the knobs sit inside the set
+     instead of hanging over the page below */
   background-image:
+    linear-gradient(90deg, #7a5a24, #d7b162 18%, #b48a3c 50%, #d7b162 82%, #7a5a24),
     var(--rx-leather),
+    linear-gradient(#3a271a, #24180f 70%, #1a110a),
     linear-gradient(#433b30 0, #302b25 calc(10 * var(--px)), #2f2a24 70%, #2f2a24 100%);
+  background-size: 100% max(1px, calc(1.5 * var(--px))), auto, 100% var(--rx-plinth), auto;
+  background-position: 0 calc(100% - var(--rx-plinth)), 0 0, 0 100%, 0 0;
+  background-repeat: no-repeat, repeat, no-repeat, repeat;
   box-shadow:
     inset 0 2px 0 rgba(255, 232, 196, .10),
     inset 0 -2px 0 rgba(0, 0, 0, .55),
@@ -59,7 +67,7 @@
   z-index: 1;
   max-width: var(--site-max, 1360px);
   margin: 0 auto;
-  height: calc(250 * var(--px));
+  height: calc(270 * var(--px));
 }
 
 /* --- logo --- */
@@ -283,7 +291,7 @@
 .rx-knobset {
   position: absolute;
   z-index: 3;
-  top: calc(128 * var(--px));
+  top: calc(124 * var(--px));
   width: calc(120 * var(--px));
   height: calc(120 * var(--px));
 }
@@ -357,7 +365,7 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   position: absolute;
   z-index: 4;
   right: calc(160 * var(--px));
-  top: calc(203 * var(--px));
+  top: calc(207 * var(--px));
   display: flex;
   align-items: center;
   gap: calc(12 * var(--px));
