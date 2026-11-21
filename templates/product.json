@@ -85,8 +85,11 @@
       "settings": {
         "heading": "Voices from across India",
         "show_mortar": true,
-        "show_side": false,
-        "footer_line": ""
+        "show_side": true,
+        "footer_line": "",
+        "seal_top": "Official Rettro",
+        "seal_mid": "Gazette",
+        "seal_bottom": "2024 Ed."
       },
       "blocks": {
         "letter_1": {
@@ -101,7 +104,10 @@
             "place": "Pune Parent",
             "stat": "60% of urban Indians fall short on protein",
             "stat_source": "ETHealthworld",
-            "stamp_mid": "Pune"
+            "stamp_mid": "Pune",
+            "note": "Michos is our multigrain cereal of sprouted ragi and jowar. The grains are soaked until they just begin to sprout, then dried and slow-roasted, so the bowl stays crunchy in milk. Ragi is one of the richest cereal sources of calcium, and there is no maida and no refined sugar. Breakfast is ready in about two minutes.",
+            "note_shop": "michos",
+            "note_link_label": "See Michos cereals"
           }
         },
         "letter_2": {
@@ -133,12 +139,68 @@
             "stat_source": "Lancet Global Health",
             "stamp_mid": "Pune"
           }
+        },
+        "story_4": {
+          "type": "story",
+          "settings": {
+            "masthead": "The Nutrient Gazette",
+            "dateline": "Special edition: the science of crunch",
+            "headline": "Sprouted ragi & jowar: the powerhouse unveiled!",
+            "deck": "Botanical precision and culinary innovation",
+            "builtin": "michos",
+            "caption": "Michos: sprouted millets, roasted for crunch.",
+            "side_pack": "none",
+            "side_caption": "",
+            "body": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p><p><strong>Why both grains.</strong> Ragi is one of the richest cereal sources of calcium; jowar is naturally gluten-free and gentle on the stomach. Together they make a bowl that is filling without being heavy.</p>",
+            "columns": "2",
+            "show_seal": false
+          }
+        },
+        "story_5": {
+          "type": "story",
+          "settings": {
+            "masthead": "",
+            "dateline": "",
+            "headline": "Rituals of nourishment uncovered",
+            "deck": "Traditional kitchen practices as the new science of gut health.",
+            "builtin": "ritual",
+            "caption": "Hand-whisking moringa and sprouted moong — an act of care for a modern wellness journey.",
+            "side_pack": "moong",
+            "side_caption": "The base of daily vitality: Moong & Moringa Chilla Mix.",
+            "body": "<p>Long before anyone said “gut health”, Indian kitchens soaked, sprouted and fermented. Moong was left overnight in a damp cloth; dosa batter rose on the warm kitchen shelf. These slow steps made pulses and grains easier to digest.</p><p>Rettro keeps the slow steps and skips the wait. The moong in our Chilla Mix is sprouted before it is milled, and moringa goes in as whole dried leaf. At home you add water, whisk and pour.</p><p>The result is a high-protein, high-fibre breakfast that tastes the way chilla always has — ready in about seven minutes.</p>",
+            "columns": "3",
+            "show_seal": true
+          }
+        },
+        "notice_6": {
+          "type": "notice",
+          "settings": {
+            "head": "Wanted",
+            "text": "Little ones who skip breakfast. Apply at the kitchen table, any morning, for one plate of Rettro pancakes.",
+            "look": "inverse",
+            "link_label": "See the pancake mixes",
+            "link": "shopify://collections/all"
+          }
+        },
+        "notice_7": {
+          "type": "notice",
+          "settings": {
+            "head": "Lost & found",
+            "text": "Lost: maida and refined sugar, from every Rettro pack. Not missed. Finder need not return.",
+            "look": "boxed",
+            "link_label": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "letter_1",
         "letter_2",
-        "letter_3"
+        "letter_3",
+        "notice_6",
+        "notice_7",
+        "story_4",
+        "story_5"
       ]
     }
   },
