@@ -2674,3 +2674,17 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 }
 /* Dukan masthead: रेट्रो दुकान set bold (the Devanagari face has one weight, so the stroke thickens it, as on the सूचना notice) */
 .gz-mast--ledger .gz-mast__hi { font-weight: 700; -webkit-text-stroke: .9px currentColor; letter-spacing: .01em; }
+
+/* Doctor speaks: set like a newspaper column - roman, justified, with a three-line drop cap */
+.gz-expert__body { font-style: normal; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.gz-expert__body p { text-indent: 1.1em; }
+.gz-expert__body p:first-child { text-indent: 0; }
+.gz-expert__body p:first-child::before, .gz-expert__body p:last-child::after { content: none; }
+.gz-expert__body p:first-child::first-letter {
+  float: left;
+  margin: .02em .07em -.1em 0;
+  font: 800 5.15em / .74 var(--f-gz-serif);
+  font-variation-settings: "wdth" 80, "opsz" 72;
+  color: var(--gz-red);
+  text-shadow: var(--gz-misreg);
+}
