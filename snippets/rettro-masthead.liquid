@@ -3,6 +3,8 @@
   {% render 'rettro-masthead', style: 'broadsheet', title: 'The Harvest Wire', ear_left: '', ear_right: '', edition: '', price: '', show_date: true, motto: '', headline: '', deck: '', title_tag: 'h1' %}
   title_hi: optional Hindi line set above the title.
   ear_left_art / ear_right_art: optional engraving name (sprout, millet, mortar, ...) printed in the ear box.
+  ear_box: true sets each ear as a full boxed notice (snippet rettro-mast-ear) with ear_left_label / ear_right_label
+    (a short Hindi band) and art that may also be 'bailgadi' or 'seal' (seal_text, seal_hi).
   style: broadsheet (blackletter) | journal (botanist) | cookbook | chronicle | telegraph | ledger (shop)
 {%- endcomment -%}
 {%- liquid
@@ -16,23 +18,29 @@
 <header class="gz-mast gz-mast--{{ st }}">
   <div class="gz-mast__inner">
     <div class="gz-mast__top">
-      {%- liquid
-        assign la = ear_left_art | default: 'none'
-        assign ra = ear_right_art | default: 'none'
-      -%}
-      <div class="gz-mast__ear gz-mast__ear--l{% if la != 'none' and ear_left != blank %} has-art{% endif %}">
-        {%- if ear_left != blank -%}
-          {%- if la != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: la %}</span>{%- endif -%}
-          <p>{{ ear_left | newline_to_br }}</p>
-        {%- endif -%}
-      </div>
-      <{{ tt }} class="gz-mast__title">{%- if title_hi != blank -%}<span class="gz-mast__hi" lang="hi">{{ title_hi }}</span>{%- endif -%}{{ title }}</{{ tt }}>
-      <div class="gz-mast__ear gz-mast__ear--r{% if ra != 'none' and ear_right != blank %} has-art{% endif %}">
-        {%- if ear_right != blank -%}
-          {%- if ra != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: ra %}</span>{%- endif -%}
-          <p>{{ ear_right | newline_to_br }}</p>
-        {%- endif -%}
-      </div>
+      {%- if ear_box -%}
+        {%- render 'rettro-mast-ear', side: 'l', text: ear_left, label: ear_left_label, art: ear_left_art, seal_text: seal_text, seal_hi: seal_hi -%}
+        <{{ tt }} class="gz-mast__title">{%- if title_hi != blank -%}<span class="gz-mast__hi" lang="hi">{{ title_hi }}</span>{%- endif -%}{{ title }}</{{ tt }}>
+        {%- render 'rettro-mast-ear', side: 'r', text: ear_right, label: ear_right_label, art: ear_right_art, seal_text: seal_text, seal_hi: seal_hi -%}
+      {%- else -%}
+        {%- liquid
+          assign la = ear_left_art | default: 'none'
+          assign ra = ear_right_art | default: 'none'
+        -%}
+        <div class="gz-mast__ear gz-mast__ear--l{% if la != 'none' and ear_left != blank %} has-art{% endif %}">
+          {%- if ear_left != blank -%}
+            {%- if la != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: la %}</span>{%- endif -%}
+            <p>{{ ear_left | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+        <{{ tt }} class="gz-mast__title">{%- if title_hi != blank -%}<span class="gz-mast__hi" lang="hi">{{ title_hi }}</span>{%- endif -%}{{ title }}</{{ tt }}>
+        <div class="gz-mast__ear gz-mast__ear--r{% if ra != 'none' and ear_right != blank %} has-art{% endif %}">
+          {%- if ear_right != blank -%}
+            {%- if ra != 'none' -%}<span class="gz-mast__earart">{% render 'rettro-engraving', name: ra %}</span>{%- endif -%}
+            <p>{{ ear_right | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
     {%- if motto != blank -%}<p class="gz-mast__motto">{{ motto }}</p>{%- endif -%}
     {%- if edition != blank or price != blank or show_date -%}

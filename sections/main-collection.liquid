@@ -31,9 +31,9 @@
 <section class="gz-dukaan gz-dukaan--shop">
   <div class="gz-sheet">
     {%- if is_all -%}
-      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, motto: s.motto, edition: s.edition, show_date: true, price: s.price %}
+      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, ear_box: true, ear_left_label: s.ear_left_label, ear_right_label: s.ear_right_label, ear_left_art: s.ear_left_art, ear_right_art: s.ear_right_art, seal_hi: s.seal_hi, seal_text: s.seal_text, motto: s.motto, edition: s.edition, show_date: true, price: s.price %}
     {%- else -%}
-      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, motto: s.collection_motto, edition: s.edition, show_date: true, price: s.price %}
+      {% render 'rettro-masthead', style: 'ledger', title: heading, title_hi: s.title_hi, ear_left: s.ear_left, ear_right: s.ear_right, ear_box: true, ear_left_label: s.ear_left_label, ear_right_label: s.ear_right_label, ear_left_art: s.ear_left_art, ear_right_art: s.ear_right_art, seal_hi: s.seal_hi, seal_text: s.seal_text, motto: s.collection_motto, edition: s.edition, show_date: true, price: s.price %}
     {%- endif -%}
 
     {%- if collection.description != blank -%}
@@ -160,6 +160,18 @@
     { "type": "text", "id": "collection_motto", "label": "Line under the title (other collections)", "default": "From the pages of Rettro Dukan" },
     { "type": "textarea", "id": "ear_left", "label": "Left box", "default": "Free shipping\nabove ₹999" },
     { "type": "textarea", "id": "ear_right", "label": "Right box", "default": "No maida.\nNo refined sugar." },
+    { "type": "text", "id": "ear_left_label", "label": "Left box: Hindi band", "default": "मुफ़्त डिलीवरी" },
+    { "type": "text", "id": "ear_right_label", "label": "Right box: Hindi band", "default": "शुद्ध नाश्ता" },
+    {
+      "type": "select", "id": "ear_left_art", "label": "Left box drawing", "default": "bailgadi",
+      "options": [ { "value": "bailgadi", "label": "Bullock cart (moving)" }, { "value": "seal", "label": "Red stamp seal" }, { "value": "sprout", "label": "Sprouts" }, { "value": "millet", "label": "Millet" }, { "value": "mortar", "label": "Mortar" }, { "value": "none", "label": "None" } ]
+    },
+    {
+      "type": "select", "id": "ear_right_art", "label": "Right box drawing", "default": "seal",
+      "options": [ { "value": "seal", "label": "Red stamp seal" }, { "value": "bailgadi", "label": "Bullock cart (moving)" }, { "value": "sprout", "label": "Sprouts" }, { "value": "millet", "label": "Millet" }, { "value": "mortar", "label": "Mortar" }, { "value": "none", "label": "None" } ]
+    },
+    { "type": "text", "id": "seal_hi", "label": "Stamp seal: Hindi word", "default": "शुद्ध" },
+    { "type": "text", "id": "seal_text", "label": "Stamp seal: words round the edge", "default": "Rettro ✦ Sprouted grains ✦" },
     { "type": "text", "id": "edition", "label": "Left of date", "default": "Shop edition" },
     { "type": "text", "id": "price", "label": "Right of date", "default": "Open all hours" },
     { "type": "richtext", "id": "intro", "label": "Intro text on all products", "default": "<p>Pancake mixes, dosa and chilla mixes and millet cereal — made with sprouted millets, with no maida and no refined sugar.</p>" },

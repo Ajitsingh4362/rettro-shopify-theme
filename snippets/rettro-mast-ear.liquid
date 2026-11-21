@@ -1,0 +1,39 @@
+{%- comment -%}
+  One boxed "ear" either side of a masthead title, like the notices beside a 1970s newspaper title.
+  The box fills its whole column, so no blank paper is left between it and the title.
+  {% render 'rettro-mast-ear', side: 'l', text: 'Free shipping\nabove ₹999', label: 'मुफ़्त डिलीवरी', art: 'bailgadi' %}
+  art: bailgadi (the moving bullock cart) | seal (a red rubber-stamp seal) | any rettro-engraving name | none
+  seal_text: words round the seal; seal_hi: the Hindi word in its middle
+{%- endcomment -%}
+{%- assign a = art | default: 'none' -%}
+<div class="gz-mast__ear gz-mast__ear--{{ side }} is-boxed{% if a != 'none' %} has-fig{% endif %}">
+  {%- if a != 'none' -%}
+    <span class="gz-mast__earfig gz-mast__earfig--{{ a }}" aria-hidden="true">
+      {%- case a -%}
+        {%- when 'bailgadi' -%}
+          {% render 'rettro-bailgadi' %}
+        {%- when 'seal' -%}
+          {%- assign st = seal_text | default: 'Rettro ✦ Sprouted grains ✦' -%}
+          {%- assign sh = seal_hi | default: 'शुद्ध' -%}
+          <svg class="gz-mast__seal" viewBox="0 0 120 120" focusable="false">
+            <defs><path id="GzSealArc-{{ side }}" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs>
+            <g fill="none" stroke="currentColor" filter="url(#gz-rough)">
+              <circle cx="60" cy="60" r="56" stroke-width="3.6"/>
+              <circle cx="60" cy="60" r="51" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="31" stroke-width="1.5"/>
+              <g fill="currentColor" stroke="none">
+                <text class="gz-mast__sealring"><textPath href="#GzSealArc-{{ side }}" startOffset="0" textLength="252">{{ st | upcase }}</textPath></text>
+                <text class="gz-mast__sealhi" x="60" y="67" text-anchor="middle" lang="hi">{{ sh }}</text>
+              </g>
+            </g>
+          </svg>
+        {%- else -%}
+          {% render 'rettro-engraving', name: a %}
+      {%- endcase -%}
+    </span>
+  {%- endif -%}
+  <div class="gz-mast__eartext">
+    {%- if label != blank -%}<span class="gz-mast__earlabel" lang="hi">{{ label }}</span>{%- endif -%}
+    {%- if text != blank -%}<p>{{ text | newline_to_br }}</p>{%- endif -%}
+  </div>
+</div>

@@ -2579,3 +2579,68 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 .gz-bail__cap { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; padding-top: 6px; border-top: 1px solid var(--gz-rule); text-align: center; font: italic 400 13px / 1.3 var(--f-gz-serif); }
 .gz-bail__cap span { font: 400 15px / 1.2 var(--f-hi, serif); font-style: normal; color: var(--gz-red); }
 @container (max-height: 110px) { .gz-bail > * { display: none; } }
+
+/* =========================================================
+   Shop masthead (ledger): boxed ears that fill their columns, like the notices either side
+   of a 1970s newspaper title. Left, the bail gaadi brings the free delivery; right, a red
+   rubber-stamp seal vouches for the kitchen. The motto is pointed at by printer's fists.
+   ========================================================= */
+.gz-mast--ledger .gz-mast__top { align-items: stretch; gap: clamp(14px, 2vw, 30px); }
+.gz-mast--ledger .gz-mast__title { align-self: center; }
+.gz-mast__ear.is-boxed {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  min-width: 0;
+  padding: 8px clamp(8px, 1vw, 14px);
+  border: 3px double var(--gz-rule);
+  background: rgba(255, 250, 235, .38) var(--rx-grain);
+}
+.gz-mast__ear--r.is-boxed { flex-direction: row-reverse; }
+.gz-mast__earfig { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--gz-ink-2); }
+.gz-mast__earfig--bailgadi { width: clamp(110px, 14vw, 240px); align-self: stretch; }
+.gz-mast__earfig .gz-bail { flex: 1 1 auto; width: 100%; max-height: none; container-type: normal; justify-content: center; }
+.gz-mast__earfig .gz-bail__art { height: auto; aspect-ratio: 420 / 255; }
+.gz-mast__earfig--seal { width: clamp(78px, 8.2vw, 126px); color: var(--gz-red); }
+.gz-mast__earfig svg { display: block; width: 100%; height: auto; }
+.gz-mast__earfig:not(.gz-mast__earfig--bailgadi):not(.gz-mast__earfig--seal) { width: clamp(56px, 5.4vw, 84px); }
+.gz-mast__seal { rotate: -9deg; overflow: visible; }
+.gz-mast__sealring { font: 700 11.6px var(--f-gz-cond); letter-spacing: .14em; }
+.gz-mast__sealhi { font: 400 27px var(--f-hi, serif); }
+.gz-mast__eartext { flex: 1 1 0; min-width: 0; text-align: center; }
+.gz-mast__earlabel {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 1px 10px 0;
+  background: var(--gz-red);
+  color: #f6ead0;
+  font: 400 clamp(13px, 1.15vw, 16px) / 1.45 var(--f-hi, serif);
+}
+.gz-mast__ear.is-boxed p {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 clamp(12px, 1.12vw, 16px) / 1.2 var(--f-gz-cond);
+  font-variation-settings: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.gz-mast--ledger .gz-mast__motto::before,
+.gz-mast--ledger .gz-mast__motto::after { font-style: normal; color: var(--gz-red); }
+.gz-mast--ledger .gz-mast__motto::before { content: "\261E\2002"; }
+.gz-mast--ledger .gz-mast__motto::after { content: "\2002\261C"; }
+.paper-rich .gz-mast__ear.is-boxed { box-shadow: inset 0 0 18px rgba(150, 100, 40, .14), 3px 4px 0 -1px var(--p70-shadow, rgba(52, 32, 12, .26)); }
+@media (max-width: 999px) {
+  .gz-mast__earfig--bailgadi { width: clamp(84px, 11vw, 120px); }
+}
+@media (max-width: 749px) {
+  .gz-mast--ledger .gz-mast__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gz-mast--ledger .gz-mast__title { grid-column: 1 / -1; order: -1; }
+  .gz-mast--ledger .gz-mast__ear.is-boxed { display: flex; padding: 6px; }
+  .gz-mast--ledger .gz-mast__earfig { display: none; }
+  .gz-mast__ear.is-boxed p { font-size: 11.5px; }
+  .gz-mast__earlabel { font-size: 13px; margin-bottom: 3px; }
+}
