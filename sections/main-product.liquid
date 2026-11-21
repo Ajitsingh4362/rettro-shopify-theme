@@ -120,13 +120,13 @@
           if serve_img == blank
             comment
               Paintings shipped with the theme, matched on the product name or handle: 'words to look for:file key'.
-              Banana Choco-Raisins is matched on 'choco raisin', not 'banana', so Michos (millet banana choco bites) is not caught; Michos is matched first.
+              Banana Choco-Raisins is matched on 'choco raisin', not 'banana', so Michos (millet banana choco bites) is not caught; Combo boxes are matched first, then Michos.
               Chilla comes before dosa, so a chilla mix whose name also says dosa gets the chilla picture.
               A key of 'skip' stops the search and keeps the drawn scene.
               To add one, put assets/rettro-serve-<key>.jpg (1280x1024) in the theme and add a pair here.
             endcomment
             assign serve_t = product.title | append: ' ' | append: product.handle | downcase | replace: '-', ' '
-            assign serve_map = 'michos:michos|sweet potato:sweetpotato|sweetpotato:sweetpotato|peanut:peanut|choco raisin:banana|chilla:chilla|cheela:chilla|dosa:dosa' | split: '|'
+            assign serve_map = 'try everything:starterbox|starter box:starterbox|michos:michos|sweet potato:sweetpotato|sweetpotato:sweetpotato|peanut:peanut|choco raisin:banana|chilla:chilla|cheela:chilla|dosa:dosa' | split: '|'
             for pair in serve_map
               assign kv = pair | split: ':'
               if serve_t contains kv[0]
