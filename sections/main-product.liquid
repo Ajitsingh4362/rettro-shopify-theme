@@ -108,7 +108,31 @@
       </div>
 
       {%- if settings.pdp_art and s.show_art -%}
-        {%- capture pdp_art -%}{% render 'rettro-food-art', product: product %}{%- endcapture -%}
+        {%- liquid
+          comment
+            Serving picture: a painted 1970s food illustration for this product.
+            Order: the product's own image in the metafield custom.serving_image (upload it in Shopify admin),
+            then the painting shipped with the theme for this product, then the drawn scene (rettro-food-art).
+          endcomment
+          assign serve_img = product.metafields.custom.serving_image.value
+          assign serve_file = ''
+          assign serve_alt = 'Serving suggestion: ' | append: product.title
+          if serve_img == blank
+            assign serve_t = product.title | append: ' ' | append: product.handle | downcase
+            if serve_t contains 'sweet potato' or serve_t contains 'sweet-potato' or serve_t contains 'sweetpotato'
+              assign serve_file = 'rettro-serve-sweetpotato.jpg'
+            endif
+          endif
+        -%}
+        {%- capture pdp_art -%}
+          {%- if serve_img != blank -%}
+            {{ serve_img | image_url: width: 1280 | image_tag: loading: 'lazy', widths: '500, 800, 1000, 1280', sizes: '(min-width: 1000px) 40vw, 92vw', alt: serve_alt, class: 'gz-serve__img' }}
+          {%- elsif serve_file != blank -%}
+            <img class="gz-serve__img" src="{{ serve_file | asset_url }}" width="1280" height="1024" loading="lazy" alt="{{ serve_alt | escape }}">
+          {%- else -%}
+            {% render 'rettro-food-art', product: product %}
+          {%- endif -%}
+        {%- endcapture -%}
         {%- assign pdp_art = pdp_art | strip -%}
         {%- if pdp_art != blank -%}
           <figure class="gz-serve">
