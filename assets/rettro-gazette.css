@@ -2672,3 +2672,5 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
   .gz-glance .gz-pad__form, .gz-glance .gz-pad__foot .gz-btn { width: 100%; }
   .gz-glance .gz-pad__form .gz-btn { width: 100%; }
 }
+/* Dukan masthead: रेट्रो दुकान set bold (the Devanagari face has one weight, so the stroke thickens it, as on the सूचना notice) */
+.gz-mast--ledger .gz-mast__hi { font-weight: 700; -webkit-text-stroke: .9px currentColor; letter-spacing: .01em; }
