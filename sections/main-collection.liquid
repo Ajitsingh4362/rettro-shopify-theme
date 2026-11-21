@@ -100,10 +100,14 @@
             assign side_on = true
           endif
           assign threshold = settings.free_shipping_threshold | default: 0
+          assign glance_on = false
+          if s.show_glance and collection.products.size > 1
+            assign glance_on = true
+          endif
         -%}
         <div class="gz-dukaan__sheet{% if side_on %} has-side{% endif %}">
           <div class="gz-dukaan__main">
-            <p class="gz-dukaan__count">{{ count_line }}</p>
+            <p class="gz-dukaan__count">{{ count_line }}{%- if glance_on -%}<span aria-hidden="true"> &middot; </span><a class="gz-dukaan__jump" href="#Glance-{{ section.id }}">{{ s.glance_link | default: 'See them all at a glance' }} <span aria-hidden="true">&darr;</span></a>{%- endif -%}</p>
             {% render 'rettro-ring', ads: cards, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: heading, class: 'gz-ring--dukaan' %}
             {%- if s.show_tips -%}{%- render 'rettro-shop-tips', s: s, id: section.id, class: 'gz-tips--strip' -%}{%- endif -%}
           </div>
@@ -115,6 +119,25 @@
             </aside>
           {%- endif -%}
         </div>
+
+        {%- if glance_on -%}
+          {%- comment -%}
+            Every product on one shelf under the circular carousel, so a visitor need not wait for it to turn:
+            photo, price and Add to cart on each card.
+          {%- endcomment -%}
+          <div class="gz-glance" id="Glance-{{ section.id }}">
+            <header class="gz-glance__head">
+              {%- if s.glance_title_hi != blank -%}<p class="gz-glance__hi" lang="hi">{{ s.glance_title_hi }}</p>{%- endif -%}
+              {%- if s.glance_title != blank -%}<h2 class="gz-glance__title">{{ s.glance_title }}</h2>{%- endif -%}
+              {%- if s.glance_note != blank -%}<p class="gz-glance__note">{{ s.glance_note }}</p>{%- endif -%}
+            </header>
+            <div class="gz-dukaan__grid gz-glance__grid">
+              {%- for product in collection.products -%}
+                {% render 'rettro-product-card', product: product %}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
 
       {%- elsif s.layout == 'carousel' -%}
         <p class="gz-dukaan__count">{{ count_line }}</p>
@@ -209,6 +232,12 @@
     { "type": "text", "id": "tips_title", "label": "Tips title", "default": "From the shopkeeper’s desk" },
     { "type": "textarea", "id": "tips", "label": "Tips (one per line)", "default": "New to Rettro? Start with a pancake mix: it wins over the fussiest eater.\nFor school mornings, the dosa and chilla mixes are ready in under ten minutes.\nKeep packs sealed and in a cool, dry place after opening.\nEvery mix is made with sprouted grains and pulses, with no maida and no refined sugar." },
     { "type": "text", "id": "tips_sign", "label": "Handwritten sign-off", "default": "— Rettro Dukan, open all hours" },
+    { "type": "header", "content": "Every mix at a glance" },
+    { "type": "checkbox", "id": "show_glance", "label": "Show every product under the circular carousel", "default": true, "info": "Circular carousel layout. A shelf of product cards (photo, price, Add to cart), so visitors need not wait for the carousel to turn." },
+    { "type": "text", "id": "glance_title_hi", "label": "Shelf: Hindi line", "default": "पूरी दुकान" },
+    { "type": "text", "id": "glance_title", "label": "Shelf: title", "default": "Every mix at a glance" },
+    { "type": "text", "id": "glance_note", "label": "Shelf: line under the title", "default": "Price and Add to cart on every pack. No waiting for the carousel." },
+    { "type": "text", "id": "glance_link", "label": "Link under the carousel", "default": "See them all at a glance" },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
   ],
   "blocks": [

@@ -2644,3 +2644,27 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
   .gz-mast__ear.is-boxed p { font-size: 11.5px; }
   .gz-mast__earlabel { font-size: 13px; margin-bottom: 3px; }
 }
+
+/* =========================================================
+   Dukan shelf: every product at a glance under the circular carousel
+   ========================================================= */
+.gz-dukaan__jump { color: var(--gz-red); font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gz-glance { scroll-margin-top: 16px; padding: 26px var(--gz-pad) 32px; border-bottom: 4px double var(--gz-rule); }
+.gz-glance__head { margin: 0 0 20px; text-align: center; }
+.gz-glance__hi { margin: 0; font: 400 clamp(18px, 2vw, 24px) / 1.3 var(--f-hi, serif); color: var(--gz-red); }
+.gz-glance__title { display: inline-block; margin: 2px 0 0; padding: 0 14px; font: 400 clamp(30px, 4vw, 52px) / 1 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .02em; text-shadow: var(--gz-misreg); }
+.gz-glance__title::before, .gz-glance__title::after { content: "\2756"; display: inline-block; margin: 0 .45em; font: 400 .42em / 1 var(--f-gz-serif); vertical-align: middle; color: var(--gz-red); }
+.gz-glance__note { margin: 6px 0 0; font: italic 400 15px / 1.4 var(--f-gz-serif); }
+.gz-dukaan__grid.gz-glance__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); padding: 0; }
+.gz-glance .gz-pad__copy { display: none; }
+@media (max-width: 600px) {
+  .gz-dukaan__grid.gz-glance__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .gz-glance .gz-pad { padding: 10px 8px 8px; }
+  .gz-glance .gz-pad__kicker span { font-size: 12px; }
+  .gz-glance .gz-pad__points, .gz-glance .gz-pad__fine { display: none; }
+  .gz-glance .gz-burst { width: 56px; font-size: 15px; }
+  .gz-glance .gz-burst small { font-size: 8px; }
+  .gz-glance .gz-pad__foot { flex-direction: column; align-items: stretch; text-align: center; }
+  .gz-glance .gz-pad__form, .gz-glance .gz-pad__foot .gz-btn { width: 100%; }
+  .gz-glance .gz-pad__form .gz-btn { width: 100%; }
+}
