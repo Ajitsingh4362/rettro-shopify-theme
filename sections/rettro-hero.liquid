@@ -63,7 +63,7 @@
             {%- if s.ad_logo != blank -%}
               {{ s.ad_logo | image_url: width: 500 | image_tag: alt: shop.name, widths: '200, 350, 500', sizes: '(min-width: 900px) 200px, 100px' }}
             {%- else -%}
-              <img src="{{ 'rettro-ad-logo.png' | asset_url }}" width="680" height="601" alt="{{ shop.name | escape }}">
+              <img src="{{ 'rettro-ad-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-ad-logo.png', full: 680, widths: '200,400', sizes: '(min-width: 900px) 200px, 100px' %} width="680" height="601" alt="{{ shop.name | escape }}">
             {%- endif -%}
           </div>
           {%- if s.note != blank -%}<p class="rx-ad__note">{{ s.note | newline_to_br }}</p>{%- endif -%}
@@ -125,7 +125,7 @@
           {%- if s.photo != blank -%}
             {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
-            <img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
+            <img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-ad-photo.jpg', full: 1396, widths: '600,900,1200', sizes: '(min-width: 900px) 61vw, 92vw' %} width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
           {%- endif -%}
           {%- for n in (2..4) -%}
             {%- liquid
@@ -146,7 +146,7 @@
                     assign alt = 'A boy in a school tie sitting on a chair holding a Rettro Pancake Mix pack'
                 endcase
               -%}
-              <img class="rx-ad__photo is-builtin" src="{{ file | asset_url }}" width="1396" height="1136" loading="lazy" alt="{{ alt }}">
+              <img class="rx-ad__photo is-builtin" src="{{ file | asset_url }}" {% render 'rettro-asset-srcset', file: file, full: 1396, widths: '600,900,1200', sizes: '(min-width: 900px) 61vw, 92vw' %} width="1396" height="1136" loading="lazy" alt="{{ alt }}">
             {%- endif -%}
           {%- endfor -%}
           {%- if s.show_shop_slide -%}
@@ -291,7 +291,7 @@
           {%- if s.doc_image != blank -%}
             {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-doc__portrait', loading: 'lazy', widths: '250, 380, 500', sizes: '200px', alt: s.doc_name }}
           {%- else -%}
-            <img class="rx-doc__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.doc_name | escape }}">
+            <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="200px"><img class="rx-doc__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.doc_name | escape }}"></picture>
           {%- endif -%}
           {%- if s.rating > 0 -%}
             <div class="rx-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>
@@ -333,7 +333,7 @@
             {%- if s.doc_image != blank -%}
               {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-ed__photo', loading: 'lazy', widths: '250, 380, 500', sizes: '180px', alt: s.doc_name }}
             {%- else -%}
-              <img class="rx-ed__photo" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Portrait of {{ s.doc_name | escape }}">
+              <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="180px"><img class="rx-ed__photo" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Portrait of {{ s.doc_name | escape }}"></picture>
             {%- endif -%}
           </span>
           <figcaption>

@@ -19,7 +19,7 @@
         {%- if settings.logo_dark != blank -%}
           {{ settings.logo_dark | image_url: width: 900 | image_tag: loading: 'lazy', alt: shop.name, widths: '300, 600, 900' }}
         {%- else -%}
-          <img src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}" loading="lazy">
+          <img src="{{ 'rettro-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-logo.png', full: 1400, widths: '400,600', sizes: '180px' %} width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}" loading="lazy">
         {%- endif -%}
       </a>
       {%- if s.about != blank -%}<div class="gz-foot__about">{{ s.about }}</div>{%- endif -%}

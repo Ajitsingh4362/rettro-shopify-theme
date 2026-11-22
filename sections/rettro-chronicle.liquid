@@ -14,9 +14,9 @@
               {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 1000px) 62vw, 92vw', alt: s.caption }}
             {%- else -%}
               {%- case s.builtin -%}
-                {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" width="616" height="522" alt="{{ s.caption | escape }}">
-                {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" width="1352" height="440" alt="{{ s.caption | escape }}">
-                {%- when 'adphoto' -%}<img src="{{ 'rettro-ad-photo.jpg' | asset_url }}" width="1396" height="1136" alt="{{ s.caption | escape }}">
+                {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-family.jpg', full: 616, widths: '400', sizes: '(min-width: 1000px) 62vw, 92vw' %} width="616" height="522" alt="{{ s.caption | escape }}">
+                {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-field.jpg', full: 1352, widths: '500,800,1100', sizes: '(min-width: 1000px) 62vw, 92vw' %} width="1352" height="440" alt="{{ s.caption | escape }}">
+                {%- when 'adphoto' -%}<img src="{{ 'rettro-ad-photo.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-ad-photo.jpg', full: 1396, widths: '600,900,1200', sizes: '(min-width: 1000px) 62vw, 92vw' %} width="1396" height="1136" alt="{{ s.caption | escape }}">
               {%- endcase -%}
             {%- endif -%}
           </span>

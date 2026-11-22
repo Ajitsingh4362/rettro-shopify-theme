@@ -33,7 +33,7 @@
                   </span>
                 {%- elsif b.builtin != 'none' -%}
                   {%- assign pf = 'rettro-' | append: b.builtin | append: '.jpg' -%}
-                  <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
+                  <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" {% render 'rettro-asset-srcset', file: pf, full: 480, widths: '300', sizes: '(min-width: 1100px) 330px, (min-width: 700px) 40vw, 90vw' %} width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
                 {%- endif -%}
                 {%- if b.stamp_mid != blank -%}
                   {% render 'rettro-stamp', top: 'Verified', middle: b.stamp_mid, bottom: 'Parent', tone: 'ink', class: 'gz-letter__stamp' %}
@@ -80,7 +80,7 @@
                       <span class="gz-ht gz-ht--{% if b.ink == 'none' %}none{% else %}black{% endif %}">{{ b.photo | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200, 350, 500', sizes: '(min-width: 1100px) 120px, 30vw', alt: b.photo.alt | default: b.name }}</span>
                     {%- else -%}
                       {%- assign pf = 'rettro-' | append: b.builtin | append: '.jpg' -%}
-                      <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
+                      <span class="gz-ht gz-ht--printed"><img src="{{ pf | asset_url }}" {% render 'rettro-asset-srcset', file: pf, full: 480, widths: '240', sizes: '(min-width: 1100px) 120px, 30vw' %} width="480" height="444" loading="lazy" alt="{{ b.name | escape }} with family"></span>
                     {%- endif -%}
                   </figure>
                 {%- endif -%}
@@ -234,7 +234,7 @@
                     {%- case b.builtin -%}
                       {%- when 'michos' -%}<span class="gz-photo-plain">{% render 'rettro-pack-picture', key: 'michos', width: 800, sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption %}</span>
                       {%- when 'ritual' -%}<span class="gz-ht gz-ht--printed"><img src="{{ 'rettro-ritual.jpg' | asset_url }}" width="384" height="388" loading="lazy" alt="{{ b.caption | escape }}"></span>
-                      {%- when 'grains' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-grains.jpg' | asset_url }}" width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}"></span>
+                      {%- when 'grains' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-grains.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-grains.jpg', full: 540, widths: '300', sizes: '(min-width: 1100px) 300px, 90vw' %} width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}"></span>
                     {%- endcase -%}
                   {%- endif -%}
                   {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}

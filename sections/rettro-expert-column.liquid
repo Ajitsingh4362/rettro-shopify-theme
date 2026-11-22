@@ -11,7 +11,7 @@
           {%- if s.portrait != blank -%}
             {{ s.portrait | image_url: width: 500 | image_tag: class: 'gz-expert__portrait', loading: 'lazy', widths: '250, 400, 500', sizes: '220px', alt: s.name }}
           {%- elsif s.builtin -%}
-            <img class="gz-expert__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.name | escape }}">
+            <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="220px"><img class="gz-expert__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.name | escape }}"></picture>
           {%- endif -%}
           {%- if s.rating > 0 -%}<div class="gz-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
           {%- if s.rating_label != blank -%}<p class="gz-expert__badge">{{ s.rating_label }}</p>{%- endif -%}

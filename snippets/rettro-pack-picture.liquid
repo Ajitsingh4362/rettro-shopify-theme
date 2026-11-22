@@ -49,7 +49,9 @@
         assign fw = 290
         assign fh = 435
     endcase
-    assign f = 'rettro-pouch-' | append: f | append: '.png'
+    assign fb = 'rettro-pouch-' | append: f
+    assign f = fb | append: '.png'
   -%}
-  <img class="is-pouch {{ class }}" src="{{ f | asset_url }}" width="{{ fw }}" height="{{ fh }}" loading="{{ ld }}" alt="{{ alt | escape }}">
+  {%- comment -%} The same cut-out as WebP (a quarter of the PNG's weight, or less), 240px wide where it is shown small; the PNG stays for browsers without WebP {%- endcomment -%}
+  <picture class="rx-pic"><source type="image/webp" srcset="{{ fb | append: '-240.webp' | asset_url }} 240w, {{ fb | append: '.webp' | asset_url }} {{ fw }}w" sizes="{{ sizes | default: '300px' }}"><img class="is-pouch {{ class }}" src="{{ f | asset_url }}" width="{{ fw }}" height="{{ fh }}" loading="{{ ld }}" alt="{{ alt | escape }}"></picture>
 {%- endif -%}

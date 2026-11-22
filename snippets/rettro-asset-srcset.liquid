@@ -1,0 +1,24 @@
+{%- comment -%}
+  srcset and sizes for a picture kept in the theme's assets folder, so a phone or a small box gets a smaller copy
+  cut by Shopify's image CDN instead of downloading the full file. Prints the two attributes inside an <img>
+  that keeps its own src (the full file), so nothing about how the picture looks changes.
+  {% render 'rettro-asset-srcset', file: 'rettro-ad-photo.jpg', full: 1396, widths: '600,900,1200', sizes: '92vw' %}
+  file: the asset's file name; full: its own width in pixels; widths: smaller copies (comma separated, each below full);
+  sizes: how wide it is shown
+{%- endcomment -%}
+{%- liquid
+  assign full_w = full | plus: 0
+  assign parts = widths | split: ','
+  assign set = ''
+  for w in parts
+    assign wn = w | strip | plus: 0
+    if wn > 0 and wn < full_w
+      assign size = wn | append: 'x'
+      assign u = file | asset_img_url: size
+      assign set = set | append: u | append: ' ' | append: wn | append: 'w, '
+    endif
+  endfor
+  assign u = file | asset_url
+  assign set = set | append: u | append: ' ' | append: full_w | append: 'w'
+-%}
+srcset="{{ set }}" sizes="{{ sizes | default: '100vw' }}"

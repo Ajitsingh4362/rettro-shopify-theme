@@ -494,8 +494,13 @@
         }
       }
     };
+    /* no slide changes while the hero is scrolled out of view: nobody sees them, and each one repaints the page */
+    if ('IntersectionObserver' in window && !stage.__heroWatch) {
+      stage.__heroWatch = true;
+      new IntersectionObserver(function (es) { stage.__heroOff = !es[es.length - 1].isIntersecting; }).observe(stage);
+    }
     stage.__heroTimer = setInterval(function () {
-      if (document.hidden || stage.__heroHold) return;
+      if (document.hidden || stage.__heroHold || stage.__heroOff) return;
       stage.__heroShow(tick + 1);
     }, every);
   }

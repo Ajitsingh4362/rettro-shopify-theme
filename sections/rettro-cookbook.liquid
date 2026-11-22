@@ -32,7 +32,7 @@
                     {%- if s.cover_image != blank -%}
                       {{ s.cover_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 900px) 560px, 92vw', alt: s.cover_caption }}
                     {%- else -%}
-                      <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="1229" height="1024" loading="lazy" alt="{{ s.cover_caption | escape }}">
+                      <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-pancakes.jpg', full: 1229, widths: '500,800,1100', sizes: '(min-width: 900px) 560px, 92vw' %} width="1229" height="1024" loading="lazy" alt="{{ s.cover_caption | escape }}">
                     {%- endif -%}
                     {%- if s.cover_caption != blank -%}<figcaption>{{ s.cover_caption }}</figcaption>{%- endif -%}
                   </figure>
@@ -96,10 +96,11 @@
             {%- if b.image != blank -%}
               {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 520px, 92vw', alt: b.title }}
             {%- elsif b.builtin == 'pancakes' -%}
-              <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" width="720" height="600" loading="lazy" alt="{{ b.title | escape }}">
+              <img src="{{ 'rettro-pancakes.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-pancakes.jpg', full: 1229, widths: '500,800,1100', sizes: '(min-width: 900px) 520px, 92vw' %} width="720" height="600" loading="lazy" alt="{{ b.title | escape }}">
             {%- else -%}
               {%- assign rf = 'rettro-r-' | append: b.builtin | append: '.jpg' -%}
-              <img src="{{ rf | asset_url }}" width="472" height="312" loading="lazy" alt="{{ b.title | escape }}">
+              {%- assign rf_w = 1448 -%}{%- if b.builtin == 'banana' -%}{%- assign rf_w = 1536 -%}{%- endif -%}
+              <img src="{{ rf | asset_url }}" {% render 'rettro-asset-srcset', file: rf, full: rf_w, widths: '500,800,1100', sizes: '(min-width: 900px) 520px, 92vw' %} width="472" height="312" loading="lazy" alt="{{ b.title | escape }}">
             {%- endif -%}
           </figure>
 

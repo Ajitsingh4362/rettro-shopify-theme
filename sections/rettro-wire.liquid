@@ -29,10 +29,10 @@
                   {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 1000px) 50vw, 92vw', alt: b.caption | default: b.headline }}
                 {%- else -%}
                   {%- case b.builtin -%}
-                    {%- when 'grains' -%}<img src="{{ 'rettro-grains.jpg' | asset_url }}" width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}">
-                    {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" width="1352" height="440" loading="lazy" alt="{{ b.caption | escape }}">
-                    {%- when 'farm' -%}<img src="{{ 'rettro-farm.png' | asset_url }}" width="559" height="288" loading="lazy" alt="{{ b.caption | escape }}">
-                    {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" width="616" height="522" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'grains' -%}<img src="{{ 'rettro-grains.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-grains.jpg', full: 540, widths: '300', sizes: '(min-width: 1000px) 50vw, 92vw' %} width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'field' -%}<img src="{{ 'rettro-field.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-field.jpg', full: 1352, widths: '500,800,1100', sizes: '(min-width: 1000px) 50vw, 92vw' %} width="1352" height="440" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'farm' -%}<img src="{{ 'rettro-farm.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-farm.png', full: 559, widths: '300', sizes: '(min-width: 1000px) 50vw, 92vw' %} width="559" height="288" loading="lazy" alt="{{ b.caption | escape }}">
+                    {%- when 'family' -%}<img src="{{ 'rettro-family.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-family.jpg', full: 616, widths: '400', sizes: '(min-width: 1000px) 50vw, 92vw' %} width="616" height="522" loading="lazy" alt="{{ b.caption | escape }}">
                   {%- endcase -%}
                 {%- endif -%}
               </span>

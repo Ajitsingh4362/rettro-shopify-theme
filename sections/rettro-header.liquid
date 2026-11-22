@@ -200,7 +200,7 @@
       {%- if settings.logo_dark != blank -%}
         {{ settings.logo_dark | image_url: width: 600 | image_tag: class: 'r-drawer__logo', alt: shop.name, loading: 'lazy' }}
       {%- else -%}
-        <img class="r-drawer__logo" src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" loading="lazy" decoding="async" alt="{{ s.logo_text | default: shop.name | escape }}">
+        <img class="r-drawer__logo" src="{{ 'rettro-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-logo.png', full: 1400, widths: '300', sizes: '130px' %} width="1400" height="331" loading="lazy" decoding="async" alt="{{ s.logo_text | default: shop.name | escape }}">
       {%- endif -%}
       <button class="r-iconbtn" type="button" data-drawer-close>{% render 'rettro-icon', name: 'close' %}<span class="r-vh">Close menu</span></button>
     </div>

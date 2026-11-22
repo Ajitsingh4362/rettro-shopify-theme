@@ -783,3 +783,8 @@ body.r-lock { overflow: hidden; }
 
 .r-pdp__app { margin: 14px 0; }
 .r-apps { padding-top: 10px; padding-bottom: 10px; }
+
+/* A <picture> that only offers a lighter WebP copy of an image adds no box of its own: the <img> inside lays out and styles exactly as before */
+picture.rx-pic { display: contents; }
+/* Off-screen loops rest (rettro.js sets .rx-rest while they are out of view) */
+.rx-rest, .rx-rest *, .rx-rest::before, .rx-rest::after, .rx-rest *::before, .rx-rest *::after { animation-play-state: paused !important; }

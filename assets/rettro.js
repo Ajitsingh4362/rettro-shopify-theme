@@ -225,3 +225,50 @@
     Array.prototype.forEach.call(s.options, function (o) { if (o.value === d || o.text === d) o.selected = true; });
   });
 })();
+
+/* ---------- Motion that never ends rests while it is off screen ----------
+   The drawings animated inside their SVG (SMIL: the chulha, the tiffin, the timer, the bullock cart) and the CSS
+   loops (the teleprinter, the swaying plants and wheat, the floating hero pack, the three generations) would keep
+   the browser busy on every frame even where nobody can see them, which makes scrolling and taps stutter. Each one
+   pauses as it leaves the screen and carries on from the same place when it comes back. Drawings animated inside
+   their SVG also stay still for visitors who ask for reduced motion (the CSS loops already do). */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOOPS = '.gz-tp__window, .gz-sci__pillar, .gz-sci__garland, .gz-sci__sprig, svg.gz-flora, .gz-sci__outs--draw, .gz-wire .gz-report__fig--art, svg.gz-wheat, .rx-ad__pack, [data-gen]';
+  var io = null;
+  function seen(el, on) {
+    if (el.__rxSmil) { if (on) el.unpauseAnimations(); else el.pauseAnimations(); }
+    else el.classList.toggle('rx-rest', !on);
+  }
+  function watch(el) {
+    if (el.__rxWatch) return;
+    el.__rxWatch = true;
+    if (!io) {
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { seen(e.target, e.isIntersecting); });
+      }, { rootMargin: '150px 0px' });
+    }
+    io.observe(el);
+  }
+  function outermost(el) {
+    var svg = el.closest('svg');
+    while (svg && svg.parentNode && svg.parentNode.closest && svg.parentNode.closest('svg')) svg = svg.parentNode.closest('svg');
+    return svg;
+  }
+  function init(scope) {
+    var s = scope || document;
+    s.querySelectorAll('animate, animateTransform, animateMotion').forEach(function (a) {
+      var svg = outermost(a);
+      if (!svg || svg.__rxSmil || typeof svg.pauseAnimations !== 'function') return;
+      svg.__rxSmil = true;
+      if (reduce) { svg.pauseAnimations(); return; }
+      watch(svg);
+    });
+    s.querySelectorAll(LOOPS).forEach(watch);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
+  else init();
+  document.addEventListener('shopify:section:load', function (e) { init(e.target); });
+})();

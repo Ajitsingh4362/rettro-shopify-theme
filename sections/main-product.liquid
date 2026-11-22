@@ -21,7 +21,7 @@
         <div class="gz-pdp__gallery r-gallery" data-gallery>
           <div class="gz-pdp__main r-gallery__main">
             {%- if featured -%}
-              {{ featured.preview_image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '500, 800, 1000, 1200', sizes: '(min-width: 1000px) 46vw, 92vw', alt: product.title, class: 'r-gallery__img' }}
+              {{ featured.preview_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 800, 1000, 1200', sizes: '(min-width: 1000px) 46vw, 92vw', alt: product.title, class: 'r-gallery__img' }}
             {%- else -%}
               {{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}
             {%- endif -%}
@@ -142,7 +142,7 @@
           {%- if serve_img != blank -%}
             {{ serve_img | image_url: width: 1280 | image_tag: loading: 'lazy', widths: '500, 800, 1000, 1280', sizes: '(min-width: 1000px) 40vw, 92vw', alt: serve_alt, class: 'gz-serve__img' }}
           {%- elsif serve_file != blank -%}
-            <img class="gz-serve__img" src="{{ serve_file | asset_url }}" width="1280" height="1024" loading="lazy" alt="{{ serve_alt | escape }}">
+            <img class="gz-serve__img" src="{{ serve_file | asset_url }}" {% render 'rettro-asset-srcset', file: serve_file, full: 1280, widths: '500,800,1000', sizes: '(min-width: 1000px) 40vw, 92vw' %} width="1280" height="1024" loading="lazy" alt="{{ serve_alt | escape }}">
           {%- else -%}
             {% render 'rettro-food-art', product: product %}
           {%- endif -%}

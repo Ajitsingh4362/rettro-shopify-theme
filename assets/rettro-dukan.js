@@ -389,24 +389,8 @@
     }, { threshold: .15 }).observe(el);
   }
 
-  /* ---------- Bullock cart: its SVG (SMIL) animation only runs while it is on screen ----------
-     SMIL never stops by itself and runs on the main thread every frame, so it is paused off screen,
-     and stays paused for visitors who ask for reduced motion. */
-  function initBail(svg) {
-    if (svg.__rxBail || typeof svg.pauseAnimations !== 'function') return;
-    svg.__rxBail = true;
-    if (reduce) { svg.pauseAnimations(); return; }
-    if (!('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
-      });
-    }).observe(svg);
-  }
-
   function init(scope) {
     var s = scope || document;
-    s.querySelectorAll('svg.gz-bail__art').forEach(initBail);
     s.querySelectorAll('[data-starter-show]').forEach(initShow);
     s.querySelectorAll('[data-machine]').forEach(initMachine);
     s.querySelectorAll('[data-parchi]').forEach(initParchi);
