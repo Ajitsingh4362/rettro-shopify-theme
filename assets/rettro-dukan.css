@@ -1078,6 +1078,12 @@ body.has-parchi .r-toast { bottom: 108px; }
 @keyframes gz-lit { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .gz-mela.is-spinning .gz-mela__lit { animation-duration: .34s; }
 .gz-mela__flags { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; will-change: transform; }
+/* the bunting is strung higher, clear of the wheel's rim and its cars */
+.gz-mela__flags { translate: 0 -11%; }
+@media (max-width: 999px) {
+  /* on phones the wheel sits under the shop: room for the raised bunting so it does not reach the shop */
+  .gz-machine--shop .gz-mela-side { margin-top: clamp(12px, 5vw, 24px); }
+}
 .gz-mela__counter { position: absolute; left: 0; top: 0; will-change: transform; }
 .gz-mela__hang { will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
