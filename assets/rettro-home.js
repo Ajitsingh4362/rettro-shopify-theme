@@ -60,12 +60,12 @@
       }, { rootMargin: '0px 0px -12% 0px' });
     }
     var fold = window.innerHeight;
-    (scope || document).querySelectorAll('#MainContent h2').forEach(function (h) {
-      if (h.closest('.rx-hero') || h.classList.contains('rx-ink')) return;
-      if (h.getBoundingClientRect().top < fold) return;
-      h.classList.add('rx-ink');
-      inkWatch.observe(h);
+    /* read every heading's place first, then mark them: one layout instead of one per heading */
+    var heads = Array.prototype.filter.call((scope || document).querySelectorAll('#MainContent h2'), function (h) {
+      return !h.closest('.rx-hero') && !h.classList.contains('rx-ink');
     });
+    var below = heads.filter(function (h) { return h.getBoundingClientRect().top >= fold; });
+    below.forEach(function (h) { h.classList.add('rx-ink'); inkWatch.observe(h); });
   }
 
   /* ---------- Ek nashta, teen peedhiyan: one orchestrated reveal when it comes into view ----------

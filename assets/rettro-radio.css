@@ -1149,3 +1149,9 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   .rx-ad.is-bare .rx-ad__pack--photo, .rx-ad__pack--photo { top: 55%; left: 60%; width: 36%; }
   .rx-ad__pack--photo .rx-stamp { left: -46%; top: 30%; }
 }
+
+/* On a narrow phone the column title may wrap to a second line rather than run off the edge (before the condensed
+   Roboto Serif has loaded, or with a longer title set in the editor) */
+@media (max-width: 480px) {
+  .rx-doc__kicker { white-space: normal; text-wrap: balance; line-height: 1.05; }
+}

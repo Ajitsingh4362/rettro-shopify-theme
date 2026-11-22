@@ -146,7 +146,7 @@
       var rows = ad.querySelectorAll('.gz-ad__head span');
       return Array.prototype.map.call(rows, function (r) { return r.textContent.trim(); }).join(' ').replace(/\s+/g, ' ').trim();
     }
-    function place(ad, o, snap) {
+    function place(ad, o, snap, later) {
       var a = Math.abs(o);
       ad.classList.toggle('is-snap', !!snap);
       ad.style.setProperty('--o', o);
@@ -155,7 +155,8 @@
       ad.classList.toggle('is-front', a === 0);
       ad.classList.toggle('is-side', a > 0 && a < 2);
       ad.classList.toggle('is-away', a >= 2);
-      if (snap) void ad.offsetWidth;
+      /* a snap must reach the screen before the next move; when the whole ring is set at once, one flush does for all */
+      if (snap && !later) void ad.offsetWidth;
     }
     function lock(ad, front) {
       ad.setAttribute('aria-hidden', front ? 'false' : 'true');
@@ -175,12 +176,14 @@
     function clearWaits(i) { waits[i].forEach(clearTimeout); waits[i] = []; }
 
     function render(dir) {
+      var flush = false;
       ads.forEach(function (ad, i) {
         var to = norm(i - current) * m;
         var from = offs[i];
         clearWaits(i);
         if (from === null || !dir || reduce) {
-          place(ad, to, from === null);
+          place(ad, to, from === null, true);
+          if (from === null) flush = true;
         } else if (Math.abs(to - from) <= 1) {
           place(ad, to, false);
         } else {
@@ -194,6 +197,7 @@
         offs[i] = to;
         lock(ad, to === 0);
       });
+      if (flush) void stage.offsetWidth;
       if (arrivedAt > -1 && current !== arrivedAt) {
         ads[arrivedAt].classList.remove('is-arrived');
         arrivedAt = -1;
@@ -439,15 +443,17 @@
   /* ---------- Hero slides: photo, its pack and a headline message change on one beat ---------- */
   function fitHeads(stage) {
     /* a long message (Tamil, Malayalam, a long English line) is set smaller so it stays clear of the photo's subject */
+    /* all writes, then all reads, then all writes: one layout for every message instead of one per message */
+    var msgs = Array.prototype.slice.call(stage.querySelectorAll('.rx-ad__msg'));
+    msgs.forEach(function (m) { m.style.removeProperty('--fit'); });
     var maxW = stage.clientWidth * 0.42, maxH = stage.clientHeight * 0.6;
-    stage.querySelectorAll('.rx-ad__msg').forEach(function (m) {
-      m.style.removeProperty('--fit');
+    var fits = msgs.map(function (m) {
       var w = 0;
       Array.prototype.forEach.call(m.children, function (l) { if (l.tagName === 'SPAN') w = Math.max(w, l.offsetWidth); });
       var h = m.offsetHeight;
-      var f = Math.min(1, w ? maxW / w : 1, h ? maxH / h : 1);
-      if (f < 0.995) m.style.setProperty('--fit', f.toFixed(3));
+      return Math.min(1, w ? maxW / w : 1, h ? maxH / h : 1);
     });
+    msgs.forEach(function (m, i) { if (fits[i] < 0.995) m.style.setProperty('--fit', fits[i].toFixed(3)); });
   }
   function show(list, i) {
     Array.prototype.forEach.call(list, function (el, k) {

@@ -10,7 +10,8 @@
 -%}
 <section class="gz-dukaan gz-category">
   <div class="gz-sheet">
-    {% render 'rettro-masthead', style: 'ledger', title: s.heading, title_hi: 'रेट्रो दुकान', ear_left: s.ear_left, ear_right: s.ear_right, motto: s.eyebrow, edition: 'Rettro Dukan', show_date: true, price: 'Shop edition' %}
+    {%- comment -%} The ears are the same boxed notices as on the Rettro Dukan page, so a department page carries no blank paper beside its title {%- endcomment -%}
+    {% render 'rettro-masthead', style: 'ledger', title: s.heading, title_hi: 'रेट्रो दुकान', ear_left: s.ear_left, ear_right: s.ear_right, ear_box: true, ear_left_label: 'मुफ़्त डिलीवरी', ear_right_label: 'शुद्ध नाश्ता', ear_left_art: 'bailgadi', ear_right_art: 'seal', seal_hi: 'शुद्ध', seal_text: 'Rettro ✦ Sprouted grains ✦', motto: s.eyebrow, edition: 'Rettro Dukan', show_date: true, price: 'Shop edition' %}
     {%- if s.text != blank -%}<div class="gz-dukaan__intro gz-rte">{{ s.text }}</div>{%- endif -%}
     <div class="gz-dukaan__bar">
       <p class="gz-dukaan__label">Departments</p>
