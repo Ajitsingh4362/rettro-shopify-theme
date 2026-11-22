@@ -22,33 +22,33 @@
     assign price = box.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
   -%}
   <aside class="gz-starter" aria-labelledby="StarterTitle-{{ box.id }}">
-    {%- comment -%} A still picture, no motion: the morning sun rising red over the fields, with birds flying out. {%- endcomment -%}
+    {%- comment -%} A still picture, no motion and no frame: the morning sun coming up out of the paper itself, its red glow fading into the page, with birds flying out. {%- endcomment -%}
     <div class="gz-starter__pic" aria-hidden="true">
       <svg class="gz-starter__sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" focusable="false">
       <defs>
-      <clipPath id="gzSunClip"><circle cx="100" cy="100" r="90"/></clipPath>
-      <radialGradient id="gzSunSky" cx="100" cy="134" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf"/><stop offset=".16" stop-color="#ffd673"/><stop offset=".32" stop-color="#f39a48"/><stop offset=".5" stop-color="#d95a38"/><stop offset=".7" stop-color="#e79a74"/><stop offset="1" stop-color="#f4e0bf"/></radialGradient>
-      <radialGradient id="gzSunDisc" cx="96" cy="126" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#ffd35c"/><stop offset="1" stop-color="#f0862c"/></radialGradient>
-      <pattern id="gzSunDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".55" fill="#3a2010"/></pattern>
+      <radialGradient id="gzSunGlow" cx="100" cy="128" r="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2c2"/><stop offset=".14" stop-color="#ffd56a" stop-opacity=".95"/><stop offset=".3" stop-color="#f39a48" stop-opacity=".7"/><stop offset=".5" stop-color="#d9573a" stop-opacity=".42"/><stop offset=".72" stop-color="#c8452a" stop-opacity=".16"/><stop offset="1" stop-color="#c8452a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunDisc" cx="96" cy="118" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd65e"/><stop offset=".85" stop-color="#f6962f"/><stop offset="1" stop-color="#ee7d2a"/></radialGradient>
+      <radialGradient id="gzSunHalo" cx="100" cy="128" r="44" gradientUnits="userSpaceOnUse"><stop offset=".6" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gzSunCloud" x1="0" x2="1"><stop offset="0" stop-color="#f6b98f" stop-opacity="0"/><stop offset=".5" stop-color="#f6b98f" stop-opacity=".85"/><stop offset="1" stop-color="#f6b98f" stop-opacity="0"/></linearGradient>
+      <radialGradient id="gzSunHill" cx="100" cy="128" r="84" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#b5603a" stop-opacity=".85"/><stop offset="1" stop-color="#b5603a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunField" cx="100" cy="128" r="68" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#5a3420" stop-opacity=".9"/><stop offset="1" stop-color="#5a3420" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunLine" cx="100" cy="128" r="86" gradientUnits="userSpaceOnUse"><stop offset="0.2" stop-color="#ffd27a" stop-opacity="1"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunRow" cx="100" cy="128" r="64" gradientUnits="userSpaceOnUse"><stop offset="0.1" stop-color="#e0a05a" stop-opacity=".55"/><stop offset="1" stop-color="#e0a05a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunInk" cx="100" cy="128" r="80" gradientUnits="userSpaceOnUse"><stop offset="0.45" stop-color="#2a1d14" stop-opacity="1"/><stop offset="1" stop-color="#2a1d14" stop-opacity="0"/></radialGradient>
       </defs>
-      <g clip-path="url(#gzSunClip)">
-      <rect width="200" height="200" fill="url(#gzSunSky)"/>
-      <g stroke="#9b2318" stroke-width="2.2" stroke-linecap="round" opacity=".35"><path d="M70.0 134.0L12.0 134.0"/><path d="M70.5 128.8L31.1 121.8"/><path d="M71.8 123.7L17.3 103.9"/><path d="M74.0 119.0L39.4 99.0"/><path d="M77.0 114.7L32.6 77.4"/><path d="M80.7 111.0L55.0 80.4"/><path d="M85.0 108.0L56.0 57.8"/><path d="M89.7 105.8L76.1 68.2"/><path d="M94.8 104.5L84.7 47.3"/><path d="M100.0 104.0L100.0 64.0"/><path d="M105.2 104.5L115.3 47.3"/><path d="M110.3 105.8L123.9 68.2"/><path d="M115.0 108.0L144.0 57.8"/><path d="M119.3 111.0L145.0 80.4"/><path d="M123.0 114.7L167.4 77.4"/><path d="M126.0 119.0L160.6 99.0"/><path d="M128.2 123.7L182.7 103.9"/><path d="M129.5 128.8L168.9 121.8"/><path d="M130.0 134.0L188.0 134.0"/></g>
-      <g fill="#f7c7a3" opacity=".75"><path d="M18 96q30-6 64-1t40 0q-30 5-64 3t-40-2z"/><path d="M112 84q22-4 50-1t26 1q-24 4-50 2t-26-2z"/></g>
-      <circle cx="100" cy="134" r="27" fill="url(#gzSunDisc)" stroke="#9b2318" stroke-width="1.4"/>
-      <g fill="#e9875e" opacity=".85"><path d="M62 118q38-5 76 0q-38 4-76 0z"/><path d="M78 126q22-3 46 0q-22 3-46 0z"/></g>
-      <path d="M0 118q24-12 48-5q24 7 42 21h20q18-14 42-21q24-7 48 5V200H0z" fill="#a5502f"/>
-      <path d="M0 134h200V200H0z" fill="#4a2a18"/>
-      <path d="M0 136q50-6 100-2t100-2" fill="none" stroke="#f2b25a" stroke-width="1.2" opacity=".8"/>
-      <g stroke="#c9813f" stroke-width=".9" opacity=".55" fill="none"><path d="M100 137L-40 200M100 137L20 200M100 137L70 200M100 137L130 200M100 137L180 200M100 137L240 200"/></g>
-      <path d="M0 162q20-10 34-4 8-14 20-6 10-6 18 4 12-2 16 8H0z" fill="#221c17"/>
-      <path d="M200 156q-16-8-30 0-10-10-22 2-8 2-12 10 20 2 64 0z" fill="#221c17"/>
-      <g fill="#221c17"><path d="M160 158v-30" stroke="#221c17" stroke-width="2.2"/><path d="M160 128q-12-2-18 6 10-6 18-5q-6-10-16-10 10 2 16 8q2-12 12-14-8 6-11 15 10-6 18-2-10-1-17 4 12 2 14 10-8-8-16-8z"/></g>
-      <rect width="200" height="200" fill="url(#gzSunDots)" opacity=".1"/>
-      <g fill="none" stroke="#221c17" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(58 58) scale(1.25)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.28"/><path transform="translate(76 48) scale(1)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.60"/><path transform="translate(90 62) scale(0.9)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.78"/><path transform="translate(70 72) scale(0.8)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.00"/><path transform="translate(138 42) scale(0.75)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.13"/><path transform="translate(150 54) scale(0.6)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.67"/></g>
-      </g>
-      <circle cx="100" cy="100" r="90" fill="none" stroke="#221c17" stroke-width="3"/>
-      <circle cx="100" cy="100" r="85" fill="none" stroke="#221c17" stroke-width=".8" opacity=".7"/>
+      <circle cx="100" cy="128" r="98" fill="url(#gzSunGlow)"/>
+      <path d="M14 94q40-6 84-2t56 0q-40 6-84 4t-56-2z" fill="url(#gzSunCloud)"/>
+      <path d="M104 74q26-4 54-1t30 1q-26 4-54 2t-30-2z" fill="url(#gzSunCloud)" opacity=".8"/>
+      <circle cx="100" cy="128" r="44" fill="url(#gzSunHalo)"/>
+      <circle cx="100" cy="128" r="30" fill="url(#gzSunDisc)"/>
+      <path d="M58 114q42-5 84 0q-42 4-84 0z" fill="url(#gzSunCloud)"/>
+      <path d="M74 122q26-3 52 0q-26 3-52 0z" fill="url(#gzSunCloud)" opacity=".9"/>
+      <path d="M0 116q26-12 50-5q24 7 40 17h20q16-10 40-17q24-7 50 5V200H0z" fill="url(#gzSunHill)"/>
+      <path d="M0 128h200V200H0z" fill="url(#gzSunField)"/>
+      <path d="M10 129q90-4 180 0" fill="none" stroke="url(#gzSunLine)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M100 130L-20 200M100 130L30 200M100 130L75 200M100 130L125 200M100 130L170 200M100 130L220 200" fill="none" stroke="url(#gzSunRow)" stroke-width=".8"/>
+      <g fill="url(#gzSunInk)"><path d="M30 148q12-8 23-3 7-10 17-4 8-4 13 5 9-1 12 5H30z"/><path d="M176 145q-13-6-23 0-8-8-17 2-6 2-9 7 16 2 49 0z"/><path d="M155 147h2.2v-27h-2.2z"/><path d="M156 120q-11-2-17 6 9-6 17-5q-6-9-15-9 9 2 15 7q2-11 11-13-7 6-10 14 9-6 17-2-9-1-16 4 11 2 13 9-7-7-15-7z"/></g>
+      <g fill="none" stroke="#221c17" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path transform="translate(122 56) scale(1.15)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.30"/><path transform="translate(140 46) scale(0.95)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.58"/><path transform="translate(108 40) scale(0.85)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.76"/><path transform="translate(150 64) scale(0.75)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.00"/><path transform="translate(132 30) scale(0.65)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.31"/><path transform="translate(70 50) scale(0.7)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.14"/><path transform="translate(82 38) scale(0.55)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.73"/></g>
       </svg>
     </div>
     <div class="gz-starter__copy">
