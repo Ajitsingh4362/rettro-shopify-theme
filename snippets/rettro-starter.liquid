@@ -26,9 +26,10 @@
     <div class="gz-starter__pic" aria-hidden="true">
       <svg class="gz-starter__sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" focusable="false">
       <defs>
-      <radialGradient id="gzSunGlow" cx="100" cy="128" r="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2c2"/><stop offset=".14" stop-color="#ffd56a" stop-opacity=".95"/><stop offset=".3" stop-color="#f39a48" stop-opacity=".7"/><stop offset=".5" stop-color="#d9573a" stop-opacity=".42"/><stop offset=".72" stop-color="#c8452a" stop-opacity=".16"/><stop offset="1" stop-color="#c8452a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gzSunDisc" cx="96" cy="118" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd65e"/><stop offset=".85" stop-color="#f6962f"/><stop offset="1" stop-color="#ee7d2a"/></radialGradient>
-      <radialGradient id="gzSunHalo" cx="100" cy="128" r="44" gradientUnits="userSpaceOnUse"><stop offset=".6" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gzSunGlow" cx="100" cy="120" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2c2"/><stop offset=".14" stop-color="#ffd56a" stop-opacity=".95"/><stop offset=".3" stop-color="#f39a48" stop-opacity=".7"/><stop offset=".5" stop-color="#d9573a" stop-opacity=".42"/><stop offset=".72" stop-color="#c8452a" stop-opacity=".16"/><stop offset="1" stop-color="#c8452a" stop-opacity="0"/></radialGradient>
+      <clipPath id="gzSunUp"><rect width="200" height="128"/></clipPath>
+      <radialGradient id="gzSunDisc" cx="95" cy="106" r="41" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd65e"/><stop offset=".85" stop-color="#f6962f"/><stop offset="1" stop-color="#ee7d2a"/></radialGradient>
+      <radialGradient id="gzSunHalo" cx="100" cy="117" r="53" gradientUnits="userSpaceOnUse"><stop offset=".6" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
       <linearGradient id="gzSunCloud" x1="0" x2="1"><stop offset="0" stop-color="#f6b98f" stop-opacity="0"/><stop offset=".5" stop-color="#f6b98f" stop-opacity=".85"/><stop offset="1" stop-color="#f6b98f" stop-opacity="0"/></linearGradient>
       <radialGradient id="gzSunHill" cx="100" cy="128" r="84" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#b5603a" stop-opacity=".85"/><stop offset="1" stop-color="#b5603a" stop-opacity="0"/></radialGradient>
       <radialGradient id="gzSunField" cx="100" cy="128" r="68" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#5a3420" stop-opacity=".9"/><stop offset="1" stop-color="#5a3420" stop-opacity="0"/></radialGradient>
@@ -36,11 +37,11 @@
       <radialGradient id="gzSunRow" cx="100" cy="128" r="64" gradientUnits="userSpaceOnUse"><stop offset="0.1" stop-color="#e0a05a" stop-opacity=".55"/><stop offset="1" stop-color="#e0a05a" stop-opacity="0"/></radialGradient>
       <radialGradient id="gzSunInk" cx="100" cy="128" r="80" gradientUnits="userSpaceOnUse"><stop offset="0.45" stop-color="#2a1d14" stop-opacity="1"/><stop offset="1" stop-color="#2a1d14" stop-opacity="0"/></radialGradient>
       </defs>
-      <circle cx="100" cy="128" r="98" fill="url(#gzSunGlow)"/>
+      <circle cx="100" cy="120" r="100" fill="url(#gzSunGlow)"/>
       <path d="M14 94q40-6 84-2t56 0q-40 6-84 4t-56-2z" fill="url(#gzSunCloud)"/>
       <path d="M104 74q26-4 54-1t30 1q-26 4-54 2t-30-2z" fill="url(#gzSunCloud)" opacity=".8"/>
-      <circle cx="100" cy="128" r="44" fill="url(#gzSunHalo)"/>
-      <circle cx="100" cy="128" r="30" fill="url(#gzSunDisc)"/>
+      <circle cx="100" cy="117" r="53" fill="url(#gzSunHalo)"/>
+      <circle cx="100" cy="117" r="36" fill="url(#gzSunDisc)" clip-path="url(#gzSunUp)"/>
       <path d="M58 114q42-5 84 0q-42 4-84 0z" fill="url(#gzSunCloud)"/>
       <path d="M74 122q26-3 52 0q-26 3-52 0z" fill="url(#gzSunCloud)" opacity=".9"/>
       <path d="M0 116q26-12 50-5q24 7 40 17h20q16-10 40-17q24-7 50 5V200H0z" fill="url(#gzSunHill)"/>
