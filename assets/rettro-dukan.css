@@ -429,9 +429,9 @@ body.has-parchi .r-toast { bottom: 108px; }
   animation-name: sb-pop;
   animation-delay: calc(var(--i) * .11s);
 }
-.gz-sb__pk:nth-child(3), .gz-sb__pk:nth-child(4) { z-index: 4; }
-.gz-sb__pk:nth-child(2), .gz-sb__pk:nth-child(5) { z-index: 3; }
-.gz-sb__pk:nth-child(1), .gz-sb__pk:nth-child(6) { z-index: 2; }
+.gz-sb__pk:nth-child(3) { z-index: 4; }
+.gz-sb__pk:nth-child(2), .gz-sb__pk:nth-child(4) { z-index: 3; }
+.gz-sb__pk:nth-child(1), .gz-sb__pk:nth-child(5) { z-index: 2; }
 @keyframes sb-pop {
   0%, 8% { transform: translate(-50%, 45%) rotate(0) scale(.8); }
   17% { transform: translate(calc(-50% + var(--x) * 1.1), calc(var(--y) * 1.18)) rotate(calc(var(--r) * 1.35)) scale(1.08); }
