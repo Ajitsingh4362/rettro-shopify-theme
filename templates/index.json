@@ -402,8 +402,8 @@
         "era_1": {
           "type": "era",
           "settings": {
-            "year": "1975",
-            "year_lang": "en",
+            "year": "दादी का ज़माना",
+            "year_lang": "hi",
             "art": "chulha",
             "caption_hi": "दादी की रसोई",
             "caption": "Mitti ka chulha, iron tawa",
@@ -414,8 +414,8 @@
         "era_2": {
           "type": "era",
           "settings": {
-            "year": "1990",
-            "year_lang": "en",
+            "year": "माँ का ज़माना",
+            "year_lang": "hi",
             "art": "tiffin",
             "caption_hi": "माँ का टिफ़िन",
             "caption": "Steel dabba, packed before the bus",
@@ -450,7 +450,7 @@
         "right_note": "Price: one breakfast",
         "heading_hi": "एक नाश्ता, तीन पीढ़ियाँ",
         "heading": "One breakfast, three generations",
-        "deck": "The recipe never changed. Only the time it takes.",
+        "deck": "The habit is old. Only the time it takes is new.",
         "foot_text": "Dadi’s breakfast, on your plate in five minutes.",
         "link_label": "Shop the Rettro Dukan",
         "link": "shopify://collections/all"

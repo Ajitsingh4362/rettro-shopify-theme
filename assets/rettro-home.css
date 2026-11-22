@@ -177,6 +177,7 @@
 }
 .gz-gen__year.is-hi { font: 400 clamp(52px, 6vw, 94px) / 1 "Tiro Devanagari Hindi", var(--f-gz-serif); -webkit-text-stroke: .03em currentColor; }
 .gz-gen__year span { display: inline-block; }
+.gz-gen__eras.has-long-years .gz-gen__year { font-size: clamp(34px, 4.3vw, 60px); line-height: 1.05; }
 
 .gz-gen__plate {
   margin: 0 0 14px;
