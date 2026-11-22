@@ -396,6 +396,66 @@
         "link": "shopify://collections/all"
       }
     },
+    "generations": {
+      "type": "rettro-generations",
+      "blocks": {
+        "era_1": {
+          "type": "era",
+          "settings": {
+            "year": "1975",
+            "year_lang": "en",
+            "art": "chulha",
+            "caption_hi": "दादी की रसोई",
+            "caption": "Mitti ka chulha, iron tawa",
+            "headline": "Moong soaked at night, chillas at dawn",
+            "text": "<p>Every evening Dadi set a bowl of whole moong to soak. By morning the grains had sprouted, and she ground them on the sil-batta for chillas on the chulha. It took all night, and nobody called it a superfood. It was simply breakfast.</p>"
+          }
+        },
+        "era_2": {
+          "type": "era",
+          "settings": {
+            "year": "1990",
+            "year_lang": "en",
+            "art": "tiffin",
+            "caption_hi": "माँ का टिफ़िन",
+            "caption": "Steel dabba, packed before the bus",
+            "headline": "Sprouted ragi in the tiffin",
+            "text": "<p>Mummy kept the habit going between office and the 7:40 school bus: ragi, jowar and moong soaked, sprouted and packed into a steel dabba. Still slow, still worth it, and a little harder to keep up every single morning.</p>"
+          }
+        },
+        "era_3": {
+          "type": "era",
+          "settings": {
+            "year": "आज",
+            "year_lang": "hi",
+            "art": "pack",
+            "pack": "chilla",
+            "timer_label": "मिनट",
+            "caption_hi": "आपकी सुबह",
+            "caption": "Same grains, five minutes",
+            "headline": "The same sprouted grains, ready in five minutes",
+            "text": "<p>Rettro does the soaking and sprouting for you, then mills the grains. Whisk the mix with water, pour it on the tawa, and the breakfast Dadi made overnight is on the plate in five minutes. No maida, no refined sugar.</p>",
+            "link_label": "Shop the chilla mix"
+          }
+        }
+      },
+      "block_order": [
+        "era_1",
+        "era_2",
+        "era_3"
+      ],
+      "settings": {
+        "show_dateline": true,
+        "kicker": "Rettro family supplement",
+        "right_note": "Price: one breakfast",
+        "heading_hi": "एक नाश्ता, तीन पीढ़ियाँ",
+        "heading": "One breakfast, three generations",
+        "deck": "The recipe never changed. Only the time it takes.",
+        "foot_text": "Dadi’s breakfast, on your plate in five minutes.",
+        "link_label": "Shop the Rettro Dukan",
+        "link": "shopify://collections/all"
+      }
+    },
     "teleprinter": {
       "type": "rettro-teleprinter",
       "settings": {
@@ -522,6 +582,7 @@
     "hero",
     "teleprinter",
     "newsprint",
+    "generations",
     "market",
     "letters",
     "ask"

@@ -1,0 +1,359 @@
+/* =========================================================
+   Rettro home: railway flip-board headline, the hero pack in 3D,
+   headings inked as they scroll in, and "Ek nashta, teen peedhiyan".
+   Loaded after the other stylesheets so these rules take over the
+   matching ones there.
+   ========================================================= */
+
+/* ---------- Hero headline: lines flip like a railway station board ----------
+   Each line is a card hinged at its foot. The old message's lines fall forward
+   one after another, then the new message's lines swing up into place and
+   settle with a small bounce. Works for every script, because whole lines turn
+   and the letters inside are never split. */
+.rx-ad__headline.is-multi .rx-ad__msg {
+  opacity: 1;
+  perspective: 900px;
+  perspective-origin: 30% 50%;
+  transition: visibility 0s linear .85s;
+}
+.rx-ad__headline.is-multi .rx-ad__msg.is-on {
+  opacity: 1;
+  transition: visibility 0s linear .4s;
+}
+.rx-ad__headline.is-multi .rx-ad__msg > span {
+  transform-origin: 50% 92%;
+  transform: rotateX(-96deg);
+  opacity: 0;
+  backface-visibility: hidden;
+  transition:
+    transform .36s cubic-bezier(.55, 0, .85, .35) calc(var(--i, 0) * 60ms),
+    opacity .1s linear calc(.26s + var(--i, 0) * 60ms);
+}
+.rx-ad__headline.is-multi .rx-ad__msg.is-on > span {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform .7s cubic-bezier(.22, 1.5, .42, 1) calc(.46s + var(--i, 0) * 90ms),
+    opacity .08s linear calc(.46s + var(--i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-ad__headline.is-multi .rx-ad__msg > span { transition: none; }
+}
+
+/* ---------- Hero pack in 3D: turns to face the pointer, floats on touch screens ---------- */
+.rx-ad__pack.rx-tilt { perspective: 900px; }
+.rx-ad__pack.rx-tilt .rx-ad__packs {
+  transform: rotateX(var(--rx-rx, 0deg)) rotateY(var(--rx-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2, .8, .3, 1);
+  will-change: transform;
+}
+.rx-ad__pack.rx-tilt.is-tilting .rx-ad__packs { transition-duration: .14s; }
+/* the shadow slides the other way as the pack turns, so it reads as lifted off the paper */
+.rx-ad__pack.rx-tilt.rx-ad__pack--pouch img {
+  filter: drop-shadow(calc(var(--rx-sx, 0) * var(--px)) calc(var(--rx-sy, 8) * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38));
+}
+.rx-ad__pack.rx-tilt.rx-ad__pack--photo img.is-photo {
+  box-shadow: calc(var(--rx-sx, 0) * var(--px, 1px)) calc(var(--rx-sy, 8) * var(--px, 1px)) calc(14 * var(--px, 1px)) rgba(40, 25, 10, .32);
+}
+.rx-ad__pack.rx-tilt.is-floating .rx-ad__packs { animation: rx-pack-float 6.5s ease-in-out infinite; }
+@keyframes rx-pack-float {
+  0%, 100% { transform: translateY(0) rotateY(-8deg) rotateX(3deg); }
+  50% { transform: translateY(calc(-7 * var(--px, 1px))) rotateY(8deg) rotateX(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-ad__pack.rx-tilt .rx-ad__packs { transform: none; transition: none; animation: none; }
+}
+
+/* ---------- Headings print themselves: ink spreads, then sharpens as the press lifts ---------- */
+.rx-motion .rx-ink {
+  opacity: 0;
+  filter: blur(6px);
+  scale: 1.04;
+}
+.rx-motion .rx-ink.is-inked {
+  opacity: 1;
+  filter: blur(0);
+  scale: 1;
+  transition: opacity .45s ease, filter 1s cubic-bezier(.2, .7, .2, 1), scale 1s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* =========================================================
+   Ek nashta, teen peedhiyan
+   ========================================================= */
+.gz-gen {
+  background: var(--gz-paper) var(--rx-grain);
+  border-bottom: 4px double var(--gz-rule);
+  color: var(--gz-ink);
+}
+.gz-gen__sheet { padding: 14px var(--gz-pad) clamp(26px, 3vw, 40px); }
+.gz-gen__line { margin-bottom: clamp(18px, 2.4vw, 30px); }
+
+.gz-gen__head {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  margin-bottom: clamp(22px, 3vw, 38px);
+}
+.gz-gen__title { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.gz-gen__title-hi {
+  font: 400 clamp(38px, 5.4vw, 78px) / 1.12 "Tiro Devanagari Hindi", var(--f-gz-serif);
+  color: var(--gz-ink);
+  -webkit-text-stroke: .025em currentColor;
+  text-shadow: var(--gz-misreg);
+}
+.gz-gen__title-en {
+  font: italic 400 clamp(19px, 2vw, 28px) / 1.1 var(--f-gz-serif);
+  font-variation-settings: "wdth" 72, "opsz" 28;
+  color: var(--gz-ink-2);
+}
+.gz-gen__deck {
+  margin: 4px 0 0;
+  padding: 6px 18px 0;
+  border-top: 1px solid var(--gz-rule);
+  font: 600 clamp(14px, 1.2vw, 16px) / 1.3 var(--f-gz-serif);
+  font-variation-settings: "wdth" 82;
+}
+
+/* The eras run left to right along a railway track: two rails with sleepers between them,
+   a station post for each year. */
+.gz-gen__eras {
+  --track: 12px;
+  --gen-gap: clamp(32px, 4.4vw, 60px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  column-gap: var(--gen-gap);
+  margin: 0;
+  padding: calc(var(--track) + 20px) 0 0;
+  list-style: none;
+}
+.gz-gen__eras::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--track);
+  background:
+    linear-gradient(var(--gz-rule), var(--gz-rule)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--gz-rule), var(--gz-rule)) 0 100% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--gz-rule-soft) 9px 12px);
+  transform-origin: 0 50%;
+}
+.gz-gen__era {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gz-gen__era + .gz-gen__era::after { /* column rule, centred in the gap */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gen-gap) / -2);
+  border-left: 1px solid var(--gz-rule-soft);
+}
+.gz-gen__era::before { /* station post on the track */
+  content: "";
+  position: absolute;
+  top: calc(-20px - var(--track) / 2 - 8px);
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gz-red);
+  border: 2px solid var(--gz-paper-hi);
+  box-shadow: 0 0 0 1.5px var(--gz-rule);
+}
+
+.gz-gen__year {
+  margin: 0 0 12px;
+  font: 400 clamp(56px, 6.6vw, 104px) / .9 "Abril Fatface", var(--f-gz-serif);
+  color: var(--gz-red);
+  text-shadow: var(--gz-misreg);
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
+}
+.gz-gen__year.is-hi { font: 400 clamp(52px, 6vw, 94px) / 1 "Tiro Devanagari Hindi", var(--f-gz-serif); -webkit-text-stroke: .03em currentColor; }
+.gz-gen__year span { display: inline-block; }
+
+.gz-gen__plate {
+  margin: 0 0 14px;
+  padding: 8px;
+  background: var(--gz-paper-hi);
+  border: 1px solid var(--gz-rule);
+  box-shadow: inset 0 0 0 3px var(--gz-paper-hi), inset 0 0 0 4px var(--gz-rule-soft);
+}
+.gz-gen__art {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  color: var(--gz-ink-2);
+}
+.gz-gen__art > * { grid-area: 1 / 1; }
+.gz-gen__plate--pack .gz-gen__art { display: block; }
+.gz-gen__img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the recipe-book chulha, sized to the plate instead of the page foot it normally fills */
+.gz-gen .gz-chulha {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  container-type: normal;
+}
+.gz-gen .gz-chulha__art { width: 100%; height: 100%; max-width: none; }
+.gz-tiffin { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* today: the real pack, with the kitchen timer stamped on its corner */
+.gz-gen__pack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 6% 22% 4% 6%;
+}
+.gz-gen__pack img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(40, 25, 10, .35));
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.gz-gen__pack img.is-photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 6px;
+  background: #fffdf7;
+  border: 1px solid rgba(40, 25, 10, .45);
+  filter: none;
+  box-shadow: 0 8px 14px rgba(40, 25, 10, .3);
+  rotate: -2.5deg;
+}
+.gz-gen__era:hover .gz-gen__pack img { transform: translateY(-4px) rotate(-1deg); }
+.gz-gen__timer {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  width: 32%;
+  color: var(--gz-ink);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.gz-timer { display: block; width: 100%; height: auto; overflow: visible; }
+.gz-timer__wedge { stroke: var(--gz-red); opacity: .32; }
+
+.gz-gen__cap {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--gz-rule);
+  text-align: center;
+  font: italic 400 13px / 1.35 var(--f-gz-serif);
+}
+.gz-gen__cap-hi { font: 400 18px / 1.25 "Tiro Devanagari Hindi", serif; font-style: normal; color: var(--gz-red); }
+
+.gz-gen__era-head {
+  margin: 0 0 8px;
+  font: 700 clamp(19px, 1.65vw, 24px) / 1.12 var(--f-gz-serif);
+  font-variation-settings: "wdth" 72, "opsz" 24;
+  text-wrap: balance;
+}
+.gz-gen__text {
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  line-height: 1.55;
+  color: var(--gz-ink-2);
+  text-align: justify;
+  hyphens: auto;
+}
+.gz-gen__text p { margin: 0 0 .7em; }
+.gz-gen__text p:last-child { margin-bottom: 0; }
+.gz-gen__era > .gz-more { margin-top: auto; padding-top: 12px; align-self: flex-start; }
+
+.gz-gen__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 22px;
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  padding-top: 12px;
+  border-top: 4px double var(--gz-rule);
+  text-align: center;
+}
+.gz-gen__foot-text { font: italic 400 clamp(17px, 1.6vw, 22px) / 1.25 var(--f-gz-serif); font-variation-settings: "wdth" 78; }
+.gz-gen__foot .gz-more { margin-top: 0; }
+
+/* phones and small tablets: the eras stack, the track runs down the left edge */
+@media (max-width: 899px) {
+  .gz-gen__eras {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding: 0 0 0 calc(var(--track) + 22px);
+  }
+  .gz-gen__eras::before {
+    inset: 0 auto 0 0;
+    width: var(--track);
+    height: auto;
+    background:
+      linear-gradient(var(--gz-rule), var(--gz-rule)) 0 0 / 2px 100% no-repeat,
+      linear-gradient(var(--gz-rule), var(--gz-rule)) 100% 0 / 2px 100% no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 9px, var(--gz-rule-soft) 9px 12px);
+    transform-origin: 50% 0;
+  }
+  .gz-gen__era + .gz-gen__era::after { content: none; }
+  .gz-gen__era::before {
+    top: calc(.5em + 10px);
+    left: calc(-22px - var(--track) / 2 - 8px);
+  }
+  .gz-gen__plate { max-width: 560px; }
+}
+
+/* ---------- The one moment: the track is laid, each year stamped, each plate developed ---------- */
+.gz-gen.is-armed .gz-gen__eras::before { transform: scaleX(0); }
+.gz-gen.is-armed .gz-gen__era::before { scale: 0; }
+.gz-gen.is-armed .gz-gen__year span { opacity: 0; transform: scale(1.7) rotate(-9deg); }
+.gz-gen.is-armed .gz-gen__plate { opacity: 0; filter: grayscale(1) contrast(1.7) brightness(1.18); }
+.gz-gen.is-armed .gz-gen__era-head,
+.gz-gen.is-armed .gz-gen__text { opacity: 0; }
+
+.gz-gen.is-armed.is-live .gz-gen__eras::before { transform: none; transition: transform 1.5s cubic-bezier(.65, 0, .25, 1) .05s; }
+.gz-gen.is-armed.is-live .gz-gen__era::before { scale: 1; transition: scale .4s cubic-bezier(.2, 1.8, .4, 1) calc(.3s + var(--k) * .45s); }
+.gz-gen.is-armed.is-live .gz-gen__year span {
+  opacity: 1;
+  transform: none;
+  transition: opacity .12s linear calc(.4s + var(--k) * .45s), transform .5s cubic-bezier(.2, 1.7, .4, 1) calc(.4s + var(--k) * .45s);
+}
+.gz-gen.is-armed.is-live .gz-gen__plate {
+  opacity: 1;
+  filter: none;
+  transition: opacity .5s ease calc(.6s + var(--k) * .45s), filter 1.6s ease calc(.6s + var(--k) * .45s);
+}
+.gz-gen.is-armed.is-live .gz-gen__era-head,
+.gz-gen.is-armed.is-live .gz-gen__text { opacity: 1; transition: opacity .7s ease calc(.9s + var(--k) * .45s); }
+
+@media (max-width: 899px) {
+  .gz-gen.is-armed .gz-gen__eras::before { transform: scaleY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-gen.is-armed .gz-gen__eras::before,
+  .gz-gen.is-armed .gz-gen__era::before,
+  .gz-gen.is-armed .gz-gen__year span,
+  .gz-gen.is-armed .gz-gen__plate,
+  .gz-gen.is-armed .gz-gen__era-head,
+  .gz-gen.is-armed .gz-gen__text { opacity: 1; transform: none; scale: 1; filter: none; transition: none; }
+}

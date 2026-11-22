@@ -149,7 +149,7 @@
             {%- if msg_count == 0 -%}
               <span class="rx-ad__msg is-on" lang="en">
                 {%- assign lines = s.heading | newline_to_br | split: '<br />' -%}
-                {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+                {%- for line in lines -%}<span style="--i: {{ forloop.index0 }}">{{ line | strip }}</span>{%- endfor -%}
                 {%- if s.show_brush -%}{%- render 'rettro-hero-brush' -%}{%- endif -%}
               </span>
             {%- else -%}
@@ -158,7 +158,7 @@
                 {%- if b.settings.text != blank -%}
                   <span class="rx-ad__msg{% if shown == 0 %} is-on{% endif %}" lang="{{ b.settings.lang | default: 'en' }}"{% if shown > 0 %} aria-hidden="true"{% endif %} {{ b.shopify_attributes }}>
                     {%- assign lines = b.settings.text | newline_to_br | split: '<br />' -%}
-                    {%- for line in lines -%}<span>{{ line | strip }}</span>{%- endfor -%}
+                    {%- for line in lines -%}<span style="--i: {{ forloop.index0 }}">{{ line | strip }}</span>{%- endfor -%}
                     {%- if s.show_brush -%}{%- render 'rettro-hero-brush' -%}{%- endif -%}
                   </span>
                   {%- assign shown = shown | plus: 1 -%}

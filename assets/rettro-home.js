@@ -1,0 +1,98 @@
+/* Rettro home: the hero pack in 3D, headings inked as they scroll in, and the
+   three-generations supplement laid out on its railway track. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var editor = !!(window.Shopify && window.Shopify.designMode);
+  var canWatch = 'IntersectionObserver' in window;
+  if (!reduce) root.classList.add('rx-motion');
+
+  /* ---------- Hero pack: turns to face the pointer; floats gently where there is no pointer ---------- */
+  function initTilt(stage) {
+    var pack = stage.querySelector('.rx-ad__pack');
+    if (!pack || pack.__rxTilt || !pack.querySelector('.rx-ad__packs')) return;
+    pack.__rxTilt = true;
+    pack.classList.add('rx-tilt');
+    if (reduce) return;
+
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!fine) { pack.classList.add('is-floating'); return; }
+
+    var tx = 0, ty = 0, raf = 0;
+    function apply() {
+      raf = 0;
+      pack.style.setProperty('--rx-ry', (tx * 18).toFixed(2) + 'deg');
+      pack.style.setProperty('--rx-rx', (-ty * 12).toFixed(2) + 'deg');
+      pack.style.setProperty('--rx-sx', (-tx * 10).toFixed(1));
+      pack.style.setProperty('--rx-sy', (8 + ty * 5).toFixed(1));
+    }
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var p = pack.getBoundingClientRect();
+      var s = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (p.left + p.width / 2)) / (s.width / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (p.top + p.height / 2)) / (s.height / 2)));
+      pack.classList.add('is-tilting');
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    stage.addEventListener('pointerleave', function () {
+      tx = 0; ty = 0;
+      pack.classList.remove('is-tilting');
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+  }
+
+  /* ---------- Headings below the fold print themselves as they come into view (home page only) ---------- */
+  var inkWatch = null;
+  function initInk(scope) {
+    if (reduce || editor || !canWatch || !document.body.classList.contains('template-index')) return;
+    if (!inkWatch) {
+      inkWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          inkWatch.unobserve(el);
+          el.classList.add('is-inked');
+          setTimeout(function () { el.classList.remove('rx-ink', 'is-inked'); }, 1200);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+    }
+    var fold = window.innerHeight;
+    (scope || document).querySelectorAll('#MainContent h2').forEach(function (h) {
+      if (h.closest('.rx-hero') || h.classList.contains('rx-ink')) return;
+      if (h.getBoundingClientRect().top < fold) return;
+      h.classList.add('rx-ink');
+      inkWatch.observe(h);
+    });
+  }
+
+  /* ---------- Ek nashta, teen peedhiyan: one orchestrated reveal when it comes into view ---------- */
+  function initGen(sec) {
+    if (sec.__rxGen) return;
+    sec.__rxGen = true;
+    if (reduce || editor || !canWatch) { sec.classList.add('is-live'); return; }
+    if (sec.getBoundingClientRect().top < window.innerHeight * .6) { sec.classList.add('is-live'); return; }
+    sec.classList.add('is-armed');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        sec.classList.add('is-live');
+      });
+    }, { threshold: .22 });
+    io.observe(sec);
+  }
+
+  function init(scope) {
+    var s = scope || document;
+    s.querySelectorAll('[data-hero-slides]').forEach(initTilt);
+    s.querySelectorAll('[data-gen]').forEach(initGen);
+    initInk(s);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
+  else init();
+  document.addEventListener('shopify:section:load', function (e) { init(e.target); });
+})();

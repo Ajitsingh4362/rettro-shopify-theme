@@ -1,0 +1,29 @@
+{%- comment -%}
+  A small 1970s kitchen timer, marked 1 to 5 minutes, drawn in pen. The hand sweeps round and the
+  red wedge fills behind it on a loop (SVG animation inside the drawing).
+  {% render 'rettro-timer', label: 'मिनट' %}
+{%- endcomment -%}
+<svg class="gz-timer" viewBox="0 0 120 128" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#gz-pen)">
+    <path d="M30 112l-8 12M90 112l8 12" stroke-width="3"/>
+    <path d="M48 7h24M60 7v6" stroke-width="3"/>
+    <circle cx="60" cy="62" r="54" fill="#f1e7d2" stroke-width="2.2"/>
+    <circle cx="60" cy="62" r="54" fill="url(#gz-stipple)" stroke="none" opacity=".35"/>
+    <circle cx="60" cy="62" r="47" fill="#fbf5e6" stroke-width=".8"/>
+    <circle class="gz-timer__wedge" cx="60" cy="62" r="14" stroke-width="28" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 62)">
+      <animate attributeName="stroke-dasharray" values="0 100;100 0;100 0" keyTimes="0;.92;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M60 18v6M101.8 48.4l-5.7 1.9M85.9 97.6l-3.5-4.9M34.1 97.6l3.5-4.9M18.2 48.4l5.7 1.9" stroke-width="2"/>
+    <path d="M70.9 19.4L70.1 22.8M81.2 23.4L79.5 26.5M90.1 29.9L87.7 32.5M97.2 38.4L94.2 40.3M103.9 59.2L100.4 59.5M103.2 70.2L99.8 69.6M99.8 80.7L96.6 79.2M93.9 90.0L91.2 87.8M76.2 102.9L74.9 99.7M65.5 105.7L65.1 102.2M54.5 105.7L54.9 102.2M43.8 102.9L45.1 99.7M26.1 90.0L28.8 87.8M20.2 80.7L23.4 79.2M16.8 70.2L20.2 69.6M16.1 59.2L19.6 59.5M22.8 38.4L25.8 40.3M29.9 29.9L32.3 32.5M38.8 23.4L40.5 26.5M49.1 19.4L49.9 22.8" stroke-width=".8"/>
+    <g fill="currentColor" stroke="none" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="600" font-size="11" text-anchor="middle">
+      <text x="60" y="36">5</text><text x="89" y="56">1</text><text x="78" y="88">2</text><text x="42" y="88">3</text><text x="31" y="56">4</text>
+    </g>
+    {%- if label != blank -%}<text x="60" y="104" fill="currentColor" stroke="none" font-family="'Tiro Devanagari Hindi', serif" font-size="10" text-anchor="middle">{{ label }}</text>{%- endif -%}
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 60 62;360 60 62;360 60 62" keyTimes="0;.92;1" dur="6s" repeatCount="indefinite"/>
+      <path d="M60 66V24" stroke-width="2.6"/>
+      <path d="M60 24l-3 7h6z" fill="currentColor" stroke-width="1"/>
+    </g>
+    <circle cx="60" cy="62" r="3.6" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

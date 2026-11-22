@@ -1,0 +1,154 @@
+{%- comment -%}
+  "Ek nashta, teen peedhiyan" (one breakfast, three generations): a family supplement that follows the
+  same sprouted breakfast from Dadi's chulha (1975) to Mummy's steel tiffin (1990) to a Rettro pack today.
+  The years sit on a railway track that is laid across the page when the section comes into view; each
+  year is stamped in turn and its plate develops from a hard print into the finished engraving.
+  Blocks: one per era (year, plate, Hindi caption, headline, text, optional link).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign eras = section.blocks | where: 'type', 'era'
+-%}
+<section class="gz-gen" id="Gen-{{ section.id }}" data-gen>
+  <div class="gz-sheet gz-gen__sheet">
+    {%- if s.show_dateline -%}
+      <p class="gz-dateline gz-gen__line">
+        <span>{{ s.kicker }}</span>
+        <span>{{ 'now' | date: '%A, %B %-d, %Y' }}</span>
+        <span>{{ s.right_note }}</span>
+      </p>
+    {%- endif -%}
+
+    <header class="gz-gen__head">
+      <h2 class="gz-gen__title">
+        {%- if s.heading_hi != blank -%}<span class="gz-gen__title-hi" lang="hi">{{ s.heading_hi }}</span>{%- endif -%}
+        {%- if s.heading != blank -%}<span class="gz-gen__title-en">{{ s.heading }}</span>{%- endif -%}
+      </h2>
+      {%- if s.deck != blank -%}<p class="gz-gen__deck">{{ s.deck }}</p>{%- endif -%}
+    </header>
+
+    {%- if eras.size > 0 -%}
+      <ol class="gz-gen__eras" style="--n: {{ eras.size }};">
+        {%- for b in eras -%}
+          {%- liquid
+            assign e = b.settings
+            # where this era's link goes: its own link, else its product, else the shelf its pack sits on
+            assign era_href = e.link
+            if era_href == blank and e.art == 'pack'
+              if e.product != blank
+                assign era_href = e.product.url
+              else
+                case e.pack
+                  when 'pancake'
+                    assign shelf = 'pancake-mixes'
+                  when 'michos'
+                    assign shelf = 'michos'
+                  else
+                    assign shelf = 'dosa-chilla'
+                endcase
+                capture era_href
+                  render 'rettro-url', key: shelf
+                endcapture
+                assign era_href = era_href | strip
+              endif
+            endif
+            if era_href == blank
+              assign era_href = routes.all_products_collection_url
+            endif
+          -%}
+          <li class="gz-gen__era" style="--k: {{ forloop.index0 }};" {{ b.shopify_attributes }}>
+            {%- if e.year != blank -%}
+              <p class="gz-gen__year{% if e.year_lang == 'hi' %} is-hi{% endif %}"{% if e.year_lang == 'hi' %} lang="hi"{% endif %}><span>{{ e.year }}</span></p>
+            {%- endif -%}
+
+            <figure class="gz-gen__plate gz-gen__plate--{{ e.art }}">
+              <div class="gz-gen__art">
+                {%- if e.image != blank -%}
+                  {{ e.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 900px) 30vw, 92vw', class: 'gz-gen__img', alt: e.image.alt | default: e.headline }}
+                {%- else -%}
+                  {%- case e.art -%}
+                    {%- when 'chulha' -%}
+                      {% render 'rettro-chulha' %}
+                    {%- when 'tiffin' -%}
+                      {% render 'rettro-tiffin' %}
+                    {%- when 'pack' -%}
+                      <a class="gz-gen__pack" href="{{ era_href }}" tabindex="-1" aria-hidden="true">
+                        {% render 'rettro-pack-picture', key: e.pack, product: e.product, width: 720, sizes: '(min-width: 900px) 18vw, 50vw', alt: '' %}
+                      </a>
+                      <span class="gz-gen__timer">{% render 'rettro-timer', label: e.timer_label %}</span>
+                  {%- endcase -%}
+                {%- endif -%}
+              </div>
+              {%- if e.caption_hi != blank or e.caption != blank -%}
+                <figcaption class="gz-gen__cap">
+                  {%- if e.caption_hi != blank -%}<span class="gz-gen__cap-hi" lang="hi">{{ e.caption_hi }}</span>{%- endif -%}
+                  {%- if e.caption != blank -%}<span>{{ e.caption }}</span>{%- endif -%}
+                </figcaption>
+              {%- endif -%}
+            </figure>
+
+            {%- if e.headline != blank -%}<h3 class="gz-gen__era-head">{{ e.headline }}</h3>{%- endif -%}
+            {%- if e.text != blank -%}<div class="gz-gen__text">{{ e.text }}</div>{%- endif -%}
+            {%- if e.link_label != blank -%}<a class="gz-more" href="{{ era_href }}">{{ e.link_label }}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if s.foot_text != blank or s.link_label != blank -%}
+      <p class="gz-gen__foot">
+        {%- if s.foot_text != blank -%}<span class="gz-gen__foot-text">{{ s.foot_text }}</span>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="gz-more" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label }}</a>{%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Three generations",
+  "settings": [
+    { "type": "checkbox", "id": "show_dateline", "label": "Show dateline", "default": true },
+    { "type": "text", "id": "kicker", "label": "Dateline left", "default": "Rettro family supplement" },
+    { "type": "text", "id": "right_note", "label": "Dateline right", "default": "Price: one breakfast" },
+    { "type": "text", "id": "heading_hi", "label": "Heading (Hindi)", "default": "एक नाश्ता, तीन पीढ़ियाँ" },
+    { "type": "text", "id": "heading", "label": "Heading (English)", "default": "One breakfast, three generations" },
+    { "type": "text", "id": "deck", "label": "Line under the heading", "default": "The recipe never changed. Only the time it takes." },
+    { "type": "text", "id": "foot_text", "label": "Closing line", "default": "Dadi’s breakfast, on your plate in five minutes." },
+    { "type": "text", "id": "link_label", "label": "Closing link label", "default": "Shop the Rettro Dukan" },
+    { "type": "url", "id": "link", "label": "Closing link" }
+  ],
+  "blocks": [
+    {
+      "type": "era",
+      "name": "Era",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "year", "label": "Year", "default": "1975" },
+        { "type": "select", "id": "year_lang", "label": "Year is written in", "options": [ { "value": "en", "label": "Numerals" }, { "value": "hi", "label": "Hindi" } ], "default": "en" },
+        { "type": "select", "id": "art", "label": "Plate", "options": [ { "value": "chulha", "label": "Mitti ka chulha (moving fire)" }, { "value": "tiffin", "label": "Steel tiffin (rising steam)" }, { "value": "pack", "label": "Rettro pack with 5-minute timer" }, { "value": "none", "label": "None" } ], "default": "chulha" },
+        { "type": "image_picker", "id": "image", "label": "Own picture (replaces the plate)" },
+        { "type": "select", "id": "pack", "label": "Pack (for the Rettro pack plate)", "options": [ { "value": "chilla", "label": "Moong & Moringa Chilla" }, { "value": "dosa", "label": "Foxtail Moringa Dosa" }, { "value": "pancake", "label": "Signature Peanut Pancake" }, { "value": "michos", "label": "Michos" } ], "default": "chilla" },
+        { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "text", "id": "timer_label", "label": "Timer word", "default": "मिनट" },
+        { "type": "text", "id": "caption_hi", "label": "Caption (Hindi)" },
+        { "type": "text", "id": "caption", "label": "Caption (English)" },
+        { "type": "text", "id": "headline", "label": "Headline" },
+        { "type": "richtext", "id": "text", "label": "Story" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three generations",
+      "blocks": [
+        { "type": "era", "settings": { "year": "1975", "art": "chulha", "caption_hi": "दादी की रसोई", "headline": "Moong soaked at night, chillas at dawn" } },
+        { "type": "era", "settings": { "year": "1990", "art": "tiffin", "caption_hi": "माँ का टिफ़िन", "headline": "Sprouted ragi in the tiffin" } },
+        { "type": "era", "settings": { "year": "आज", "year_lang": "hi", "art": "pack", "caption_hi": "आपकी सुबह", "headline": "The same grains, ready in five minutes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
