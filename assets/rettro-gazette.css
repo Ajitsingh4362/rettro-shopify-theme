@@ -1322,13 +1322,37 @@ body {
 /* =========================================================
    Page turn between pages (browsers with cross-document view transitions)
    ========================================================= */
+/* The sheet you are reading lifts at its right edge and turns over towards you, hinged on the left, while the
+   next sheet underneath comes out of its shadow. Going back (the browser's Back, or a station to the left of this
+   page's on the radio) lays the earlier sheet back down over the page instead.
+   - Only the screen in view is captured (the root), not the whole page from top to bottom, so the turn starts at
+     once and runs on the graphics card even on long pages and on phones.
+   - The radio and the notice above it are captured on their own and stay put, like the binding of the paper.
+   - Both sheets are opaque, so they are composited normally (the browser's default cross-fade would add the two
+     sheets' light together and wash the page out while it turns).
+   - The perspective grows with the screen, so the lifting edge comes towards you without ballooning on wide screens. */
 @view-transition { navigation: auto; }
-.r-main { view-transition-name: gz-page; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-::view-transition-old(gz-page) { z-index: 2; transform-origin: left top; animation: gz-vt-out .62s cubic-bezier(.45, .05, .35, 1) both; }
-::view-transition-new(gz-page) { z-index: 1; animation: gz-vt-in .62s ease-out both; }
-@keyframes gz-vt-out { to { transform: perspective(2400px) rotateY(-80deg); opacity: .15; } }
-@keyframes gz-vt-in { from { filter: brightness(.86); } }
+.r-announce { view-transition-name: gz-announce; }
+.rx-radio { view-transition-name: gz-radio; }
+::view-transition-group(gz-announce), ::view-transition-group(gz-radio) { animation: none; }
+::view-transition-old(gz-announce), ::view-transition-old(gz-radio) { animation: none; opacity: 0; }
+::view-transition-new(gz-announce), ::view-transition-new(gz-radio) { animation: none; opacity: 1; mix-blend-mode: normal; }
+
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+  transform-origin: 0 50%;
+  animation-duration: .74s;
+  animation-timing-function: cubic-bezier(.55, .06, .38, .97);
+  animation-fill-mode: both;
+}
+::view-transition-old(root) { z-index: 2; animation-name: gz-sheet-lift; }
+::view-transition-new(root) { z-index: 1; animation-name: gz-sheet-under; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+@keyframes gz-sheet-lift {
+  from { transform: perspective(max(1600px, 240vw)) rotateY(0deg); filter: brightness(1); }
+  to { transform: perspective(max(1600px, 240vw)) rotateY(-90deg); filter: brightness(.68); }
+}
+@keyframes gz-sheet-under { from { filter: brightness(.78); } to { filter: brightness(1); } }
 
 /* =========================================================
    HOME — newspaper text set on its own under the hero photos
@@ -1657,6 +1681,15 @@ body {
   .gz-dukaan__sort { margin-left: 0; }
   .gz-tele__cols { columns: 1; }
 }
+/* Going back: the earlier sheet comes down from the left over the page you were reading, which falls into its shadow */
+html:active-view-transition-type(back)::view-transition-old(root) { z-index: 1; animation-name: gz-sheet-shade; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+html:active-view-transition-type(back)::view-transition-new(root) { z-index: 2; animation-name: gz-sheet-down; animation-timing-function: cubic-bezier(.4, .05, .3, 1); }
+@keyframes gz-sheet-down {
+  from { transform: perspective(max(1600px, 240vw)) rotateY(-90deg); filter: brightness(.68); }
+  to { transform: perspective(max(1600px, 240vw)) rotateY(0deg); filter: brightness(1); }
+}
+@keyframes gz-sheet-shade { from { filter: brightness(1); } to { filter: brightness(.78); } }
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .gz-deck__page.is-turn-out, .gz-deck__page.is-turn-in, .gz-press, .gz-smudge, .is-stamped { animation: none !important; }

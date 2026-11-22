@@ -34,6 +34,56 @@
     {%- endif -%}
     {% render 'rettro-meta' %}
 
+    <script>
+      /* Page turn between pages (see the view transitions in rettro-gazette.css). Going back turns the sheet back:
+         the browser's Back button, or a click on a radio station to the left of this page's (from the menu, the
+         drawer or anywhere else). Everything else turns forward. */
+      (function () {
+        var KEY = 'rettro-turn';
+        function stationOf(url) {
+          var items = document.querySelectorAll('.rx-nav__item');
+          for (var i = 0; i < items.length; i++) {
+            var links = items[i].querySelectorAll('a[href]');
+            for (var j = 0; j < links.length; j++) {
+              var u = new URL(links[j].href, location.href);
+              if (u.pathname === url.pathname && u.search === url.search) return i;
+            }
+          }
+          return -1;
+        }
+        document.addEventListener('click', function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+          try {
+            var to = new URL(a.href, location.href);
+            if (to.origin !== location.origin) return;
+            var here = stationOf(new URL(location.href));
+            if (here < 0) {
+              var on = document.querySelector('.rx-nav__item > .rx-nav__link.is-active');
+              here = on ? Array.prototype.indexOf.call(document.querySelectorAll('.rx-nav__item'), on.parentNode) : -1;
+            }
+            var there = stationOf(to);
+            sessionStorage.setItem(KEY, (here > -1 && there > -1 && there < here ? 'back' : 'fwd') + ':' + Date.now());
+          } catch (err) { /* no storage: turn forward */ }
+        });
+        window.addEventListener('pagereveal', function (e) {
+          var back = false;
+          try {
+            var act = window.navigation && window.navigation.activation;
+            if (act && act.navigationType === 'traverse' && act.from && act.entry) {
+              back = act.from.index > act.entry.index;
+            } else {
+              var v = (sessionStorage.getItem(KEY) || '').split(':');
+              back = v[0] === 'back' && Date.now() - (Number(v[1]) || 0) < 15000;
+            }
+            sessionStorage.removeItem(KEY);
+          } catch (err) { /* no storage */ }
+          if (back && e.viewTransition && e.viewTransition.types) e.viewTransition.types.add('back');
+        });
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     {%- comment -%} Every web font in one stylesheet request (it was three), so the page waits on one file instead of three before it draws {%- endcomment -%}
@@ -61,6 +111,28 @@
     <script src="{{ 'rettro-dukan.js' | asset_url }}" defer="defer"></script>
 
     {{ content_for_header }}
+
+    {%- comment -%}
+      Fetch the next page while the pointer rests on its link (or as the finger goes down on a phone), so the page
+      turn starts the moment it is clicked. Only the HTML is fetched (no scripts run). The basket, checkout and
+      account pages are never fetched early: a fetch of the account's log-out link would sign the customer out.
+    {%- endcomment -%}
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": ["/cart*", "/checkout*", "/checkouts/*", "/account*", "/apps/*", "/password*", "/admin*"] } },
+                { "not": { "selector_matches": "[rel~=nofollow], [data-no-prefetch], [download]" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}{% if settings.paper_texture != 'plain' %} paper-rich{% endif %}">
