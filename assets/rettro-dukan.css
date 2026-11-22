@@ -1140,3 +1140,11 @@ body.has-parchi .r-toast { bottom: 108px; }
   background-size: 100% 100%, 100% 1400px, auto, auto;
   box-shadow: inset 0 0 120px rgba(110, 70, 20, .2), inset 0 10px 16px -12px rgba(60, 35, 10, .45);
 }
+
+/* ---------- Dukan page, lighter and smoother ----------
+   The pouches in the Starter Box and in the Mela's cars are small WebP cut-outs inside a <picture>;
+   the wrapper adds no box, so the picture sits exactly where the <img> did. */
+.gz-sb__bob picture, .gz-mela__car picture { display: contents; }
+/* The Mela's bunting, pennants, bulbs and swinging cars rest while the wheel is off screen
+   (rettro-dukan.js sets .is-offscreen), so they do not keep the browser busy while you read the rest of the page */
+.gz-mela.is-offscreen, .gz-mela.is-offscreen * { animation-play-state: paused !important; }

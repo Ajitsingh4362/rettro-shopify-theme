@@ -93,7 +93,10 @@
         el.className = 'gz-mela__cab';
         el.style.setProperty('--a', a + 'deg');
         el.style.setProperty('--i', i);
-        el.innerHTML = '<span class="gz-mela__counter"><span class="gz-mela__hang"><span class="gz-mela__car" style="--car:' + CAR_COLOURS[i % CAR_COLOURS.length] + '"><img src="' + esc(p.c || p.i) + '" alt="" loading="lazy" decoding="async" width="200" height="300"></span></span></span>';
+        /* the small WebP cut-out (about 20 KB) when there is one; the full PNG is only the fallback */
+        var pic = '<img src="' + esc(p.c || p.i) + '" alt="" loading="lazy" decoding="async" width="200" height="300">';
+        if (p.w && p.c) pic = '<picture><source type="image/webp" srcset="' + esc(p.w) + '">' + pic + '</picture>';
+        el.innerHTML = '<span class="gz-mela__counter"><span class="gz-mela__hang"><span class="gz-mela__car" style="--car:' + CAR_COLOURS[i % CAR_COLOURS.length] + '">' + pic + '</span></span></span>';
         cabsBox.appendChild(el);
         cars.push({ el: el, p: p, a: a, counter: el.firstChild, hang: el.firstChild.firstChild });
       });
@@ -134,6 +137,8 @@
           es.forEach(function (e) {
             onScreen = e.isIntersecting;
             idle.forEach(function (a) { if (onScreen) a.play(); else a.pause(); });
+            /* the bunting, pennants, bulbs and swinging cars are CSS animations: rest them too */
+            mela.classList.toggle('is-offscreen', !onScreen);
           });
         }).observe(mela);
       }
@@ -384,8 +389,24 @@
     }, { threshold: .15 }).observe(el);
   }
 
+  /* ---------- Bullock cart: its SVG (SMIL) animation only runs while it is on screen ----------
+     SMIL never stops by itself and runs on the main thread every frame, so it is paused off screen,
+     and stays paused for visitors who ask for reduced motion. */
+  function initBail(svg) {
+    if (svg.__rxBail || typeof svg.pauseAnimations !== 'function') return;
+    svg.__rxBail = true;
+    if (reduce) { svg.pauseAnimations(); return; }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
+      });
+    }).observe(svg);
+  }
+
   function init(scope) {
     var s = scope || document;
+    s.querySelectorAll('svg.gz-bail__art').forEach(initBail);
     s.querySelectorAll('[data-starter-show]').forEach(initShow);
     s.querySelectorAll('[data-machine]').forEach(initMachine);
     s.querySelectorAll('[data-parchi]').forEach(initParchi);

@@ -80,7 +80,8 @@
       {%- elsif s.logo_style == 'text' -%}
         <span class="rx-brand__word">{{ s.logo_text | default: shop.name }}</span>
       {%- else -%}
-        <img class="rx-brand__img" src="{{ 'rettro-radio-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}">
+        {%- comment -%} The logo is shown 170–370px wide: a 400 or 800px WebP (16 / 35 KB) instead of the 1400px PNG (120 KB), which stays as the fallback {%- endcomment -%}
+        <picture><source type="image/webp" srcset="{{ 'rettro-radio-logo-400.webp' | asset_url }} 400w, {{ 'rettro-radio-logo-800.webp' | asset_url }} 800w" sizes="(max-width: 899px) min(170px, 44vw), calc(min(100vw, {{ settings.page_width | default: 1600 }}px) * .2323)"><img class="rx-brand__img" src="{{ 'rettro-radio-logo.png' | asset_url }}" width="1400" height="331" fetchpriority="high" alt="{{ s.logo_text | default: shop.name | escape }}"></picture>
       {%- endif -%}
       {%- if s.brand_tagline != blank and s.logo_style == 'text' -%}
         <span class="rx-brand__tag">{{ s.brand_tagline }}</span>
@@ -197,9 +198,9 @@
   <div class="r-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="r-drawer__head">
       {%- if settings.logo_dark != blank -%}
-        {{ settings.logo_dark | image_url: width: 600 | image_tag: class: 'r-drawer__logo', alt: shop.name }}
+        {{ settings.logo_dark | image_url: width: 600 | image_tag: class: 'r-drawer__logo', alt: shop.name, loading: 'lazy' }}
       {%- else -%}
-        <img class="r-drawer__logo" src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" alt="{{ s.logo_text | default: shop.name | escape }}">
+        <img class="r-drawer__logo" src="{{ 'rettro-logo.png' | asset_url }}" width="1400" height="331" loading="lazy" decoding="async" alt="{{ s.logo_text | default: shop.name | escape }}">
       {%- endif -%}
       <button class="r-iconbtn" type="button" data-drawer-close>{% render 'rettro-icon', name: 'close' %}<span class="r-vh">Close menu</span></button>
     </div>

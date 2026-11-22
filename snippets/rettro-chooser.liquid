@@ -100,7 +100,11 @@
           elsif kind == 'pancake' or kind == 'dosa' or kind == 'chilla'
             assign cut = kind
           endif
+          # the cars are only ~60px wide: a 240px WebP (about 20 KB) instead of the full 600 KB cut-out PNG,
+          # which stays as the fallback for browsers without WebP
+          assign cut_small = ''
           if cut != ''
+            assign cut_small = 'rettro-pouch-' | append: cut | append: '-240.webp' | asset_url
             assign cut = 'rettro-pouch-' | append: cut | append: '.png' | asset_url
           endif
           assign img = ''
@@ -109,7 +113,7 @@
           endif
         -%}
         {%- if n > 0 -%},{%- endif -%}
-        {"t":{{ p.title | json }},"u":{{ p.url | json }},"p":{{ price | json }},"i":{{ img | json }},"v":{{ v.id | json }},"one":{{ p.has_only_default_variant | json }},"k":{{ kind | json }},"c":{{ cut | json }}}
+        {"t":{{ p.title | json }},"u":{{ p.url | json }},"p":{{ price | json }},"i":{{ img | json }},"v":{{ v.id | json }},"one":{{ p.has_only_default_variant | json }},"k":{{ kind | json }},"c":{{ cut | json }},"w":{{ cut_small | json }}}
         {%- assign n = n | plus: 1 -%}
       {%- endfor -%}
     ]

@@ -80,6 +80,7 @@
   text-decoration: none;
 }
 .rx-brand__img { display: block; width: 100%; height: auto; }
+.rx-brand picture { display: contents; } /* the WebP wrapper adds no box of its own */
 .rx-brand__word {
   display: block;
   font: 700 calc(84 * var(--px)) / 1 var(--f-rx-serif);
