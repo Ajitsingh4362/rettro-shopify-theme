@@ -571,12 +571,17 @@ body.has-parchi .r-toast { bottom: 108px; }
   .gz-mela-side { order: -1; width: min(100%, 470px); margin: 0 auto; }
 }
 
-/* The shop front beside the Mela: two equal squares whose ground lines (95% down each) meet on one street */
+/* The shop front beside the Mela. Wide screens: the shop takes the larger share (1.2 : 1) and the pair fills
+   the whole width, with a wide street between them; the shop is nudged left by most of the clear margin
+   drawn into its picture. Both pictures have their ground line 5% of their width above their foot, so each
+   hangs that 5% below the row: the two ground lines then meet exactly on the row's foot, whatever the widths. */
 .gz-shopfront { margin: 0; min-width: 0; }
-.gz-shopfront__img { display: block; width: 100%; max-width: 660px; height: auto; margin: 0 auto; }
+.gz-shopfront__img { display: block; width: 100%; height: auto; }
 @media (min-width: 1000px) {
-  .gz-machine--shop { grid-template-columns: repeat(2, minmax(0, 660px)); justify-content: center; align-items: end; }
-  .gz-machine--shop .gz-mela-side { position: static; }
+  .gz-machine--shop { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); align-items: end; }
+  .gz-machine--shop .gz-shopfront { margin: 0 0 -5% -4.5%; }
+  .gz-machine--shop .gz-mela-side { position: static; margin-bottom: -5%; }
+  .gz-machine--shop .gz-mela { max-width: none; }
 }
 @media (max-width: 999px) {
   .gz-machine--shop .gz-mela-side { order: 0; }
