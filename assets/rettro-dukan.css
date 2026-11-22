@@ -1037,3 +1037,17 @@ body.has-parchi .r-toast { bottom: 108px; }
   box-shadow: none;
 }
 .gz-machine::before { content: none; }
+
+/* Three generations sits on the same paper as the home page's other newspaper sections */
+.gz-gen {
+  background: var(--gz-paper) var(--rx-grain);
+  box-shadow: none;
+}
+.gz-gen::before { content: none; }
+/* ...with the same folds, burnt edges and mottling the site gives every other newsprint section */
+.paper-rich .gz-gen {
+  background-color: var(--gz-paper);
+  background-image: var(--p70-fold-v), var(--p70-fold-h), var(--rx-grain), var(--rx-mottle);
+  background-size: 100% 100%, 100% 1400px, auto, auto;
+  box-shadow: inset 0 0 120px rgba(110, 70, 20, .2), inset 0 10px 16px -12px rgba(60, 35, 10, .45);
+}
