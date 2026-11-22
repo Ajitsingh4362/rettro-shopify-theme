@@ -853,3 +853,126 @@ body.has-parchi .r-toast { bottom: 108px; }
 .gz-mela__go { justify-self: center; }
 .gz-mela__go[hidden] { display: none; }
 @media (min-width: 1000px) { .gz-mela__go { display: none; } }
+
+/* =========================================================
+   1970s AGED NEWSPRINT for the new sections
+   Darker, yellowed newsprint with burnt edges, age spots (foxing), a chai-cup ring,
+   a fold crease, the reverse page showing through and a halftone printing screen.
+   Applied to: three generations (home), Starter Box, breakfast machine and its mela,
+   and the light surfaces inside them (plates, keys, ticket, parchi, back of the pack).
+   ========================================================= */
+:root {
+  --aged-base: #d6bf8f;
+  --aged-light: #e6d4ab;
+  --aged-ivory: #eee0bd;
+  --aged-ink: #241a10;
+  --aged-fox:
+    radial-gradient(ellipse 7% 5% at 13% 21%, rgba(128, 74, 24, .26), transparent 70%),
+    radial-gradient(ellipse 3.4% 2.6% at 17% 26%, rgba(110, 60, 18, .22), transparent 70%),
+    radial-gradient(ellipse 5% 3.5% at 79% 14%, rgba(128, 74, 24, .2), transparent 70%),
+    radial-gradient(ellipse 10% 6% at 64% 79%, rgba(128, 74, 24, .17), transparent 70%),
+    radial-gradient(ellipse 2.6% 2% at 33% 90%, rgba(100, 55, 16, .26), transparent 70%),
+    radial-gradient(ellipse 2% 1.6% at 92% 57%, rgba(100, 55, 16, .24), transparent 70%),
+    radial-gradient(ellipse 14% 9% at 45% 40%, rgba(150, 100, 40, .08), transparent 70%);
+  --aged-chai: radial-gradient(circle at 91% 86%, transparent 0 44px, rgba(118, 58, 16, .2) 45px 47px, rgba(118, 58, 16, .08) 48px 54px, transparent 56px);
+  --aged-yellow: linear-gradient(180deg, rgba(150, 98, 30, .16), transparent 22%, transparent 74%, rgba(150, 98, 30, .2));
+  --aged-burn: inset 0 0 170px rgba(88, 50, 12, .42), inset 0 0 46px rgba(70, 38, 8, .28);
+  --aged-fold: linear-gradient(90deg, transparent calc(50% - 1px), rgba(70, 42, 12, .22) calc(50% - 1px) 50%, rgba(255, 246, 220, .35) 50% calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  --aged-fold-h: linear-gradient(180deg, transparent calc(50% - 1px), rgba(70, 42, 12, .16) calc(50% - 1px) 50%, rgba(255, 246, 220, .3) 50% calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+
+/* the sheets */
+.gz-gen,
+.gz-machine {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--aged-base);
+  background-image: var(--aged-chai), var(--aged-fox), var(--aged-yellow), var(--aged-fold), var(--aged-fold-h), var(--rx-grain), var(--rx-mottle);
+  background-size: auto, auto, auto, 100% 100%, 100% 100%, auto, auto;
+  box-shadow: var(--aged-burn);
+  color: var(--aged-ink);
+}
+.gz-machine { --aged-chai: radial-gradient(circle at 6% 12%, transparent 0 40px, rgba(118, 58, 16, .18) 41px 43px, rgba(118, 58, 16, .07) 44px 50px, transparent 52px); }
+/* the reverse page showing through in faint columns, and the halftone screen of the press */
+.gz-gen::before,
+.gz-machine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(40, 26, 12, .032) 10px 12px),
+    radial-gradient(rgba(40, 26, 12, .14) 30%, transparent 34%) 0 0 / 3px 3px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 14px), transparent calc(25% - 14px) 25%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 14px), transparent calc(25% - 14px) 25%);
+  opacity: .8;
+  mix-blend-mode: multiply;
+}
+.gz-gen .gz-dateline,
+.gz-gen__deck { border-color: rgba(36, 26, 16, .75); }
+
+/* Starter Box: a clipping pasted on the page, edges browned with age */
+.gz-starter {
+  background-color: var(--aged-light);
+  background-image: var(--aged-fox), var(--aged-yellow), var(--rx-grain);
+  box-shadow: inset 0 0 70px rgba(96, 56, 14, .34), 2px 3px 0 rgba(40, 24, 8, .18), 0 10px 18px -12px rgba(40, 24, 8, .5);
+}
+
+/* plates in the three generations */
+.gz-gen__plate {
+  background-color: var(--aged-ivory);
+  background-image: radial-gradient(ellipse 18% 10% at 84% 8%, rgba(128, 74, 24, .16), transparent 70%), radial-gradient(ellipse 10% 7% at 10% 92%, rgba(128, 74, 24, .14), transparent 70%), var(--rx-grain);
+  box-shadow: inset 0 0 0 3px var(--aged-ivory), inset 0 0 0 4px rgba(74, 58, 42, .5), inset 0 0 40px rgba(110, 66, 18, .22);
+}
+.gz-gen__year { color: #8e2015; }
+.gz-gen .gz-chulha__art, .gz-gen .gz-tiffin { filter: sepia(.35) saturate(.9) brightness(.96); }
+
+/* the machine: worn enamel with rust at the corners */
+.gz-machine__cabinet {
+  --enamel: #8a2216;
+  --enamel-lo: #5e140c;
+  background:
+    radial-gradient(ellipse 9% 6% at 4% 97%, rgba(92, 46, 10, .7), transparent 70%),
+    radial-gradient(ellipse 6% 4% at 97% 94%, rgba(92, 46, 10, .6), transparent 70%),
+    radial-gradient(ellipse 4% 3% at 96% 6%, rgba(92, 46, 10, .55), transparent 70%),
+    radial-gradient(ellipse 3% 2% at 22% 99%, rgba(60, 30, 8, .6), transparent 70%),
+    repeating-linear-gradient(100deg, transparent 0 46px, rgba(255, 230, 200, .05) 46px 47px, transparent 47px 120px),
+    var(--rx-grain),
+    linear-gradient(180deg, #932518 0, #7e1d12 100%);
+  box-shadow: inset 0 0 0 6px var(--enamel), inset 0 0 0 7.5px rgba(238, 224, 189, .45), inset 0 0 60px rgba(40, 10, 4, .45), 0 18px 30px -18px rgba(40, 20, 10, .6);
+}
+.gz-machine__face {
+  background-color: var(--aged-ivory);
+  background-image: radial-gradient(ellipse 14% 10% at 92% 12%, rgba(128, 74, 24, .18), transparent 70%), radial-gradient(ellipse 8% 6% at 6% 90%, rgba(128, 74, 24, .16), transparent 70%), var(--rx-grain);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, .1), inset 0 0 50px rgba(110, 66, 18, .24);
+}
+.gz-machine__title { color: #f0e2c0; }
+.gz-key { background: linear-gradient(#f2e4c2, #d8c497); }
+.gz-key:hover:not(:disabled) { background: linear-gradient(#f6e9ca, #dfcca2); }
+.gz-key[aria-pressed="true"] { background: linear-gradient(#e7b98c, #cf9a66); }
+.gz-ticket { background-color: #e2cd9e; box-shadow: inset 0 0 30px rgba(110, 66, 18, .28), 0 8px 14px -8px rgba(0, 0, 0, .5); }
+
+/* the parchi and the back of every pack go yellow too */
+.gz-parchi__paper {
+  background:
+    radial-gradient(ellipse 10% 40% at 96% 70%, rgba(128, 74, 24, .16), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 23px, rgba(60, 80, 120, .14) 23px 24px),
+    #ecdfbd;
+}
+.gz-pad__back {
+  background-color: var(--aged-ivory);
+  background-image: radial-gradient(ellipse 22% 14% at 90% 8%, rgba(128, 74, 24, .16), transparent 70%), var(--rx-grain);
+  box-shadow: inset 0 0 0 4px var(--aged-ivory), inset 0 0 0 5px var(--gz-rule-soft), inset 0 0 30px rgba(110, 66, 18, .2);
+}
+
+@media (max-width: 749px) {
+  /* smaller sheets: fewer, smaller marks so the page does not look dirty */
+  .gz-gen, .gz-machine { box-shadow: inset 0 0 90px rgba(88, 50, 12, .36); }
+  .gz-gen::before, .gz-machine::before { -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(50% - 10px), transparent calc(50% - 10px) 50%); mask: repeating-linear-gradient(90deg, #000 0 calc(50% - 10px), transparent calc(50% - 10px) 50%); }
+}
+/* the mela and the stamps share the same old paper */
+.gz-mela__back { filter: sepia(.32) saturate(.85) brightness(.95); }
+.gz-mela__flag { background-color: var(--aged-ivory); background-image: var(--rx-grain); box-shadow: 1cqi 1cqi 0 var(--gz-red), inset 0 0 3cqi rgba(110, 66, 18, .25); }
+.gz-sb__stamp { background: rgba(232, 214, 170, .94); box-shadow: 0 0 0 3px rgba(232, 214, 170, .94); }
+.gz-ticket__stamp { opacity: .75; }
