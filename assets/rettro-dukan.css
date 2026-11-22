@@ -1,0 +1,361 @@
+/* =========================================================
+   Rettro Dukan: the breakfast machine, the Starter Box banner,
+   the turn-over pack on every product card and the parchi.
+   ========================================================= */
+
+/* ---------- Product card: turn the pack over to read the back ---------- */
+.gz-pad__flip { position: relative; margin: 10px 0 8px; perspective: 1100px; }
+.gz-pad__flipper {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.3, 1.25, .4, 1);
+}
+.gz-pad__flipper > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gz-pad__flipper > .gz-pad__media { margin: 0; }
+.gz-pad__flip.is-turned .gz-pad__flipper { transform: rotateY(180deg); }
+.gz-pad__back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 12px 36px;
+  background: #fbf6e9;
+  border: 1.5px solid var(--gz-ink);
+  box-shadow: inset 0 0 0 4px #fbf6e9, inset 0 0 0 5px var(--gz-rule-soft);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: var(--f-gz-serif);
+}
+.gz-pad__back-head {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gz-ink);
+  font: 400 clamp(16px, 9cqi, 22px) / 1.05 var(--f-gz-ad);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.gz-pad__steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 6px; }
+.gz-pad__steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  font-size: clamp(12.5px, 5.4cqi, 14.5px);
+  line-height: 1.28;
+}
+.gz-pad__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--gz-red);
+  color: #f6ead0;
+  font: 600 .82em / 1 var(--f-gz-cond);
+}
+.gz-pad__back-line { margin: 0; font-size: 14px; font-style: italic; }
+.gz-pad__facts { display: grid; gap: 0; margin: auto 0 0; border-top: 1px solid var(--gz-ink); }
+.gz-pad__facts div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--gz-rule-soft); font-size: clamp(11.5px, 5cqi, 13px); }
+.gz-pad__facts dt { font-weight: 600; }
+.gz-pad__facts dd { margin: 0; text-align: right; }
+.gz-pad__turn {
+  position: absolute;
+  z-index: 3;
+  right: -4px;
+  bottom: -4px;
+  padding: 5px 9px 5px 26px;
+  border: 1.5px solid var(--gz-ink);
+  background: var(--gz-paper-hi) no-repeat 8px 50% / 13px 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8a5.5 5.5 0 0 1 9.6-3.7M13.5 8a5.5 5.5 0 0 1-9.6 3.7' fill='none' stroke='%23221c17' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M12.6 1.6v3.2H9.4M3.4 14.4v-3.2h3.2' fill='none' stroke='%23221c17' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: var(--gz-ink);
+  font: 600 12px / 1.1 var(--f-gz-cond);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--gz-ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.gz-pad__turn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--gz-ink); }
+.gz-pad__turn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--gz-ink); }
+.gz-pad__turn:focus-visible { outline: 2px dashed var(--gz-red); outline-offset: 3px; }
+.gz-pad__turn-back, .gz-pad__flip.is-turned .gz-pad__turn-front { display: none; }
+.gz-pad__flip.is-turned .gz-pad__turn-back { display: inline; }
+/* the front's price burst stays with the front; while turned, the back's own reading is the focus */
+.gz-pad__flip.is-turned .gz-pad__media { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .gz-pad__flipper { transition: none; } }
+
+/* ---------- Starter Box: a first-order advertisement across the page ---------- */
+.gz-starter {
+  display: grid;
+  grid-template-columns: minmax(120px, 210px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  margin: 18px var(--gz-pad) 0;
+  padding: 14px clamp(14px, 2.4vw, 28px);
+  background: var(--gz-paper-hi) var(--rx-grain);
+  border: 3px solid var(--gz-ink);
+  outline: 1px solid var(--gz-ink);
+  outline-offset: -8px;
+}
+.gz-starter__pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.gz-starter__pic::before { /* 1970s sunburst behind the box */
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(155, 35, 24, .16) 0 7deg, transparent 7deg 15deg);
+  animation: gz-sun 40s linear infinite;
+}
+@keyframes gz-sun { to { rotate: 360deg; } }
+.gz-starter__pic img { width: 82%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(40, 25, 10, .3)); }
+.gz-starter__pic .gz-art { width: 80%; color: var(--gz-ink-2); }
+.gz-starter__hi { margin: 0; font: 400 clamp(26px, 3.2vw, 44px) / 1.15 "Tiro Devanagari Hindi", serif; color: var(--gz-red); -webkit-text-stroke: .02em currentColor; }
+.gz-starter__title { margin: 2px 0 6px; font: 400 clamp(22px, 2.6vw, 36px) / 1 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .01em; text-shadow: var(--gz-misreg); }
+.gz-starter__text { margin: 0; max-width: 56ch; font: 400 clamp(14.5px, 1.15vw, 16px) / 1.45 var(--f-gz-serif); color: var(--gz-ink-2); }
+.gz-starter__name { margin: 6px 0 0; font: italic 600 15px / 1.3 var(--f-gz-serif); }
+.gz-starter__name a { color: inherit; }
+.gz-starter__buy { display: grid; justify-items: center; gap: 10px; padding-left: clamp(14px, 2.4vw, 28px); border-left: 1px dashed var(--gz-rule); }
+.gz-starter__price { display: grid; justify-items: center; margin: 0; font: 400 clamp(34px, 3.6vw, 52px) / .95 "Abril Fatface", var(--f-gz-serif); color: var(--gz-red); }
+.gz-starter__price small { font: italic 400 14px / 1 var(--f-gz-serif); color: var(--gz-ink); }
+@media (max-width: 749px) {
+  .gz-starter { grid-template-columns: 96px minmax(0, 1fr); }
+  .gz-starter__hi { font-size: 22px; }
+  .gz-starter__title { font-size: 20px; }
+  .gz-starter__buy { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 10px 0 0; border-left: 0; border-top: 1px dashed var(--gz-rule); }
+}
+@media (prefers-reduced-motion: reduce) { .gz-starter__pic::before { animation: none; } }
+
+/* ---------- Carousel heading when the shelf sits above it ---------- */
+.gz-dukaan__special { padding: 26px var(--gz-pad) 4px; text-align: center; }
+
+/* ---------- The breakfast machine ---------- */
+.gz-machine {
+  padding: clamp(26px, 3.4vw, 44px) var(--gz-pad);
+  border-bottom: 4px double var(--gz-rule);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(155, 35, 24, .07), transparent 60%),
+    var(--gz-paper) var(--rx-grain);
+}
+.gz-machine__cabinet {
+  --enamel: #9b2318;
+  --enamel-lo: #6f160f;
+  --cream: #f6edd6;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.6vw, 34px) 18px;
+  background: linear-gradient(180deg, var(--enamel) 0, var(--enamel) 100%);
+  border: 3px solid var(--gz-ink);
+  border-radius: 26px 26px 10px 10px;
+  box-shadow: inset 0 0 0 6px var(--enamel), inset 0 0 0 7.5px rgba(246, 237, 214, .55), 0 18px 30px -18px rgba(40, 20, 10, .55);
+  color: var(--cream);
+}
+.gz-machine__crown { display: grid; justify-items: center; gap: 2px; padding: 22px 10px 16px; text-align: center; }
+.gz-machine__hi { margin: 0; font: 400 clamp(17px, 1.8vw, 22px) / 1.2 "Tiro Devanagari Hindi", serif; color: #f2c46d; }
+.gz-machine__title { margin: 0; font: 400 clamp(30px, 4vw, 54px) / 1 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .02em; text-shadow: 2px 2px 0 var(--enamel-lo); }
+.gz-machine__note { margin: 4px 0 0; font: italic 400 clamp(14px, 1.2vw, 16px) / 1.35 var(--f-gz-serif); color: rgba(246, 237, 214, .88); }
+
+.gz-machine__face {
+  display: grid;
+  grid-template-columns: clamp(130px, 18vw, 190px) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 34px);
+  align-items: center;
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--cream) var(--rx-grain);
+  border: 2px solid var(--gz-ink);
+  border-radius: 14px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, .08);
+  color: var(--gz-ink);
+}
+.gz-machine__dial { position: relative; display: grid; justify-items: center; gap: 4px; color: var(--gz-ink); }
+.gz-machine__dial svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .12)); }
+.gz-machine__needle { transform-origin: 60px 60px; transform: rotate(var(--needle, 0deg)); transition: transform .7s cubic-bezier(.3, 1.6, .5, 1); }
+.gz-machine__dial-word { font: 400 15px / 1 "Tiro Devanagari Hindi", serif; color: var(--gz-red); }
+
+.gz-machine__panel { display: grid; gap: 12px; min-width: 0; }
+.gz-machine__q { margin: 0; padding: 0; border: 0; min-width: 0; transition: opacity .25s ease; }
+.gz-machine__q:disabled { opacity: .38; }
+.gz-machine__q legend { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; padding: 0; font: 700 clamp(16px, 1.4vw, 19px) / 1.2 var(--f-gz-serif); font-variation-settings: "wdth" 80; }
+.gz-machine__qno { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--gz-ink); color: var(--cream); font: 600 .8em / 1 var(--f-gz-cond); }
+.gz-machine__q.is-on .gz-machine__qno { background: var(--gz-red); }
+.gz-machine__keys { display: flex; flex-wrap: wrap; gap: 9px; }
+.gz-key {
+  position: relative;
+  min-height: 44px;
+  padding: 9px 16px 11px;
+  border: 2px solid var(--gz-ink);
+  border-radius: 9px;
+  background: linear-gradient(#fffaf0, #eadfc4);
+  color: var(--gz-ink);
+  font: 600 clamp(14px, 1.15vw, 15.5px) / 1.15 var(--f-gz-serif);
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--gz-ink), 0 7px 8px -3px rgba(40, 25, 10, .35);
+  transform: translateY(0);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.gz-key:hover:not(:disabled) { background: linear-gradient(#fffdf6, #efe5cc); }
+.gz-key:active:not(:disabled), .gz-key[aria-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--gz-ink), 0 2px 3px -1px rgba(40, 25, 10, .3);
+}
+.gz-key[aria-pressed="true"] { background: linear-gradient(#f3c9a0, #e9b27e); }
+.gz-key:focus-visible { outline: 3px dashed var(--gz-red); outline-offset: 3px; }
+.gz-key:disabled { cursor: default; }
+
+/* ticket slot and the ticket */
+.gz-machine__slot { display: grid; justify-items: center; padding-top: 16px; }
+.gz-machine__slot-mouth {
+  display: block;
+  width: min(440px, 86%);
+  height: 12px;
+  border-radius: 7px;
+  background: #1b1410;
+  box-shadow: inset 0 3px 4px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .25);
+}
+.gz-machine__ticketwrap { width: min(420px, 82%); overflow: hidden; margin-top: -6px; padding: 0 8px 12px; }
+.gz-machine__slot-label { margin: 2px 0 0; font: italic 400 13px / 1.2 var(--f-gz-serif); color: rgba(246, 237, 214, .85); }
+.gz-machine.has-ticket .gz-machine__slot-label { display: none; }
+
+.gz-ticket {
+  --punch: 9px;
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 16px 22px 18px;
+  background: #efe1bd var(--rx-grain);
+  color: var(--gz-ink);
+  font-family: "Courier Prime", "Courier New", monospace;
+  /* perforated sides, like a printed platform ticket */
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 51% 14px repeat-y, radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 100% 0 / 51% 14px repeat-y;
+  mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 51% 14px repeat-y, radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 100% 0 / 51% 14px repeat-y;
+  box-shadow: 0 8px 14px -8px rgba(0, 0, 0, .5);
+}
+.gz-ticket[hidden] { display: none; }
+.gz-ticket.is-printing { animation: gz-print 1.15s steps(9, end) both; }
+@keyframes gz-print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.gz-ticket__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0; padding-bottom: 6px; border-bottom: 1.5px dashed var(--gz-ink); font-size: 12.5px; letter-spacing: .04em; }
+.gz-ticket__for { margin: 0; font: 400 19px / 1.2 "Tiro Devanagari Hindi", serif; color: var(--gz-red); text-align: center; }
+.gz-ticket__body { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; }
+.gz-ticket__img { display: block; width: 92px; aspect-ratio: 1; object-fit: contain; background: #fffaf0; border: 1px solid rgba(34, 28, 23, .45); padding: 4px; }
+.gz-ticket__name { margin: 0 0 4px; font: 700 18px / 1.15 var(--f-gz-serif); font-variation-settings: "wdth" 80; }
+.gz-ticket__name a { color: inherit; text-decoration: none; }
+.gz-ticket__why { margin: 0; font-size: 13.5px; line-height: 1.38; }
+.gz-ticket__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1.5px dashed var(--gz-ink); }
+.gz-ticket__price { font: 700 22px / 1 "Courier Prime", monospace; color: var(--gz-red); }
+.gz-ticket__buy form { margin: 0; }
+.gz-ticket__alt { margin: 0; font-size: 12.5px; line-height: 1.35; }
+.gz-ticket__alt a { color: inherit; }
+.gz-ticket__again { justify-self: center; padding: 2px 4px; border: 0; background: none; color: var(--gz-ink); font: 700 12.5px / 1.2 "Courier Prime", monospace; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gz-ticket__stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding: 3px 8px;
+  border: 2px solid var(--gz-red);
+  border-radius: 4px;
+  color: var(--gz-red);
+  font: 700 11px / 1 var(--f-gz-cond);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+
+@media (max-width: 699px) {
+  .gz-machine__cabinet { border-radius: 18px 18px 8px 8px; }
+  .gz-machine__face { grid-template-columns: minmax(0, 1fr); }
+  .gz-machine__dial { width: 110px; margin: 0 auto; }
+  .gz-machine__dial-word { display: none; }
+  .gz-key { flex: 1 1 auto; }
+  .gz-machine__ticketwrap, .gz-machine__slot-mouth { width: 100%; }
+  .gz-ticket { padding: 14px 18px 16px; }
+  .gz-ticket__stamp { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-machine__needle, .gz-key { transition: none; }
+  .gz-ticket.is-printing { animation: none; }
+}
+
+/* ---------- Dukan ki parchi ---------- */
+.gz-parchi {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 0;
+  width: min(760px, 100%);
+  translate: -50% 0;
+  padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.gz-parchi[hidden] { display: none; }
+.gz-parchi__paper {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 16px 16px 12px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 23px, rgba(60, 90, 140, .16) 23px 24px),
+    #fbf5e3;
+  color: var(--gz-ink);
+  border: 1px solid rgba(34, 28, 23, .35);
+  border-top: 0;
+  box-shadow: 0 -2px 0 rgba(34, 28, 23, .05), 0 10px 30px -6px rgba(30, 20, 10, .45);
+  /* torn edge along the top, like a slip torn off the shopkeeper's pad */
+  -webkit-mask: linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat, conic-gradient(from -37deg at 50% 100%, #000 74deg, transparent 0) 0 0 / 12px 8px repeat-x;
+  mask: linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat, conic-gradient(from -37deg at 50% 100%, #000 74deg, transparent 0) 0 0 / 12px 8px repeat-x;
+}
+.gz-parchi.is-new .gz-parchi__paper { animation: gz-parchi-in .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes gz-parchi-in { from { transform: translateY(110%) rotate(-1.5deg); } }
+.gz-parchi.is-bumped .gz-parchi__total { animation: gz-parchi-ink .6s ease both; }
+@keyframes gz-parchi-ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.gz-parchi__label { display: grid; margin: 0; font: 400 17px / 1.1 "Tiro Devanagari Hindi", serif; color: var(--gz-red); }
+.gz-parchi__count { font: 700 13px / 1.3 "Courier Prime", monospace; color: var(--gz-ink); }
+.gz-parchi__total { margin: 0; font: 700 clamp(26px, 3vw, 32px) / 1 var(--f-gz-hand); color: #1f3a6b; white-space: nowrap; }
+.gz-parchi__free { display: grid; gap: 5px; min-width: 0; }
+.gz-parchi__line { margin: 0; font: 400 13.5px / 1.25 var(--f-gz-serif); }
+.gz-parchi__line strong { color: var(--gz-red); }
+.gz-parchi__bar { position: relative; display: block; height: 7px; border: 1px solid var(--gz-ink); border-radius: 4px; background: #fffaf0; overflow: hidden; }
+.gz-parchi__bar span { position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); background: repeating-linear-gradient(-45deg, var(--gz-red) 0 5px, #b8392b 5px 10px); transition: width .6s cubic-bezier(.3, 1, .4, 1); }
+.gz-parchi.is-free .gz-parchi__bar span { background: #3f6b2a; }
+.gz-parchi__go { white-space: nowrap; }
+body.has-parchi { padding-bottom: 96px; }
+body.has-parchi .r-toast { bottom: 108px; }
+@media (max-width: 599px) {
+  .gz-parchi { padding: 0 0 env(safe-area-inset-bottom, 0px); }
+  .gz-parchi__paper { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 12px 10px; }
+  .gz-parchi__label { grid-column: 1; }
+  .gz-parchi__total { grid-column: 2; }
+  .gz-parchi__go { grid-column: 3; grid-row: 1; padding-inline: 12px; }
+  .gz-parchi__free { grid-column: 1 / -1; }
+  body.has-parchi { padding-bottom: 124px; }
+  body.has-parchi .r-toast { bottom: 136px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-parchi.is-new .gz-parchi__paper, .gz-parchi.is-bumped .gz-parchi__total { animation: none; }
+}
+
+/* small cards (two to a row on phones): a tighter back and a shorter turn button */
+@container (max-width: 240px) {
+  .gz-pad__back { padding: 8px 8px 30px; gap: 5px; box-shadow: inset 0 0 0 3px #fbf6e9, inset 0 0 0 4px var(--gz-rule-soft); }
+  .gz-pad__back-head { font-size: 14px; }
+  .gz-pad__steps { gap: 4px; }
+  .gz-pad__steps li { font-size: 11.5px; line-height: 1.22; gap: 4px; grid-template-columns: 1.45em minmax(0, 1fr); }
+  .gz-pad__facts div { font-size: 11px; padding: 2px 0; }
+  .gz-pad__facts div:nth-child(n+2) { display: none; }
+  .gz-pad__turn { padding: 4px 7px 4px 21px; background-position: 6px 50%; background-size: 11px 11px; font-size: 10.5px; white-space: nowrap; }
+}

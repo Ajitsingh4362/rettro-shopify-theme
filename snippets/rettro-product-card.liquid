@@ -56,10 +56,33 @@
     endcapture
     assign art_svg = art_svg | strip
   endif
+  # Back of the pack: how to make it (from the store's own recipe copy), protein printed on the pack
+  assign uid = uid | default: section.id | default: 'c'
+  assign hay_b = product.title | append: ' ' | append: product.description | strip_html | downcase
+  assign steps = ''
+  case ptype
+    when 'Pancake Mix'
+      assign steps = 'Add water or milk, as on the pack|Whisk to a smooth batter|Pour on a hot tawa, flip once'
+    when 'Dosa Mix'
+      assign steps = 'Whisk with water to a pouring batter|Rest it for five minutes|Spread thin on a hot tawa'
+    when 'Chilla Mix'
+      assign steps = 'Whisk with water, rest five minutes|Pour a ladle and spread it thin|Oil the edges, flip once it lifts'
+    when 'Cereal'
+      assign steps = 'Pour a bowl|Add cold or warm milk|Eat while it crunches'
+  endcase
+  assign steps = steps | split: '|'
+  assign protein = ''
+  if hay_b contains '24g'
+    assign protein = '24g'
+  elsif hay_b contains '19g'
+    assign protein = '19g'
+  endif
   assign price = product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
 -%}
 <article class="gz-pad">
   <p class="gz-pad__kicker"><span>{{ ptype }}</span></p>
+  <div class="gz-pad__flip" data-pack-flip>
+  <div class="gz-pad__flipper">
   <a class="gz-pad__media{% if art_svg != blank %} has-art has-art--{% if product.featured_media == blank %}art_pack{% else %}{{ card_style }}{% endif %}{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if art_svg != blank and card_style == 'art_pack' or art_svg != blank and product.featured_media == blank -%}
       <span class="gz-pad__art">{{ art_svg }}</span>
@@ -77,6 +100,26 @@
     <span class="gz-burst"><small>{% if product.price_varies %}From{% else %}Only{% endif %}</small>{{ price }}</span>
     {%- if product.compare_at_price > product.price -%}<span class="gz-pad__save">Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span>{%- endif -%}
   </a>
+    <div class="gz-pad__back" id="PackBack-{{ product.id }}-{{ uid }}" aria-hidden="true">
+      <p class="gz-pad__back-head">Pack ke peeche</p>
+      {%- if steps.size > 0 -%}
+        <ol class="gz-pad__steps">
+          {%- for st in steps -%}<li>{{ st }}</li>{%- endfor -%}
+        </ol>
+      {%- else -%}
+        <p class="gz-pad__back-line">Every pack carries its own recipe on the back.</p>
+      {%- endif -%}
+      <dl class="gz-pad__facts">
+        {%- if protein != blank -%}<div><dt>Protein</dt><dd>{{ protein }} per 100g</dd></div>{%- endif -%}
+        {%- if variant.weight > 0 -%}<div><dt>Pack</dt><dd>{{ variant.weight | weight_with_unit: variant.weight_unit }}</dd></div>{%- endif -%}
+        <div><dt>Once open</dt><dd>Use within 30 days</dd></div>
+      </dl>
+    </div>
+  </div>
+  <button type="button" class="gz-pad__turn" aria-expanded="false" aria-controls="PackBack-{{ product.id }}-{{ uid }}" data-pack-turn>
+    <span class="gz-pad__turn-front">Pack palto</span><span class="gz-pad__turn-back">Saamne se dekho</span>
+  </button>
+  </div>
   <h3 class="gz-pad__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
   {%- if desc != blank -%}<p class="gz-pad__copy">{{ desc }}</p>{%- endif -%}
 

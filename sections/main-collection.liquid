@@ -105,9 +105,42 @@
             assign glance_on = true
           endif
         -%}
+        {%- liquid
+          assign glance_top = false
+          if glance_on and s.glance_position == 'top'
+            assign glance_top = true
+          endif
+        -%}
+        {%- capture glance_html -%}
+          {%- comment -%}
+            Every product on one shelf (above or below the circular carousel), so a visitor need not wait for it to turn:
+            photo, price and Add to cart on each card.
+          {%- endcomment -%}
+          <div class="gz-glance" id="Glance-{{ section.id }}">
+            <header class="gz-glance__head">
+              {%- if s.glance_title_hi != blank -%}<p class="gz-glance__hi" lang="hi">{{ s.glance_title_hi }}</p>{%- endif -%}
+              {%- if s.glance_title != blank -%}<h2 class="gz-glance__title">{{ s.glance_title }}</h2>{%- endif -%}
+              {%- if s.glance_note != blank -%}<p class="gz-glance__note">{{ s.glance_note }}</p>{%- endif -%}
+            </header>
+            <div class="gz-dukaan__grid gz-glance__grid">
+              {%- for product in collection.products -%}
+                {% render 'rettro-product-card', product: product, uid: section.id %}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endcapture -%}
+        {%- if is_all and s.show_starter -%}{% render 'rettro-starter', s: s %}{%- endif -%}
+        {%- if glance_top -%}{{ glance_html }}{%- endif -%}
+        {%- if is_all and s.show_chooser -%}{% render 'rettro-chooser', s: s, id: section.id %}{%- endif -%}
+        {%- if glance_top and s.special_title != blank -%}
+          <header class="gz-dukaan__special">
+            {%- if s.special_title_hi != blank -%}<p class="gz-glance__hi" lang="hi">{{ s.special_title_hi }}</p>{%- endif -%}
+            <h2 class="gz-glance__title">{{ s.special_title }}</h2>
+          </header>
+        {%- endif -%}
         <div class="gz-dukaan__sheet{% if side_on %} has-side{% endif %}">
           <div class="gz-dukaan__main">
-            <p class="gz-dukaan__count">{{ count_line }}{%- if glance_on -%}<span aria-hidden="true"> &middot; </span><a class="gz-dukaan__jump" href="#Glance-{{ section.id }}">{{ s.glance_link | default: 'See them all at a glance' }} <span aria-hidden="true">&darr;</span></a>{%- endif -%}</p>
+            <p class="gz-dukaan__count">{{ count_line }}{%- if glance_on and glance_top == false -%}<span aria-hidden="true"> &middot; </span><a class="gz-dukaan__jump" href="#Glance-{{ section.id }}">{{ s.glance_link | default: 'See them all at a glance' }} <span aria-hidden="true">&darr;</span></a>{%- endif -%}</p>
             {% render 'rettro-ring', ads: cards, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: heading, class: 'gz-ring--dukaan' %}
             {%- if s.show_tips -%}{%- render 'rettro-shop-tips', s: s, id: section.id, class: 'gz-tips--strip' -%}{%- endif -%}
           </div>
@@ -120,24 +153,7 @@
           {%- endif -%}
         </div>
 
-        {%- if glance_on -%}
-          {%- comment -%}
-            Every product on one shelf under the circular carousel, so a visitor need not wait for it to turn:
-            photo, price and Add to cart on each card.
-          {%- endcomment -%}
-          <div class="gz-glance" id="Glance-{{ section.id }}">
-            <header class="gz-glance__head">
-              {%- if s.glance_title_hi != blank -%}<p class="gz-glance__hi" lang="hi">{{ s.glance_title_hi }}</p>{%- endif -%}
-              {%- if s.glance_title != blank -%}<h2 class="gz-glance__title">{{ s.glance_title }}</h2>{%- endif -%}
-              {%- if s.glance_note != blank -%}<p class="gz-glance__note">{{ s.glance_note }}</p>{%- endif -%}
-            </header>
-            <div class="gz-dukaan__grid gz-glance__grid">
-              {%- for product in collection.products -%}
-                {% render 'rettro-product-card', product: product %}
-              {%- endfor -%}
-            </div>
-          </div>
-        {%- endif -%}
+        {%- if glance_on and glance_top == false -%}{{ glance_html }}{%- endif -%}
 
       {%- elsif s.layout == 'carousel' -%}
         <p class="gz-dukaan__count">{{ count_line }}</p>
@@ -171,6 +187,7 @@
       </div>
     {%- endif -%}
   </div>
+{%- if s.show_parchi -%}{% render 'rettro-parchi' %}{%- endif -%}
 </section>
 
 {% schema %}
@@ -238,6 +255,23 @@
     { "type": "text", "id": "glance_title", "label": "Shelf: title", "default": "Every mix at a glance" },
     { "type": "text", "id": "glance_note", "label": "Shelf: line under the title", "default": "Price and Add to cart on every pack. No waiting for the carousel." },
     { "type": "text", "id": "glance_link", "label": "Link under the carousel", "default": "See them all at a glance" },
+    { "type": "select", "id": "glance_position", "label": "Every-mix shelf sits", "options": [ { "value": "top", "label": "Above the circular carousel" }, { "value": "bottom", "label": "Below the circular carousel" } ], "default": "top" },
+    { "type": "text", "id": "special_title_hi", "label": "Carousel heading: Hindi line", "default": "आज का स्पेशल" },
+    { "type": "text", "id": "special_title", "label": "Carousel heading (when the shelf is above it)", "default": "Today’s specials" },
+    { "type": "header", "content": "Starter Box banner" },
+    { "type": "checkbox", "id": "show_starter", "label": "Show the Starter Box banner", "default": true, "info": "Appears by itself once a product with \"starter\" in its title is on sale, or pick one below." },
+    { "type": "product", "id": "starter_product", "label": "Starter Box product" },
+    { "type": "text", "id": "starter_hi", "label": "Hindi line", "default": "पहली बार? सब चख लो" },
+    { "type": "text", "id": "starter_title", "label": "Headline", "default": "New here? Taste every mix first." },
+    { "type": "text", "id": "starter_text", "label": "Text", "default": "One box with each Rettro mix, so the family can pick a favourite before you buy the big packs." },
+    { "type": "text", "id": "starter_cta", "label": "Button", "default": "Add the box" },
+    { "type": "header", "content": "Breakfast machine" },
+    { "type": "checkbox", "id": "show_chooser", "label": "Show 'Which mix is yours?'", "default": true },
+    { "type": "text", "id": "chooser_hi", "label": "Hindi line", "default": "रेट्रो नाश्ता मशीन" },
+    { "type": "text", "id": "chooser_title", "label": "Heading", "default": "Which mix is yours?" },
+    { "type": "text", "id": "chooser_note", "label": "Line under the heading", "default": "Three questions, one ticket. Press a button to begin." },
+    { "type": "header", "content": "Basket slip" },
+    { "type": "checkbox", "id": "show_parchi", "label": "Show the parchi at the foot of the screen", "default": true, "info": "Total, packs in the basket and how far it is from free delivery." },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
   ],
   "blocks": [

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Dukan ki parchi: a kirana shopping slip pinned to the foot of the screen on the shop pages. It shows
+  how many packs are in the basket, the total written in pen, and how far the basket is from free
+  delivery. Hidden while the basket is empty; rettro-dukan.js keeps it up to date after every Add to cart.
+  {% render 'rettro-parchi' %}
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0 | times: 100
+-%}
+<div class="gz-parchi" data-parchi data-threshold="{{ threshold }}" data-count="{{ cart.item_count }}" data-total="{{ cart.total_price }}"{% if cart.item_count == 0 %} hidden{% endif %}>
+  <div class="gz-parchi__paper">
+    <p class="gz-parchi__label"><span lang="hi">आपकी पर्ची</span> <span class="gz-parchi__count" data-parchi-count>{{ cart.item_count }} {{ cart.item_count | pluralize: 'pack', 'packs' }}</span></p>
+    <p class="gz-parchi__total" data-parchi-total>{{ cart.total_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</p>
+    {%- if threshold > 0 -%}
+      <div class="gz-parchi__free">
+        <p class="gz-parchi__line" data-parchi-line></p>
+        <span class="gz-parchi__bar" aria-hidden="true"><span data-parchi-bar></span></span>
+      </div>
+    {%- endif -%}
+    <a class="gz-btn gz-parchi__go" href="{{ routes.cart_url }}">See my parchi</a>
+  </div>
+</div>

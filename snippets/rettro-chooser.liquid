@@ -1,0 +1,110 @@
+{%- comment -%}
+  "Kaunsa mix aapke liye?" - a breakfast-finder dressed as the coin-op weighing machine that stood on
+  every railway platform and printed a ticket with your weight and your fortune. Three questions
+  (who it is for, when it is eaten, sweet or savoury), one push-button press each; the machine then
+  prints a ticket naming the mix that fits, with its price and Add to cart.
+  The shop's own products are scored in rettro-dukan.js by kind (pancake, dosa, chilla, cereal, box),
+  worked out here from each product's type or title.
+  {% render 'rettro-chooser', s: section.settings, id: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign pool = collections.all.products
+  assign n = 0
+-%}
+<section class="gz-machine" id="Machine-{{ id }}" data-machine aria-labelledby="MachineTitle-{{ id }}">
+  <div class="gz-machine__cabinet">
+    <header class="gz-machine__crown">
+      {%- if s.chooser_hi != blank -%}<p class="gz-machine__hi" lang="hi">{{ s.chooser_hi }}</p>{%- endif -%}
+      <h2 class="gz-machine__title" id="MachineTitle-{{ id }}">{{ s.chooser_title | default: 'Which mix is yours?' }}</h2>
+      {%- if s.chooser_note != blank -%}<p class="gz-machine__note">{{ s.chooser_note }}</p>{%- endif -%}
+    </header>
+
+    <div class="gz-machine__face">
+      <div class="gz-machine__dial" aria-hidden="true">
+        <svg viewBox="0 0 120 120" focusable="false">
+          <circle cx="60" cy="60" r="56" fill="#f6edd6" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width=".8"/>
+          <path d="M100.7 36.5l-6.9 4M60 107v-8M19.3 36.5l6.9 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <g font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="600" font-size="13" text-anchor="middle" fill="currentColor">
+            <text x="60" y="25">1</text><text x="94.6" y="85">2</text><text x="25.4" y="85">3</text>
+          </g>
+          <g class="gz-machine__needle"><path d="M60 64V33" stroke="#9b2318" stroke-width="3" stroke-linecap="round"/><path d="M60 29l-4 9h8z" fill="#9b2318"/></g>
+          <circle cx="60" cy="60" r="5" fill="currentColor"/>
+        </svg>
+        <span class="gz-machine__dial-word" lang="hi">सवाल</span>
+      </div>
+
+      <div class="gz-machine__panel">
+        {%- liquid
+          assign q1 = 'kids:Little ones, for the tiffin|family:The whole family|self:Just me, before work' | split: '|'
+          assign q2 = 'school:Before the school bus|weekend:A slow weekend|quick:Two minutes, with milk' | split: '|'
+          assign q3 = 'sweet:Sweet|savoury:Savoury, namkeen' | split: '|'
+        -%}
+        <fieldset class="gz-machine__q is-on" data-q="who">
+          <legend><span class="gz-machine__qno">1</span> Who is it for?</legend>
+          <div class="gz-machine__keys">
+            {%- for o in q1 -%}{%- assign kv = o | split: ':' -%}<button type="button" class="gz-key" data-v="{{ kv[0] }}">{{ kv[1] }}</button>{%- endfor -%}
+          </div>
+        </fieldset>
+        <fieldset class="gz-machine__q" data-q="when" disabled>
+          <legend><span class="gz-machine__qno">2</span> When will you eat it?</legend>
+          <div class="gz-machine__keys">
+            {%- for o in q2 -%}{%- assign kv = o | split: ':' -%}<button type="button" class="gz-key" data-v="{{ kv[0] }}">{{ kv[1] }}</button>{%- endfor -%}
+          </div>
+        </fieldset>
+        <fieldset class="gz-machine__q" data-q="taste" disabled>
+          <legend><span class="gz-machine__qno">3</span> Sweet or savoury?</legend>
+          <div class="gz-machine__keys">
+            {%- for o in q3 -%}{%- assign kv = o | split: ':' -%}<button type="button" class="gz-key" data-v="{{ kv[0] }}">{{ kv[1] }}</button>{%- endfor -%}
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="gz-machine__slot">
+      <span class="gz-machine__slot-mouth" aria-hidden="true"></span>
+      <div class="gz-machine__ticketwrap">
+        <div class="gz-ticket" data-ticket aria-live="polite" hidden></div>
+      </div>
+      <p class="gz-machine__slot-label">Ticket comes out here</p>
+    </div>
+  </div>
+
+  <script type="application/json" data-machine-products>
+    [
+      {%- for p in pool limit: 60 -%}
+        {%- liquid
+          if p.available == false
+            continue
+          endif
+          assign t = p.title | downcase
+          assign ty = p.type | downcase
+          assign kind = ''
+          if t contains 'starter' or t contains 'combo' or t contains 'box' or ty contains 'combo'
+            assign kind = 'box'
+          elsif t contains 'pancake' or ty contains 'pancake'
+            assign kind = 'pancake'
+          elsif t contains 'dosa' or ty contains 'dosa'
+            assign kind = 'dosa'
+          elsif t contains 'chilla' or ty contains 'chilla'
+            assign kind = 'chilla'
+          elsif t contains 'michos' or t contains 'cereal' or ty contains 'cereal'
+            assign kind = 'cereal'
+          endif
+          if kind == ''
+            continue
+          endif
+          assign v = p.selected_or_first_available_variant
+          assign price = p.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+          assign img = ''
+          if p.featured_media != blank
+            assign img = p.featured_media | image_url: width: 480
+          endif
+        -%}
+        {%- if n > 0 -%},{%- endif -%}
+        {"t":{{ p.title | json }},"u":{{ p.url | json }},"p":{{ price | json }},"i":{{ img | json }},"v":{{ v.id | json }},"one":{{ p.has_only_default_variant | json }},"k":{{ kind | json }}}
+        {%- assign n = n | plus: 1 -%}
+      {%- endfor -%}
+    ]
+  </script>
+</section>

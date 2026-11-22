@@ -1,0 +1,51 @@
+{%- comment -%}
+  "Pehli baar? Sab chakh lo" - a first-order banner for the Starter Box. Uses the product chosen in the
+  section, else the first shop product whose title says "starter". Prints nothing when there is no such
+  product (or it is sold out), so it appears on its own the day the box goes on sale.
+  {% render 'rettro-starter', s: section.settings %}
+{%- endcomment -%}
+{%- liquid
+  assign box = s.starter_product
+  if box == blank
+    for cand in collections.all.products limit: 60
+      assign t = cand.title | downcase
+      if t contains 'starter'
+        assign box = cand
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if box != blank and box.available -%}
+  {%- liquid
+    assign v = box.selected_or_first_available_variant
+    assign price = box.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+  -%}
+  <aside class="gz-starter" aria-labelledby="StarterTitle-{{ box.id }}">
+    <a class="gz-starter__pic" href="{{ box.url }}" tabindex="-1" aria-hidden="true">
+      {%- if box.featured_media != blank -%}
+        {{ box.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600', sizes: '(min-width: 900px) 220px, 40vw', alt: '' }}
+      {%- else -%}
+        {% render 'rettro-engraving', name: 'bowl' %}
+      {%- endif -%}
+    </a>
+    <div class="gz-starter__copy">
+      {%- if s.starter_hi != blank -%}<p class="gz-starter__hi" lang="hi">{{ s.starter_hi }}</p>{%- endif -%}
+      <h2 class="gz-starter__title" id="StarterTitle-{{ box.id }}">{{ s.starter_title | default: 'New here? Taste every mix first.' }}</h2>
+      {%- if s.starter_text != blank -%}<p class="gz-starter__text">{{ s.starter_text }}</p>{%- endif -%}
+      <p class="gz-starter__name"><a href="{{ box.url }}">{{ box.title }}</a></p>
+    </div>
+    <div class="gz-starter__buy">
+      <p class="gz-starter__price"><small>{% if box.price_varies %}From{% else %}Only{% endif %}</small>{{ price }}</p>
+      {%- if box.has_only_default_variant -%}
+        {%- form 'product', box, class: 'js-ajax-cart' -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="gz-btn">{{ s.starter_cta | default: 'Add the box' }}</button>
+        {%- endform -%}
+      {%- else -%}
+        <a class="gz-btn" href="{{ box.url }}">{{ s.starter_cta | default: 'Choose your box' }}</a>
+      {%- endif -%}
+    </div>
+  </aside>
+{%- endif -%}
