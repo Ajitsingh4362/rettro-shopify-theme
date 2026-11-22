@@ -48,7 +48,7 @@
     m.__rxMachine = true;
     var data = [];
     try { data = JSON.parse(m.querySelector('[data-machine-products]').textContent); } catch (err) { data = []; }
-    if (!data.length) { m.hidden = true; return; }
+    if (!data.length) { var side = m.querySelector('.gz-mela-side'); if (side) side.hidden = true; return; }
     var qs = m.querySelectorAll('[data-q]');
     var ticket = m.querySelector('[data-ticket]');
     var needle = m.querySelector('.gz-machine__needle');
