@@ -540,7 +540,15 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-ad__stage.has-slides .rx-ad__photo { opacity: 0; transition: opacity 1.1s ease; }
 .rx-ad__stage.has-slides .rx-ad__photo.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .rx-ad__stage.has-slides .rx-ad__photo { transition: none; } }
-.rx-ad__stage.is-newsprint .rx-ad__photo:not(.is-builtin) { filter: grayscale(1) sepia(.45) contrast(1.18) brightness(1.04); mix-blend-mode: multiply; }
+.rx-ad__stage.is-newsprint .rx-ad__photo:not(.is-builtin):not(.rx-ad__photo--plain) { filter: grayscale(1) sepia(.45) contrast(1.18) brightness(1.04); mix-blend-mode: multiply; }
+/* The Rettro Dukan ink drawing: a slide of its own, the whole shop in view (not cropped), printed onto the
+   ad's paper (its white takes the paper's colour). While it is on, the headline, pack and stamp step aside. */
+.rx-ad__photo--plain { object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply; }
+.rx-ad__headline { transition: opacity .7s ease; }
+.rx-ad__pack { transition: opacity .7s ease, visibility 0s linear 0s; }
+.rx-ad__stage.is-plain .rx-ad__headline { opacity: 0; }
+.rx-ad__stage.is-plain .rx-ad__pack { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .7s ease, visibility 0s linear .7s; }
+@media (prefers-reduced-motion: reduce) { .rx-ad__headline, .rx-ad__pack, .rx-ad__stage.is-plain .rx-ad__pack { transition: none; } }
 .rx-ad__stage.is-newsprint::before { /* halftone screen for uploaded photos */
   content: "";
   position: absolute;

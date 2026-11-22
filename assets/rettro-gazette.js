@@ -473,12 +473,20 @@
     Array.prototype.forEach.call(pics, function (p, k) { if (k) { p.loading = 'eager'; p.setAttribute('aria-hidden', 'true'); } });
     Array.prototype.forEach.call(packs, function (p) { var im = p.querySelector('img'); if (im) im.loading = 'eager'; });
     var tick = 0, packOn = 0, every = (parseInt(stage.getAttribute('data-interval'), 10) || 4) * 1000;
+    /* A plain slide (the Rettro Dukan drawing) is shown on its own: the headline and pack step aside,
+       and the packs keep following their own photos, counting past the plain slide */
+    var plainAt = Array.prototype.map.call(pics, function (p) { return p.classList.contains('rx-ad__photo--plain'); });
+    var plainCount = plainAt.filter(Boolean).length;
+    function packFor(pi) { var n = 0; for (var k = 0; k < pi; k++) if (!plainAt[k]) n++; return n; }
     stage.__heroShow = function (t) {
       tick = t;
-      if (pics.length > 1) show(pics, tick % pics.length);
+      var pi = pics.length > 1 ? tick % pics.length : 0;
+      if (pics.length > 1) show(pics, pi);
+      var plain = !!plainAt[pi];
+      stage.classList.toggle('is-plain', plain);
       if (msgs.length > 1) show(msgs, tick % msgs.length);
-      if (packs.length > 1) {
-        var next = tick % packs.length;
+      if (packs.length > 1 && !plain) {
+        var next = plainCount ? packFor(pi) % packs.length : tick % packs.length;
         if (packs[next].getAttribute('data-key') !== packs[packOn].getAttribute('data-key')) {
           show(packs, next);
           packOn = next;
@@ -502,6 +510,7 @@
     var msgs = stage.querySelectorAll('.rx-ad__msg');
     var i = Array.prototype.indexOf.call(msgs, msg);
     if (stage.__heroShow) stage.__heroShow(i); else show(msgs, i);
+    stage.classList.remove('is-plain');
   });
   document.addEventListener('shopify:block:deselect', function (e) {
     var stage = e.target.closest && e.target.closest('[data-hero-slides]');

@@ -88,6 +88,11 @@
           endfor
           assign slots = slot_list | split: ','
           assign slides = slots.size
+          # the Rettro Dukan ink drawing: one more slide, shown on its own (no headline, pack or stamp over it)
+          assign pic_slides = slides
+          if s.show_shop_slide
+            assign pic_slides = slides | plus: 1
+          endif
 
           assign msg_blocks = section.blocks | where: 'type', 'headline'
           assign msg_count = 0
@@ -116,7 +121,7 @@
             endif
           endif
         -%}
-        <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if slides > 1 %} has-slides{% endif %}" data-hero-slides data-interval="{{ s.photo_interval }}">
+        <div class="rx-ad__stage{% if uploaded and s.photo_newsprint %} is-newsprint{% endif %}{% if pic_slides > 1 %} has-slides{% endif %}" data-hero-slides data-interval="{{ s.photo_interval }}">
           {%- if s.photo != blank -%}
             {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
@@ -144,6 +149,14 @@
               <img class="rx-ad__photo is-builtin" src="{{ file | asset_url }}" width="1396" height="1136" loading="lazy" alt="{{ alt }}">
             {%- endif -%}
           {%- endfor -%}
+          {%- if s.show_shop_slide -%}
+            {%- assign shop_alt = 'Ink drawing of the Rettro Dukan: an old kirana shop front, its shelves packed with Rettro pouches' -%}
+            {%- if s.shop_slide_image != blank -%}
+              {{ s.shop_slide_image | image_url: width: 1500 | image_tag: class: 'rx-ad__photo rx-ad__photo--plain', loading: 'lazy', widths: '800, 1200, 1500', sizes: '(min-width: 900px) 50vw, 76vw', alt: s.shop_slide_image.alt | default: shop_alt }}
+            {%- else -%}
+              <img class="rx-ad__photo rx-ad__photo--plain" src="{{ 'rettro-dukan-sketch.png' | asset_url }}" srcset="{{ 'rettro-dukan-sketch-800.png' | asset_url }} 800w, {{ 'rettro-dukan-sketch.png' | asset_url }} 1500w" sizes="(min-width: 900px) 50vw, 76vw" width="1500" height="1500" loading="lazy" alt="{{ shop_alt }}">
+            {%- endif -%}
+          {%- endif -%}
 
           <h1 class="rx-ad__headline{% if msg_count > 1 %} is-multi{% endif %}">
             {%- if msg_count == 0 -%}
@@ -389,6 +402,8 @@
     { "type": "header", "content": "Slides" },
     { "type": "checkbox", "id": "builtin_more", "label": "Use the built-in Rettro photos for empty slots", "default": true, "info": "Photos 2 to 4 fall back to the family, reading boy and school-tie boy pictures printed in newsprint; each slide brings the Pancake, Chilla and Michos packs forward in turn." },
     { "type": "range", "id": "photo_interval", "label": "Seconds on each slide", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "Photo, pack and headline change together." },
+    { "type": "checkbox", "id": "show_shop_slide", "label": "Add the Rettro Dukan drawing as the last slide", "default": true, "info": "Shown on its own: the headline, the pack and its stamp step aside while it is on, and come back with the next photo." },
+    { "type": "image_picker", "id": "shop_slide_image", "label": "Rettro Dukan slide picture", "info": "Optional. Replaces the built-in ink drawing. A square picture on a white background works best; it is shown whole, printed onto the ad's paper." },
     { "type": "checkbox", "id": "photo_newsprint", "label": "Print my photos in newsprint style", "default": true, "info": "Turns uploaded colour photos into sepia halftone like an old newspaper, so all four match." },
     { "type": "header", "content": "Headline" },
     { "type": "textarea", "id": "heading", "label": "Headline (one line per row)", "default": "Healthy\nchildren\nbuild a\nstronger\nIndia", "info": "Used only when no Headline message blocks are added. Add Headline message blocks to turn through several messages, in English or an Indian language." },
