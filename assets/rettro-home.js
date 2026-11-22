@@ -68,21 +68,41 @@
     });
   }
 
-  /* ---------- Ek nashta, teen peedhiyan: one orchestrated reveal when it comes into view ---------- */
+  /* ---------- Ek nashta, teen peedhiyan: one orchestrated reveal when it comes into view ----------
+     It starts as soon as the eras reach the lower part of the screen (it used to wait until a fifth of the whole
+     section was in view, which on a phone meant a screen of blank paper, and on a short screen never came).
+     Side by side, the three eras develop one after another; stacked on a phone, each develops on its own as it
+     scrolls in. Already on screen when the page opens: shown at once. */
   function initGen(sec) {
     if (sec.__rxGen) return;
     sec.__rxGen = true;
-    if (reduce || editor || !canWatch) { sec.classList.add('is-live'); return; }
-    if (sec.getBoundingClientRect().top < window.innerHeight * .6) { sec.classList.add('is-live'); return; }
+    var eras = Array.prototype.slice.call(sec.querySelectorAll('.gz-gen__era'));
+    var track = sec.querySelector('.gz-gen__eras') || sec;
+    function all() { sec.classList.add('is-live'); eras.forEach(function (e) { e.classList.add('is-in'); }); }
+    if (reduce || editor || !canWatch) { all(); return; }
+    if (track.getBoundingClientRect().top < window.innerHeight * .85) { all(); return; }
     sec.classList.add('is-armed');
-    var io = new IntersectionObserver(function (entries) {
+    var opts = { rootMargin: '0px 0px -12% 0px' };
+    if (!window.matchMedia('(max-width: 899px)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        all();
+      }, opts);
+      io.observe(track);
+      return;
+    }
+    eras.forEach(function (e) { e.style.setProperty('--k', 0); });
+    var each = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        io.disconnect();
-        sec.classList.add('is-live');
+        each.unobserve(e.target);
+        if (e.target === track) sec.classList.add('is-live');
+        else e.target.classList.add('is-in');
       });
-    }, { threshold: .22 });
-    io.observe(sec);
+    }, opts);
+    each.observe(track);
+    eras.forEach(function (e) { each.observe(e); });
   }
 
   function init(scope) {
