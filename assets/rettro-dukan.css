@@ -94,6 +94,7 @@
 .gz-starter {
   display: grid;
   grid-template-columns: minmax(120px, 210px) minmax(0, 1fr) auto;
+  grid-template-areas: "pic copy buy" "show show show";
   align-items: center;
   gap: clamp(14px, 2.4vw, 32px);
   margin: 18px var(--gz-pad) 0;
@@ -104,6 +105,7 @@
   outline-offset: -8px;
 }
 .gz-starter__pic {
+  grid-area: pic;
   position: relative;
   display: grid;
   place-items: center;
@@ -127,11 +129,12 @@
 .gz-starter__text { margin: 0; max-width: 56ch; font: 400 clamp(14.5px, 1.15vw, 16px) / 1.45 var(--f-gz-serif); color: var(--gz-ink-2); }
 .gz-starter__name { margin: 6px 0 0; font: italic 600 15px / 1.3 var(--f-gz-serif); }
 .gz-starter__name a { color: inherit; }
-.gz-starter__buy { display: grid; justify-items: center; gap: 10px; padding-left: clamp(14px, 2.4vw, 28px); border-left: 1px dashed var(--gz-rule); }
+.gz-starter__copy { grid-area: copy; min-width: 0; }
+.gz-starter__buy { grid-area: buy; display: grid; justify-items: center; gap: 10px; padding-left: clamp(14px, 2.4vw, 28px); border-left: 1px dashed var(--gz-rule); }
 .gz-starter__price { display: grid; justify-items: center; margin: 0; font: 400 clamp(34px, 3.6vw, 52px) / .95 "Abril Fatface", var(--f-gz-serif); color: var(--gz-red); }
 .gz-starter__price small { font: italic 400 14px / 1 var(--f-gz-serif); color: var(--gz-ink); }
 @media (max-width: 749px) {
-  .gz-starter { grid-template-columns: 96px minmax(0, 1fr); }
+  .gz-starter { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "pic copy" "show show" "buy buy"; }
   .gz-starter__hi { font-size: 22px; }
   .gz-starter__title { font-size: 20px; }
   .gz-starter__buy { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 10px 0 0; border-left: 0; border-top: 1px dashed var(--gz-rule); }
@@ -358,4 +361,207 @@ body.has-parchi .r-toast { bottom: 108px; }
   .gz-pad__facts div { font-size: 11px; padding: 2px 0; }
   .gz-pad__facts div:nth-child(n+2) { display: none; }
   .gz-pad__turn { padding: 4px 7px 4px 21px; background-position: 6px 50%; background-size: 11px 11px; font-size: 10.5px; white-space: nowrap; }
+}
+
+/* ---------- Starter Box: the box that bursts open ---------- */
+.gz-sb { grid-area: show; position: relative; display: grid; place-items: end center; min-width: 0; height: 290px; }
+@media (min-width: 1100px) {
+  .gz-starter { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 390px auto; grid-template-areas: "pic copy show buy"; }
+  .gz-sb { margin: -14px 0; }
+}
+.gz-sb__scene {
+  --dur: 9s;
+  --kraft: #c99a5f;
+  --kraft-lo: #a87a43;
+  --kraft-ink: #3a2414;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 390px;
+  height: 290px;
+  margin-left: -195px;
+  transform-origin: 50% 100%;
+}
+.gz-sb__scene > *, .gz-sb__scene * { animation-duration: var(--dur); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); }
+.gz-sb.is-idle * { animation-play-state: paused !important; }
+
+/* sunburst that blazes up while the packs are out */
+.gz-sb__rays {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-bottom: -150px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(155, 35, 24, .2) 0 6deg, rgba(242, 196, 109, .22) 6deg 12deg, transparent 12deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  animation-name: sb-rays;
+  animation-timing-function: linear;
+}
+@keyframes sb-rays {
+  0%, 9% { opacity: 0; transform: rotate(0) scale(.4); }
+  20% { opacity: 1; transform: rotate(40deg) scale(1.05); }
+  78% { opacity: 1; transform: rotate(150deg) scale(1); }
+  90%, 100% { opacity: 0; transform: rotate(190deg) scale(.5); }
+}
+
+/* the box: inside, packs, front, flaps */
+.gz-sb__mouth {
+  position: absolute;
+  left: 50%;
+  bottom: 124px;
+  width: 224px;
+  height: 26px;
+  margin-left: -112px;
+  background: linear-gradient(#4a2e17, #7a5230 70%, #8d6237);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+.gz-sb__packs { position: absolute; z-index: 2; inset: 0; clip-path: inset(-300px -300px 22px -300px); }
+.gz-sb__pk {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 76px;
+  transform: translate(-50%, 45%) scale(.8);
+  animation-name: sb-pop;
+  animation-delay: calc(var(--i) * .11s);
+}
+.gz-sb__pk:nth-child(3), .gz-sb__pk:nth-child(4) { z-index: 4; }
+.gz-sb__pk:nth-child(2), .gz-sb__pk:nth-child(5) { z-index: 3; }
+.gz-sb__pk:nth-child(1), .gz-sb__pk:nth-child(6) { z-index: 2; }
+@keyframes sb-pop {
+  0%, 8% { transform: translate(-50%, 45%) rotate(0) scale(.8); }
+  17% { transform: translate(calc(-50% + var(--x) * 1.1), calc(var(--y) * 1.18)) rotate(calc(var(--r) * 1.35)) scale(1.08); }
+  23%, 76% { transform: translate(calc(-50% + var(--x)), var(--y)) rotate(var(--r)) scale(1); }
+  84% { transform: translate(calc(-50% + var(--x) * .4), calc(var(--y) * .5 - 14px)) rotate(calc(var(--r) * .4)) scale(.95); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  92%, 100% { transform: translate(-50%, 45%) rotate(0) scale(.8); }
+}
+.gz-sb__bob { display: block; animation-name: sb-bob; animation-duration: 2.8s !important; animation-direction: alternate; animation-timing-function: ease-in-out !important; animation-delay: calc(var(--i) * -.45s); }
+@keyframes sb-bob { from { transform: translateY(0) rotateY(-14deg); } to { transform: translateY(-7px) rotateY(14deg); } }
+.gz-sb__pk img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 7px rgba(40, 25, 10, .35)); }
+
+.gz-sb__front {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 18px;
+  width: 224px;
+  height: 108px;
+  margin-left: -112px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .025) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, var(--kraft) 0, var(--kraft-lo) 100%);
+  border: 2px solid var(--kraft-ink);
+  border-radius: 3px 3px 6px 6px;
+  color: var(--kraft-ink);
+  box-shadow: inset 0 10px 10px -8px rgba(0, 0, 0, .35);
+  animation-name: sb-jolt;
+}
+.gz-sb__front b { font: 400 34px / 1 "Abril Fatface", var(--f-gz-serif); letter-spacing: .01em; }
+.gz-sb__tape { padding: 2px 14px; background: var(--gz-red); color: #f6ead0; font: 400 15px / 1.2 var(--f-gz-ad); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg); }
+.gz-sb__front em { font: 400 13px / 1.2 "Tiro Devanagari Hindi", serif; font-style: normal; }
+@keyframes sb-jolt {
+  0%, 7% { transform: none; }
+  9% { transform: translateY(5px) scaleY(.93) scaleX(1.03); }
+  12% { transform: translateY(-6px) scaleY(1.05); }
+  15%, 86% { transform: none; }
+  91% { transform: translateY(3px) scaleY(.96); }
+  95%, 100% { transform: none; }
+}
+.gz-sb__flap {
+  position: absolute;
+  z-index: 1;
+  bottom: 122px;
+  width: 112px;
+  height: 16px;
+  background: linear-gradient(var(--kraft), var(--kraft-lo));
+  border: 2px solid var(--kraft-ink);
+  border-radius: 2px;
+}
+.gz-sb__flap--l { left: calc(50% - 112px); clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%); transform-origin: 0 50%; animation-name: sb-flap-l; }
+.gz-sb__flap--r { right: calc(50% - 112px); clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); transform-origin: 100% 50%; animation-name: sb-flap-r; }
+@keyframes sb-flap-l { 0%, 6% { transform: rotate(0); } 12%, 84% { transform: rotate(-142deg); } 93%, 100% { transform: rotate(0); } }
+@keyframes sb-flap-r { 0%, 6% { transform: rotate(0); } 12%, 84% { transform: rotate(142deg); } 93%, 100% { transform: rotate(0); } }
+.gz-sb__shadow { position: absolute; z-index: 1; left: 50%; bottom: 6px; width: 270px; height: 22px; margin-left: -135px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 25, 10, .35), transparent); }
+
+/* grains burst out of the box as it opens */
+.gz-sb__grains { position: absolute; z-index: 5; left: 50%; bottom: 132px; width: 0; height: 0; }
+.gz-sb__grains i {
+  position: absolute;
+  width: var(--s);
+  height: calc(var(--s) * .8);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0;
+  animation-name: sb-grain;
+  animation-timing-function: cubic-bezier(.15, .7, .3, 1);
+}
+@keyframes sb-grain {
+  0%, 10% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0); }
+  12% { opacity: 1; }
+  26% { opacity: 1; transform: translate(var(--gx), var(--gy)) scale(1) rotate(200deg); }
+  34%, 100% { opacity: 0; transform: translate(calc(var(--gx) * 1.1), calc(var(--gy) + 60px)) scale(.8) rotate(320deg); }
+}
+
+/* rubber stamp slams down once every pack is out */
+.gz-sb__stamp {
+  position: absolute;
+  z-index: 9;
+  right: 4px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border: 3px double var(--gz-red);
+  border-radius: 50%;
+  background: rgba(246, 234, 208, .9);
+  color: var(--gz-red);
+  font: 400 22px / 1.05 "Tiro Devanagari Hindi", serif;
+  -webkit-text-stroke: .02em currentColor;
+  text-align: center;
+  box-shadow: 0 0 0 3px rgba(246, 234, 208, .9);
+  opacity: 0;
+  animation-name: sb-stamp;
+}
+@keyframes sb-stamp {
+  0%, 22% { opacity: 0; transform: scale(2.4) rotate(-30deg); }
+  26% { opacity: 1; transform: scale(.92) rotate(-11deg); animation-timing-function: ease-out; }
+  29%, 80% { opacity: 1; transform: scale(1) rotate(-12deg); }
+  88%, 100% { opacity: 0; transform: scale(1) rotate(-12deg); }
+}
+
+/* sparkles round the fan */
+.gz-sb__spark { position: absolute; z-index: 8; width: 18px; height: 18px; background: #f2c46d; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; animation-name: sb-spark; animation-timing-function: ease-in-out; }
+.gz-sb__spark--a { left: 40px; top: 70px; animation-delay: .2s; }
+.gz-sb__spark--b { left: 205px; top: 4px; width: 14px; height: 14px; animation-delay: .9s; background: #fff6dc; }
+.gz-sb__spark--c { right: 30px; top: 128px; animation-delay: 1.6s; }
+@keyframes sb-spark { 0%, 20% { opacity: 0; transform: scale(0) rotate(0); } 26% { opacity: 1; transform: scale(1.2) rotate(90deg); } 32% { opacity: 0; transform: scale(0) rotate(180deg); } 46% { opacity: 0; transform: scale(0); } 52% { opacity: 1; transform: scale(1) rotate(270deg); } 58%, 100% { opacity: 0; transform: scale(0) rotate(360deg); } }
+
+@media (max-width: 1099px) { .gz-sb { height: 270px; } }
+@media (max-width: 749px) {
+  .gz-sb { height: 228px; overflow: hidden; }
+  .gz-sb__scene { transform: scale(.78); }
+}
+@media (max-width: 380px) {
+  .gz-sb { height: 205px; }
+  .gz-sb__scene { transform: scale(.7); }
+}
+
+/* reduced motion: the box stands open with the packs fanned out and the stamp on */
+@media (prefers-reduced-motion: reduce) {
+  .gz-sb__scene *, .gz-sb__scene > * { animation: none !important; }
+  .gz-sb__pk { transform: translate(calc(-50% + var(--x)), var(--y)) rotate(var(--r)); }
+  .gz-sb__flap--l { transform: rotate(-142deg); }
+  .gz-sb__flap--r { transform: rotate(142deg); }
+  .gz-sb__stamp { opacity: 1; transform: rotate(-12deg); }
+  .gz-sb__rays { opacity: 1; }
 }

@@ -196,8 +196,19 @@
     document.querySelectorAll('[data-parchi]').forEach(function (el) { paintParchi(el, cart.item_count, cart.total_price, true); });
   });
 
+  /* ---------- Starter Box show: only plays while it is on screen ---------- */
+  function initShow(el) {
+    if (el.__rxShow || !('IntersectionObserver' in window)) return;
+    el.__rxShow = true;
+    el.classList.add('is-idle');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { el.classList.toggle('is-idle', !e.isIntersecting); });
+    }, { threshold: .15 }).observe(el);
+  }
+
   function init(scope) {
     var s = scope || document;
+    s.querySelectorAll('[data-starter-show]').forEach(initShow);
     s.querySelectorAll('[data-machine]').forEach(initMachine);
     s.querySelectorAll('[data-parchi]').forEach(initParchi);
   }

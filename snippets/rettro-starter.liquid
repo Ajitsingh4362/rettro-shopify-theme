@@ -35,6 +35,22 @@
       {%- if s.starter_text != blank -%}<p class="gz-starter__text">{{ s.starter_text }}</p>{%- endif -%}
       <p class="gz-starter__name"><a href="{{ box.url }}">{{ box.title }}</a></p>
     </div>
+
+    {%- comment -%} The show: the box's flaps fly open, every mix springs out into a fan with a burst of grains, a stamp lands, then they all drop back in. Loops; pauses off screen. {%- endcomment -%}
+    <div class="gz-sb" data-starter-show aria-hidden="true">
+      <div class="gz-sb__scene">
+        <span class="gz-sb__rays"></span>
+        <span class="gz-sb__mouth"></span>
+        <span class="gz-sb__packs"><span class="gz-sb__pk" style="--i: 0; --x: -138px; --y: -70px; --r: -22deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-dosa.png' | asset_url }}" width="588" height="880" loading="lazy" alt=""></span></span><span class="gz-sb__pk" style="--i: 1; --x: -84px; --y: -104px; --r: -13deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-pancake.png' | asset_url }}" width="589" height="880" loading="lazy" alt=""></span></span><span class="gz-sb__pk" style="--i: 2; --x: -28px; --y: -122px; --r: -4deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-chilla.png' | asset_url }}" width="590" height="880" loading="lazy" alt=""></span></span><span class="gz-sb__pk" style="--i: 3; --x: 28px; --y: -122px; --r: 4deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-michos.png' | asset_url }}" width="588" height="880" loading="lazy" alt=""></span></span><span class="gz-sb__pk" style="--i: 4; --x: 84px; --y: -104px; --r: 13deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-banana.png' | asset_url }}" width="290" height="434" loading="lazy" alt=""></span></span><span class="gz-sb__pk" style="--i: 5; --x: 138px; --y: -70px; --r: 22deg;"><span class="gz-sb__bob"><img src="{{ 'rettro-pouch-sweetpotato.png' | asset_url }}" width="290" height="435" loading="lazy" alt=""></span></span></span>
+        <span class="gz-sb__grains"><i style="--gx: -108px; --gy: -19px; --c: #d8b36a; --s: 5px;"></i><i style="--gx: -129px; --gy: -49px; --c: #7d9a3c; --s: 7px;"></i><i style="--gx: -142px; --gy: -86px; --c: #8a5a32; --s: 9px;"></i><i style="--gx: -82px; --gy: -74px; --c: #9b2318; --s: 5px;"></i><i style="--gx: -84px; --gy: -110px; --c: #e2c98f; --s: 7px;"></i><i style="--gx: -75px; --gy: -148px; --c: #5f8f37; --s: 9px;"></i><i style="--gx: -30px; --gy: -106px; --c: #d8b36a; --s: 5px;"></i><i style="--gx: -13px; --gy: -137px; --c: #7d9a3c; --s: 7px;"></i><i style="--gx: 15px; --gy: -165px; --c: #8a5a32; --s: 9px;"></i><i style="--gx: 30px; --gy: -106px; --c: #9b2318; --s: 5px;"></i><i style="--gx: 62px; --gy: -123px; --c: #e2c98f; --s: 7px;"></i><i style="--gx: 101px; --gy: -132px; --c: #5f8f37; --s: 9px;"></i><i style="--gx: 82px; --gy: -74px; --c: #d8b36a; --s: 5px;"></i><i style="--gx: 118px; --gy: -72px; --c: #7d9a3c; --s: 7px;"></i><i style="--gx: 155px; --gy: -59px; --c: #8a5a32; --s: 9px;"></i><i style="--gx: 108px; --gy: -19px; --c: #9b2318; --s: 5px;"></i></span>
+        <span class="gz-sb__flap gz-sb__flap--l"></span>
+        <span class="gz-sb__flap gz-sb__flap--r"></span>
+        <span class="gz-sb__front"><b>Rettro</b><span class="gz-sb__tape">Starter box</span><em lang="hi">सब कुछ, एक डिब्बे में</em></span>
+        <span class="gz-sb__shadow"></span>
+        <span class="gz-sb__stamp" lang="hi">सब<br>चखो!</span>
+        <span class="gz-sb__spark gz-sb__spark--a"></span><span class="gz-sb__spark gz-sb__spark--b"></span><span class="gz-sb__spark gz-sb__spark--c"></span>
+      </div>
+    </div>
     <div class="gz-starter__buy">
       <p class="gz-starter__price"><small>{% if box.price_varies %}From{% else %}Only{% endif %}</small>{{ price }}</p>
       {%- if box.has_only_default_variant -%}
