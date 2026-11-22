@@ -22,13 +22,35 @@
     assign price = box.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
   -%}
   <aside class="gz-starter" aria-labelledby="StarterTitle-{{ box.id }}">
-    <a class="gz-starter__pic" href="{{ box.url }}" tabindex="-1" aria-hidden="true">
-      {%- if box.featured_media != blank -%}
-        {{ box.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600', sizes: '(min-width: 900px) 220px, 40vw', alt: '' }}
-      {%- else -%}
-        {% render 'rettro-engraving', name: 'bowl' %}
-      {%- endif -%}
-    </a>
+    {%- comment -%} A still picture, no motion: the morning sun rising red over the fields, with birds flying out. {%- endcomment -%}
+    <div class="gz-starter__pic" aria-hidden="true">
+      <svg class="gz-starter__sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+      <clipPath id="gzSunClip"><circle cx="100" cy="100" r="90"/></clipPath>
+      <radialGradient id="gzSunSky" cx="100" cy="134" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf"/><stop offset=".16" stop-color="#ffd673"/><stop offset=".32" stop-color="#f39a48"/><stop offset=".5" stop-color="#d95a38"/><stop offset=".7" stop-color="#e79a74"/><stop offset="1" stop-color="#f4e0bf"/></radialGradient>
+      <radialGradient id="gzSunDisc" cx="96" cy="126" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#ffd35c"/><stop offset="1" stop-color="#f0862c"/></radialGradient>
+      <pattern id="gzSunDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".55" fill="#3a2010"/></pattern>
+      </defs>
+      <g clip-path="url(#gzSunClip)">
+      <rect width="200" height="200" fill="url(#gzSunSky)"/>
+      <g stroke="#9b2318" stroke-width="2.2" stroke-linecap="round" opacity=".35"><path d="M70.0 134.0L12.0 134.0"/><path d="M70.5 128.8L31.1 121.8"/><path d="M71.8 123.7L17.3 103.9"/><path d="M74.0 119.0L39.4 99.0"/><path d="M77.0 114.7L32.6 77.4"/><path d="M80.7 111.0L55.0 80.4"/><path d="M85.0 108.0L56.0 57.8"/><path d="M89.7 105.8L76.1 68.2"/><path d="M94.8 104.5L84.7 47.3"/><path d="M100.0 104.0L100.0 64.0"/><path d="M105.2 104.5L115.3 47.3"/><path d="M110.3 105.8L123.9 68.2"/><path d="M115.0 108.0L144.0 57.8"/><path d="M119.3 111.0L145.0 80.4"/><path d="M123.0 114.7L167.4 77.4"/><path d="M126.0 119.0L160.6 99.0"/><path d="M128.2 123.7L182.7 103.9"/><path d="M129.5 128.8L168.9 121.8"/><path d="M130.0 134.0L188.0 134.0"/></g>
+      <g fill="#f7c7a3" opacity=".75"><path d="M18 96q30-6 64-1t40 0q-30 5-64 3t-40-2z"/><path d="M112 84q22-4 50-1t26 1q-24 4-50 2t-26-2z"/></g>
+      <circle cx="100" cy="134" r="27" fill="url(#gzSunDisc)" stroke="#9b2318" stroke-width="1.4"/>
+      <g fill="#e9875e" opacity=".85"><path d="M62 118q38-5 76 0q-38 4-76 0z"/><path d="M78 126q22-3 46 0q-22 3-46 0z"/></g>
+      <path d="M0 118q24-12 48-5q24 7 42 21h20q18-14 42-21q24-7 48 5V200H0z" fill="#a5502f"/>
+      <path d="M0 134h200V200H0z" fill="#4a2a18"/>
+      <path d="M0 136q50-6 100-2t100-2" fill="none" stroke="#f2b25a" stroke-width="1.2" opacity=".8"/>
+      <g stroke="#c9813f" stroke-width=".9" opacity=".55" fill="none"><path d="M100 137L-40 200M100 137L20 200M100 137L70 200M100 137L130 200M100 137L180 200M100 137L240 200"/></g>
+      <path d="M0 162q20-10 34-4 8-14 20-6 10-6 18 4 12-2 16 8H0z" fill="#221c17"/>
+      <path d="M200 156q-16-8-30 0-10-10-22 2-8 2-12 10 20 2 64 0z" fill="#221c17"/>
+      <g fill="#221c17"><path d="M160 158v-30" stroke="#221c17" stroke-width="2.2"/><path d="M160 128q-12-2-18 6 10-6 18-5q-6-10-16-10 10 2 16 8q2-12 12-14-8 6-11 15 10-6 18-2-10-1-17 4 12 2 14 10-8-8-16-8z"/></g>
+      <rect width="200" height="200" fill="url(#gzSunDots)" opacity=".1"/>
+      <g fill="none" stroke="#221c17" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(58 58) scale(1.25)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.28"/><path transform="translate(76 48) scale(1)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.60"/><path transform="translate(90 62) scale(0.9)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="1.78"/><path transform="translate(70 72) scale(0.8)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.00"/><path transform="translate(138 42) scale(0.75)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.13"/><path transform="translate(150 54) scale(0.6)" d="M-9 1Q-5-5 0 1Q5-5 9 1" stroke-width="2.67"/></g>
+      </g>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#221c17" stroke-width="3"/>
+      <circle cx="100" cy="100" r="85" fill="none" stroke="#221c17" stroke-width=".8" opacity=".7"/>
+      </svg>
+    </div>
     <div class="gz-starter__copy">
       {%- if s.starter_hi != blank -%}<p class="gz-starter__hi" lang="hi">{{ s.starter_hi }}</p>{%- endif -%}
       <h2 class="gz-starter__title" id="StarterTitle-{{ box.id }}">{{ s.starter_title | default: 'New here? Taste every mix first.' }}</h2>

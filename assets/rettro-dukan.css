@@ -119,11 +119,10 @@
   z-index: -1;
   border-radius: 50%;
   background: repeating-conic-gradient(from 0deg, rgba(155, 35, 24, .16) 0 7deg, transparent 7deg 15deg);
-  animation: gz-sun 40s linear infinite;
 }
-@keyframes gz-sun { to { rotate: 360deg; } }
 .gz-starter__pic img { width: 82%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(40, 25, 10, .3)); }
 .gz-starter__pic .gz-art { width: 80%; color: var(--gz-ink-2); }
+.gz-starter__sun { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(40, 25, 10, .28)); }
 .gz-starter__hi { margin: 0; font: 400 clamp(26px, 3.2vw, 44px) / 1.15 "Tiro Devanagari Hindi", serif; color: var(--gz-red); -webkit-text-stroke: .02em currentColor; }
 .gz-starter__title { margin: 2px 0 6px; font: 400 clamp(22px, 2.6vw, 36px) / 1 var(--f-gz-ad); text-transform: uppercase; letter-spacing: .01em; text-shadow: var(--gz-misreg); }
 .gz-starter__text { margin: 0; max-width: 56ch; font: 400 clamp(14.5px, 1.15vw, 16px) / 1.45 var(--f-gz-serif); color: var(--gz-ink-2); }
@@ -139,7 +138,6 @@
   .gz-starter__title { font-size: 20px; }
   .gz-starter__buy { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 10px 0 0; border-left: 0; border-top: 1px dashed var(--gz-rule); }
 }
-@media (prefers-reduced-motion: reduce) { .gz-starter__pic::before { animation: none; } }
 
 /* ---------- Carousel heading when the shelf sits above it ---------- */
 .gz-dukaan__special { padding: 26px var(--gz-pad) 4px; text-align: center; }
