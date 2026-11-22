@@ -1029,3 +1029,11 @@ body.has-parchi .r-toast { bottom: 108px; }
   .gz-machine__marquee i::after { animation: none; }
   .gz-machine__marquee i:nth-child(3n)::after { opacity: 1; }
 }
+
+/* Breakfast machine and mela sit on the same paper as the rest of the Dukan page (the page's own
+   newsprint shows through), instead of a darker sheet of their own */
+.gz-machine {
+  background: transparent;
+  box-shadow: none;
+}
+.gz-machine::before { content: none; }
