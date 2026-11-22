@@ -1152,3 +1152,28 @@ body.has-parchi .r-toast { bottom: 108px; }
 /* The Mela's bunting, pennants, bulbs and swinging cars rest while the wheel is off screen
    (rettro-dukan.js sets .is-offscreen), so they do not keep the browser busy while you read the rest of the page */
 .gz-mela.is-offscreen, .gz-mela.is-offscreen * { animation-play-state: paused !important; }
+
+/* ---------- Hindi printed in red is set bold, wherever it appears ----------
+   (Tiro Devanagari Hindi comes in one weight, so the browser thickens it; this sheet loads last, so these win) */
+.rx-ad__stronghi,
+.gz-gen__year.is-hi,
+.gz-gen__cap-hi,
+.gz-dkhead__hi,
+.gz-bijuka__hi,
+.rx-pin__hi,
+.gz-mast__hi,
+.gz-mast__sealhi,
+.gz-starter__hi,
+.gz-sb__stamp,
+.gz-glance__hi,
+.gz-mela__flag span,
+.gz-bhav__hi,
+.gz-coupon__hi,
+.gz-bail__cap span,
+.gz-parchi__label,
+.gz-parchi__label span,
+.gz-sci__nhi,
+.gz-chulha__hi,
+.gz-machine__dial-word,
+.gz-ticket__for,
+.r-drawer__list a.is-active .r-hi { font-weight: 700; }
