@@ -565,3 +565,281 @@ body.has-parchi .r-toast { bottom: 108px; }
   .gz-sb__stamp { opacity: 1; transform: rotate(-12deg); }
   .gz-sb__rays { opacity: 1; }
 }
+
+/* =========================================================
+   Breakfast machine, alive: the machine to one side, the Rettro Mela giant wheel beside it
+   ========================================================= */
+.gz-machine { display: grid; gap: clamp(20px, 3vw, 44px); align-items: start; }
+@media (min-width: 1000px) {
+  .gz-machine { grid-template-columns: minmax(0, 600px) minmax(0, 1fr); }
+  .gz-machine__cabinet { margin: 0; max-width: none; }
+  .gz-machine__face { grid-template-columns: 128px minmax(0, 1fr); }
+  .gz-machine__title { font-size: clamp(30px, 2.9vw, 44px); }
+}
+@media (min-width: 1000px) {
+  .gz-mela-side { position: sticky; top: 16px; }
+}
+@media (max-width: 999px) {
+  .gz-mela-side { order: -1; width: min(100%, 470px); margin: 0 auto; }
+}
+.gz-machine__crown { padding-inline: clamp(10px, 9%, 84px); }
+
+/* marquee bulbs chase round the crown, like a fairground machine */
+.gz-machine__marquee {
+  position: absolute;
+  top: 9px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.gz-machine__marquee i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7a3a12;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3);
+  animation: gz-chase 1.5s steps(1, end) infinite;
+  animation-delay: calc(var(--k) * -.5s);
+}
+@keyframes gz-chase {
+  0% { background: #fff4c7; box-shadow: 0 0 8px 3px rgba(255, 214, 120, .85), inset 0 -2px 0 rgba(0, 0, 0, .1); }
+  33.4%, 100% { background: #8a4a16; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3); }
+}
+.gz-machine.is-printing .gz-machine__marquee i { animation-duration: .36s; }
+.gz-machine.is-printing .gz-machine__cabinet { animation: gz-shake .5s ease-in-out 2; }
+@keyframes gz-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-2px) rotate(-.3deg); } 40% { transform: translateX(2px) rotate(.3deg); } 60% { transform: translateX(-1px); } 80% { transform: translateX(1px); } }
+
+/* coin slot: every button pressed drops a 10 paise coin in */
+.gz-machine__coinslot {
+  position: absolute;
+  top: 30px;
+  right: 20px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 62px;
+  padding: 8px 6px 5px;
+  border: 2px solid var(--gz-ink);
+  border-radius: 8px;
+  background: linear-gradient(#e6c47e, #b98d42);
+  color: var(--gz-ink);
+  font: 400 11px / 1 "Tiro Devanagari Hindi", serif;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 0 rgba(0, 0, 0, .25);
+}
+.gz-machine__slotline { width: 30px; height: 5px; border-radius: 3px; background: #1b1410; box-shadow: inset 0 2px 2px rgba(0, 0, 0, .8); }
+.gz-machine__coin {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff1b8, #d8a640 55%, #8d6420);
+  border: 1.5px solid #6f4a14;
+  opacity: 0;
+}
+.gz-machine__coin.is-drop { animation: gz-coin .6s cubic-bezier(.5, 0, .9, .5) both; }
+@keyframes gz-coin {
+  0% { opacity: 1; transform: translateY(-46px) rotateY(0); }
+  60% { opacity: 1; transform: translateY(0) rotateY(540deg) scaleX(.25); }
+  100% { opacity: 0; transform: translateY(6px) rotateY(540deg) scale(.2, .1); }
+}
+
+/* brass gears turning behind the dial */
+.gz-machine__dial { isolation: isolate; }
+.gz-machine__dial .gz-machine__gears {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -24.5%;
+  width: 149%;
+  max-width: none;
+  height: auto;
+  margin-top: -15%;
+  color: #3a2a14;
+  overflow: visible;
+  filter: none;
+}
+.gz-machine__gear { transform-box: fill-box; transform-origin: center; animation: gz-gear 16s linear infinite; }
+.gz-machine__gear--small { animation-duration: 10s; animation-direction: reverse; }
+@keyframes gz-gear { to { transform: rotate(360deg); } }
+.gz-machine__clock { position: relative; }
+
+/* ---------- Rettro Mela ---------- */
+.gz-mela-side { min-width: 0; display: grid; gap: 6px; }
+.gz-mela {
+  --rot: 0deg;
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  color: var(--gz-ink);
+}
+.gz-mela__back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gz-mela__bunting { transform-box: view-box; animation: gz-bunting 4.5s ease-in-out infinite alternate; }
+.gz-mela__bunting.is-a { transform-origin: 50% 0; }
+.gz-mela__bunting.is-b { transform-origin: 50% 8%; animation-delay: -2s; animation-duration: 5.2s; }
+@keyframes gz-bunting { from { transform: rotate(-.6deg) translateY(0); } to { transform: rotate(.6deg) translateY(2px); } }
+.gz-mela__pennant { transform-box: fill-box; transform-origin: 50% 0; animation: gz-pennant 2.2s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -.31s); }
+@keyframes gz-pennant { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+.gz-mela__wheel { position: absolute; left: 14.29%; top: 8.93%; width: 71.43%; aspect-ratio: 1; }
+.gz-mela__rim { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; transform: rotate(var(--rot)); color: var(--gz-ink); }
+.gz-mela__bulb { fill: #f2c46d; stroke: #5a3a12; stroke-width: 1; animation: gz-bulb 1.4s steps(1, end) infinite; }
+.gz-mela__bulb:nth-child(odd) { animation-delay: -.7s; }
+@keyframes gz-bulb { 0% { fill: #fff6cf; } 50%, 100% { fill: #c9862e; } }
+.gz-mela.is-spinning .gz-mela__bulb { animation-duration: .28s; }
+.gz-mela__hub { position: absolute; z-index: 3; left: 42.5%; top: 42.5%; width: 15%; height: 15%; }
+
+.gz-mela__cabs { position: absolute; inset: 0; z-index: 2; }
+.gz-mela__cab {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--a) + var(--rot))) translateX(33.93cqi) rotate(calc(-1 * (var(--a) + var(--rot))));
+}
+.gz-mela__hang {
+  position: absolute;
+  left: -6cqi;
+  top: 0;
+  width: 12cqi;
+  transform-origin: 50% 0;
+  animation: gz-swing 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -.6s);
+}
+.gz-mela__hang::before { /* hanger rod and pin */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -.6cqi;
+  width: 1.2cqi;
+  height: 1.2cqi;
+  margin-left: -.6cqi;
+  border-radius: 50%;
+  background: var(--gz-ink);
+  box-shadow: 0 .6cqi 0 -.25cqi var(--gz-ink), 0 1.4cqi 0 -.3cqi var(--gz-ink), 0 2.2cqi 0 -.3cqi var(--gz-ink);
+}
+@keyframes gz-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.gz-mela__car {
+  position: relative;
+  display: block;
+  margin-top: 2.4cqi;
+  transition: opacity .5s ease, filter .5s ease, scale .6s cubic-bezier(.3, 1.6, .5, 1);
+  transform-origin: 50% 20%;
+}
+.gz-mela__car img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; filter: drop-shadow(0 .6cqi .6cqi rgba(40, 25, 10, .35)); }
+.gz-mela__car::after { /* the car's bucket, in front of the pouch */
+  content: "";
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -6%;
+  height: 34%;
+  border: .35cqi solid var(--gz-ink);
+  border-radius: .6cqi .6cqi 50% 50% / .6cqi .6cqi 70% 70%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22%, rgba(255, 255, 255, .25) 22% 30%),
+    var(--car, #9b2318);
+  box-shadow: inset 0 .9cqi 0 rgba(255, 255, 255, .25);
+}
+.gz-mela__cab.is-dim .gz-mela__car { opacity: .3; filter: grayscale(1); }
+.gz-mela__cab.is-win { z-index: 4; }
+.gz-mela__cab.is-win .gz-mela__car { scale: 1.45; filter: drop-shadow(0 0 2.4cqi rgba(255, 210, 110, .95)); }
+.gz-mela.is-spinning .gz-mela__hang { animation-duration: .5s; }
+
+/* the entrance board */
+.gz-mela__sign {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 79%;
+  translate: -50% 0;
+  padding: 1cqi 3cqi 1.2cqi;
+  border: .5cqi solid var(--gz-ink);
+  border-radius: 1cqi;
+  background: var(--gz-red);
+  color: #f6edd6;
+  font: 400 clamp(14px, 4.6cqi, 30px) / 1.1 "Tiro Devanagari Hindi", serif;
+  -webkit-text-stroke: .02em currentColor;
+  white-space: nowrap;
+  box-shadow: 0 0 0 .5cqi #f2c46d, 0 0 0 1cqi var(--gz-ink), 0 1.4cqi 0 1cqi rgba(0, 0, 0, .2);
+}
+
+/* spotlights, the winner's flag and confetti */
+.gz-mela__beam {
+  position: absolute;
+  z-index: 1;
+  bottom: 6%;
+  width: 26cqi;
+  height: 84cqi;
+  background: linear-gradient(to top, rgba(255, 236, 170, .75), rgba(255, 236, 170, 0));
+  clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.gz-mela__beam--l { left: 6%; rotate: 21deg; }
+.gz-mela__beam--r { right: 6%; rotate: -21deg; }
+.gz-mela.is-won .gz-mela__beam { opacity: 1; animation: gz-beam 2.4s ease-in-out infinite alternate; }
+.gz-mela.is-won .gz-mela__beam--r { animation-delay: -1.2s; }
+@keyframes gz-beam { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.gz-mela__flag {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: .4cqi;
+  max-width: 60cqi;
+  padding: 1.6cqi 4cqi 1.8cqi;
+  background: #f6edd6;
+  border: .5cqi solid var(--gz-ink);
+  box-shadow: 1cqi 1cqi 0 var(--gz-red);
+  text-align: center;
+  translate: -50% -50%;
+  scale: 0;
+  rotate: -8deg;
+  transition: scale .55s cubic-bezier(.2, 1.8, .4, 1) .2s, rotate .55s ease .2s;
+}
+.gz-mela__flag span { font: 400 clamp(13px, 3.6cqi, 22px) / 1.1 "Tiro Devanagari Hindi", serif; color: var(--gz-red); }
+.gz-mela__flag b { font: 700 clamp(13px, 3.3cqi, 21px) / 1.15 var(--f-gz-serif); font-variation-settings: "wdth" 78; }
+.gz-mela.is-won .gz-mela__flag { scale: 1; rotate: -3deg; }
+.gz-mela__confetti { position: absolute; z-index: 6; left: 50%; top: 20%; width: 0; height: 0; pointer-events: none; }
+.gz-mela__confetti i {
+  --ang: calc(var(--k) * 47deg);
+  --d: calc(16cqi + (var(--k) * 7 % 13) * 1.6cqi);
+  position: absolute;
+  width: 1.6cqi;
+  height: 1cqi;
+  background: hsl(calc(var(--k) * 53), 70%, 52%);
+  opacity: 0;
+}
+.gz-mela.is-burst .gz-mela__confetti i { animation: gz-confetti 1.8s cubic-bezier(.15, .7, .35, 1) both; animation-delay: calc(var(--k) * 12ms); }
+@keyframes gz-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.4); }
+  55% { opacity: 1; transform: translate(calc(cos(var(--ang)) * var(--d)), calc(sin(var(--ang)) * var(--d) - 6cqi)) rotate(380deg) scale(1); }
+  100% { opacity: 0; transform: translate(calc(cos(var(--ang)) * var(--d) * 1.15), calc(sin(var(--ang)) * var(--d) + 16cqi)) rotate(720deg) scale(.9); }
+}
+.gz-mela__hint { margin: 0; text-align: center; font: italic 400 15px / 1.35 var(--f-gz-serif); color: var(--gz-ink-2); }
+
+@media (max-width: 699px) {
+  .gz-machine__coinslot { top: 24px; right: 12px; width: 52px; padding: 6px 4px 4px; }
+  .gz-machine__crown { padding-inline: 58px; }
+  .gz-machine__marquee { left: 20px; right: 20px; }
+  .gz-machine__marquee i { width: 8px; height: 8px; }
+  .gz-machine__dial { width: 116px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-machine__marquee i, .gz-machine__gear, .gz-mela__bunting, .gz-mela__pennant, .gz-mela__bulb, .gz-mela__hang, .gz-mela.is-won .gz-mela__beam { animation: none; }
+  .gz-machine.is-printing .gz-machine__cabinet, .gz-machine__coin.is-drop, .gz-mela.is-burst .gz-mela__confetti i { animation: none; }
+  .gz-machine__marquee i:nth-child(3n) { background: #fff4c7; }
+}

@@ -55,6 +55,103 @@
     var answers = {};
     var printTimer;
 
+    /* --- the machine comes alive: a coin drops and the gears race on every press --- */
+    var coin = m.querySelector('[data-coin]');
+    function dropCoin() {
+      if (!coin || reduce) return;
+      coin.classList.remove('is-drop'); void coin.offsetWidth; coin.classList.add('is-drop');
+    }
+    function raceGears() {
+      if (reduce || !m.getAnimations) return;
+      var gs = m.querySelectorAll('.gz-machine__gear');
+      gs.forEach(function (g) { g.getAnimations().forEach(function (a) { a.playbackRate = 9; }); });
+      clearTimeout(m.__rxGear);
+      m.__rxGear = setTimeout(function () {
+        gs.forEach(function (g) { g.getAnimations().forEach(function (a) { a.playbackRate = 1; }); });
+      }, 900);
+    }
+
+    /* --- Rettro Mela: the giant wheel, one pouch per car --- */
+    var mela = m.querySelector('[data-mela]');
+    var cabsBox = mela && mela.querySelector('[data-cabs]');
+    var cars = [];
+    var rot = 0, spin = null, raf = 0, last = 0, onScreen = true;
+    var CAR_COLOURS = ['#9b2318', '#1f3a6b', '#3f6b2a', '#c8572a', '#6a3d7a', '#b88a1e', '#2f6f6a', '#8a3a2a'];
+    if (cabsBox) {
+      var riders = data.filter(function (p) { return p.k !== 'box' && (p.c || p.i); }).slice(0, 8);
+      riders.forEach(function (p, i) {
+        var a = i * 360 / riders.length - 90;
+        var el = document.createElement('span');
+        el.className = 'gz-mela__cab';
+        el.style.setProperty('--a', a + 'deg');
+        el.style.setProperty('--i', i);
+        el.innerHTML = '<span class="gz-mela__hang"><span class="gz-mela__car" style="--car:' + CAR_COLOURS[i % CAR_COLOURS.length] + '"><img src="' + esc(p.c || p.i) + '" alt="" loading="lazy" width="200" height="300"></span></span>';
+        cabsBox.appendChild(el);
+        cars.push({ el: el, p: p, a: a });
+      });
+      if (!cars.length) mela.parentNode.hidden = true;
+    }
+    function setRot(v) { rot = v; mela.style.setProperty('--rot', (v % 360).toFixed(2) + 'deg'); }
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min(64, t - last) : 16;
+      last = t;
+      if (spin) {
+        var k = Math.min(1, (t - spin.t0) / spin.dur);
+        var e = 1 - Math.pow(1 - k, 4);
+        setRot(spin.from + (spin.to - spin.from) * e);
+        if (k >= 1) { var done = spin.done; spin = null; if (done) done(); }
+      } else if (!mela.classList.contains('is-won')) {
+        setRot(rot + dt * 0.012);
+      }
+      if (onScreen && (spin || !mela.classList.contains('is-won'))) raf = requestAnimationFrame(frame);
+    }
+    function run() { if (!raf && mela && cars.length && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
+    if (mela && cars.length && !reduce) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { onScreen = e.isIntersecting; if (onScreen) run(); }); }).observe(mela);
+      }
+      run();
+    }
+    function partial(kind) {
+      var t = SCORE[kind]; if (!t) return 0;
+      return ORDER.reduce(function (sum, q) { return sum + (answers[q] ? t[q][answers[q]] : 0); }, 0);
+    }
+    function dimCars() {
+      if (!cars.length) return;
+      var best = Math.max.apply(null, cars.map(function (c) { return partial(c.p.k); }));
+      cars.forEach(function (c) { c.el.classList.toggle('is-dim', partial(c.p.k) < best - 1); });
+    }
+    function resetWheel() {
+      if (!mela) return;
+      mela.classList.remove('is-won', 'is-burst', 'is-spinning');
+      cars.forEach(function (c) { c.el.classList.remove('is-dim', 'is-win'); });
+      run();
+    }
+    function spinTo(p) {
+      if (!mela || !cars.length) return false;
+      var car = cars.filter(function (c) { return c.p === p; })[0];
+      if (!car) car = cars.filter(function (c) { return c.p.k === p.k; })[0];
+      if (!car) return false;
+      cars.forEach(function (c) { c.el.classList.remove('is-win'); c.el.classList.toggle('is-dim', c !== car); });
+      mela.classList.remove('is-won', 'is-burst');
+      var nameEl = mela.querySelector('[data-mela-name]');
+      if (nameEl) nameEl.textContent = p.t;
+      var target = (((-90 - car.a - rot) % 360) + 360) % 360;
+      function land() {
+        mela.classList.remove('is-spinning');
+        car.el.classList.add('is-win');
+        mela.classList.add('is-won');
+        void mela.offsetWidth;
+        mela.classList.add('is-burst');
+      }
+      if (reduce) { setRot(rot + target); land(); return true; }
+      mela.classList.add('is-spinning');
+      spin = { from: rot, to: rot + 720 + target, t0: performance.now(), dur: 3400, done: land };
+      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      return true;
+    }
+
     function setNeedle(step) { if (needle) needle.style.setProperty('--needle', (step * 120) + 'deg'); }
 
     function pick() {
@@ -119,6 +216,8 @@
     function choose(fs, btn) {
       var q = fs.getAttribute('data-q');
       answers[q] = btn.getAttribute('data-v');
+      dropCoin();
+      raceGears();
       fs.querySelectorAll('.gz-key').forEach(function (k) { k.setAttribute('aria-pressed', k === btn ? 'true' : 'false'); });
       var i = ORDER.indexOf(q);
       fs.classList.remove('is-on');
@@ -133,7 +232,12 @@
       if (ORDER.every(function (k) { return answers[k]; })) {
         setNeedle(3);
         clearTimeout(printTimer);
-        printTimer = setTimeout(print, reduce ? 0 : 450);
+        var spun = spinTo(pick().main);
+        m.classList.add('is-printing');
+        setTimeout(function () { m.classList.remove('is-printing'); }, reduce ? 0 : 1600);
+        printTimer = setTimeout(print, reduce ? 0 : (spun ? 1900 : 450));
+      } else {
+        dimCars();
       }
     }
 
@@ -146,6 +250,7 @@
     m.addEventListener('click', function (e) {
       if (!e.target.closest('[data-again]')) return;
       answers = {};
+      resetWheel();
       ticket.hidden = true;
       ticket.innerHTML = '';
       m.classList.remove('has-ticket');
