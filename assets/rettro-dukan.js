@@ -71,12 +71,20 @@
       }, 900);
     }
 
-    /* --- Rettro Mela: the giant wheel, one pouch per car --- */
+    /* --- Rettro Mela: the giant wheel, one pouch per car ---
+       The rotor and every car's counter-turn run as Web Animations on transform only, so the compositor
+       turns the wheel smoothly without repainting it. Idle: one slow turn every 36 s. Final answer: a spin
+       of two turns and a bit, overshooting a few degrees and rocking back, while the cars lean back as it
+       speeds up and swing to rest when it stops. */
     var mela = m.querySelector('[data-mela]');
     var cabsBox = mela && mela.querySelector('[data-cabs]');
+    var rotor = mela && mela.querySelector('[data-rotor]');
     var cars = [];
-    var rot = 0, spin = null, raf = 0, last = 0, onScreen = true;
-    var CAR_COLOURS = ['#9b2318', '#1f3a6b', '#3f6b2a', '#c8572a', '#6a3d7a', '#b88a1e', '#2f6f6a', '#8a3a2a'];
+    var canAnim = !!(rotor && rotor.animate);
+    var IDLE = 36000;
+    var angle = 0;          /* the wheel's angle when it last stopped, or when the idle turn began */
+    var idle = [], spinAnims = [], onScreen = true;
+    var CAR_COLOURS = ['#8a2a1c', '#2f4466', '#4e6a35', '#b0552f', '#5e3a6c', '#a98322', '#2f6660', '#7a3a2a'];
     if (cabsBox) {
       var riders = data.filter(function (p) { return p.k !== 'box' && (p.c || p.i); }).slice(0, 8);
       riders.forEach(function (p, i) {
@@ -85,33 +93,50 @@
         el.className = 'gz-mela__cab';
         el.style.setProperty('--a', a + 'deg');
         el.style.setProperty('--i', i);
-        el.innerHTML = '<span class="gz-mela__hang"><span class="gz-mela__car" style="--car:' + CAR_COLOURS[i % CAR_COLOURS.length] + '"><img src="' + esc(p.c || p.i) + '" alt="" loading="lazy" width="200" height="300"></span></span>';
+        el.innerHTML = '<span class="gz-mela__counter"><span class="gz-mela__hang"><span class="gz-mela__car" style="--car:' + CAR_COLOURS[i % CAR_COLOURS.length] + '"><img src="' + esc(p.c || p.i) + '" alt="" loading="lazy" decoding="async" width="200" height="300"></span></span></span>';
         cabsBox.appendChild(el);
-        cars.push({ el: el, p: p, a: a });
+        cars.push({ el: el, p: p, a: a, counter: el.firstChild, hang: el.firstChild.firstChild });
       });
       if (!cars.length) mela.parentNode.hidden = true;
     }
-    function setRot(v) { rot = v; mela.style.setProperty('--rot', (v % 360).toFixed(2) + 'deg'); }
-    function frame(t) {
-      raf = 0;
-      var dt = last ? Math.min(64, t - last) : 16;
-      last = t;
-      if (spin) {
-        var k = Math.min(1, (t - spin.t0) / spin.dur);
-        var e = 1 - Math.pow(1 - k, 4);
-        setRot(spin.from + (spin.to - spin.from) * e);
-        if (k >= 1) { var done = spin.done; spin = null; if (done) done(); }
-      } else if (!mela.classList.contains('is-won')) {
-        setRot(rot + dt * 0.012);
-      }
-      if (spin || (onScreen && !mela.classList.contains('is-won'))) raf = requestAnimationFrame(frame);
+    function rotTo(deg) {
+      rotor.style.transform = 'rotate(' + deg + 'deg)';
+      cars.forEach(function (c) { c.counter.style.transform = 'rotate(' + (-deg) + 'deg)'; });
     }
-    function run() { if (!raf && mela && cars.length && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
-    if (mela && cars.length && !reduce) {
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { es.forEach(function (e) { onScreen = e.isIntersecting; if (onScreen) run(); }); }).observe(mela);
+    function stopAll() {
+      idle.concat(spinAnims).forEach(function (a) { a.cancel(); });
+      idle = []; spinAnims = [];
+    }
+    function currentAngle() {
+      if (idle.length) {
+        var t = idle[0].currentTime || 0;
+        return angle + (t % IDLE) / IDLE * 360;
       }
-      run();
+      return angle;
+    }
+    function startIdle() {
+      if (!rotor || !cars.length) return;
+      stopAll();
+      rotTo(angle);
+      if (reduce || !canAnim) return;
+      var opts = { duration: IDLE, iterations: Infinity };
+      idle.push(rotor.animate([{ transform: 'rotate(' + angle + 'deg)' }, { transform: 'rotate(' + (angle + 360) + 'deg)' }], opts));
+      cars.forEach(function (c) {
+        idle.push(c.counter.animate([{ transform: 'rotate(' + (-angle) + 'deg)' }, { transform: 'rotate(' + (-angle - 360) + 'deg)' }], opts));
+      });
+      /* start every piece on the same frame so the cars stay upright */
+      idle[0].ready.then(function () { idle.forEach(function (a) { a.startTime = idle[0].startTime; }); if (!onScreen) idle.forEach(function (a) { a.pause(); }); });
+    }
+    if (mela && cars.length) {
+      startIdle();
+      if ('IntersectionObserver' in window && canAnim && !reduce) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            onScreen = e.isIntersecting;
+            idle.forEach(function (a) { if (onScreen) a.play(); else a.pause(); });
+          });
+        }).observe(mela);
+      }
     }
     function partial(kind) {
       var t = SCORE[kind]; if (!t) return 0;
@@ -132,7 +157,7 @@
       if (!mela) return;
       mela.classList.remove('is-won', 'is-burst', 'is-spinning');
       cars.forEach(function (c) { c.el.classList.remove('is-dim', 'is-win'); });
-      run();
+      startIdle();
     }
     function spinTo(p) {
       if (!mela || !cars.length) return false;
@@ -143,7 +168,8 @@
       mela.classList.remove('is-won', 'is-burst');
       var nameEl = mela.querySelector('[data-mela-name]');
       if (nameEl) nameEl.textContent = p.t;
-      var target = (((-90 - car.a - rot) % 360) + 360) % 360;
+      var from = currentAngle();
+      var target = from + 720 + ((((-90 - car.a - from) % 360) + 360) % 360);
       function land() {
         mela.classList.remove('is-spinning');
         car.el.classList.add('is-win');
@@ -152,10 +178,40 @@
         mela.classList.add('is-burst');
         if (goBtn && stacked()) goBtn.hidden = false;
       }
-      if (reduce) { setRot(rot + target); land(); return true; }
+      stopAll();
+      angle = target % 360;
+      if (reduce || !canAnim) { rotTo(angle); land(); return true; }
       mela.classList.add('is-spinning');
-      spin = { from: rot, to: rot + 720 + target, t0: performance.now(), dur: 3400, done: land };
-      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      var DUR = 3800;
+      var frames = function (sign) {
+        return [
+          { transform: 'rotate(' + (sign * from) + 'deg)', easing: 'cubic-bezier(.32, 0, .18, 1)' },
+          { transform: 'rotate(' + (sign * (target + 7)) + 'deg)', offset: .84, easing: 'cubic-bezier(.45, 0, .55, 1)' },
+          { transform: 'rotate(' + (sign * (target - 2.2)) + 'deg)', offset: .93, easing: 'cubic-bezier(.45, 0, .55, 1)' },
+          { transform: 'rotate(' + (sign * target) + 'deg)' }
+        ];
+      };
+      var opts = { duration: DUR, fill: 'forwards' };
+      spinAnims.push(rotor.animate(frames(1), opts));
+      cars.forEach(function (c) {
+        spinAnims.push(c.counter.animate(frames(-1), opts));
+        /* the cars lean back as the wheel speeds up, then swing forward and settle when it stops */
+        spinAnims.push(c.hang.animate([
+          { rotate: '0deg' },
+          { rotate: '-13deg', offset: .16 },
+          { rotate: '-6deg', offset: .7 },
+          { rotate: '11deg', offset: .86 },
+          { rotate: '-6deg', offset: .93 },
+          { rotate: '2.5deg', offset: .975 },
+          { rotate: '0deg' }
+        ], { duration: DUR + 900, easing: 'ease-in-out', composite: 'add' }));
+      });
+      spinAnims[0].finished.then(function () {
+        if (!spinAnims.length) return;
+        rotTo(angle);
+        spinAnims.forEach(function (x) { if (x.effect && x.effect.getKeyframes()[0].transform) x.cancel(); });
+        land();
+      }).catch(function () {});
       return true;
     }
 

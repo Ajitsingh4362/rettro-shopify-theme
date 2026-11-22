@@ -689,11 +689,10 @@ body.has-parchi .r-toast { bottom: 108px; }
 @keyframes gz-pennant { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
 .gz-mela__wheel { position: absolute; left: 14.29%; top: 8.93%; width: 71.43%; aspect-ratio: 1; }
-.gz-mela__rim { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; transform: rotate(var(--rot)); color: var(--gz-ink); }
+.gz-mela__rim { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; color: var(--gz-ink); }
 .gz-mela__bulb { fill: #f2c46d; stroke: #5a3a12; stroke-width: 1; animation: gz-bulb 1.4s steps(1, end) infinite; }
 .gz-mela__bulb:nth-child(odd) { animation-delay: -.7s; }
 @keyframes gz-bulb { 0% { fill: #fff6cf; } 50%, 100% { fill: #c9862e; } }
-.gz-mela.is-spinning .gz-mela__bulb { animation-duration: .28s; }
 .gz-mela__hub { position: absolute; z-index: 3; left: 42.5%; top: 42.5%; width: 15%; height: 15%; }
 
 .gz-mela__cabs { position: absolute; inset: 0; z-index: 2; }
@@ -703,7 +702,7 @@ body.has-parchi .r-toast { bottom: 108px; }
   top: 50%;
   width: 0;
   height: 0;
-  transform: rotate(calc(var(--a) + var(--rot))) translateX(33.93cqi) rotate(calc(-1 * (var(--a) + var(--rot))));
+  transform: rotate(var(--a)) translateX(33.93cqi) rotate(calc(-1 * var(--a)));
 }
 .gz-mela__hang {
   position: absolute;
@@ -752,7 +751,6 @@ body.has-parchi .r-toast { bottom: 108px; }
 .gz-mela__cab.is-dim .gz-mela__car { opacity: .3; filter: grayscale(1); }
 .gz-mela__cab.is-win { z-index: 4; }
 .gz-mela__cab.is-win .gz-mela__car { scale: 1.45; filter: drop-shadow(0 0 2.4cqi rgba(255, 210, 110, .95)); }
-.gz-mela.is-spinning .gz-mela__hang { animation-duration: .5s; }
 
 /* the entrance board */
 .gz-mela__sign {
@@ -976,3 +974,58 @@ body.has-parchi .r-toast { bottom: 108px; }
 .gz-mela__flag { background-color: var(--aged-ivory); background-image: var(--rx-grain); box-shadow: 1cqi 1cqi 0 var(--gz-red), inset 0 0 3cqi rgba(110, 66, 18, .25); }
 .gz-sb__stamp { background: rgba(232, 214, 170, .94); box-shadow: 0 0 0 3px rgba(232, 214, 170, .94); }
 .gz-ticket__stamp { opacity: .75; }
+
+/* ---------- Mela, smoother: the wheel turns on the graphics card ----------
+   The rotor (rim, lit bulbs and cars) and each car's counter-turn are animated with the Web Animations
+   API on transform only, so the browser's compositor turns them without repainting the drawing. Bulbs
+   blink by fading two pre-lit layers; the bunting flutters in its own layer. */
+.gz-mela__rotor { position: absolute; inset: 0; will-change: transform; }
+.gz-mela__lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  will-change: opacity;
+  animation: gz-lit 1.4s steps(1, end) infinite;
+}
+.gz-mela__lit--b { animation-delay: -.7s; }
+@keyframes gz-lit { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.gz-mela.is-spinning .gz-mela__lit { animation-duration: .34s; }
+.gz-mela__flags { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; will-change: transform; }
+.gz-mela__counter { position: absolute; left: 0; top: 0; will-change: transform; }
+.gz-mela__hang { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .gz-mela__lit { animation: none; }
+  .gz-mela__lit--b { opacity: 0; }
+}
+
+/* marquee bulbs, smoother: a lit cap fades in and out on each bulb (opacity runs on the compositor;
+   animating the bulb's colour and glow kept the main thread busy every frame) */
+.gz-machine__marquee i {
+  position: relative;
+  background: #8a4a16;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3);
+  animation: none;
+}
+.gz-machine__marquee i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff4c7;
+  box-shadow: 0 0 8px 3px rgba(255, 214, 120, .85);
+  opacity: 0;
+  will-change: opacity;
+  animation: gz-chase-o 1.5s steps(1, end) infinite;
+  animation-delay: calc(var(--k) * -.5s);
+}
+@keyframes gz-chase-o { 0% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+.gz-machine.is-printing .gz-machine__marquee i { animation: none; }
+.gz-machine.is-printing .gz-machine__marquee i::after { animation-duration: .36s; }
+@media (prefers-reduced-motion: reduce) {
+  .gz-machine__marquee i::after { animation: none; }
+  .gz-machine__marquee i:nth-child(3n)::after { opacity: 1; }
+}
