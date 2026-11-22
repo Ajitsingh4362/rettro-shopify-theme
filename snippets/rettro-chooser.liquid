@@ -13,13 +13,21 @@
 <section class="gz-machine gz-machine--shop" id="Machine-{{ id }}" data-machine aria-label="Rettro Dukan and Rettro Mela">
   {%- liquid
     assign banner_hi = s.shop_banner_hi | default: 'अंकुरित अनाज, सेहत का राज'
+    # the Mela's name in Hindi, printed first on the banner; cleared in the section, it is left off
+    assign banner_name = s.shop_banner_name | strip
     assign banner_en = s.shop_banner_en | default: 'Sprouted grains | No maida | No refined sugar | Ready in 5 minutes'
     assign banner_bits = banner_en | split: '|'
   -%}
   {%- comment -%} A cloth banner hung across the street over the shop and the wheel: one healthy slogan {%- endcomment -%}
   <div class="gz-shopbanner">
     <div class="gz-shopbanner__cloth">
-      {%- if banner_hi != blank -%}<p class="gz-shopbanner__hi" lang="hi">{{ banner_hi }}</p>{%- endif -%}
+      {%- if banner_hi != blank or banner_name != blank -%}
+        <p class="gz-shopbanner__hi" lang="hi">
+          {%- if banner_name != blank -%}<span class="gz-shopbanner__name">{{ banner_name }}</span>{%- endif -%}
+          {%- if banner_name != blank and banner_hi != blank -%}<span class="gz-shopbanner__dot" aria-hidden="true">&#10022;</span>{%- endif -%}
+          {%- if banner_hi != blank -%}<span>{{ banner_hi }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
       {%- if banner_en != blank -%}
         <p class="gz-shopbanner__en">
           {%- for bit in banner_bits -%}

@@ -652,6 +652,10 @@ body.has-parchi .r-toast { bottom: 108px; }
   color: #f2c46d;
 }
 .gz-shopbanner__dot { font-size: .8em; color: var(--cream); opacity: .85; }
+/* the Hindi line: the Mela's name in gold, a star, then the slogan; on a narrow banner it breaks between them, not inside them */
+.gz-shopbanner__hi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .45em; }
+.gz-shopbanner__hi .gz-shopbanner__dot { font-size: .5em; align-self: center; }
+.gz-shopbanner__name { color: #f2c46d; }
 @media (min-width: 1000px) {
   .gz-machine--shop { row-gap: clamp(10px, 1.4vw, 22px); }
 }
