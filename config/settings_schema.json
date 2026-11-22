@@ -161,5 +161,86 @@
         "info": "Rich adds fold creases, darker page edges and printed depth to cards across the shop, product and recipe pages."
       }
     ]
+  },
+  {
+    "name": "Delivery check (pincode)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The Dak ghar slip on product pages and in the basket: a visitor types a pincode and sees the town, how many days delivery takes, the latest date and (if you choose) whether cash on delivery is offered. Set the days and cash on delivery to match your courier."
+      },
+      {
+        "type": "checkbox",
+        "id": "pin_enable",
+        "label": "Show the delivery check",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pin_title",
+        "label": "Title",
+        "default": "Delivery to your pincode"
+      },
+      {
+        "type": "textarea",
+        "id": "pin_rules",
+        "label": "Delivery days",
+        "default": "*: 4-7",
+        "info": "One line per area: the start of a pincode, a colon, then the days. The longest matching start wins and * is everywhere else. Example: 110: 2-3 (Delhi), 4: 3-5 (Maharashtra, Goa, MP), *: 4-7. Sundays are not counted towards the date shown."
+      },
+      {
+        "type": "select",
+        "id": "pin_cod",
+        "label": "Cash on delivery",
+        "default": "hide",
+        "options": [
+          {
+            "value": "hide",
+            "label": "Don't mention it"
+          },
+          {
+            "value": "all",
+            "label": "Available everywhere"
+          },
+          {
+            "value": "except",
+            "label": "Available except at the pincodes below"
+          },
+          {
+            "value": "only",
+            "label": "Available only at the pincodes below"
+          },
+          {
+            "value": "none",
+            "label": "Not available (online payment only)"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "pin_cod_list",
+        "label": "Pincodes for the cash on delivery rule",
+        "info": "Whole pincodes or their starts (110 is all of Delhi), separated by commas or new lines."
+      },
+      {
+        "type": "textarea",
+        "id": "pin_blocked",
+        "label": "Pincodes you don't deliver to",
+        "info": "Whole pincodes or their starts, separated by commas or new lines. These see \"We don't deliver to … yet\"."
+      },
+      {
+        "type": "checkbox",
+        "id": "pin_lookup",
+        "label": "Show the town for the pincode",
+        "default": true,
+        "info": "Looked up in India Post's public pincode list (api.postalpincode.in). Without it the answer shows the pincode alone."
+      },
+      {
+        "type": "text",
+        "id": "pin_note",
+        "label": "Small print",
+        "default": "Counted from the day you order; festivals and weather can add a day or two."
+      }
+    ]
   }
 ]

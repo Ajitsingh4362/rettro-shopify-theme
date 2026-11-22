@@ -272,3 +272,160 @@
   else init();
   document.addEventListener('shopify:section:load', function (e) { init(e.target); });
 })();
+
+/* ---------- Dak ghar: delivery to your pincode (snippets/rettro-pincode) ----------
+   Days come from Theme settings > Delivery check: one line per area, the start of a pincode and the days
+   ("110: 2-3"), the longest matching start winning and "*" for everywhere else; Sundays are not counted towards
+   the latest date. Cash on delivery and the pincodes not served are lists of pincodes or their starts. The town
+   is looked up in India Post's public list (once per pincode, kept on the visitor's device); if that list cannot
+   be reached the answer comes without the town. The pincode is remembered for the next page and the basket. */
+(function () {
+  'use strict';
+  var KEY = 'rettro-pin';
+  var PLACES = 'rettro-pin-places';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function starts(text) { return String(text || '').split(/[\s,;]+/).filter(function (p) { return /^\d{1,6}$/.test(p); }); }
+  function listed(pin, text) { return starts(text).some(function (p) { return pin.indexOf(p) === 0; }); }
+  function daysFor(pin, rules) {
+    var best = null, len = -1;
+    String(rules || '').split(/\n/).forEach(function (line) {
+      var m = /^\s*(\d{1,6}|\*)\s*[:=]\s*(\d{1,2})(?:\s*(?:-|–|—|to)\s*(\d{1,2}))?\s*$/i.exec(line);
+      if (!m) return;
+      var l = m[1] === '*' ? 0 : m[1].length;
+      if ((m[1] === '*' || pin.indexOf(m[1]) === 0) && l > len) {
+        var a = parseInt(m[2], 10), b = m[3] ? parseInt(m[3], 10) : a;
+        best = { min: Math.min(a, b), max: Math.max(a, b) };
+        len = l;
+      }
+    });
+    return best;
+  }
+  function addDays(n) {
+    var d = new Date();
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n--; }
+    return d;
+  }
+  function fmt(d, opts) {
+    try { return d.toLocaleDateString('en-IN', opts); } catch (e) { return d.toDateString(); }
+  }
+  function cached() { try { return JSON.parse(localStorage.getItem(PLACES) || '{}') || {}; } catch (e) { return {}; } }
+  function lookup(pin) {
+    var c = cached();
+    if (c[pin] !== undefined) return Promise.resolve(c[pin]);
+    if (!window.fetch) return Promise.resolve(null);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3500);
+    return fetch('https://api.postalpincode.in/pincode/' + pin, ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        clearTimeout(t);
+        var r = j && j[0];
+        if (!r) return null;
+        var place = false;
+        if (r.Status === 'Success' && r.PostOffice && r.PostOffice.length) {
+          var po = r.PostOffice[0];
+          place = { town: po.District || po.Name || '', state: po.State || '' };
+        }
+        c = cached(); c[pin] = place;
+        try { localStorage.setItem(PLACES, JSON.stringify(c)); } catch (e) {}
+        return place;
+      })
+      .catch(function () { clearTimeout(t); return null; });
+  }
+
+  function initPin(box) {
+    if (box.__rxPin) return;
+    box.__rxPin = true;
+    var input = box.querySelector('[data-pin-input]');
+    var go = box.querySelector('[data-pin-go]');
+    var out = box.querySelector('[data-pin-out]');
+    var note = box.querySelector('[data-pin-note]');
+    if (!input || !out) return;
+    var mark = {
+      town: box.querySelector('[data-pin-mark-town]'),
+      pin: box.querySelector('[data-pin-mark-pin]'),
+      date: box.querySelector('[data-pin-mark-date]')
+    };
+    var asked = 0;
+
+    function strike(pin, town, quiet) {
+      if (mark.town) mark.town.textContent = (town || 'Rettro Dak').slice(0, 16);
+      if (mark.pin) mark.pin.textContent = pin;
+      if (mark.date) mark.date.textContent = fmt(new Date(), { day: '2-digit', month: 'short', year: '2-digit' }).toUpperCase();
+      box.classList.remove('is-marked');
+      box.classList.toggle('is-quiet', !!quiet || reduce);
+      if (!quiet && !reduce) void box.offsetWidth;
+      box.classList.add('is-marked');
+    }
+    function answer(pin, place, quiet) {
+      var html = '';
+      var where = place && place.town ? esc(place.town) + (place.state && place.state !== place.town ? ', ' + esc(place.state) : '') + ' ' + pin : pin;
+      if (listed(pin, box.getAttribute('data-blocked'))) {
+        html = '<p class="rx-pin__no">We don\u2019t deliver to ' + pin + ' yet.</p>' +
+               '<p class="rx-pin__soft">Write to us and we\u2019ll let you know when we do.</p>';
+        box.classList.remove('is-marked');
+        out.innerHTML = html;
+        if (note) note.hidden = true;
+        return;
+      }
+      var days = daysFor(pin, box.getAttribute('data-rules')) || { min: 4, max: 7 };
+      var span = days.min === days.max ? days.max + (days.max === 1 ? ' day' : ' days') : days.min + '\u2013' + days.max + ' days';
+      var by = fmt(addDays(days.max), { weekday: 'short', day: 'numeric', month: 'short' });
+      html += '<p class="rx-pin__place">Delivers to ' + where + '</p>';
+      html += '<p class="rx-pin__when">In <strong>' + span + '</strong>, by <strong>' + esc(by) + '</strong></p>';
+      var mode = box.getAttribute('data-cod') || 'hide';
+      if (mode !== 'hide') {
+        var inList = listed(pin, box.getAttribute('data-cod-list'));
+        var cod = mode === 'all' || (mode === 'except' && !inList) || (mode === 'only' && inList);
+        html += cod
+          ? '<p class="rx-pin__cod is-yes">Cash on delivery: available</p>'
+          : '<p class="rx-pin__cod is-no">Cash on delivery: not here. Pay online by UPI or card</p>';
+      }
+      if (place === false) html += '<p class="rx-pin__soft">India Post doesn\u2019t list this pincode: please check the number.</p>';
+      out.innerHTML = html;
+      if (note) note.hidden = false;
+      strike(pin, place && place.town, quiet);
+    }
+    function check(quiet) {
+      var pin = input.value.replace(/\D/g, '').slice(0, 6);
+      input.value = pin;
+      if (!/^[1-9]\d{5}$/.test(pin)) {
+        out.innerHTML = '<p class="rx-pin__no">That doesn\u2019t look like a pincode: six digits, please.</p>';
+        box.classList.remove('is-marked');
+        if (note) note.hidden = true;
+        input.focus();
+        return;
+      }
+      try { localStorage.setItem(KEY, pin); } catch (e) {}
+      var n = ++asked;
+      if (box.getAttribute('data-lookup') !== 'true') { answer(pin, null, quiet); return; }
+      out.innerHTML = '<p class="rx-pin__hint">Asking the post office\u2026</p>';
+      lookup(pin).then(function (place) { if (n === asked) answer(pin, place, quiet); });
+    }
+
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/\D/g, '').slice(0, 6);
+      if (v !== input.value) input.value = v;
+      if (v.length === 6) check(false);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); check(false); }
+    });
+    if (go) go.addEventListener('click', function () { check(false); });
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved && /^[1-9]\d{5}$/.test(saved)) { input.value = saved; check(true); }
+  }
+
+  function init(scope) { (scope || document).querySelectorAll('[data-pin]').forEach(initPin); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
+  else init();
+  document.addEventListener('shopify:section:load', function (e) { init(e.target); });
+})();

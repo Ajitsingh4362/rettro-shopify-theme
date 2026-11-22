@@ -1,0 +1,73 @@
+{%- comment -%}
+  Dak ghar: delivery to your pincode. A postcard-coloured slip with an Indian postage stamp in its corner; the
+  visitor types a pincode into six boxes, and the post office answers with the town, how many days delivery
+  takes, the latest date it should arrive and whether cash on delivery is offered, while a postmark with the
+  town, the date and the pincode is struck over the stamp. The pincode is remembered, so the next product page
+  and the basket already know it.
+  The days, cash on delivery and pincodes not served are set in Theme settings > Delivery check (pincode);
+  rettro.js does the checking.
+  {% render 'rettro-pincode', id: section.id %}                 on the product page
+  {% render 'rettro-pincode', id: 'cart', compact: true %}      in the basket (inside the cart form: the
+                                                                input belongs to no form, so Enter never checks out)
+{%- endcomment -%}
+{%- if settings.pin_enable -%}
+  {%- liquid
+    assign uid = id | default: 'pin'
+    assign title = settings.pin_title | default: 'Delivery to your pincode'
+  -%}
+  <div class="rx-pin{% if compact %} rx-pin--compact{% endif %}" data-pin
+    data-rules="{{ settings.pin_rules | default: '*: 4-7' | escape }}"
+    data-blocked="{{ settings.pin_blocked | escape }}"
+    data-cod="{{ settings.pin_cod | default: 'hide' }}"
+    data-cod-list="{{ settings.pin_cod_list | escape }}"
+    data-lookup="{{ settings.pin_lookup }}">
+    <p class="rx-pin__head">
+      <span class="rx-pin__hi" lang="hi">डाक घर</span>
+      <span class="rx-pin__title">{{ title }}</span>
+    </p>
+    <div class="rx-pin__row">
+      <label class="r-vh" for="Pin-{{ uid }}">Your pincode</label>
+      <input class="rx-pin__boxes" id="Pin-{{ uid }}" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" spellcheck="false" form="rx-pin-none" aria-describedby="PinOut-{{ uid }}" data-pin-input>
+      <button type="button" class="gz-btn gz-btn--sm rx-pin__go" data-pin-go>Check</button>
+    </div>
+    <div class="rx-pin__out" id="PinOut-{{ uid }}" aria-live="polite" data-pin-out>
+      {%- unless compact -%}<p class="rx-pin__hint">Type your six-digit pincode to see when your packs will reach you.</p>{%- endunless -%}
+    </div>
+    {%- if settings.pin_note != blank and compact == blank -%}<p class="rx-pin__note" data-pin-note hidden>{{ settings.pin_note }}</p>{%- endif -%}
+
+    {%- comment -%} An Indian postage stamp: a red pillar post box, भारत INDIA and its value, with perforated edges {%- endcomment -%}
+    <span class="rx-pin__stamp" aria-hidden="true">
+      <svg viewBox="0 0 60 72" focusable="false">
+        <rect x="1.5" y="1.5" width="57" height="69" fill="none" stroke="#2f5d46" stroke-width="1.2"/>
+        <text x="30" y="11" text-anchor="middle" class="rx-pin__stamp-hi" lang="hi">भारत</text>
+        <text x="30" y="17.5" text-anchor="middle" class="rx-pin__stamp-en">INDIA</text>
+        <g stroke="#221c17" stroke-width="1" stroke-linejoin="round">
+          <path d="M20 34q0-12 10-12t10 12z" fill="#b1281b"/>
+          <rect x="18.5" y="33" width="23" height="3" fill="#8a1d13"/>
+          <rect x="20.5" y="36" width="19" height="22" fill="#b1281b"/>
+          <rect x="24" y="40" width="12" height="2.4" fill="#221c17" stroke="none"/>
+          <rect x="18.5" y="58" width="23" height="3.5" fill="#8a1d13"/>
+          <circle cx="30" cy="22" r="1.6" fill="#8a1d13"/>
+        </g>
+        <path d="M24 47h12M24 50.5h12" stroke="#f2c46d" stroke-width=".8"/>
+        <text x="47" y="66" text-anchor="middle" class="rx-pin__stamp-val">₹5</text>
+      </svg>
+    </span>
+    {%- comment -%} The postmark struck over the stamp when the pincode has been checked: the town, the day and the pincode {%- endcomment -%}
+    <span class="rx-pin__mark" aria-hidden="true" data-pin-mark>
+      <svg viewBox="0 0 170 120" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M2 40q7-6 14 0t14 0 14 0M2 52q7-6 14 0t14 0 14 0M2 64q7-6 14 0t14 0 14 0M2 76q7-6 14 0t14 0 14 0" stroke-width="2.2"/>
+        </g>
+        <g transform="translate(50 0)" fill="currentColor">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="51.5" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text class="rx-pin__mark-arc"><textPath href="#gz-arc-top" startOffset="50%" text-anchor="middle" data-pin-mark-town>Rettro Dak</textPath></text>
+          <text class="rx-pin__mark-arc"><textPath href="#gz-arc-bot" startOffset="50%" text-anchor="middle" data-pin-mark-pin></textPath></text>
+          <path d="M18 48h84M18 72h84" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          <text x="60" y="66.5" text-anchor="middle" class="rx-pin__mark-date" data-pin-mark-date></text>
+        </g>
+      </svg>
+    </span>
+  </div>
+{%- endif -%}

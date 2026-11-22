@@ -92,6 +92,9 @@
             <p class="r-form__err gz-coupon__err" data-cart-error hidden></p>
           {%- endform -%}
 
+          {%- comment -%} Dak ghar: when will it reach my pincode, and is there cash on delivery {%- endcomment -%}
+          {%- render 'rettro-pincode', id: section.id -%}
+
           {%- assign pts = section.blocks | where: 'type', 'point' -%}
           {%- if pts.size > 0 -%}
             <ul class="gz-pdp__trust" role="list">

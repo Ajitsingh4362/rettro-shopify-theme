@@ -67,6 +67,7 @@
           {%- endfor -%}
           <p class="gz-tally__row gz-tally__row--total"><span>Subtotal</span><span>{{ cart.total_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span></p>
           <p class="gz-fine">Taxes included. Shipping and discount codes are added at checkout.</p>
+          {%- render 'rettro-pincode', id: 'cart', compact: true -%}
           <button type="submit" name="checkout" class="gz-btn gz-btn--lg gz-btn--block">Checkout</button>
           <button type="submit" name="update" class="gz-btn gz-btn--ghost gz-btn--block" data-cart-update>Update order slip</button>
           <a class="gz-more" href="{{ routes.all_products_collection_url }}">Keep browsing Rettro Dukan</a>
