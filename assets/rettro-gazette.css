@@ -701,12 +701,20 @@ body {
 .gz-wire__index a { font: 400 14px var(--f-gz-serif); text-decoration: none; }
 .gz-wire__index a:hover span { text-decoration: underline; }
 .gz-wire__index i { margin-left: 6px; font: 600 12px var(--f-gz-cond); font-style: normal; color: var(--gz-red); }
-.gz-wire__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.gz-report { min-width: 0; padding: 18px 18px 22px; border-right: 1px solid var(--gz-rule); border-bottom: 1px solid var(--gz-rule); scroll-margin-top: 20px; }
-.gz-report:not(.gz-report--lead):nth-child(3n + 1) { border-right: 0; padding-right: 0; }
-.gz-report:not(.gz-report--lead):nth-child(3n + 2) { padding-left: 0; }
+/* The reports after the lead are set the way a broadsheet sets them: one run flowing down three columns and on
+   into the next, so every column ends level, whatever the length of each report or the shape of its picture,
+   and no paper is left blank under a short report or beside the last one */
+.gz-wire__grid { columns: 3; column-gap: 36px; column-rule: 1px solid var(--gz-rule); }
+.gz-report { min-width: 0; padding: 18px 0 22px; border-bottom: 1px solid var(--gz-rule); scroll-margin-top: 20px; }
+.gz-report:not(.gz-report--lead):last-child { border-bottom: 0; }
+.gz-report__head, .gz-report__deck, .gz-report__place { break-after: avoid; }
+.gz-report__fig, .gz-report .gz-pull, .gz-report__by, .gz-report > .gz-more { break-inside: avoid; }
+/* the byline and the link stay at the foot of their own report, never carried to the top of the next column */
+.gz-report__by, .gz-report > .gz-more { break-before: avoid; }
+.gz-report__body > :last-child { break-after: avoid; }
+.gz-report__body p { orphans: 3; widows: 3; }
 .gz-report--lead {
-  grid-column: 1 / -1;
+  column-span: all;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   grid-template-areas: "head head" "deck deck" "fig body" "by body" "more body";
@@ -1630,10 +1638,11 @@ body {
   .gz-market.has-daily .gz-market__main,
   .gz-letters.has-side .gz-letters__main,
   .gz-chron__main { border-right: 0; border-bottom: 1px solid var(--gz-rule); }
-  .gz-wire__grid, .gz-herald__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gz-report:not(.gz-report--lead):nth-child(n), .gz-post:not(.gz-post--lead):nth-child(n) { border-right: 1px solid var(--gz-rule); padding: 18px 16px 22px; }
-  .gz-report:not(.gz-report--lead):nth-child(even), .gz-post:not(.gz-post--lead):nth-child(even) { padding-left: 0; }
-  .gz-report:not(.gz-report--lead):nth-child(odd), .gz-post:not(.gz-post--lead):nth-child(odd) { border-right: 0; padding-right: 0; }
+  .gz-herald__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gz-wire__grid { columns: 2; column-gap: 30px; }
+  .gz-post:not(.gz-post--lead):nth-child(n) { border-right: 1px solid var(--gz-rule); padding: 18px 16px 22px; }
+  .gz-post:not(.gz-post--lead):nth-child(even) { padding-left: 0; }
+  .gz-post:not(.gz-post--lead):nth-child(odd) { border-right: 0; padding-right: 0; }
   .gz-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gz-foot__grid > *:nth-child(2) { border-right: 0; }
   .gz-foot__grid > *:nth-child(-n + 2) { border-bottom: 1px solid var(--gz-rule); }
@@ -1646,8 +1655,9 @@ body {
   .gz-dateline { font-size: 11px; }
   .gz-report--lead, .gz-post--lead { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "deck" "fig" "body" "by" "more"; }
   .gz-post--lead { grid-template-areas: "img" "meta" "title" "ex" "more"; }
-  .gz-wire__grid, .gz-herald__grid { grid-template-columns: minmax(0, 1fr); }
-  .gz-report:not(.gz-report--lead):nth-child(n), .gz-post:not(.gz-post--lead):nth-child(n) { border-right: 0; padding: 18px 0 22px; }
+  .gz-herald__grid { grid-template-columns: minmax(0, 1fr); }
+  .gz-wire__grid { columns: 1; }
+  .gz-post:not(.gz-post--lead):nth-child(n) { border-right: 0; padding: 18px 0 22px; }
   .gz-plate { grid-template-columns: minmax(0, 1fr); padding: 30px 0; }
   .gz-plate--flip .gz-plate__fig { order: 0; }
   .gz-recipe__head, .gz-recipe__cols { grid-template-columns: minmax(0, 1fr); }
@@ -2235,6 +2245,13 @@ html:active-view-transition-type(back)::view-transition-new(root) { z-index: 2; 
   text-transform: uppercase;
 }
 .gz-mast__ear.has-art p::first-line { color: var(--gz-red); }
+@media (max-width: 749px) {
+  /* on a phone the two drawn ears sit side by side under the title, instead of two tall boxes stacked round it */
+  .gz-mast__top:has(> .gz-mast__ear--l.has-art):has(> .gz-mast__ear--r.has-art) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gz-mast__top:has(> .gz-mast__ear--l.has-art):has(> .gz-mast__ear--r.has-art) > .gz-mast__title { grid-column: 1 / -1; order: -1; }
+  .gz-mast__ear.has-art { padding: 6px 6px 8px; }
+  .gz-mast__ear.has-art .gz-mast__earart { width: 40px; }
+}
 /* the masthead paper runs edge to edge on wide screens, like the sections below it */
 .gz-mast-section { background: var(--gz-paper-hi) var(--rx-grain); }
 

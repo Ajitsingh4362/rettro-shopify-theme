@@ -4,6 +4,8 @@
       "type": "rettro-masthead",
       "settings": {
         "style": "broadsheet",
+        "ear_left_art": "millet",
+        "ear_right_art": "bowl",
         "title": "Our Grains",
         "ear_left": "Stories, science\n& food traditions",
         "ear_right": "New articles\nevery month",
