@@ -4,6 +4,8 @@
       "type": "rettro-masthead",
       "settings": {
         "style": "broadsheet",
+        "ear_left_art": "envelope",
+        "ear_right_art": "inkpot",
         "title": "Write to the Editor",
         "ear_left": "Letters, orders\n& bulk enquiries",
         "ear_right": "We reply within\none working day",
@@ -17,13 +19,26 @@
     },
     "form": {
       "type": "rettro-contact",
-      "settings": {}
+      "settings": {
+        "heading": "Write to us",
+        "text": "<p>Questions about ingredients, bulk orders or a delivery? Send a message and we'll get back within one working day.</p>",
+        "email": "hello@rettro.in",
+        "phone": "+91 80950 61151",
+        "whatsapp": "+91 80950 61151",
+        "address": "235, 2nd & 3rd Floor, 13th Cross Rd,\nIndira Nagar II Stage, Hoysala Nagar,\nIndiranagar, Bengaluru,\nKarnataka 560038",
+        "hours": "Mon–Sat, 10am–6pm"
+      }
     },
     "faq": {
       "type": "rettro-faq",
       "settings": {
+        "look": "editor",
         "eyebrow": "Before you write",
-        "heading": "Quick answers"
+        "heading": "Quick answers",
+        "text": "<p>The questions the letters desk is asked most often, answered here so you need not wait for a reply.</p>",
+        "open_first": false,
+        "link_label": "",
+        "link": ""
       },
       "blocks": {
         "cq_1": {
@@ -46,12 +61,36 @@
             "question": "Can I return a product?",
             "answer": "<p>Food products can't be returned once opened. If your pack arrives damaged, write to us within 48 hours with a photo and we'll replace it.</p>"
           }
+        },
+        "cq_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order in bulk?",
+            "answer": "<p>Yes. Write to us with the mixes, the number of packs and your city, and the letters desk will reply within one working day.</p>"
+          }
+        },
+        "cq_5": {
+          "type": "question",
+          "settings": {
+            "question": "How should I keep an opened pack?",
+            "answer": "<p>Seal the pouch again and keep it in a cool, dry place, away from steam and sunlight.</p>"
+          }
+        },
+        "cq_6": {
+          "type": "question",
+          "settings": {
+            "question": "Where is Rettro?",
+            "answer": "<p>In Indiranagar, Bengaluru. Our address, phone and WhatsApp are on this page, beside the letter form.</p>"
+          }
         }
       },
       "block_order": [
         "cq_1",
         "cq_2",
-        "cq_3"
+        "cq_3",
+        "cq_4",
+        "cq_5",
+        "cq_6"
       ]
     }
   },

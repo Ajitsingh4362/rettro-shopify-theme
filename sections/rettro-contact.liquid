@@ -7,9 +7,29 @@
       <ul class="r-contact__list" role="list">
         {%- if s.email != blank -%}<li>{% render 'rettro-icon', name: 'mail' %}<a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
         {%- if s.phone != blank -%}<li>{% render 'rettro-icon', name: 'phone' %}<a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>{%- endif -%}
+        {%- if s.whatsapp != blank -%}<li>{% render 'rettro-icon', name: 'whatsapp' %}<a href="https://wa.me/{{ s.whatsapp | remove: ' ' | remove: '+' | remove: '-' }}" target="_blank" rel="noopener">{{ s.whatsapp_label | default: 'WhatsApp us' }}</a></li>{%- endif -%}
         {%- if s.address != blank -%}<li>{% render 'rettro-icon', name: 'pin' %}<span>{{ s.address | newline_to_br }}</span></li>{%- endif -%}
         {%- if s.hours != blank -%}<li>{% render 'rettro-icon', name: 'clock' %}<span>{{ s.hours }}</span></li>{%- endif -%}
       </ul>
+      {%- liquid
+        assign desk_lines = s.desk_items | newline_to_br | split: '<br />'
+      -%}
+      {%- if s.desk_items != blank -%}
+        {%- comment -%} The letters desk: what to write about, set like a boxed notice in the paper {%- endcomment -%}
+        <div class="r-contact__desk">
+          {%- if s.desk_title != blank -%}<p class="r-contact__desk-title">{{ s.desk_title }}</p>{%- endif -%}
+          <ul role="list">
+            {%- for line in desk_lines -%}
+              {%- assign l = line | strip -%}
+              {%- if l != blank -%}
+                {%- assign bits = l | split: ':' -%}
+                <li>{%- if bits.size > 1 -%}<b>{{ bits[0] | strip }}</b> {{ l | remove_first: bits[0] | remove_first: ':' | strip }}{%- else -%}{{ l }}{%- endif -%}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if s.desk_sign != blank -%}<p class="r-contact__desk-sign">{{ s.desk_sign }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
     {%- form 'contact', id: 'ContactForm', class: 'r-form r-contact__form' -%}
       {%- if form.posted_successfully? -%}
@@ -22,7 +42,7 @@
         <label>Email<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
       </div>
       <label>Phone<input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
-      <label>Message<textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+      <label>Message<textarea name="contact[body]" rows="8" required>{{ form.body }}</textarea></label>
       <button class="r-btn" type="submit">Send message</button>
     {%- endform -%}
   </div>
@@ -37,7 +57,13 @@
     { "type": "text", "id": "email", "label": "Email" },
     { "type": "text", "id": "phone", "label": "Phone" },
     { "type": "textarea", "id": "address", "label": "Address" },
-    { "type": "text", "id": "hours", "label": "Hours", "default": "Mon–Sat, 10am–6pm" }
+    { "type": "text", "id": "hours", "label": "Hours", "default": "Mon–Sat, 10am–6pm" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "info": "With the country code, e.g. +91 80950 61151." },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link text", "default": "WhatsApp us" },
+    { "type": "header", "content": "The letters desk" },
+    { "type": "text", "id": "desk_title", "label": "Notice title", "default": "The letters desk answers" },
+    { "type": "textarea", "id": "desk_items", "label": "What to write about", "default": "Orders and deliveries: a pack that is late, damaged or not what you ordered\nBulk enquiries: larger orders for offices, schools and events\nIngredients and nutrition: what goes into each mix, and what stays out\nRecipes and feedback: what you made, and what we could do better", "info": "One per line. Text before a colon is printed in bold." },
+    { "type": "text", "id": "desk_sign", "label": "Sign-off", "default": "— The Rettro letters desk" }
   ],
   "presets": [{ "name": "Rettro contact form" }]
 }
