@@ -104,7 +104,7 @@
       } else if (!mela.classList.contains('is-won')) {
         setRot(rot + dt * 0.012);
       }
-      if (onScreen && (spin || !mela.classList.contains('is-won'))) raf = requestAnimationFrame(frame);
+      if (spin || (onScreen && !mela.classList.contains('is-won'))) raf = requestAnimationFrame(frame);
     }
     function run() { if (!raf && mela && cars.length && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
     if (mela && cars.length && !reduce) {
@@ -122,7 +122,13 @@
       var best = Math.max.apply(null, cars.map(function (c) { return partial(c.p.k); }));
       cars.forEach(function (c) { c.el.classList.toggle('is-dim', partial(c.p.k) < best - 1); });
     }
+    var goBtn = m.querySelector('[data-to-ticket]');
+    function stacked() { return window.matchMedia('(max-width: 999px)').matches; }
+    if (goBtn) goBtn.addEventListener('click', function () {
+      ticket.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
     function resetWheel() {
+      if (goBtn) goBtn.hidden = true;
       if (!mela) return;
       mela.classList.remove('is-won', 'is-burst', 'is-spinning');
       cars.forEach(function (c) { c.el.classList.remove('is-dim', 'is-win'); });
@@ -144,6 +150,7 @@
         mela.classList.add('is-won');
         void mela.offsetWidth;
         mela.classList.add('is-burst');
+        if (goBtn && stacked()) goBtn.hidden = false;
       }
       if (reduce) { setRot(rot + target); land(); return true; }
       mela.classList.add('is-spinning');
@@ -232,10 +239,20 @@
       if (ORDER.every(function (k) { return answers[k]; })) {
         setNeedle(3);
         clearTimeout(printTimer);
-        var spun = spinTo(pick().main);
+        var winner = pick().main;
+        var spun = false;
+        if (mela && cars.length && stacked()) {
+          var r = mela.getBoundingClientRect();
+          if (r.bottom < 60 || r.top > window.innerHeight - 60) {
+            mela.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            spun = true;
+            setTimeout(function () { spinTo(winner); }, reduce ? 0 : 550);
+          }
+        }
+        if (!spun) spun = spinTo(winner);
         m.classList.add('is-printing');
         setTimeout(function () { m.classList.remove('is-printing'); }, reduce ? 0 : 1600);
-        printTimer = setTimeout(print, reduce ? 0 : (spun ? 1900 : 450));
+        printTimer = setTimeout(print, reduce ? 0 : (spun ? 2400 : 450));
       } else {
         dimCars();
       }

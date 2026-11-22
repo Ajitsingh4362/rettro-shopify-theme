@@ -93,6 +93,7 @@
     <span class="gz-mela__confetti">{%- for k in (0..27) -%}<i style="--k: {{ k }};"></i>{%- endfor -%}</span>
   </div>
   <p class="gz-mela__hint">{{ s.chooser_hint | default: 'Answer the three questions and the wheel stops on your mix.' }}</p>
+  <button type="button" class="gz-btn gz-mela__go" data-to-ticket hidden>See your ticket <span aria-hidden="true">&darr;</span></button>
   </div>
   <script type="application/json" data-machine-products>
     [

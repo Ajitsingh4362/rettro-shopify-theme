@@ -843,3 +843,13 @@ body.has-parchi .r-toast { bottom: 108px; }
   .gz-machine.is-printing .gz-machine__cabinet, .gz-machine__coin.is-drop, .gz-mela.is-burst .gz-mela__confetti i { animation: none; }
   .gz-machine__marquee i:nth-child(3n) { background: #fff4c7; }
 }
+
+/* every-mix shelf: keep the gap the card widths were worked out with (a print rule widened it, so on
+   phones the second card wrapped and the shelf showed one narrow card a row) */
+.paper-rich .gz-dukaan__grid.gz-glance__grid { gap: 24px var(--gx); }
+@media (max-width: 600px) { .paper-rich .gz-dukaan__grid.gz-glance__grid { gap: 14px var(--gx); } }
+
+/* phones: after the wheel stops, a button to the printed ticket below */
+.gz-mela__go { justify-self: center; }
+.gz-mela__go[hidden] { display: none; }
+@media (min-width: 1000px) { .gz-mela__go { display: none; } }
