@@ -613,33 +613,29 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   position: absolute;
   left: -11%;
   top: 9%;
-  display: grid;
-  place-items: center;
+  display: block;
   width: max(70px, calc(104 * var(--px)));
   aspect-ratio: 1;
-  border-radius: 50%;
-  border: 3px double var(--rx-stamp);
   color: var(--rx-stamp);
-  font: 800 max(11px, calc(15 * var(--px))) / 1 var(--f-rx-serif);
-  font-variation-settings: "wdth" 75;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  text-align: center;
-  background: #efe3c4;
-  box-shadow: 0 0 0 2px #efe3c4, 0 3px 8px rgba(40, 25, 10, .35);
+  background: none;
+  /* ink, not a sticker: no paper behind it, and it darkens what it is pressed on */
+  mix-blend-mode: multiply;
+  opacity: .9;
   transform: rotate(-14deg) scale(1);
-  opacity: 1;
   pointer-events: none;
-  transition: transform .2s cubic-bezier(.2, 1.7, .4, 1), opacity .12s, background-color .12s, color .12s;
+  transition: transform .2s cubic-bezier(.2, 1.7, .4, 1), opacity .12s;
 }
-.rx-stamp span { max-width: 80%; }
+.rx-seal { display: block; width: 100%; height: 100%; overflow: visible; }
+.rx-seal__text {
+  font: 800 12.6px / 1 var(--f-rx-serif);
+  font-variation-settings: "wdth" 75;
+  letter-spacing: .08em;
+}
 /* The stamp is always on the pack so phones, which have no hover, still see where to tap.
-   Hover or focus presses it down: inked solid, slightly smaller, like a rubber stamp hitting paper. */
+   Hover or focus presses it down: slightly smaller, a fresh full-strength impression. */
 .rx-ad__pack:hover .rx-stamp, .rx-ad__pack:focus-visible .rx-stamp {
   opacity: 1;
   transform: rotate(-10deg) scale(.94);
-  background: var(--rx-stamp);
-  color: #f3e4c6;
 }
 @media (prefers-reduced-motion: reduce) { .rx-stamp { transition: none; } }
 .rx-ad__pack:focus-visible { outline: 2px dashed var(--rx-stamp); outline-offset: 4px; }
@@ -1120,7 +1116,7 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-ed__packline { font: italic 400 max(12px, calc(13.5 * var(--px))) / 1.3 var(--f-rx-serif); font-variation-settings: "wdth" 80, "opsz" 12; color: #3d3228; }
 .rx-ed__packprice { font: 800 max(14px, calc(18 * var(--px))) / 1 var(--f-rx-serif); font-variation-settings: "wdth" 70; color: var(--rx-stamp); }
 .rx-stamp.rx-stamp--note { position: static; width: max(64px, calc(80 * var(--px))); margin: calc(6 * var(--px)) 0 0 calc(4 * var(--px)); font-size: max(10px, calc(13 * var(--px))); }
-.rx-doc__pack:hover .rx-stamp--note, .rx-doc__pack:focus-visible .rx-stamp--note { transform: rotate(-10deg) scale(.94); background: var(--rx-stamp); color: #f3e4c6; }
+.rx-doc__pack:hover .rx-stamp--note, .rx-doc__pack:focus-visible .rx-stamp--note { transform: rotate(-10deg) scale(.94); opacity: 1; }
 .rx-doc__pack.has-note:hover { transform: none; }
 .rx-doc__pack.has-note:hover img { transform: translateY(-3px) rotate(-1deg); }
 .rx-doc__pack.has-note img { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }

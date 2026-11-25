@@ -245,7 +245,7 @@
                 </span>
               {%- endfor -%}
             </span>
-            {%- if s.pack_stamp != blank -%}<span class="rx-stamp" aria-hidden="true"><span>{{ s.pack_stamp }}</span></span>{%- endif -%}
+            {%- if s.pack_stamp != blank -%}<span class="rx-stamp" aria-hidden="true">{% render 'rettro-seal', text: s.pack_stamp, uid: section.id %}</span>{%- endif -%}
             <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
           </a>
         </div>

@@ -30,7 +30,7 @@
       <span class="rx-ed__packname">{{ pack_name }}</span>
       {%- if pack_line != '' -%}<span class="rx-ed__packline">{{ pack_line }}</span>{%- endif -%}
       {%- if product != blank and product.price > 0 -%}<span class="rx-ed__packprice">{{ product.price | money }}</span>{%- endif -%}
-      <span class="rx-stamp rx-stamp--note" aria-hidden="true"><span>{{ s.pack_stamp | default: 'Shop now' }}</span></span>
+      <span class="rx-stamp rx-stamp--note" aria-hidden="true">{% render 'rettro-seal', text: s.pack_stamp, uid: 'doc-note' %}</span>
       <span class="r-vh">{{ s.pack_stamp | default: 'Shop now' }}</span>
     </span>
   {%- endif -%}
