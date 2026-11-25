@@ -616,25 +616,25 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   display: block;
   width: max(70px, calc(104 * var(--px)));
   aspect-ratio: 1;
-  color: var(--rx-stamp);
+  /* a brighter red than the page's stamp red, so the seal stands out on the sepia photographs */
+  color: #c0221a;
   background: none;
-  /* ink, not a sticker: no paper behind it, and it darkens what it is pressed on */
-  mix-blend-mode: multiply;
-  opacity: .62;
+  /* ink, not a sticker: no paper behind it */
+  opacity: 1;
   transform: rotate(-14deg) scale(1);
   pointer-events: none;
   transition: transform .2s cubic-bezier(.2, 1.7, .4, 1), opacity .12s;
 }
 .rx-seal { display: block; width: 100%; height: 100%; overflow: visible; }
 .rx-seal__text {
-  font: 800 12.6px / 1 var(--f-rx-serif);
+  font: 900 13px / 1 var(--f-rx-serif);
   font-variation-settings: "wdth" 75;
   letter-spacing: .08em;
 }
 /* The stamp is always on the pack so phones, which have no hover, still see where to tap.
    Hover or focus presses it down: slightly smaller, a fresh full-strength impression. */
 .rx-ad__pack:hover .rx-stamp, .rx-ad__pack:focus-visible .rx-stamp {
-  opacity: .85;
+  opacity: 1;
   transform: rotate(-10deg) scale(.94);
 }
 @media (prefers-reduced-motion: reduce) { .rx-stamp { transition: none; } }
@@ -1116,7 +1116,7 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-ed__packline { font: italic 400 max(12px, calc(13.5 * var(--px))) / 1.3 var(--f-rx-serif); font-variation-settings: "wdth" 80, "opsz" 12; color: #3d3228; }
 .rx-ed__packprice { font: 800 max(14px, calc(18 * var(--px))) / 1 var(--f-rx-serif); font-variation-settings: "wdth" 70; color: var(--rx-stamp); }
 .rx-stamp.rx-stamp--note { position: static; width: max(64px, calc(80 * var(--px))); margin: calc(6 * var(--px)) 0 0 calc(4 * var(--px)); font-size: max(10px, calc(13 * var(--px))); }
-.rx-doc__pack:hover .rx-stamp--note, .rx-doc__pack:focus-visible .rx-stamp--note { transform: rotate(-10deg) scale(.94); opacity: .85; }
+.rx-doc__pack:hover .rx-stamp--note, .rx-doc__pack:focus-visible .rx-stamp--note { transform: rotate(-10deg) scale(.94); opacity: 1; }
 .rx-doc__pack.has-note:hover { transform: none; }
 .rx-doc__pack.has-note:hover img { transform: translateY(-3px) rotate(-1deg); }
 .rx-doc__pack.has-note img { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }

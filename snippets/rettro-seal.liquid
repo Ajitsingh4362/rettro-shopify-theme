@@ -18,7 +18,7 @@
       <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="grain"/>
       <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
       <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="speck"/>
-      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.1" result="wear"/>
+      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.3" result="wear"/>
       <feComposite in="rough" in2="wear" operator="in"/>
     </filter>
   </defs>
