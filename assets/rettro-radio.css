@@ -610,11 +610,14 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 }
 .rx-ad__pack:hover img, .rx-ad__pack:focus-visible img { transform: translateY(calc(-6 * var(--px))) rotate(-1deg); }
 .rx-stamp {
+  --rx-stamp-w: max(70px, calc(104 * var(--px)));
   position: absolute;
-  left: -11%;
-  top: 9%;
+  /* pressed over the pack's bottom-left corner, half on the pack and half on the page */
+  left: calc(var(--rx-stamp-w) * -.45);
+  bottom: calc(var(--rx-stamp-w) * -.3);
+  top: auto;
   display: block;
-  width: max(70px, calc(104 * var(--px)));
+  width: var(--rx-stamp-w);
   aspect-ratio: 1;
   /* a brighter red than the page's stamp red, so the seal stands out on the sepia photographs */
   color: #c0221a;
@@ -986,10 +989,8 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
    narrower than the old wide pack image and sits a little further right */
 .rx-ad.is-bare .rx-ad__pack--pouch { top: 50%; left: 60%; width: 30%; }
 .rx-ad__pack--pouch img { filter: drop-shadow(0 calc(8 * var(--px)) calc(10 * var(--px)) rgba(40, 25, 10, .38)); }
-.rx-ad__pack--pouch .rx-stamp { left: -38%; top: 26%; }
 @media (max-width: 520px) {
   .rx-ad.is-bare .rx-ad__pack--pouch { top: 52%; left: 61%; width: 31%; }
-  .rx-ad__pack--pouch .rx-stamp { left: -64%; top: 40%; }
 }
 
 /* Little wrestler strip: fills the paper under the photo with a 1970s strength ad.
@@ -1138,12 +1139,10 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   box-shadow: 0 calc(8 * var(--px, 1px)) calc(14 * var(--px, 1px)) rgba(40, 25, 10, .32);
   rotate: 2.5deg;
 }
-.rx-ad__pack--photo .rx-stamp { left: -30%; top: 18%; }
 .rx-doc--ed .rx-ed__pack img.is-photo { height: auto; max-height: none; }
 .rx-doc--ed .rx-ed__pack.has-note img.is-photo { aspect-ratio: 1; width: calc(190 * var(--px)); align-self: center; }
 @media (max-width: 520px) {
   .rx-ad.is-bare .rx-ad__pack--photo, .rx-ad__pack--photo { top: 55%; left: 60%; width: 36%; }
-  .rx-ad__pack--photo .rx-stamp { left: -46%; top: 30%; }
 }
 
 /* On a narrow phone the column title may wrap to a second line rather than run off the edge (before the condensed
