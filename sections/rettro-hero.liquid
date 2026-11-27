@@ -299,8 +299,6 @@
           </article>
         {%- endfor -%}
       </div>
-
-      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: 'rx-ed__pack', note: true -%}
     </aside>
     {%- elsif s.doc_style == 'classic' -%}
     <aside class="rx-doc" aria-labelledby="DocTitle-{{ section.id }}">
@@ -449,7 +447,7 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our Moong & Moringa Chilla Mix is made with natural ingredients, giving your child the right balance of protein, vitamins and energy — the traditional way.</p>" },
 
     { "type": "header", "content": "Doctor column (right)" },
-    { "type": "paragraph", "content": "Add Expert blocks to show several experts with their photos and quotes (Expert Voices). With Expert blocks the column shows only the experts and the pack; the single doctor, heading and benefits below are used only when there are none." },
+    { "type": "paragraph", "content": "Add Expert blocks to show several experts with their photos and quotes (Expert Voices). With Expert blocks the column shows only the experts; the single doctor, heading and benefits below are used only when there are none." },
     {
       "type": "select", "id": "doc_style", "label": "Column style", "default": "columns",
       "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" } ]

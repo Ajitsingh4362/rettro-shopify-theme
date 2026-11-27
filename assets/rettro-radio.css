@@ -1201,4 +1201,3 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-voice__quote p { margin: 0 0 .45em; }
 .rx-voice__quote p:last-child { margin-bottom: 0; }
 .rx-voice__quote strong { font-weight: 700; color: #261e16; }
-.rx-doc--voices .rx-ed__pack { border-top: 2px solid #4a3a2a; padding-top: calc(10 * var(--px)); }
