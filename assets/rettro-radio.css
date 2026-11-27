@@ -1295,3 +1295,16 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   .rx-ad__strong--field .rx-ad__stronghi { white-space: normal; }
   .rx-field__crows { width: 16%; top: 2%; height: 26%; }
 }
+
+/* The scarecrow blinks: a quick blink every few seconds, now and then a double one */
+@keyframes gz-bijuka-blink {
+  0%, 44%, 48%, 88%, 91%, 94%, 100% { scale: 1 1; }
+  46%, 89.5%, 92.5% { scale: 1 .08; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gz-art--bijuka .gz-art__eye {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: gz-bijuka-blink 6.5s ease-in-out infinite;
+  }
+}
