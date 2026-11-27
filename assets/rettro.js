@@ -237,8 +237,25 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LOOPS = '.gz-tp__window, .gz-sci__pillar, .gz-sci__garland, .gz-sci__sprig, svg.gz-flora, .gz-sci__outs--draw, .gz-wire .gz-report__fig--art, svg.gz-wheat, .rx-ad__pack, [data-gen]';
   var io = null;
+  /* Heavy SVG scenes (the chulha, the tiffin and the timer in "one breakfast, three generations") play for a few
+     seconds as they come into view and then rest, so they do not keep the browser busy while the page is read.
+     Pointing at one, or tapping it, plays it again. */
+  var BURST = 5000;
+  function burst(el) {
+    clearTimeout(el.__rxBurst);
+    el.unpauseAnimations();
+    el.__rxBurst = setTimeout(function () { el.pauseAnimations(); }, BURST);
+  }
   function seen(el, on) {
-    if (el.__rxSmil) { if (on) el.unpauseAnimations(); else el.pauseAnimations(); }
+    if (el.__rxSmil) {
+      if (el.__rxShort) {
+        if (on && !el.__rxOn) burst(el);
+        if (!on) { clearTimeout(el.__rxBurst); el.pauseAnimations(); }
+        el.__rxOn = on;
+        return;
+      }
+      if (on) el.unpauseAnimations(); else el.pauseAnimations();
+    }
     else el.classList.toggle('rx-rest', !on);
   }
   function watch(el) {
@@ -264,6 +281,13 @@
       if (!svg || svg.__rxSmil || typeof svg.pauseAnimations !== 'function') return;
       svg.__rxSmil = true;
       if (reduce) { svg.pauseAnimations(); return; }
+      if (svg.closest('.gz-gen')) {
+        svg.__rxShort = true;
+        svg.pauseAnimations();
+        var plate = svg.closest('.gz-gen__plate') || svg;
+        plate.addEventListener('pointerenter', function () { burst(svg); });
+        plate.addEventListener('click', function () { burst(svg); });
+      }
       watch(svg);
     });
     s.querySelectorAll(LOOPS).forEach(watch);

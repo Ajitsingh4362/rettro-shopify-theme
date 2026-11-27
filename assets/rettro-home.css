@@ -68,14 +68,12 @@
 /* ---------- Headings print themselves: ink spreads, then sharpens as the press lifts ---------- */
 .rx-motion .rx-ink {
   opacity: 0;
-  filter: blur(6px);
-  scale: 1.04;
+  translate: 0 6px;
 }
 .rx-motion .rx-ink.is-inked {
   opacity: 1;
-  filter: blur(0);
-  scale: 1;
-  transition: opacity .45s ease, filter 1s cubic-bezier(.2, .7, .2, 1), scale 1s cubic-bezier(.2, .7, .2, 1);
+  translate: 0 0;
+  transition: opacity .3s ease, translate .3s ease;
 }
 
 /* =========================================================
@@ -328,9 +326,6 @@
 .gz-gen.is-armed .gz-gen__eras::before { transform: scaleX(0); }
 .gz-gen.is-armed .gz-gen__era::before { scale: 0; }
 .gz-gen.is-armed .gz-gen__year span { opacity: 0; transform: scale(1.7) rotate(-9deg); }
-.gz-gen.is-armed .gz-gen__plate { opacity: 0; filter: grayscale(1) contrast(1.7) brightness(1.18); }
-.gz-gen.is-armed .gz-gen__era-head,
-.gz-gen.is-armed .gz-gen__text { opacity: 0; }
 
 /* The track is laid when the eras reach the screen (.is-live); each era develops when it is shown (.is-in):
    all three together, one after another, where they stand side by side, and each on its own as it scrolls
@@ -342,13 +337,6 @@
   transform: none;
   transition: opacity .12s linear calc(.2s + var(--k) * .3s), transform .5s cubic-bezier(.2, 1.7, .4, 1) calc(.2s + var(--k) * .3s);
 }
-.gz-gen.is-armed .gz-gen__era.is-in .gz-gen__plate {
-  opacity: 1;
-  filter: none;
-  transition: opacity .45s ease calc(.3s + var(--k) * .3s), filter 1.2s ease calc(.3s + var(--k) * .3s);
-}
-.gz-gen.is-armed .gz-gen__era.is-in .gz-gen__era-head,
-.gz-gen.is-armed .gz-gen__era.is-in .gz-gen__text { opacity: 1; transition: opacity .6s ease calc(.45s + var(--k) * .3s); }
 
 @media (max-width: 899px) {
   .gz-gen.is-armed .gz-gen__eras::before { transform: scaleY(0); }

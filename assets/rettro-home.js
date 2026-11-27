@@ -55,9 +55,9 @@
           var el = e.target;
           inkWatch.unobserve(el);
           el.classList.add('is-inked');
-          setTimeout(function () { el.classList.remove('rx-ink', 'is-inked'); }, 1200);
+          setTimeout(function () { el.classList.remove('rx-ink', 'is-inked'); }, 400);
         });
-      }, { rootMargin: '0px 0px -12% 0px' });
+      }, { rootMargin: '0px 0px 0px 0px' });
     }
     var fold = window.innerHeight;
     /* read every heading's place first, then mark them: one layout instead of one per heading */
@@ -82,7 +82,7 @@
     if (reduce || editor || !canWatch) { all(); return; }
     if (track.getBoundingClientRect().top < window.innerHeight * .85) { all(); return; }
     sec.classList.add('is-armed');
-    var opts = { rootMargin: '0px 0px -12% 0px' };
+    var opts = { rootMargin: '0px 0px -5% 0px' };
     if (!window.matchMedia('(max-width: 899px)').matches) {
       var io = new IntersectionObserver(function (entries) {
         if (!entries.some(function (e) { return e.isIntersecting; })) return;
