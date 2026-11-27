@@ -114,7 +114,7 @@
             Theme settings > Shop look > Product pictures asks for the cut-out pouches.
           endcomment
           assign real_packs = false
-          if s.pack == blank and settings.product_pictures != 'pouch'
+          if s.pack == blank and settings.product_pictures != 'pouch' and s.pack_cutout == false
             capture rp
               render 'rettro-pack-product', key: 'dosa'
             endcapture
@@ -243,7 +243,7 @@
                         assign pk_load = 'eager'
                       endif
                     -%}
-                    {% render 'rettro-pack-picture', key: pk_key, width: 900, sizes: '(min-width: 900px) 24vw, 50vw', loading: pk_load, alt: cur_alt %}
+                    {% render 'rettro-pack-picture', key: pk_key, width: 900, sizes: '(min-width: 900px) 24vw, 50vw', loading: pk_load, alt: cur_alt, cutout: s.pack_cutout %}
                   {%- endif -%}
                 </span>
               {%- endfor -%}
@@ -439,6 +439,7 @@
     { "type": "header", "content": "Slide 1" },
     { "type": "image_picker", "id": "photo", "label": "Photo 1", "info": "Leave empty for the built-in photo. Landscape, about 1400 x 1140px or larger, subject on the right so the headline has room on the left." },
     { "type": "image_picker", "id": "pack", "label": "Pack in front of photo 1", "info": "Leave empty to show the real photo of the shop's Foxtail Moringa Dosa Mix (the built-in cut-out pouch if that product is missing). A transparent PNG at least 900px tall is shown cut out." },
+    { "type": "checkbox", "id": "pack_cutout", "label": "Show the packs cut out (no background)", "default": true, "info": "The built-in packs stand on the page with their background removed. Turn off to show the shop's product photographs with their own background." },
     { "type": "url", "id": "pack_link", "label": "Pack 1 link", "info": "Packs 2 to 4 open the Shop page." },
     { "type": "header", "content": "Slide 2" },
     { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },

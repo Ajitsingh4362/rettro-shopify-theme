@@ -4,7 +4,8 @@
   (or Theme settings > Shop look > Product pictures is set to cut-out pouches), the built-in
   cut-out pouch is used instead.
   Params: key (dosa | chilla | moong | pancake | peanut | sweetpotato | banana | michos),
-          product (optional, wins over key), width, sizes, loading, alt, class (on the <img>)
+          product (optional, wins over key), width, sizes, loading, alt, class (on the <img>),
+          cutout (true always shows the cut-out pouch, whatever the theme setting)
 {%- endcomment -%}
 {%- liquid
   assign p = product
@@ -22,7 +23,7 @@
   assign w = width | default: 900
   assign ld = loading | default: 'lazy'
   assign use_photo = false
-  if settings.product_pictures != 'pouch' and p.featured_media != blank
+  if settings.product_pictures != 'pouch' and cutout != true and p.featured_media != blank
     assign use_photo = true
   endif
 -%}
