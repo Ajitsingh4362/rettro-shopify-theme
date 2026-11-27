@@ -16,14 +16,14 @@
         "headline_en_india": {
           "type": "headline",
           "settings": {
-            "text": "Healthy\nchildren\nbuild a\nstronger\nIndia",
+            "text": "Healthy\nPeople,\nA Stronger\nIndia",
             "lang": "en"
           }
         },
         "headline_hi": {
           "type": "headline",
           "settings": {
-            "text": "स्वस्थ\nबच्चे,\nमज़बूत\nभारत",
+            "text": "स्वस्थ\nलोग,\nसशक्त\nभारत",
             "lang": "hi"
           }
         },
@@ -37,21 +37,21 @@
         "headline_mr": {
           "type": "headline",
           "settings": {
-            "text": "निरोगी\nमुलं,\nसशक्त\nभारत",
+            "text": "निरोगी\nलोक,\nसशक्त\nभारत",
             "lang": "mr"
           }
         },
         "headline_ta": {
           "type": "headline",
           "settings": {
-            "text": "ஆரோக்கியமான\nகுழந்தைகள்,\nவலிமையான\nஇந்தியா",
+            "text": "ஆரோக்கியமான\nமக்கள்,\nவலிமையான\nஇந்தியா",
             "lang": "ta"
           }
         },
         "headline_bn": {
           "type": "headline",
           "settings": {
-            "text": "সুস্থ\nশিশু,\nসবল\nভারত",
+            "text": "স্বাস্থ্যবান\nমানুষ,\nআরও\nশক্তিশালী\nভারত",
             "lang": "bn"
           }
         },
