@@ -128,8 +128,7 @@
           {%- if s.photo != blank -%}
             {{ s.photo | image_url: width: 1800 | image_tag: class: 'rx-ad__photo is-on', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1360px) 61vw, (min-width: 900px) 61vw, 92vw', alt: s.photo.alt }}
           {%- else -%}
-            {%- comment -%} Built-in photo 1 is cut out (transparent background), so the ad's paper shows around the mother and son {%- endcomment -%}
-            <picture><source type="image/webp" srcset="{{ 'rettro-ad-photo-cut-600.webp' | asset_url }} 600w, {{ 'rettro-ad-photo-cut-900.webp' | asset_url }} 900w, {{ 'rettro-ad-photo-cut.webp' | asset_url }} 1396w" sizes="(min-width: 900px) 61vw, 92vw"><img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo-cut.png' | asset_url }}" width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla"></picture>
+            <img class="rx-ad__photo is-builtin is-on" src="{{ 'rettro-ad-photo.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-ad-photo.jpg', full: 1396, widths: '600,900,1200', sizes: '(min-width: 900px) 61vw, 92vw' %} width="1396" height="1136" loading="eager" fetchpriority="high" alt="A mother smiling at her son as he eats chilla at the table">
           {%- endif -%}
           {%- for n in (2..4) -%}
             {%- liquid
