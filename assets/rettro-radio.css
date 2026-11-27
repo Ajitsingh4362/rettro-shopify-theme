@@ -1150,3 +1150,55 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 @media (max-width: 480px) {
   .rx-doc__kicker { white-space: normal; text-wrap: balance; line-height: 1.05; }
 }
+
+/* =========================================================
+   Expert Voices: several experts in the right-hand column, each a small
+   columnist's photo with the quote running round and under it, ruled off like letters in a paper
+   ========================================================= */
+.rx-doc--voices .rx-doc__kicker { margin-top: calc(8 * var(--px)); }
+.rx-voices { margin-top: calc(4 * var(--px)); }
+.rx-voice {
+  display: flow-root;
+  padding: calc(12 * var(--px)) 0 calc(10 * var(--px));
+  color: #2f251c;
+}
+.rx-voice + .rx-voice { border-top: 1px solid rgba(74, 58, 42, .55); }
+.rx-voice__mug {
+  float: left;
+  width: calc(92 * var(--px));
+  min-width: 70px;
+  margin: calc(2 * var(--px)) calc(12 * var(--px)) calc(6 * var(--px)) 0;
+}
+.rx-voice__mug .rx-ed__frame { padding: calc(3 * var(--px)); outline-offset: calc(-5 * var(--px)); box-shadow: 2px 3px 0 rgba(52, 32, 12, .2); }
+.rx-voice__photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+/* Smooth sepia, no halftone dots, so real faces stay clear */
+.rx-voice__mug.is-print .rx-voice__photo { filter: grayscale(1) sepia(.38) contrast(1.06) brightness(1.02); }
+.rx-voice__name {
+  margin: 0;
+  font: 700 max(14px, calc(17 * var(--px))) / 1.1 var(--f-rx-serif);
+  font-variation-settings: "wdth" 62, "opsz" 18;
+  color: #261e16;
+}
+.rx-voice__role, .rx-voice__cred, .rx-voice__loc {
+  margin: calc(2 * var(--px)) 0 0;
+  font: 400 max(10px, calc(10.5 * var(--px))) / 1.25 var(--f-rx-serif);
+  font-variation-settings: "wdth" 55, "opsz" 10;
+  color: #3d3228;
+}
+.rx-voice__role { font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.rx-voice__cred { white-space: pre-line; }
+.rx-voice__loc { font-style: italic; }
+.rx-voice__quote {
+  margin: calc(7 * var(--px)) 0 0;
+  padding: 0;
+  font: italic 400 max(12.5px, calc(13.2 * var(--px))) / 1.4 var(--f-rx-serif);
+  font-variation-settings: "wdth" 66, "opsz" 12;
+  color: #2f251c;
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+.rx-voice__quote p { margin: 0 0 .45em; }
+.rx-voice__quote p:last-child { margin-bottom: 0; }
+.rx-voice__quote strong { font-weight: 700; color: #261e16; }
+.rx-doc--voices .rx-ed__pack { border-top: 2px solid #4a3a2a; padding-top: calc(10 * var(--px)); }
