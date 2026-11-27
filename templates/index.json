@@ -5,7 +5,9 @@
       "settings": {
         "doc_title": "What an eminent\ndoctor says\nabout this chilla",
         "photo_interval": 3,
-        "doc_kicker": "Expert Voices"
+        "doc_kicker": "Expert Voices",
+        "show_ad_logo": false,
+        "note": "Wholesome food…\nfor a healthier you"
       },
       "blocks": {
         "headline_en_india": {

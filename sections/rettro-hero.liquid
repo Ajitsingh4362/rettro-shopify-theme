@@ -59,7 +59,8 @@
     <article class="rx-ad{% unless s.show_foot %} is-bare{% endunless %}">
       <div class="rx-ad__strip" aria-hidden="true" style="background-image: url('{{ 'rettro-news-strip.jpg' | asset_url }}');"></div>
       <div class="rx-ad__body">
-        <div class="rx-ad__top">
+        <div class="rx-ad__top{% unless s.show_ad_logo %} is-nologo{% endunless %}">
+          {%- if s.show_ad_logo -%}
           <div class="rx-ad__logo">
             {%- if s.ad_logo != blank -%}
               {{ s.ad_logo | image_url: width: 500 | image_tag: alt: shop.name, widths: '200, 350, 500', sizes: '(min-width: 900px) 200px, 100px' }}
@@ -67,6 +68,7 @@
               <img src="{{ 'rettro-ad-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-ad-logo.png', full: 680, widths: '200,400', sizes: '(min-width: 900px) 200px, 100px' %} width="680" height="601" alt="{{ shop.name | escape }}">
             {%- endif -%}
           </div>
+          {%- endif -%}
           {%- if s.note != blank -%}<p class="rx-ad__note">{{ s.note | newline_to_br }}</p>{%- endif -%}
         </div>
 
@@ -413,6 +415,7 @@
   "class": "rx-hero-section",
   "settings": [
     { "type": "header", "content": "Newspaper ad (left)" },
+    { "type": "checkbox", "id": "show_ad_logo", "label": "Show the logo in the ad", "default": true, "info": "Off: the header already shows the logo, so the ad opens with just the slanted note across the top." },
     { "type": "image_picker", "id": "ad_logo", "label": "Ad logo", "info": "Leave empty for the built-in blue Rettro logo." },
     { "type": "textarea", "id": "note", "label": "Slanted note (top right)", "default": "Good food...\nfor a brighter\ntomorrow" },
     { "type": "paragraph", "content": "Each photo brings its own pack. When the photo changes, the pack in front changes with it. A photo without its own pack keeps the pack before it." },

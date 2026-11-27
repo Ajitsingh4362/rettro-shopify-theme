@@ -525,6 +525,11 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   opacity: .92;
 }
 
+/* Ad without its logo (the header already has it): the note becomes a slanted strapline across the top */
+.rx-ad__top.is-nologo { justify-content: center; align-items: center; min-height: 0; padding: calc(14 * var(--px)) 0 calc(18 * var(--px)); }
+.rx-ad__top.is-nologo .rx-ad__note { margin: 0; font-size: max(15px, calc(26 * var(--px))); transform: rotate(-2.5deg); }
+.rx-ad__top.is-nologo .rx-ad__note br { display: none; }
+
 .rx-ad__stage {
   position: relative;
   aspect-ratio: 698 / 568;
