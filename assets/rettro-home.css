@@ -242,6 +242,26 @@
   rotate: -2.5deg;
 }
 .gz-gen__era:hover .gz-gen__pack img { transform: translateY(-4px) rotate(-1deg); }
+/* every pack in turn, cut out, each dropping in like the hero's packs */
+.gz-gen__packs { display: grid; width: 100%; height: 100%; }
+.gz-gen__packimg {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+}
+.gz-gen__pack--cycle .gz-gen__packimg:not(.is-on) { opacity: 0; visibility: hidden; }
+.rx-motion .gz-gen__pack--cycle .gz-gen__packimg {
+  transform: translateY(7%) rotate(4deg);
+  transform-origin: 50% 100%;
+  transition: opacity .4s ease, transform .5s ease-in, visibility 0s linear .5s;
+}
+.rx-motion .gz-gen__pack--cycle .gz-gen__packimg.is-on {
+  transform: none;
+  transition: opacity .45s ease .35s, transform .7s cubic-bezier(.3, 1.4, .5, 1) .35s, visibility 0s linear .35s;
+}
 .gz-gen__timer {
   position: absolute;
   top: 4%;

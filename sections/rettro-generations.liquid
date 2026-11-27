@@ -81,9 +81,37 @@
                     {%- when 'tiffin' -%}
                       {% render 'rettro-tiffin' %}
                     {%- when 'pack' -%}
-                      <a class="gz-gen__pack" href="{{ era_href }}" tabindex="-1" aria-hidden="true">
-                        {% render 'rettro-pack-picture', key: e.pack, product: e.product, width: 720, sizes: '(min-width: 900px) 18vw, 50vw', alt: '' %}
-                      </a>
+                      {%- if e.pack_cycle and e.product == blank -%}
+                        {%- comment -%} Every Rettro pack in turn, cut out (no background), the era's own pack first; each drops in the way the hero's packs do {%- endcomment -%}
+                        {%- liquid
+                          assign first_key = e.pack | replace: 'moong', 'chilla' | replace: 'peanut', 'pancake'
+                          assign cycle_keys = first_key | append: ',dosa,chilla,pancake,sweetpotato,banana,michos' | split: ',' | uniq
+                        -%}
+                        <a class="gz-gen__pack gz-gen__pack--cycle" href="{{ era_href }}" tabindex="-1" aria-hidden="true" data-pack-cycle>
+                          <span class="gz-gen__packs">
+                            {%- for k in cycle_keys -%}
+                              {%- liquid
+                                case k
+                                  when 'pancake', 'peanut', 'sweetpotato', 'banana'
+                                    assign shelf = 'pancake-mixes'
+                                  when 'michos'
+                                    assign shelf = 'michos'
+                                  else
+                                    assign shelf = 'dosa-chilla'
+                                endcase
+                                capture k_href
+                                  render 'rettro-url', key: shelf
+                                endcapture
+                              -%}
+                              <span class="gz-gen__packimg{% if forloop.first %} is-on{% endif %}" data-href="{{ k_href | strip }}">{% render 'rettro-pack-picture', key: k, width: 720, sizes: '(min-width: 900px) 18vw, 50vw', alt: '', cutout: true %}</span>
+                            {%- endfor -%}
+                          </span>
+                        </a>
+                      {%- else -%}
+                        <a class="gz-gen__pack" href="{{ era_href }}" tabindex="-1" aria-hidden="true">
+                          {% render 'rettro-pack-picture', key: e.pack, product: e.product, width: 720, sizes: '(min-width: 900px) 18vw, 50vw', alt: '' %}
+                        </a>
+                      {%- endif -%}
                       <span class="gz-gen__timer">{% render 'rettro-timer', label: e.timer_label %}</span>
                   {%- endcase -%}
                 {%- endif -%}
@@ -139,6 +167,7 @@
         { "type": "image_picker", "id": "image", "label": "Own picture (replaces the plate)" },
         { "type": "select", "id": "pack", "label": "Pack (for the Rettro pack plate)", "options": [ { "value": "chilla", "label": "Moong & Moringa Chilla" }, { "value": "dosa", "label": "Foxtail Moringa Dosa" }, { "value": "pancake", "label": "Signature Peanut Pancake" }, { "value": "michos", "label": "Michos" } ], "default": "chilla" },
         { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "checkbox", "id": "pack_cycle", "label": "Show every Rettro pack in turn", "default": true, "info": "The Rettro pack plate shows each pack cut out, one after another (Dosa, Chilla, Pancakes, Michos), starting with the pack above. Off, or with a product picked: only that one pack." },
         { "type": "text", "id": "timer_label", "label": "Timer word", "default": "मिनट" },
         { "type": "text", "id": "caption_hi", "label": "Caption (Hindi)" },
         { "type": "text", "id": "caption", "label": "Caption (English)" },

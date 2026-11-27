@@ -105,9 +105,34 @@
     eras.forEach(function (e) { each.observe(e); });
   }
 
+  /* ---------- Today's plate: every Rettro pack in turn, like the hero ----------
+     One pack every 3 seconds, only while the plate is on screen; the link follows the pack shown. */
+  function initPackCycle(a) {
+    if (a.__rxCycle) return;
+    a.__rxCycle = true;
+    var packs = a.querySelectorAll('.gz-gen__packimg');
+    if (packs.length < 2 || reduce) return;
+    var i = 0, timer = null, seen = !canWatch;
+    function step() {
+      packs[i].classList.remove('is-on');
+      i = (i + 1) % packs.length;
+      packs[i].classList.add('is-on');
+      var h = packs[i].getAttribute('data-href');
+      if (h) a.setAttribute('href', h);
+    }
+    function start() { if (!timer) timer = setInterval(step, 3000); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (seen) start(); });
+    if (!canWatch) { start(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen = e.isIntersecting; if (seen) start(); else stop(); });
+    }).observe(a);
+  }
+
   function init(scope) {
     var s = scope || document;
     s.querySelectorAll('[data-hero-slides]').forEach(initTilt);
+    s.querySelectorAll('[data-pack-cycle]').forEach(initPackCycle);
     s.querySelectorAll('[data-gen]').forEach(initGen);
     initInk(s);
   }
