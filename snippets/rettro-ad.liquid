@@ -1,6 +1,7 @@
 {%- comment -%}
   One "The Rettro Dukan" newspaper advertisement.
-  Params: product, photo_of (a product whose photo is shown when no product is given), image, pack (built-in key), layout ('banner' | 'side'), kicker, headline (one line per row, or rows separated by |),
+  Params: product, photo_of (a product whose photo is shown when no product is given), image, pack (built-in key),
+          cutout (true: the built-in cut-out pouch, no background, for any product that has one), layout ('banner' | 'side'), kicker, headline (one line per row, or rows separated by |),
           box_title, product_name, blurb (one-line description), points (one per line, or separated by |), art, tagline, link, show_buy, fine, attrs
 {%- endcomment -%}
 {%- liquid
@@ -39,9 +40,23 @@
       if pack != blank and pack != 'none'
         assign has_pack = true
       endif
+      # cutout: show the built-in cut-out pouch (no background) whenever this product has one
+      assign cut_key = ''
+      if cutout == true
+        if has_pack
+          assign cut_key = pack
+        elsif pic_product != blank
+          capture cut_key
+            render 'rettro-pack-key', product: pic_product
+          endcapture
+          assign cut_key = cut_key | strip
+        endif
+      endif
     -%}
     {%- if image != blank -%}
       {{ image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 450, 600', sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '' }}
+    {%- elsif cut_key != '' -%}
+      {% render 'rettro-pack-picture', key: cut_key, width: 600, sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '', cutout: true %}
     {%- elsif has_pack and settings.product_pictures == 'pouch' -%}
       {% render 'rettro-pack-picture', key: pack, width: 600, sizes: '(min-width: 1100px) 170px, (min-width: 700px) 22vw, 40vw', alt: '' %}
     {%- elsif pic_product.featured_media != blank -%}

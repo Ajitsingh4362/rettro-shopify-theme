@@ -1,0 +1,21 @@
+{%- comment -%}
+  The built-in pack key (for the cut-out pouches) behind a shop product, the reverse of rettro-pack-product.
+  Echoes dosa | chilla | pancake | sweetpotato | banana | michos, or nothing when the product has no built-in pack.
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  case product.handle
+    when 'sprouted-foxtail-moringa-dosa'
+      echo 'dosa'
+    when 'sprouted-moong-moringa-chilla'
+      echo 'chilla'
+    when 'signature-peanut-pancake'
+      echo 'pancake'
+    when 'golden-sweet-potato-pancake'
+      echo 'sweetpotato'
+    when 'banana-choco-raisins-pancake'
+      echo 'banana'
+    when 'millet-protein-cereal'
+      echo 'michos'
+  endcase
+-%}

@@ -2547,6 +2547,8 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
   box-shadow: 2px 3px 0 rgba(40, 25, 10, .18);
 }
 .gz-ad--banner .gz-ad__pack img.is-photo { max-width: 230px; margin-inline: auto; }
+/* Cut-out packs (no background), as in the hero: true colour, standing on the paper with a soft shadow */
+.gz-ad__pack img.is-pouch { mix-blend-mode: normal; filter: drop-shadow(0 6px 7px rgba(40, 25, 10, .3)); }
 .gz-story__pack img.is-photo { aspect-ratio: 1; object-fit: cover; padding: 4px; background: #fff; border: 1px solid var(--gz-ink); }
 .gz-story__fig .gz-photo-plain { display: block; }
 .gz-story__fig .gz-photo-plain img { display: block; width: 100%; height: auto; padding: 5px; background: #fff; border: 1px solid var(--gz-ink); }
