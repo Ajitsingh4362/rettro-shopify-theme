@@ -254,6 +254,22 @@
         </div>
 
         {%- if s.show_strong and s.show_foot == false -%}
+          {%- if s.strong_art == 'bijuka' -%}
+          {%- comment -%} The scarecrow standing in a swaying wheat field, crows flying off: the field grows to fill whatever height the column beside leaves {%- endcomment -%}
+          <div class="rx-ad__strong rx-ad__strong--field">
+            <div class="rx-field" aria-hidden="true">
+              <span class="rx-field__crows">
+                {%- for i in (1..3) -%}<svg class="rx-crow" viewBox="0 0 40 18" focusable="false"><path d="M1 9 Q9 1 16 8 L20 11 L24 8 Q31 1 39 9 Q30 6 24 12 L20 15 L16 12 Q10 6 1 9 Z" fill="currentColor"/></svg>{%- endfor -%}
+              </span>
+              <span class="rx-field__wheat"></span>
+            </div>
+            <a class="rx-ad__medal rx-ad__medal--bijuka" href="{{ pack_url }}" tabindex="-1" aria-hidden="true">{% render 'rettro-engraving', name: 'bijuka' %}</a>
+            <div class="rx-ad__strongtext">
+              {%- if s.strong_hi != blank -%}<p class="rx-ad__stronghi" lang="hi">{{ s.strong_hi }}</p>{%- endif -%}
+              {%- if s.strong_text != blank -%}<p class="rx-ad__strongen">{{ s.strong_text }}</p>{%- endif -%}
+            </div>
+          </div>
+          {%- else -%}
           <div class="rx-ad__strong">
             <a class="rx-ad__medal" href="{{ pack_url }}" tabindex="-1" aria-hidden="true">{% render 'rettro-engraving', name: 'pehlwan' %}</a>
             <div class="rx-ad__strongtext">
@@ -261,6 +277,7 @@
               {%- if s.strong_text != blank -%}<p class="rx-ad__strongen">{{ s.strong_text }}</p>{%- endif -%}
             </div>
           </div>
+          {%- endif -%}
         {%- endif -%}
 
         {%- if s.show_foot -%}
@@ -443,6 +460,11 @@
     { "type": "checkbox", "id": "show_brush", "label": "Red brush stroke under headline", "default": true },
     { "type": "text", "id": "pack_stamp", "label": "Stamp on the pack", "default": "Shop now" },
     { "type": "checkbox", "id": "show_strong", "label": "Show the little wrestler under the photo", "default": true, "info": "A 1970s-style strip under the photo: a child pehlwan with a gada in a laurel medal, beside a Hindi line. Hidden when the text below is turned on." },
+    {
+      "type": "select", "id": "strong_art", "label": "Strip under the photo: drawing", "default": "pehlwan",
+      "options": [ { "value": "pehlwan", "label": "Little wrestler in a laurel medal" }, { "value": "bijuka", "label": "Scarecrow in a wheat field, crows flying off" } ],
+      "info": "The scarecrow's field grows to fill the paper left under the photo, so no blank space is left."
+    },
     { "type": "text", "id": "strong_hi", "label": "Wrestler strip: Hindi line", "default": "छोटा पहलवान, बड़ी ताक़त" },
     { "type": "textarea", "id": "strong_text", "label": "Wrestler strip: English line", "default": "Sprouted grains and real protein for the little wrestler at your breakfast table." },
     { "type": "checkbox", "id": "show_foot", "label": "Show text inside the ad, under the photo", "default": false, "info": "Off: the words live in their own \"Rettro newspaper text\" section below the hero, so they change separately from the photos." },

@@ -1224,3 +1224,56 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-voice__quote p { margin: 0 0 .45em; }
 .rx-voice__quote p:last-child { margin-bottom: 0; }
 .rx-voice__quote strong { font-weight: 700; color: #261e16; }
+
+/* =========================================================
+   Scarecrow strip under the hero photo: the bijuka stands in a wheat field that runs the full width
+   of the ad and swells to fill the paper left beside the expert column, with crows flying off
+   ========================================================= */
+.rx-ad__strong--field {
+  position: relative;
+  width: 100%;
+  min-height: max(118px, calc(170 * var(--px)));
+  align-items: center;
+  padding: calc(10 * var(--px)) calc(6 * var(--px)) calc(12 * var(--px)) 0;
+  isolation: isolate;
+}
+.rx-field { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.rx-field__wheat {
+  position: absolute; left: 0; right: 0; bottom: calc(6 * var(--px));
+  height: 30%; min-height: 34px; max-height: calc(110 * var(--px));
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='64' viewBox='0 0 36 64'><g fill='none' stroke='%236b5434' stroke-width='.9' stroke-linecap='round'><path d='M10 64 Q9 40 11 14'/><path d='M26 64 Q27 46 25 24'/><path d='M10 50 Q4 44 2 38'/><path d='M26 54 Q32 48 34 42'/></g><g fill='%23c79a45' fill-opacity='.85' stroke='%236b5434' stroke-width='.6'><ellipse cx='9' cy='16' rx='1.7' ry='3.2' transform='rotate(-25 9 16)'/><ellipse cx='13' cy='18' rx='1.7' ry='3.2' transform='rotate(25 13 18)'/><ellipse cx='9' cy='22' rx='1.7' ry='3.2' transform='rotate(-25 9 22)'/><ellipse cx='13' cy='24' rx='1.7' ry='3.2' transform='rotate(25 13 24)'/><ellipse cx='9.5' cy='28' rx='1.6' ry='3' transform='rotate(-25 9.5 28)'/><ellipse cx='11' cy='11' rx='1.4' ry='3'/><ellipse cx='23' cy='26' rx='1.6' ry='3' transform='rotate(-25 23 26)'/><ellipse cx='27' cy='28' rx='1.6' ry='3' transform='rotate(25 27 28)'/><ellipse cx='23' cy='32' rx='1.6' ry='3' transform='rotate(-25 23 32)'/><ellipse cx='27' cy='34' rx='1.6' ry='3' transform='rotate(25 27 34)'/><ellipse cx='25' cy='21' rx='1.3' ry='2.8'/></g></svg>") 0 100% / auto 100% repeat-x;
+  opacity: .6;
+  -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
+          mask: linear-gradient(90deg, #000 85%, transparent);
+}
+.rx-field__crows { position: absolute; right: 1%; top: 6%; width: 15%; height: 40%; color: #2a231b; }
+.rx-crow { position: absolute; width: calc(30 * var(--px)); min-width: 15px; height: auto; opacity: .8; }
+.rx-crow:nth-child(1) { left: 4%; top: 56%; width: calc(34 * var(--px)); }
+.rx-crow:nth-child(2) { left: 46%; top: 20%; }
+.rx-crow:nth-child(3) { left: 82%; top: 0; width: calc(22 * var(--px)); opacity: .6; }
+@keyframes rx-crow-fly { 0%, 100% { translate: 0 0; scale: 1 1; } 50% { translate: calc(10 * var(--px)) calc(-6 * var(--px)); scale: 1 .7; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rx-crow { animation: rx-crow-fly 2.6s ease-in-out infinite; }
+  .rx-crow:nth-child(2) { animation-delay: -.9s; animation-duration: 2.2s; }
+  .rx-crow:nth-child(3) { animation-delay: -1.7s; animation-duration: 3s; }
+}
+/* The scarecrow takes the strip's full height, so it grows with the field and never adds height of its own */
+.rx-ad__medal--bijuka {
+  position: absolute;
+  left: 0; bottom: calc(4 * var(--px)); top: calc(10 * var(--px));
+  width: auto;
+  max-height: calc(236 * var(--px));
+  margin-top: auto;
+  aspect-ratio: 220 / 236;
+}
+.rx-ad__medal--bijuka svg { width: 100%; height: 100%; overflow: visible; }
+.rx-ad__strong--field .rx-ad__strongtext { margin-left: max(112px, calc(236 * var(--px))); max-width: calc(340 * var(--px)); padding-bottom: min(30%, calc(110 * var(--px))); }
+.rx-ad__strong--field .rx-ad__strongen { max-width: none; }
+@media (max-width: 899px) {
+  .rx-ad__strong--field { width: 100%; padding-top: 8px; }
+  .rx-ad__strong--field .rx-ad__strongtext { max-width: none; padding-bottom: 30px; }
+}
+@media (max-width: 520px) {
+  .rx-ad__strong--field .rx-ad__stronghi { white-space: normal; }
+  .rx-field__crows { width: 16%; top: 2%; height: 26%; }
+}

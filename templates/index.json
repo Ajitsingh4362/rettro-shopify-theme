@@ -7,7 +7,10 @@
         "photo_interval": 3,
         "doc_kicker": "Expert Voices",
         "show_ad_logo": false,
-        "note": "Wholesome food…\nfor a healthier you"
+        "note": "Wholesome food…\nfor a healthier you",
+        "strong_art": "bijuka",
+        "strong_hi": "छोटा बिजूका, बड़ी ताक़त",
+        "strong_text": "Sprouted grains & pulses, plant protein protected by scarecrow for your family at your breakfast table."
       },
       "blocks": {
         "headline_en_india": {
