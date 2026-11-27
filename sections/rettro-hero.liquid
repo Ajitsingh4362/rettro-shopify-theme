@@ -261,19 +261,9 @@
               <span class="rx-field__crows">
                 {%- for i in (1..3) -%}<svg class="rx-crow" viewBox="0 0 40 18" focusable="false"><path d="M1 9 Q9 1 16 8 L20 11 L24 8 Q31 1 39 9 Q30 6 24 12 L20 15 L16 12 Q10 6 1 9 Z" fill="currentColor"/></svg>{%- endfor -%}
               </span>
-              <span class="rx-field__wheat">
-                <svg class="rx-field__defs" width="0" height="0" focusable="false"><defs>
-                  <symbol id="rx-stalk-0" viewBox="0 0 16 64"><g fill="none" stroke="#6b5434" stroke-width=".9" stroke-linecap="round"><path d="M8 64 Q7 40 8.5 14"/><path d="M8 48 Q3 43 1.5 37"/></g><g fill="#c79a45" fill-opacity=".9" stroke="#6b5434" stroke-width=".55"><ellipse cx="6.6" cy="16" rx="1.7" ry="3.2" transform="rotate(-25 6.6 16)"/><ellipse cx="10.4" cy="18" rx="1.7" ry="3.2" transform="rotate(25 10.4 18)"/><ellipse cx="6.6" cy="22" rx="1.7" ry="3.2" transform="rotate(-25 6.6 22)"/><ellipse cx="10.4" cy="24" rx="1.7" ry="3.2" transform="rotate(25 10.4 24)"/><ellipse cx="7" cy="28" rx="1.6" ry="3" transform="rotate(-25 7 28)"/><ellipse cx="8.6" cy="11" rx="1.4" ry="3"/></g><path d="M8.6 8 L8 1" stroke="#6b5434" stroke-width=".5"/></symbol>
-                  <symbol id="rx-stalk-1" viewBox="0 0 16 64"><g fill="none" stroke="#6b5434" stroke-width=".9" stroke-linecap="round"><path d="M8 64 Q9 44 7 22"/><path d="M8.4 52 Q13 47 15 41"/></g><g fill="#d1a650" fill-opacity=".9" stroke="#6b5434" stroke-width=".55"><ellipse cx="5.4" cy="24" rx="1.6" ry="3" transform="rotate(-25 5.4 24)"/><ellipse cx="9" cy="26" rx="1.6" ry="3" transform="rotate(25 9 26)"/><ellipse cx="5.6" cy="30" rx="1.6" ry="3" transform="rotate(-25 5.6 30)"/><ellipse cx="9" cy="32" rx="1.6" ry="3" transform="rotate(25 9 32)"/><ellipse cx="7" cy="19" rx="1.3" ry="2.8"/></g><path d="M7 16 L6.4 9" stroke="#6b5434" stroke-width=".5"/></symbol>
-                </defs></svg>
-                {%- for i in (1..46) -%}
-                  {%- assign v = i | modulo: 2 -%}
-                  {%- assign h = i | modulo: 3 -%}
-                  <svg class="rx-stalk is-h{{ h }}" viewBox="0 0 16 64" style="--d: -{{ 47 | minus: i | times: 0.14 }}s" focusable="false"><use href="#rx-stalk-{{ v }}"/></svg>
-                {%- endfor -%}
-              </span>
+              <span class="rx-field__wheat"><i class="rx-wheat rx-wheat--back"></i><i class="rx-wheat rx-wheat--front"></i></span>
             </div>
-            <a class="rx-ad__medal rx-ad__medal--bijuka" href="{{ pack_url }}" tabindex="-1" aria-hidden="true">{% render 'rettro-engraving', name: 'bijuka' %}</a>
+            <a class="rx-ad__medal rx-ad__medal--bijuka" href="{{ pack_url }}" tabindex="-1" aria-hidden="true">{% render 'rettro-engraving', name: 'bijuka' %}<span class="rx-blink"><i></i><i></i></span></a>
             <div class="rx-ad__strongtext">
               {%- if s.strong_hi != blank -%}<p class="rx-ad__stronghi" lang="hi">{{ s.strong_hi }}</p>{%- endif -%}
               {%- if s.strong_text != blank -%}<p class="rx-ad__strongen">{{ s.strong_text }}</p>{%- endif -%}
