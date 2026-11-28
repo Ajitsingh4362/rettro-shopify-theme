@@ -404,8 +404,9 @@
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
     }
+    var away = false;
     function tick() {
-      if (paused || document.hidden) return;
+      if (paused || away || document.hidden) return;
       var max = track.scrollWidth - track.clientWidth;
       if (max < 4) return;
       if (track.scrollLeft > max - 4) track.scrollTo({ left: 0 });
@@ -426,6 +427,10 @@
     var every = (parseInt(shelf.getAttribute('data-interval'), 10) || 4) * 1000;
     if (shelf.getAttribute('data-autoplay') === 'true' && !reduce && !(window.Shopify && window.Shopify.designMode)) {
       timer = setInterval(tick, every);
+      /* Off screen the row waits, so it does not slide (and repaint) while the visitor reads another part of the page */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { away = !es[es.length - 1].isIntersecting; }).observe(shelf);
+      }
       shelf.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
       shelf.addEventListener('pointerleave', function () { paused = false; });
       shelf.addEventListener('focusin', function () { paused = true; });

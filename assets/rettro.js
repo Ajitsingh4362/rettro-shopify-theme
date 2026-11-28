@@ -312,7 +312,7 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LOOPS = '.gz-tp__window, .gz-sci__pillar, .gz-sci__garland, .gz-sci__sprig, svg.gz-flora, .gz-sci__outs--draw, .gz-wire .gz-report__fig--art, svg.gz-wheat, .rx-ad__pack, [data-gen]';
+  var LOOPS = '.gz-tp__window, .gz-sci__pillar, .gz-sci__garland, .gz-sci__sprig, svg.gz-flora, .gz-sci__outs--draw, .gz-wire .gz-report__fig--art, svg.gz-wheat, .rx-ad__pack, [data-gen], .rx-field';
   var io = null;
   /* Heavy SVG scenes (the chulha, the tiffin and the timer in "one breakfast, three generations") play for a few
      seconds as they come into view and then rest, so they do not keep the browser busy while the page is read.
