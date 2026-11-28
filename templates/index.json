@@ -131,6 +131,7 @@
     "market": {
       "type": "rettro-market",
       "settings": {
+        "pack_cutout": true,
         "kicker": "The Rettro Dukan",
         "source": "dukan",
         "limit": 8,
