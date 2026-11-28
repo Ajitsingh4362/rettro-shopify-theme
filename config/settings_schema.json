@@ -139,6 +139,13 @@
       },
       {
         "type": "checkbox",
+        "id": "card_cutout",
+        "label": "Cut-out packs on product cards",
+        "default": true,
+        "info": "Shows the pack with its background removed, as in the home page hero (Dukan grid, category, related and search). Products without a built-in cut-out, such as the Starter Box, keep their photo. Turn off to show the Shopify product photos."
+      },
+      {
+        "type": "checkbox",
         "id": "pdp_art",
         "label": "Illustration on product pages",
         "default": true
