@@ -2612,7 +2612,16 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 }
 .gz-ad--banner .gz-ad__pack img.is-photo { max-width: 230px; margin-inline: auto; }
 /* Cut-out packs (no background), as in the hero: true colour, standing on the paper with a soft shadow */
-.gz-ad__pack img.is-pouch { mix-blend-mode: normal; filter: drop-shadow(0 6px 7px rgba(40, 25, 10, .3)); }
+.gz-ad__pack img.is-pouch { position: relative; z-index: 1; mix-blend-mode: normal; }
+/* The cut-out pouch's shadow is a soft patch painted once under it, not a CSS filter: the ads turn in 3D in the
+   carousels, and a filter inside them made every turn heavier, so the Dukan page (and its Rettro Mela wheel) stuttered */
+.gz-ad__pack:has(img.is-pouch) { position: relative; }
+.gz-ad__pack:has(img.is-pouch)::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; z-index: 0;
+  width: min(62%, 150px); height: 16px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(40, 25, 10, .32), rgba(40, 25, 10, 0));
+  pointer-events: none;
+}
 .gz-story__pack img.is-photo { aspect-ratio: 1; object-fit: cover; padding: 4px; background: #fff; border: 1px solid var(--gz-ink); }
 .gz-story__fig .gz-photo-plain { display: block; }
 .gz-story__fig .gz-photo-plain img { display: block; width: 100%; height: auto; padding: 5px; background: #fff; border: 1px solid var(--gz-ink); }
