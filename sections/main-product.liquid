@@ -20,15 +20,12 @@
       <div class="gz-pdp__grid">
         {%- liquid
           comment
-            Gallery frame: shaped like the first photo, so the main photo fills it edge to edge with no blank bands.
-            A photo of another shape that is close to the frame fills it too (trimmed by a few per cent at most);
-            one that is far off (a nutrition chart, a tall infographic) is shown whole, on a soft blurred wash of
-            its own colours instead of white bands.
+            Gallery frame: always square, the same size as before. A photo up to 4:3 wide or 3:4 tall (product
+            shots, most charts) fills the square edge to edge, trimmed evenly at its sides or top and bottom, so
+            there are no blank bands. A photo much wider or taller than that is shown whole, on a soft blurred
+            wash of its own colours instead of white bands.
           endcomment
           assign frame = 1
-          if featured.preview_image.aspect_ratio
-            assign frame = featured.preview_image.aspect_ratio | at_least: 0.8 | at_most: 1.5
-          endif
           assign slides = product.media.size
         -%}
         <div class="gz-pdp__gallery r-gallery" data-gallery>
@@ -39,9 +36,15 @@
                   {%- for media in product.media -%}
                     {%- liquid
                       assign ar = media.preview_image.aspect_ratio | default: 1
-                      assign diff = ar | minus: frame | abs | divided_by: frame
+                      comment
+                        How far the photo is from square, the same measure for wide and tall photos (4:3 and 3:4 are both 1.33)
+                      endcomment
+                      assign off = ar
+                      if ar < 1
+                        assign off = 1.0 | divided_by: ar
+                      endif
                       assign fit = 'whole'
-                      if diff < 0.09
+                      if off < 1.36
                         assign fit = 'fill'
                       endif
                       assign img_alt = media.alt | default: product.title
