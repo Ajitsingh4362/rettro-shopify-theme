@@ -72,13 +72,19 @@
     }
 
     /* --- Rettro Mela: the giant wheel, one pouch per car ---
-       The rotor and every car's counter-turn run as Web Animations on transform only, so the compositor
+       The rim and every car's journey round it run as Web Animations on transform only, so the compositor
        turns the wheel smoothly without repainting it. Idle: one slow turn every 36 s. Final answer: a spin
        of two turns and a bit, overshooting a few degrees and rocking back, while the cars lean back as it
        speeds up and swing to rest when it stops. */
     var mela = m.querySelector('[data-mela]');
     var cabsBox = mela && mela.querySelector('[data-cabs]');
     var rotor = mela && mela.querySelector('[data-rotor]');
+    /* The cars ride beside the rim, not inside it: each car is its own small layer that travels round the circle
+       (rotate, out to the rim, rotate back, so it stays upright). Riding inside the turning rim, they made the
+       rim's layer as wide as the whole wheel plus the cars, and phones had to repaint parts of it on every frame. */
+    if (cabsBox && rotor && cabsBox.parentNode === rotor) rotor.parentNode.insertBefore(cabsBox, rotor.nextSibling);
+    var R = '33.93cqi';   /* the cars' circle, as in .gz-mela__cab in rettro-dukan.css */
+    function carAt(c, deg) { var t = c.a + deg; return 'rotate(' + t + 'deg) translateX(' + R + ') rotate(' + (-t) + 'deg)'; }
     var cars = [];
     var canAnim = !!(rotor && rotor.animate);
     var IDLE = 36000;
@@ -104,7 +110,7 @@
     }
     function rotTo(deg) {
       rotor.style.transform = 'rotate(' + deg + 'deg)';
-      cars.forEach(function (c) { c.counter.style.transform = 'rotate(' + (-deg) + 'deg)'; });
+      cars.forEach(function (c) { c.el.style.transform = carAt(c, deg); });
     }
     function stopAll() {
       idle.concat(spinAnims).forEach(function (a) { a.cancel(); });
@@ -125,7 +131,7 @@
       var opts = { duration: IDLE, iterations: Infinity };
       idle.push(rotor.animate([{ transform: 'rotate(' + angle + 'deg)' }, { transform: 'rotate(' + (angle + 360) + 'deg)' }], opts));
       cars.forEach(function (c) {
-        idle.push(c.counter.animate([{ transform: 'rotate(' + (-angle) + 'deg)' }, { transform: 'rotate(' + (-angle - 360) + 'deg)' }], opts));
+        idle.push(c.el.animate([{ transform: carAt(c, angle) }, { transform: carAt(c, angle + 360) }], opts));
       });
       /* start every piece on the same frame so the cars stay upright */
       idle[0].ready.then(function () { idle.forEach(function (a) { a.startTime = idle[0].startTime; }); if (!onScreen) idle.forEach(function (a) { a.pause(); }); });
@@ -188,18 +194,18 @@
       if (reduce || !canAnim) { rotTo(angle); land(); return true; }
       mela.classList.add('is-spinning');
       var DUR = 3800;
-      var frames = function (sign) {
+      var frames = function (at) {
         return [
-          { transform: 'rotate(' + (sign * from) + 'deg)', easing: 'cubic-bezier(.32, 0, .18, 1)' },
-          { transform: 'rotate(' + (sign * (target + 7)) + 'deg)', offset: .84, easing: 'cubic-bezier(.45, 0, .55, 1)' },
-          { transform: 'rotate(' + (sign * (target - 2.2)) + 'deg)', offset: .93, easing: 'cubic-bezier(.45, 0, .55, 1)' },
-          { transform: 'rotate(' + (sign * target) + 'deg)' }
+          { transform: at(from), easing: 'cubic-bezier(.32, 0, .18, 1)' },
+          { transform: at(target + 7), offset: .84, easing: 'cubic-bezier(.45, 0, .55, 1)' },
+          { transform: at(target - 2.2), offset: .93, easing: 'cubic-bezier(.45, 0, .55, 1)' },
+          { transform: at(target) }
         ];
       };
       var opts = { duration: DUR, fill: 'forwards' };
-      spinAnims.push(rotor.animate(frames(1), opts));
+      spinAnims.push(rotor.animate(frames(function (d) { return 'rotate(' + d + 'deg)'; }), opts));
       cars.forEach(function (c) {
-        spinAnims.push(c.counter.animate(frames(-1), opts));
+        spinAnims.push(c.el.animate(frames(function (d) { return carAt(c, d); }), opts));
         /* the cars lean back as the wheel speeds up, then swing forward and settle when it stops */
         spinAnims.push(c.hang.animate([
           { rotate: '0deg' },

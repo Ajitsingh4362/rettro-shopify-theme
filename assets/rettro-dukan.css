@@ -1088,7 +1088,7 @@ body.has-parchi .r-toast { bottom: 108px; }
   /* on phones the wheel sits under the shop: room for the raised bunting so it does not reach the shop */
   .gz-machine--shop .gz-mela-side { margin-top: clamp(12px, 5vw, 24px); }
 }
-.gz-mela__counter { position: absolute; left: 0; top: 0; will-change: transform; }
+.gz-mela__counter { position: absolute; left: 0; top: 0; }
 .gz-mela__hang { will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   .gz-mela__lit { animation: none; }
