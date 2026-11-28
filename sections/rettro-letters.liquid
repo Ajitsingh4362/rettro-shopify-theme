@@ -232,7 +232,7 @@
                     <span class="gz-ht gz-ht--sepia">{{ b.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption }}</span>
                   {%- else -%}
                     {%- case b.builtin -%}
-                      {%- when 'michos' -%}<span class="gz-photo-plain">{% render 'rettro-pack-picture', key: 'michos', width: 800, sizes: '(min-width: 1100px) 300px, 90vw', alt: b.caption %}</span>
+                      {%- when 'michos' -%}<span class="gz-photo-plain{% if b.pack_cutout != false %} is-cut{% endif %}">{% render 'rettro-pack-picture', key: 'michos', width: 800, sizes: '(min-width: 1100px) 220px, 60vw', alt: b.caption, cutout: b.pack_cutout %}</span>
                       {%- when 'ritual' -%}<span class="gz-ht gz-ht--printed"><img src="{{ 'rettro-ritual.jpg' | asset_url }}" width="384" height="388" loading="lazy" alt="{{ b.caption | escape }}"></span>
                       {%- when 'grains' -%}<span class="gz-ht gz-ht--sepia"><img src="{{ 'rettro-grains.jpg' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-grains.jpg', full: 540, widths: '300', sizes: '(min-width: 1100px) 300px, 90vw' %} width="540" height="1008" loading="lazy" alt="{{ b.caption | escape }}"></span>
                     {%- endcase -%}
@@ -241,7 +241,7 @@
                 </figure>
                 {%- if b.side_pack != 'none' -%}
                   <figure class="gz-story__pack">
-                    {% render 'rettro-pack-picture', key: 'chilla', width: 600, sizes: '160px', alt: '' %}
+                    {% render 'rettro-pack-picture', key: 'chilla', width: 600, sizes: '160px', alt: '', cutout: b.pack_cutout %}
                     {%- if b.side_caption != blank -%}<figcaption>{{ b.side_caption }}</figcaption>{%- endif -%}
                   </figure>
                 {%- endif -%}
@@ -361,6 +361,7 @@
           "options": [ { "value": "michos", "label": "Michos (real product photo)" }, { "value": "ritual", "label": "Hand-whisking batter" }, { "value": "grains", "label": "Millet and grains" }, { "value": "none", "label": "None" } ]
         },
         { "type": "text", "id": "caption", "label": "Photo caption", "default": "Michos: sprouted millets, roasted for crunch." },
+        { "type": "checkbox", "id": "pack_cutout", "label": "Show the packs cut out (no background)", "default": true, "info": "The built-in Michos photo and the pack beside it stand on the page with their background removed, as in the home page hero. Off: the shop's product photographs. A photo uploaded above always wins." },
         { "type": "select", "id": "side_pack", "label": "Pack beside the photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "moong", "label": "Moong & Moringa Chilla Mix" } ] },
         { "type": "text", "id": "side_caption", "label": "Pack caption" },
         { "type": "richtext", "id": "body", "label": "Story", "default": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p>" },

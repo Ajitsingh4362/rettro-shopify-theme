@@ -366,6 +366,7 @@
             "dateline": "Special edition: the science of crunch",
             "headline": "Sprouted ragi & jowar: the powerhouse unveiled!",
             "deck": "Botanical precision and culinary innovation",
+            "pack_cutout": true,
             "builtin": "michos",
             "caption": "Michos: sprouted millets, roasted for crunch.",
             "side_pack": "none",
