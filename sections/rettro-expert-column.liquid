@@ -1,28 +1,84 @@
+{%- comment -%}
+  On a product page, the column shows that product's nutritionist review (Dt. Seema E),
+  the same copy as "What a nutritionist says about this …" on rettro.in. Other pages, and
+  products without an entry, use the section settings below.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign rating_pct = s.rating | times: 20
+  assign nut = false
+  assign kicker = s.kicker
+  assign heading = s.heading | newline_to_br
+  assign body = s.body
+  assign sign = s.sign
+  assign name = s.name
+  assign role = s.role
+  assign location = s.location
+  assign rating = s.rating
+  assign rating_label = s.rating_label
+-%}
+{%- if product -%}
+  {%- case product.handle -%}
+    {%- when 'sprouted-foxtail-moringa-dosa' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about this Dosa Mix{%- endcapture -%}
+      {%- capture body -%}<p>“As a clinical nutritionist, I recommend this Sprouted Foxtail Moringa Dosa Mix as a wholesome, functional alternative to refined breakfast and snack options.”</p><p><strong>High protein + fiber.</strong> ~12.5g plant protein + ~5.4g fiber per 50g — improves satiety, supports muscle health, promotes stable energy through the day.</p><p><strong>Sprouted = better absorption.</strong> Sprouted foxtail millet &amp; urad dal enhance digestibility and boost iron, magnesium &amp; zinc bioavailability.</p><p><strong>Balanced, clean formulation.</strong> Real food ingredients — millets, moringa, spices, plant protein. No refined flour, no additives, no preservatives.</p><p><strong>Low sugar, savory profile.</strong> Naturally low (~1.7g/serving) with zero added sugar — a strong advantage over packaged breakfasts.</p><p><strong>Gut-friendly + functional.</strong> Inulin (prebiotic fiber) + sprouted grains support gut microbiome health and better digestion.</p><p><strong>Micronutrient rich.</strong> Magnesium, iron and plant-based nutrients from millets &amp; moringa — supporting overall metabolic health.</p><p><strong>Best for:</strong> Kids &amp; families — clean, nutrient-dense everyday meal · Weight management / PCOS / Diabetes · Digestive health</p><p><strong>Watch outs:</strong> Contains milk solids (curd powder); facility handles allergens · ~145 mg sodium per serving — note for low-sodium diets</p><p><strong>Verdict (A+).</strong> A thoughtfully designed, nutrient-dense dosa mix that delivers on both functionality and clean-label promise — a strong upgrade from traditional refined or low-protein mixes.</p><p><strong>Pro tip:</strong> Pair with sambar + peanut chutney or curd to boost protein quality and add probiotics — for a more balanced, gut-friendly meal.</p>{%- endcapture -%}
+    {%- when 'sprouted-moong-moringa-chilla' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about this Chilla Mix{%- endcapture -%}
+      {%- capture body -%}<p>“As a clinical nutritionist, I recommend this Sprouted Moong &amp; Moringa Chilla Mix as a high-protein, savory alternative to refined breakfast and snack options.”</p><p><strong>Excellent protein + fiber.</strong> ~13.4g plant protein + ~6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar.</p><p><strong>Sprouted legumes = better digestion.</strong> Sprouted moong improves protein digestibility and reduces anti-nutrients — gentler on the gut.</p><p><strong>Clean, real-food ingredients.</strong> Whole moong, moringa &amp; spices. No refined flour, no preservatives, no artificial additives.</p><p><strong>Low sugar, naturally savory.</strong> Very low in sugar (~2.1g/serving) with zero added sugar — ideal vs packaged breakfasts.</p><p><strong>Gut-friendly formulation.</strong> Inulin (prebiotic fiber) + sprouted ingredients support gut microbiota and digestive health.</p><p><strong>Micronutrient dense.</strong> Magnesium, iron &amp; phytonutrients from moringa &amp; spices — supporting metabolic and overall health.</p><p><strong>Best for:</strong> Kids &amp; families — clean, protein-rich meal · Weight management / PCOS / Diabetes · Digestive health</p><p><strong>Watch outs:</strong> Contains spices — adjust for very young children · ~160 mg sodium per serving</p><p><strong>Verdict (A+).</strong> A clean, protein-dense chilla mix that delivers genuine nutrition — sprouted legumes, moringa, and zero refined ingredients.</p><p><strong>Pro tip:</strong> Add paneer / tofu stuffing, or serve with mint chutney + curd — pushes protein to ~20g+ and enhances satiety &amp; nutrient absorption.</p>{%- endcapture -%}
+    {%- when 'signature-peanut-pancake' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about this Pancake Mix{%- endcapture -%}
+      {%- capture body -%}<p>“As a clinical nutritionist, I recommend this Sprouted Grain Pancake/Muffin Mix for kids and adults looking for a cleaner breakfast option.”</p><p><strong>Sprouted = better bioavailability.</strong> Sprouted jowar, ragi &amp; oats break down anti-nutrients, making iron, magnesium &amp; calcium easier to absorb. (Journal of Functional Foods, 2024)</p><p><strong>Gut-friendly.</strong> Sprouted grains + FOS prebiotic fiber feed good gut bacteria. Easier on sensitive stomachs vs refined-flour mixes.</p><p><strong>Micronutrient dense.</strong> Magnesium-rich, plus 20+ naturally occurring vitamins/minerals from ragi, millets, flaxseed &amp; banana — no synthetic fortification.</p><p><strong>High protein, real food.</strong> 24g plant protein per 100g from real legumes, nuts and millets — no synthetic isolates.</p><p><strong>Low sugar, naturally sweet.</strong> No added sugar — naturally sweet from raisins. A clean alternative to maida-based mixes.</p><p><strong>Balanced macros.</strong> Carbs + healthy fats + protein in a single mix. Sustained energy without the crash.</p><p><strong>Best for:</strong> Kids — growth, iron &amp; calcium · Weight loss / PCOS / Diabetes · Endometriosis</p><p><strong>Watch outs:</strong> Made with oats, facility handles wheat — not celiac-safe · 199 kcal per 50g — portion if tracking</p><p><strong>Verdict (A+).</strong> One of the cleaner mixes on the market. The ‘junk-free, nutrient-rich’ claim holds up — an ideal swap for maida-based pancakes or sugary breakfast cereals.</p><p><strong>Pro tip:</strong> Pair with Greek yogurt + berries to bump protein to 20g+ and add antioxidants.</p>{%- endcapture -%}
+    {%- when 'golden-sweet-potato-pancake' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about this Pancake Mix{%- endcapture -%}
+      {%- capture body -%}<p>“As a clinical nutritionist, I recommend this Sprouted Grain Pancake/Muffin Mix for kids and adults looking for a cleaner breakfast option.”</p><p><strong>Sprouted = better bioavailability.</strong> Sprouted jowar, ragi &amp; oats break down anti-nutrients, making iron, magnesium &amp; calcium easier to absorb. (Journal of Functional Foods, 2024)</p><p><strong>Sweet potato — natural sweetness.</strong> Adds beta-carotene, fiber and gentle sweetness without refined sugar. Great glycemic profile for kids and adults.</p><p><strong>Gut-friendly.</strong> Sprouted grains + FOS prebiotic fiber feed good gut bacteria. Easier on sensitive stomachs vs refined-flour mixes.</p><p><strong>Micronutrient dense.</strong> Magnesium-rich, plus 20+ naturally occurring vitamins/minerals from ragi, millets, flaxseed &amp; sweet potato — no synthetic fortification.</p><p><strong>High protein, real food.</strong> 24g plant protein per 100g from real legumes, nuts and millets — no synthetic isolates.</p><p><strong>Balanced macros.</strong> Carbs + healthy fats + protein in a single mix. Sustained energy without the crash.</p><p><strong>Best for:</strong> Kids — growth, iron &amp; calcium · Weight loss / PCOS / Diabetes · Endometriosis</p><p><strong>Watch outs:</strong> Made with oats, facility handles wheat — not celiac-safe · 199 kcal per 50g — portion if tracking</p><p><strong>Verdict (A+).</strong> One of the cleaner mixes on the market. The ‘junk-free, nutrient-rich’ claim holds up — an ideal swap for maida-based pancakes or sugary breakfast cereals.</p><p><strong>Pro tip:</strong> Pair with Greek yogurt + berries to bump protein to 20g+ and add antioxidants.</p>{%- endcapture -%}
+    {%- when 'banana-choco-raisins-pancake' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about this Pancake Mix{%- endcapture -%}
+      {%- capture body -%}<p>“As a clinical nutritionist, I recommend this Sprouted Grain Pancake/Muffin Mix for kids and adults looking for a cleaner breakfast option.”</p><p><strong>Strong protein + fiber profile.</strong> 12g plant protein + 4.1g fiber per 50g — moong + pea, a complete amino acid blend; stabilises blood sugar and aids weight management.</p><p><strong>Sprouted = better bioavailability.</strong> Sprouted jowar, ragi &amp; oats break down anti-nutrients, making iron, magnesium &amp; calcium easier to absorb. (Journal of Functional Foods, 2024)</p><p><strong>Real food ingredients.</strong> No synthetic vitamins, colours or preservatives. Naturally sweetened with banana powder, raisins &amp; jaggery — only 3.3g added sugar/serving.</p><p><strong>Gut-friendly.</strong> Sprouted grains + FOS prebiotic fiber feed good gut bacteria. Easier on sensitive stomachs vs refined-flour mixes.</p><p><strong>Micronutrient dense.</strong> Magnesium-rich, plus 20+ naturally occurring vitamins/minerals from ragi, millets, flaxseed &amp; banana — no synthetic fortification.</p><p><strong>Endometriosis &amp; PCOS friendly.</strong> Anti-inflammatory ingredients (millets, flaxseed) and no aluminium-based raising agents.</p><p><strong>Best for:</strong> Kids — growth, iron &amp; calcium · Weight loss / PCOS / Diabetes · Endometriosis</p><p><strong>Watch outs:</strong> Made with oats, facility handles wheat — not celiac-safe · 199 kcal per 50g — portion if tracking</p><p><strong>Verdict (A+).</strong> One of the cleaner mixes on the market. The ‘junk-free, nutrient-rich’ claim holds up — an ideal swap for maida-based pancakes or sugary breakfast cereals.</p><p><strong>Pro tip:</strong> Pair with Greek yogurt + berries to bump protein to 20g+ and add antioxidants.</p>{%- endcapture -%}
+    {%- when 'millet-protein-cereal' -%}
+      {%- assign nut = true -%}
+      {%- capture heading -%}What a nutritionist says about Michos{%- endcapture -%}
+      {%- capture body -%}<p>“A thoughtful upgrade to conventional kids’ cereals — balanced nutrition without the usual sugar overload.”</p><p><strong>High protein + fiber.</strong> ~9.5g plant protein + ~4g fiber per 50g — supports growth, satiety, and stable energy through the day.</p><p><strong>Sprouted = better absorption.</strong> Sprouted ragi &amp; jowar enhance digestibility and boost iron, magnesium &amp; zinc bioavailability.</p><p><strong>Balanced, clean formulation.</strong> Real food ingredients — millets, oats, plant protein, banana, cocoa. No refined flour, no additives.</p><p><strong>Low sugar, kid-friendly profile.</strong> Naturally sweet from banana &amp; cocoa — zero added sugar. A strong upgrade over commercial cereals.</p><p><strong>Gut-friendly + functional.</strong> Inulin (prebiotic fiber) + sprouted grains support gut microbiome and digestion.</p><p><strong>Micronutrient rich.</strong> Magnesium, iron and plant-based nutrients from millets — supporting overall metabolic health.</p><p><strong>Best for:</strong> Kids &amp; families — clean, nutrient-dense breakfast · Energy &amp; focus · Digestive health</p><p><strong>Watch outs:</strong> Contains milk solids (curd powder); facility handles allergens · Watch portion size for low-sugar diets</p><p><strong>Verdict (A+).</strong> A clean, sprouted-grain cereal that delivers genuine nutrition for kids and families — real ingredients, real benefits.</p><p><strong>Pro tip:</strong> Pair with chilled milk + a handful of fresh fruit for a complete breakfast — added vitamins, prebiotics, and natural sweetness.</p>{%- endcapture -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- liquid
+  if nut
+    assign kicker = 'Expert review'
+    assign name = 'Dt. Seema E'
+    assign role = 'Verified · Clinical & Sports Nutritionist'
+    assign location = 'Bangalore'
+    assign rating = 5
+    assign rating_label = 'Recommended'
+    assign sign = '— Dt. Seema E'
+  endif
+  assign rating_pct = rating | times: 20
 -%}
 <section class="gz-expert" id="Expert-{{ section.id }}">
   <div class="gz-sheet">
     <article class="gz-expert__panel">
-      <p class="gz-expert__kicker"><span>{{ s.kicker }}</span></p>
+      <p class="gz-expert__kicker"><span>{{ kicker }}</span></p>
       <div class="gz-expert__grid">
         <aside class="gz-expert__who">
-          {%- if s.portrait != blank -%}
+          {%- if nut -%}
+            <img class="gz-expert__portrait" src="{{ 'rettro-expert-seema.jpg' | asset_url }}" width="320" height="400" loading="lazy" alt="Dt. Seema E">
+          {%- elsif s.portrait != blank -%}
             {{ s.portrait | image_url: width: 500 | image_tag: class: 'gz-expert__portrait', loading: 'lazy', widths: '250, 400, 500', sizes: '220px', alt: s.name }}
           {%- elsif s.builtin -%}
             <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="220px"><img class="gz-expert__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.name | escape }}"></picture>
           {%- endif -%}
-          {%- if s.rating > 0 -%}<div class="gz-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
-          {%- if s.rating_label != blank -%}<p class="gz-expert__badge">{{ s.rating_label }}</p>{%- endif -%}
-          <p class="gz-expert__name">{{ s.name }}</p>
-          {%- if s.role != blank -%}<p class="gz-expert__role">{{ s.role }}</p>{%- endif -%}
-          {%- if s.location != blank -%}<p class="gz-expert__loc">{{ s.location }}</p>{%- endif -%}
+          {%- if rating > 0 -%}<div class="gz-stars" role="img" aria-label="Rated {{ rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
+          {%- if rating_label != blank -%}<p class="gz-expert__badge">{{ rating_label }}</p>{%- endif -%}
+          <p class="gz-expert__name">{{ name }}</p>
+          {%- if role != blank -%}<p class="gz-expert__role">{{ role }}</p>{%- endif -%}
+          {%- if location != blank -%}<p class="gz-expert__loc">{{ location }}</p>{%- endif -%}
         </aside>
         <div class="gz-expert__col">
-          <h2 class="gz-expert__head">{{ s.heading | newline_to_br }}</h2>
-          <div class="gz-expert__body gz-cols gz-cols--3 gz-cols--strict">{{ s.body }}</div>
-          {%- if s.sign != blank -%}<p class="gz-hand gz-expert__sign">{{ s.sign }}</p>{%- endif -%}
+          <h2 class="gz-expert__head">{{ heading }}</h2>
+          <div class="gz-expert__body gz-cols gz-cols--3 gz-cols--strict">{{ body }}</div>
+          {%- if sign != blank -%}<p class="gz-hand gz-expert__sign">{{ sign }}</p>{%- endif -%}
         </div>
       </div>
       {%- if s.fine != blank -%}<p class="gz-fine gz-expert__fine">{{ s.fine }}</p>{%- endif -%}
