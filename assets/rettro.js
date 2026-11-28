@@ -112,19 +112,96 @@
 
   /* ---------- Product page: gallery + variants ---------- */
   document.querySelectorAll('[data-product]').forEach(function (root) {
-    var mainImg = root.querySelector('.r-gallery__img');
+    /* Gallery: slides side by side in one frame. Swipe (native scroll-snap), arrows, arrow keys and thumbnails
+       all move the same track; the active thumbnail and the counter follow whatever is in view. Never auto-plays. */
+    var track = root.querySelector('[data-pg-track]');
+    var slides = track ? Array.prototype.slice.call(track.children) : [];
     var thumbs = root.querySelectorAll('.r-gallery__thumb');
-    function showMedia(id) {
+    var prevBtn = root.querySelector('[data-pg-prev]');
+    var nextBtn = root.querySelector('[data-pg-next]');
+    var nowEl = root.querySelector('[data-pg-now]');
+    var current = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var zoomed = null;
+    function unzoom() { if (zoomed) { zoomed.classList.remove('is-zoom'); zoomed = null; } }
+
+    function mark(i) {
+      if (i === current && nowEl && nowEl.textContent === String(i + 1)) return;
+      current = i;
+      if (nowEl) nowEl.textContent = String(i + 1);
+      var id = slides[i] ? slides[i].dataset.mediaId : null;
       thumbs.forEach(function (t) {
-        var match = String(t.dataset.mediaId) === String(id);
-        t.classList.toggle('is-active', match);
-        if (match && mainImg) {
-          mainImg.src = t.dataset.src;
-          mainImg.srcset = t.dataset.srcset;
+        var on = String(t.dataset.mediaId) === String(id);
+        t.classList.toggle('is-active', on);
+        if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      if (prevBtn) prevBtn.disabled = i <= 0;
+      if (nextBtn) nextBtn.disabled = i >= slides.length - 1;
+      slides.forEach(function (sl, k) { sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    }
+    function goTo(i, instant) {
+      if (!track || !slides.length) return;
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      unzoom();
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: (instant || reduce) ? 'auto' : 'smooth' });
+      mark(i);
+    }
+    function showMedia(id) {
+      for (var k = 0; k < slides.length; k++) {
+        if (String(slides[k].dataset.mediaId) === String(id)) { goTo(k); return; }
+      }
+    }
+    if (track && slides.length) {
+      var ticking = false;
+      track.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          var w = track.clientWidth || 1;
+          mark(Math.round(track.scrollLeft / w));
+        });
+      }, { passive: true });
+      if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+      });
+      thumbs.forEach(function (t) { t.addEventListener('click', function () { showMedia(t.dataset.mediaId); }); });
+      window.addEventListener('resize', function () { goTo(current, true); });
+
+      /* Open on the variant's own photo when it is not the first one */
+      var start = 0;
+      thumbs.forEach(function (t) {
+        if (t.classList.contains('is-active')) {
+          slides.forEach(function (sl, k) { if (sl.dataset.mediaId === t.dataset.mediaId) start = k; });
         }
       });
+      mark(start);
+      if (start) goTo(start, true);
+
+      /* Zoom: click with a mouse to read the label, the photo follows the pointer; click again or move away to let go. Not on touch screens. */
+      var canZoom = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (canZoom) {
+        slides.forEach(function (sl) {
+          var img = sl.querySelector('img');
+          if (!img) return;
+          function follow(e) {
+            var r = sl.getBoundingClientRect();
+            img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+          }
+          sl.addEventListener('click', function (e) {
+            if (zoomed === sl) { unzoom(); return; }
+            unzoom(); follow(e); sl.classList.add('is-zoom'); zoomed = sl;
+          });
+          sl.addEventListener('mousemove', function (e) { if (zoomed === sl) follow(e); });
+          sl.addEventListener('mouseleave', unzoom);
+        });
+      }
     }
-    thumbs.forEach(function (t) { t.addEventListener('click', function () { showMedia(t.dataset.mediaId); }); });
 
     var jsonEl = root.querySelector('[data-product-json]');
     if (!jsonEl) return;

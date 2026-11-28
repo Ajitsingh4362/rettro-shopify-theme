@@ -18,12 +18,55 @@
       <p class="gz-pdp__kicker"><span>{{ s.kicker }}</span></p>
 
       <div class="gz-pdp__grid">
+        {%- liquid
+          comment
+            Gallery frame: shaped like the first photo, so the main photo fills it edge to edge with no blank bands.
+            A photo of another shape that is close to the frame fills it too (trimmed by a few per cent at most);
+            one that is far off (a nutrition chart, a tall infographic) is shown whole, on a soft blurred wash of
+            its own colours instead of white bands.
+          endcomment
+          assign frame = 1
+          if featured.preview_image.aspect_ratio
+            assign frame = featured.preview_image.aspect_ratio | at_least: 0.8 | at_most: 1.5
+          endif
+          assign slides = product.media.size
+        -%}
         <div class="gz-pdp__gallery r-gallery" data-gallery>
-          <div class="gz-pdp__main r-gallery__main">
-            {%- if featured -%}
-              {{ featured.preview_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 800, 1000, 1200', sizes: '(min-width: 1000px) 46vw, 92vw', alt: product.title, class: 'r-gallery__img' }}
+          <div class="gz-pdp__main" style="--frame: {{ frame }}">
+            {%- if slides > 0 -%}
+              <div class="gz-pg" data-pg role="region" aria-roledescription="carousel" aria-label="{{ product.title | escape }} photos">
+                <ul class="gz-pg__track" data-pg-track role="list" tabindex="0" aria-label="Photos: swipe or use the arrow keys">
+                  {%- for media in product.media -%}
+                    {%- liquid
+                      assign ar = media.preview_image.aspect_ratio | default: 1
+                      assign diff = ar | minus: frame | abs | divided_by: frame
+                      assign fit = 'whole'
+                      if diff < 0.09
+                        assign fit = 'fill'
+                      endif
+                      assign img_alt = media.alt | default: product.title
+                      assign is_first = false
+                      if media.id == featured.id
+                        assign is_first = true
+                      endif
+                    -%}
+                    <li class="gz-pg__slide is-{{ fit }}" data-media-id="{{ media.id }}" aria-label="Photo {{ forloop.index }} of {{ slides }}"{% if fit == 'whole' %} style="--wash: url('{{ media.preview_image | image_url: width: 48 }}')"{% endif %}>
+                      {%- if is_first -%}
+                        {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 800, 1000, 1200, 1400', sizes: '(min-width: 1000px) 46vw, 92vw', alt: img_alt, class: 'gz-pg__img', draggable: 'false' }}
+                      {%- else -%}
+                        {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1000, 1200, 1400', sizes: '(min-width: 1000px) 46vw, 92vw', alt: img_alt, class: 'gz-pg__img', draggable: 'false' }}
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- if slides > 1 -%}
+                  <button type="button" class="gz-pg__arrow gz-pg__arrow--prev" data-pg-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <button type="button" class="gz-pg__arrow gz-pg__arrow--next" data-pg-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+                  <p class="gz-pg__count" aria-live="polite"><span data-pg-now>1</span> / {{ slides }}</p>
+                {%- endif -%}
+              </div>
             {%- else -%}
-              {{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}
+              <div class="gz-pg">{{ 'product-1' | placeholder_svg_tag: 'gz-placeholder' }}</div>
             {%- endif -%}
             <span class="gz-burst gz-burst--lg"><small>Only</small><span data-price-current>{{ price }}</span></span>
             {%- if s.stamp_text != blank -%}
@@ -31,11 +74,11 @@
               {% render 'rettro-stamp', top: stamp_lines[0], middle: stamp_lines[1], bottom: stamp_lines[2], tone: 'red', class: 'gz-pdp__stamp' %}
             {%- endif -%}
           </div>
-          {%- if product.media.size > 1 -%}
+          {%- if slides > 1 -%}
             <ul class="gz-pdp__thumbs" role="list">
               {%- for media in product.media -%}
                 <li>
-                  <button type="button" class="r-gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" data-media-id="{{ media.id }}" data-src="{{ media.preview_image | image_url: width: 1200 }}" data-srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1200 }} 1200w" aria-label="Show image {{ forloop.index }}">
+                  <button type="button" class="r-gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" data-media-id="{{ media.id }}" aria-label="Show photo {{ forloop.index }}"{% if media.id == featured.id %} aria-current="true"{% endif %}>
                     {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
                   </button>
                 </li>
