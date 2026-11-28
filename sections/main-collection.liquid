@@ -77,7 +77,7 @@
                 endif
               endfor
             -%}
-            {% render 'rettro-dukan-ad', product: product, block: ad_block, index: forloop.index0, kicker: s.kicker, show_buy: true, fine: s.fine_print %}
+            {% render 'rettro-dukan-ad', cutout: s.pack_cutout, product: product, block: ad_block, index: forloop.index0, kicker: s.kicker, show_buy: true, fine: s.fine_print %}
           {%- else -%}
             {% render 'rettro-product-card', product: product %}
           {%- endif -%}
@@ -224,6 +224,7 @@
       "type": "select", "id": "card_look", "label": "Product look (row carousel and grid)", "default": "ad",
       "options": [ { "value": "ad", "label": "Newspaper ad, like the home page Dukan" }, { "value": "illustrated", "label": "Illustrated card" } ]
     },
+    { "type": "checkbox", "id": "pack_cutout", "label": "Show the packs cut out (no background)", "default": true, "info": "Each ad in the carousels shows its Rettro pack with the background removed, as on the home page Dukan. Off: the shop's product photographs with their own background. An image uploaded on an ad always wins. Products without a built-in cut-out, such as the Starter Box, keep their photo." },
     { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Dukan" },
     { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },
     {
