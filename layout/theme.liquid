@@ -5,6 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_red }}">
+    {%- render 'rettro-splash', part: 'head' -%}
     {%- liquid
       assign doc_title = page_title
       if template.name == 'collection' and template.suffix != blank
@@ -136,6 +137,7 @@
   </head>
 
   <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}{% if settings.paper_texture != 'plain' %} paper-rich{% endif %}">
+    {%- render 'rettro-splash', part: 'body' -%}
     <a class="r-skip" href="#MainContent">Skip to content</a>
     {%- render 'rettro-print-defs' -%}
     {% section 'rettro-header' %}

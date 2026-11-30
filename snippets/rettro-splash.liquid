@@ -1,0 +1,78 @@
+{%- comment -%}
+  Brand intro: the logo on paper, once per visit (once per browser tab session), about 0.7 s, then it fades away.
+  It never holds the page back: the page loads underneath it the whole time, and it goes as soon as the page is
+  ready and 0.65 s have passed (at most 1.4 s, and CSS removes it at 1.6 s even if a script fails). A tap, click or
+  key press skips it at once. Not shown when the visitor asks for reduced motion, when they came from another page
+  of this shop, when the browser blocks storage (so it can never repeat on every page), or in the theme editor.
+  Returning pages download nothing for it: the markup sits in a <template> and is only added on a first visit.
+  Turn it off: Theme settings > Intro splash.
+
+  {% render 'rettro-splash', part: 'head' %} early in <head>; {% render 'rettro-splash', part: 'body' %} first in <body>.
+{%- endcomment -%}
+{%- if settings.splash_enable and request.design_mode != true -%}
+  {%- if part == 'head' -%}
+    <script>
+      (function () {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+          if (sessionStorage.getItem('rettro-splash')) return;
+          sessionStorage.setItem('rettro-splash', '1');
+          document.documentElement.classList.add('rx-splash-on');
+        } catch (e) { /* no storage: no splash */ }
+      })();
+    </script>
+    <style>
+      .rx-splash {
+        position: fixed; inset: 0; z-index: 2147483000;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--paper, #F3EAD8);
+        cursor: pointer;
+        transition: opacity .3s ease, visibility 0s linear .3s;
+        animation: rxSplashAuto .3s ease 1.6s forwards;
+      }
+      .rx-splash.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
+      .rx-splash__logo {
+        display: block; width: min(72vw, 380px); height: auto;
+        animation: rxSplashIn .45s cubic-bezier(.2, .7, .2, 1) both;
+      }
+      @keyframes rxSplashIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+      @keyframes rxSplashAuto { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+      @media (prefers-reduced-motion: reduce) { .rx-splash { display: none; } }
+    </style>
+  {%- else -%}
+    <template id="RettroSplashTpl">
+      <div class="rx-splash" id="RettroSplash" aria-hidden="true">
+        {%- if settings.logo_dark != blank -%}
+          {{ settings.logo_dark | image_url: width: 800 | image_tag: class: 'rx-splash__logo', alt: '', widths: '400, 600, 800', sizes: 'min(72vw, 380px)', fetchpriority: 'high' }}
+        {%- else -%}
+          <img class="rx-splash__logo" src="{{ 'rettro-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-logo.png', full: 1400, widths: '400,600,800', sizes: 'min(72vw, 380px)' %} width="1400" height="331" alt="" fetchpriority="high" decoding="async">
+        {%- endif -%}
+      </div>
+    </template>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (!root.classList.contains('rx-splash-on')) return;
+        var tpl = document.getElementById('RettroSplashTpl');
+        if (!tpl || !tpl.content) { root.classList.remove('rx-splash-on'); return; }
+        document.body.insertBefore(tpl.content.cloneNode(true), document.body.firstChild);
+        var el = document.getElementById('RettroSplash');
+        var start = performance.now(), MIN = 650, MAX = 1400, done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          el.classList.add('is-out');
+          document.removeEventListener('keydown', hide);
+          setTimeout(function () { el.remove(); root.classList.remove('rx-splash-on'); }, 350);
+        }
+        function whenReady() { setTimeout(hide, Math.max(0, MIN - (performance.now() - start))); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenReady, { once: true });
+        else whenReady();
+        setTimeout(hide, MAX);
+        el.addEventListener('pointerdown', hide);
+        document.addEventListener('keydown', hide);
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

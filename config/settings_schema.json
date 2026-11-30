@@ -76,6 +76,18 @@
     ]
   },
   {
+    "name": "Intro splash",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "splash_enable",
+        "label": "Show the logo for a moment when a visitor opens the shop",
+        "default": true,
+        "info": "Once per visit, about 0.7 seconds, skipped with a tap. The page loads underneath it. Uses the paper logo from Brand logos. Not shown to visitors who ask for reduced motion."
+      }
+    ]
+  },
+  {
     "name": "Shop look",
     "settings": [
       {
