@@ -1,5 +1,5 @@
 {%- comment -%}
-  Brand intro: the logo on paper, once per visit (once per browser tab session), about 0.7 s, then it fades away.
+  Brand intro: the header's cream logo on its dark radio-cabinet brown, once per visit (once per browser tab session), about 0.7 s, then it fades away.
   It never holds the page back: the page loads underneath it the whole time, and it goes as soon as the page is
   ready and 0.65 s have passed (at most 1.4 s, and CSS removes it at 1.6 s even if a script fails). A tap, click or
   key press skips it at once. Not shown when the visitor asks for reduced motion, when they came from another page
@@ -26,7 +26,9 @@
       .rx-splash {
         position: fixed; inset: 0; z-index: 2147483000;
         display: flex; align-items: center; justify-content: center;
-        background: var(--paper, #F3EAD8);
+        /* the header's radio cabinet: dark brown with its leather grain */
+        background-color: #332d26;
+        background-image: var(--rx-leather, none), linear-gradient(#433b30, #2f2a24 70%);
         cursor: pointer;
         transition: opacity .3s ease, visibility 0s linear .3s;
         animation: rxSplashAuto .3s ease 1.6s forwards;
@@ -43,10 +45,10 @@
   {%- else -%}
     <template id="RettroSplashTpl">
       <div class="rx-splash" id="RettroSplash" aria-hidden="true">
-        {%- if settings.logo_dark != blank -%}
-          {{ settings.logo_dark | image_url: width: 800 | image_tag: class: 'rx-splash__logo', alt: '', widths: '400, 600, 800', sizes: 'min(72vw, 380px)', fetchpriority: 'high' }}
+        {%- if settings.logo_light != blank -%}
+          {{ settings.logo_light | image_url: width: 800 | image_tag: class: 'rx-splash__logo', alt: '', widths: '400, 600, 800', sizes: 'min(72vw, 380px)', fetchpriority: 'high' }}
         {%- else -%}
-          <img class="rx-splash__logo" src="{{ 'rettro-logo.png' | asset_url }}" {% render 'rettro-asset-srcset', file: 'rettro-logo.png', full: 1400, widths: '400,600,800', sizes: 'min(72vw, 380px)' %} width="1400" height="331" alt="" fetchpriority="high" decoding="async">
+          <picture><source type="image/webp" srcset="{{ 'rettro-radio-logo-400.webp' | asset_url }} 400w, {{ 'rettro-radio-logo-800.webp' | asset_url }} 800w" sizes="min(72vw, 380px)"><img class="rx-splash__logo" src="{{ 'rettro-radio-logo.png' | asset_url }}" width="1400" height="331" alt="" fetchpriority="high" decoding="async"></picture>
         {%- endif -%}
       </div>
     </template>
