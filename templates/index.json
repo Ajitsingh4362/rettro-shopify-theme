@@ -498,7 +498,8 @@
         "foot_text": "Dadi’s breakfast, on your plate in five minutes.",
         "link_label": "Shop the Rettro Dukan",
         "link": "shopify://collections/all"
-      }
+      },
+      "disabled": true
     },
     "teleprinter": {
       "type": "rettro-teleprinter",
@@ -620,12 +621,26 @@
         "q_6",
         "q_7"
       ]
+    },
+    "quickbuy": {
+      "type": "rettro-quickbuy",
+      "settings": {
+        "heading_hi": "सीधे घर मँगवाइए",
+        "heading": "Shop our favourites",
+        "note": "One tap to add to your cart.",
+        "product_1": "sprouted-foxtail-moringa-dosa",
+        "product_2": "banana-choco-raisins-pancake",
+        "product_3": "sprouted-moong-moringa-chilla",
+        "product_4": "signature-peanut-pancake",
+        "product_5": "golden-sweet-potato-pancake"
+      }
     }
   },
   "order": [
     "hero",
     "teleprinter",
     "newsprint",
+    "quickbuy",
     "generations",
     "market",
     "letters",
