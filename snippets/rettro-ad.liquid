@@ -101,6 +101,20 @@
         {%- else -%}
           <a class="gz-btn gz-btn--sm" href="{{ product.url }}">Choose size</a>
         {%- endif -%}
+      {%- elsif buy_product != blank -%}
+        {%- if buy_product.available == false -%}
+          <span class="gz-btn gz-btn--sm is-off">Sold out</span>
+        {%- else -%}
+          {%- comment -%} Add to cart, then straight to the checkout page (return_to) {%- endcomment -%}
+          <form method="post" action="{{ routes.cart_add_url }}" class="gz-ad__form">
+            <input type="hidden" name="form_type" value="product">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="id" value="{{ buy_product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="return_to" value="/checkout">
+            <button type="submit" class="gz-btn gz-btn--sm">Add to cart</button>
+          </form>
+        {%- endif -%}
       {%- else -%}
         <a class="gz-btn gz-btn--sm gz-btn--ghost" href="{{ href }}">See the mix</a>
       {%- endif -%}

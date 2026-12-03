@@ -105,7 +105,7 @@
                   assign ad_product = ''
                 endif
               -%}
-              {% render 'rettro-ad', cutout: s.pack_cutout, product: ad_product, photo_of: ad_photo, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
+              {% render 'rettro-ad', cutout: s.pack_cutout, product: ad_product, buy_product: b.product, photo_of: ad_photo, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
             {%- endfor -%}
           {%- endif -%}
       {%- endcapture -%}
