@@ -26,14 +26,12 @@
           </span>
           {%- if product.available == false -%}
             <span class="gz-bhav__act">Sold out</span>
-          {%- elsif product.has_only_default_variant -%}
+          {%- else -%}
             {%- form 'product', product, class: 'gz-bhav__form js-ajax-cart' -%}
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
               <input type="hidden" name="quantity" value="1">
               <button type="submit" class="gz-bhav__act gz-bhav__btn">Add<span class="r-vh"> {{ product.title }} to cart</span></button>
             {%- endform -%}
-          {%- else -%}
-            <a class="gz-bhav__act gz-bhav__btn" href="{{ product.url }}">Choose<span class="r-vh"> a size of {{ product.title }}</span></a>
           {%- endif -%}
         </li>
       {%- endfor -%}

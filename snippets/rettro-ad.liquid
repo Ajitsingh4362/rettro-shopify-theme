@@ -92,14 +92,12 @@
         </p>
         {%- if product.available == false -%}
           <span class="gz-btn gz-btn--sm is-off">Sold out</span>
-        {%- elsif product.has_only_default_variant -%}
+        {%- else -%}
           {%- form 'product', product, class: 'gz-ad__form js-ajax-cart' -%}
             <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
             <input type="hidden" name="quantity" value="1">
             <button type="submit" class="gz-btn gz-btn--sm">Add to cart</button>
           {%- endform -%}
-        {%- else -%}
-          <a class="gz-btn gz-btn--sm" href="{{ product.url }}">Choose size</a>
         {%- endif -%}
       {%- elsif buy_product != blank -%}
         {%- if buy_product.available == false -%}
