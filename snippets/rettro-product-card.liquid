@@ -1,6 +1,6 @@
 {%- comment -%}
   Product card printed as a standalone vintage newspaper advertisement (Rettro Dukan).
-  Usage: {% render 'rettro-product-card', product: product %}  (always_cart: true = always an Add to cart button, never "Choose size")
+  Usage: {% render 'rettro-product-card', product: product %}
   Badges are automatic (see rettro-badges). Optional override: product tags like "b:High Fibre".
   Optional product metafield custom.tagline replaces the ad copy.
   Picture: Theme settings > Shop look > Product card picture.
@@ -146,7 +146,7 @@
     </p>
     {%- if product.available == false -%}
       <span class="gz-btn gz-btn--sm is-off">Sold out</span>
-    {%- elsif product.has_only_default_variant or always_cart -%}
+    {%- elsif product.has_only_default_variant -%}
       {%- form 'product', product, class: 'gz-pad__form js-ajax-cart' -%}
         <input type="hidden" name="id" value="{{ variant.id }}">
         <input type="hidden" name="quantity" value="1">
