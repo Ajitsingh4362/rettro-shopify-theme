@@ -334,22 +334,53 @@
 
       {%- capture dk_ads_html -%}
           {%- if dk_same -%}
-            {%- comment -%} The same dk_ads, in the same order, as the Dukan page; clicking one opens the Dukan with it in front {%- endcomment -%}
-            {%- for product in dk_src.products limit: s.limit -%}
+            {%- comment -%}
+              Every Advertisement block is printed first, in the order of the blocks, so anything edited, added,
+              moved or removed in the theme editor shows on the site. Shop products that have no block of their
+              own then follow, up to the limit. (Before, only the first products of the collection were printed and
+              a block was used only if its product happened to be among them, so many edits never appeared.)
+            {%- endcomment -%}
+            {%- assign dk_shown = '|' -%}
+            {%- assign dk_count = 0 -%}
+            {%- for block in dk_ads -%}
               {%- liquid
-                assign dk_ad_block = nil
-                for k in dk_keys
-                  if k == product.handle
-                    assign dk_ad_block = dk_ads[forloop.index0]
-                    break
-                  endif
-                endfor
+                capture dk_k
+                  render 'rettro-ad-match', product: block.settings.product, name: block.settings.product_name
+                endcapture
+                assign dk_k = dk_k | strip
+                assign dk_key_tag = '|' | append: dk_k | append: '|'
+                if dk_k != blank and dk_shown contains dk_key_tag
+                  continue
+                endif
+                assign dk_p = all_products[dk_k]
+                if dk_k == blank or dk_p == blank
+                  continue
+                endif
+                assign dk_shown = dk_shown | append: dk_k | append: '|'
+                assign dk_to = dk_p.url
+                if s.link_to == 'dukan'
+                  assign dk_to = routes.all_products_collection_url | append: '#advt-' | append: dk_p.handle
+                endif
+              -%}
+              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: dk_p, block: block, index: dk_count, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: dk_to %}
+              {%- assign dk_count = dk_count | plus: 1 -%}
+            {%- endfor -%}
+            {%- for product in dk_src.products -%}
+              {%- liquid
+                if dk_count >= s.limit
+                  break
+                endif
+                assign dk_key_tag = '|' | append: product.handle | append: '|'
+                if dk_shown contains dk_key_tag
+                  continue
+                endif
                 assign dk_to = product.url
                 if s.link_to == 'dukan'
                   assign dk_to = routes.all_products_collection_url | append: '#advt-' | append: product.handle
                 endif
               -%}
-              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: product, block: dk_ad_block, index: forloop.index0, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: dk_to %}
+              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: product, index: dk_count, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: dk_to %}
+              {%- assign dk_count = dk_count | plus: 1 -%}
             {%- endfor -%}
           {%- elsif dk_use_products -%}
             {%- for product in dk_src.products limit: s.limit -%}
