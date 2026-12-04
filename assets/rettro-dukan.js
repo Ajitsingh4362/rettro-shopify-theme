@@ -252,6 +252,7 @@
     }
 
     function buy(p) {
+      if (!p.one) return '<a class="gz-btn gz-btn--sm" href="' + esc(p.u) + '">Choose size</a>';
       return '<form method="post" action="' + esc(R.cartAddUrl) + '" class="js-ajax-cart" accept-charset="UTF-8">' +
         '<input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓">' +
         '<input type="hidden" name="id" value="' + esc(p.v) + '"><input type="hidden" name="quantity" value="1">' +
