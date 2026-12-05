@@ -1259,35 +1259,92 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
   scroll-snap-stop: always;
 }
 
-/* The pack stands under a soft lamp-light, with a little shadow on the floor */
+/* The pack stands smaller, in front of a printed sunburst, with a little shadow on the floor */
 .rx-pc__media {
   position: relative;
   flex: 1 1 auto;
   min-height: calc(230 * var(--px));
   display: block;
+  overflow: hidden;
+  container-type: size;
 }
 .rx-pc__media::before {
   content: "";
-  position: absolute; inset: 4% 8% 0;
-  background: radial-gradient(ellipse 50% 46% at 50% 56%, rgba(255, 248, 228, .85), rgba(255, 248, 228, 0) 70%);
+  position: absolute; left: 50%; top: 47%;
+  height: 94%; max-width: 100%; aspect-ratio: 1;
+  height: min(94cqh, 100cqw); width: min(94cqh, 100cqw);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 248, 228, .95) 0 26%, rgba(255, 248, 228, 0) 27%),
+    radial-gradient(circle, transparent 0 41%, rgba(155, 35, 24, .28) 41.3% 41.9%, transparent 42.2% 44%, rgba(155, 35, 24, .18) 44.3% 44.7%, transparent 45%),
+    repeating-conic-gradient(from 3deg, rgba(155, 35, 24, .13) 0 4deg, rgba(155, 35, 24, 0) 4deg 10deg);
+  -webkit-mask: radial-gradient(circle, #000 0 52%, transparent 71%);
+          mask: radial-gradient(circle, #000 0 52%, transparent 71%);
 }
 .rx-pc__media::after {
   content: "";
-  position: absolute; left: 30%; right: 30%; bottom: 0;
-  height: calc(16 * var(--px));
-  background: radial-gradient(closest-side, rgba(40, 25, 10, .32), rgba(40, 25, 10, 0));
+  position: absolute; left: 32%; right: 32%; bottom: 9%;
+  height: calc(14 * var(--px));
+  background: radial-gradient(closest-side, rgba(40, 25, 10, .34), rgba(40, 25, 10, 0));
 }
 .rx-pc__img {
-  position: absolute; left: 0; top: calc(8 * var(--px));
+  position: absolute; left: 0; right: 0; bottom: calc(10% + 4 * var(--px));
   z-index: 1;
-  width: 100%; height: calc(100% - 15 * var(--px));
+  width: 100%; height: min(68%, calc(330 * var(--px)));
   object-fit: contain;
   object-position: 50% 100%;
   filter: drop-shadow(0 calc(6 * var(--px)) calc(8 * var(--px)) rgba(40, 25, 10, .3));
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
-.rx-pc__media:hover .rx-pc__img { transform: translateY(calc(-6 * var(--px))) rotate(-1deg); }
-.rx-pc__img.is-photo { filter: none; mix-blend-mode: multiply; }
+.rx-pc__media:hover .rx-pc__img, .rx-pc__media:hover .rx-pc__fan { transform: translateY(calc(-6 * var(--px))); }
+
+/* A box or bundle: the packs inside it fanned out like a hand of cards */
+.rx-pc__fan {
+  position: absolute; left: 0; right: 0; bottom: calc(10% + 4 * var(--px));
+  z-index: 1;
+  height: min(58%, calc(290 * var(--px)));
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.rx-pc__fanitem {
+  position: absolute; left: 50%; bottom: 0;
+  height: 100%; aspect-ratio: 2 / 3;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(-50% + var(--o) * var(--k, 84%) / var(--n))) rotate(calc(var(--o) * 3.5deg)) scale(calc(1 - var(--o) * var(--o) * .006));
+}
+.rx-pc__fanimg {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(0 calc(5 * var(--px)) calc(7 * var(--px)) rgba(40, 25, 10, .32));
+}
+
+/* No pouch at all: the photograph as a small print with a white border, a little askew */
+.rx-pc__print {
+  position: absolute; left: 50%; bottom: calc(10% + 4 * var(--px));
+  z-index: 1;
+  height: min(60%, calc(280 * var(--px))); aspect-ratio: 1;
+  translate: -50% 0; rotate: -2.5deg;
+  padding: calc(7 * var(--px)) calc(7 * var(--px)) calc(20 * var(--px));
+  background: #fbf6ea;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 3px 5px 12px rgba(40, 25, 10, .28);
+}
+.rx-pc__printimg { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) contrast(1.03); }
+
+/* What the product brings, in three small tags under the pack */
+.rx-pc__points.r-badges {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 4px 14px;
+  margin: calc(2 * var(--px)) 0 0; padding: 0;
+  list-style: none;
+}
+.rx-pc__points li {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 600 max(10.5px, calc(11.5 * var(--px))) / 1 var(--f-gz-cond);
+  letter-spacing: .06em; text-transform: uppercase;
+  color: #3d3228;
+}
+.rx-pc__points .r-ring { width: 22px; height: 22px; border-color: rgba(155, 35, 24, .55); color: var(--rx-stamp); }
+.rx-pc__points .r-ring .r-icon { width: 13px; height: 13px; stroke-width: 1.8; }
 
 /* Saving, inked on like a shop's rubber stamp */
 .rx-pc__stamp {
@@ -1434,16 +1491,19 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-pc__thumb:hover { opacity: 1; border-color: var(--rx-ink); }
 .rx-pc__thumb[aria-current="true"] { opacity: 1; border: 2px solid var(--rx-stamp); transform: translateY(-3px); box-shadow: 0 3px 0 rgba(155, 35, 24, .2); }
 .rx-pc__thumb:focus-visible { outline: 2px solid var(--rx-stamp); outline-offset: 2px; }
-.rx-pc__timg { display: block; width: 100%; height: 100%; object-fit: contain; }
-.rx-pc__timg.is-photo { object-fit: cover; }
+.rx-pc__thumb { position: relative; overflow: hidden; }
+.rx-pc__thumb .rx-pc__img { position: static; width: 100%; height: 100%; filter: none; transform: none; transition: none; }
+.rx-pc__thumb .rx-pc__img.is-photo { object-fit: cover; }
+.rx-pc__thumb .rx-pc__fan { --k: 36%; inset: 3px 0 2px; height: auto; transform: none; }
+.rx-pc__thumb .rx-pc__fanimg { filter: none; }
 .rx-pc__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 899px) {
-  .rx-pc__media { flex: 0 0 auto; min-height: 0; height: min(92vw, 440px); }
+  .rx-pc__media { flex: 0 0 auto; min-height: 0; height: min(84vw, 400px); }
   .rx-pc__thumbs { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rx-pc__img, .rx-pc__thumb { transition: none; }
-  .rx-pc__media:hover .rx-pc__img { transform: none; }
+  .rx-pc__img, .rx-pc__fan, .rx-pc__thumb { transition: none; }
+  .rx-pc__media:hover .rx-pc__img, .rx-pc__media:hover .rx-pc__fan { transform: none; }
 }
 
 /* Expert Voices as its own band across the page */

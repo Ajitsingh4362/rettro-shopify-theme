@@ -1,0 +1,74 @@
+{%- comment -%}
+  The picture of a product in the hero carousel.
+  - A product with its own cut-out pouch shows that pouch.
+  - A box or bundle (Breakfast Trio, Starter Box...) has no pouch of its own: it shows the cut-out
+    pouches of the mixes its title and description name, fanned out like a hand of cards.
+  - Anything else shows its photograph as a small printed photo with a white border.
+  Params: product, thumb (true for the little picture under the carousel), sizes
+{%- endcomment -%}
+{%- liquid
+  capture key
+    render 'rettro-pack-key', product: product
+  endcapture
+  assign key = key | strip
+  assign fan = ''
+  if key == blank
+    assign hay = product.title | append: ' ' | append: product.description | strip_html | downcase
+    if hay contains 'dosa'
+      assign fan = fan | append: 'dosa,'
+    endif
+    if hay contains 'chilla'
+      assign fan = fan | append: 'chilla,'
+    endif
+    if hay contains 'peanut'
+      assign fan = fan | append: 'pancake,'
+    endif
+    if hay contains 'sweet potato' or hay contains 'sweetpotato'
+      assign fan = fan | append: 'sweetpotato,'
+    endif
+    if hay contains 'banana'
+      assign fan = fan | append: 'banana,'
+    endif
+    if hay contains 'michos'
+      assign fan = fan | append: 'michos,'
+    endif
+    unless fan contains 'pancake' or fan contains 'sweetpotato' or fan contains 'banana'
+      if hay contains 'pancake'
+        assign fan = fan | append: 'pancake,'
+      endif
+    endunless
+  endif
+  assign fan_keys = fan | split: ','
+  assign max = 6
+  if thumb
+    assign max = 3
+  endif
+  assign n = fan_keys.size
+  if n > max
+    assign n = max
+  endif
+  assign sz = sizes | default: '24vw'
+-%}
+{%- if key != blank -%}
+  {%- render 'rettro-pack-picture', key: key, product: product, cutout: true, class: 'rx-pc__img', sizes: sz, alt: '' -%}
+{%- elsif n > 1 -%}
+  <span class="rx-pc__fan" style="--n: {{ n }}">
+    {%- assign last = n | minus: 1 -%}
+    {%- for k in fan_keys limit: max -%}
+      {%- liquid
+        assign o = forloop.index0 | times: 2 | minus: last
+        assign z = o | abs
+        assign z = 20 | minus: z
+      -%}
+      <span class="rx-pc__fanitem" style="--o: {{ o }}; z-index: {{ z }}">
+        {%- render 'rettro-pack-picture', key: k, cutout: true, class: 'rx-pc__fanimg', sizes: sz, alt: '' -%}
+      </span>
+    {%- endfor -%}
+  </span>
+{%- elsif product.featured_media != blank -%}
+  {%- if thumb -%}
+    {{ product.featured_media | image_url: width: 140, height: 140, crop: 'center' | image_tag: class: 'rx-pc__img is-photo', loading: 'lazy', alt: '' }}
+  {%- else -%}
+    <span class="rx-pc__print">{{ product.featured_media | image_url: width: 600, height: 600, crop: 'center' | image_tag: class: 'rx-pc__printimg', loading: 'lazy', widths: '300, 450, 600', sizes: sz, alt: '' }}</span>
+  {%- endif -%}
+{%- endif -%}
