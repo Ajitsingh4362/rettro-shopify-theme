@@ -52,34 +52,6 @@
 {%- if script_fonts != '' -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ script_fonts | remove_first: '&' }}&display=swap">
 {%- endif -%}
-{%- comment -%} The Rettro Dukan ad carousel, which sits in the hero's right-hand column. {%- endcomment -%}
-{%- liquid
-  assign dk_ads = section.blocks | where: 'type', 'ad'
-  assign dk_src = s.collection | default: collections['all']
-  assign dk_use_products = false
-  if s.source == 'collection' or dk_ads.size == 0
-    assign dk_use_products = true
-  endif
-  assign dk_same = false
-  if s.source == 'dukan'
-    assign dk_same = true
-    assign dk_use_products = false
-    assign dk_src = collections['all']
-    assign dk_keys = ''
-    for block in dk_ads
-      capture k
-        render 'rettro-ad-match', product: block.settings.product, name: block.settings.product_name
-      endcapture
-      assign k = k | strip | default: '~'
-      assign dk_keys = dk_keys | append: '|' | append: k
-    endfor
-    assign dk_keys = dk_keys | remove_first: '|' | split: '|'
-  endif
-  capture dk_guide
-    render 'rettro-url', key: 'nutrition-science'
-  endcapture
-  assign dk_guide = dk_guide | strip
--%}
 <section class="rx-hero" id="Hero-{{ section.id }}">
   <div class="rx-hero__sheet">
 
@@ -317,160 +289,140 @@
       </div>
     </article>
 
-    {%- comment -%} Right: the Rettro Dukan ad carousel (the Expert Voices now sit in the section just below the hero) {%- endcomment -%}
-    <div class="gz-market gz-market--hero" id="Dukan-{{ section.id }}">
-      <div class="gz-market__main">
-      {%- if s.show_dukan_head -%}
-        <header class="gz-dkhead">
-          <a class="gz-dkhead__name" href="{{ routes.all_products_collection_url }}">
-            <span class="gz-dkhead__hi" lang="hi">रेट्रो दुकान</span>
-            <span class="gz-dkhead__title">Rettro Dukan</span>
-          </a>
-          <p class="gz-dkhead__motto">Classified advertisements for the Indian breakfast table</p>
-          <nav class="gz-dkhead__depts" aria-label="Dukan departments">{% render 'rettro-pills' %}</nav>
-          <a class="gz-dkhead__enter" href="{{ routes.all_products_collection_url }}">Enter the Dukan <span aria-hidden="true">&#9758;</span></a>
-        </header>
-      {%- endif -%}
+    {%- comment -%} Right: "Expert voices" column, when Expert blocks are added; else the single-doctor column {%- endcomment -%}
+    {%- if expert_blocks.size > 0 -%}
+    <aside class="rx-doc rx-doc--ed rx-doc--voices" aria-labelledby="DocTitle-{{ section.id }}">
+      <h2 class="rx-doc__kicker" id="DocTitle-{{ section.id }}">{{ s.doc_kicker | default: 'Expert Voices' }}</h2>
 
-      {%- capture dk_ads_html -%}
-          {%- if dk_same -%}
-            {%- comment -%}
-              Every Advertisement block is printed first, in the order of the blocks, so anything edited, added,
-              moved or removed in the theme editor shows on the site. Shop products that have no block of their
-              own then follow, up to the limit. (Before, only the first products of the collection were printed and
-              a block was used only if its product happened to be among them, so many edits never appeared.)
-            {%- endcomment -%}
-            {%- assign dk_shown = '|' -%}
-            {%- assign dk_count = 0 -%}
-            {%- for block in dk_ads -%}
-              {%- liquid
-                capture dk_k
-                  render 'rettro-ad-match', product: block.settings.product, name: block.settings.product_name
-                endcapture
-                assign dk_k = dk_k | strip
-                assign dk_key_tag = '|' | append: dk_k | append: '|'
-                if dk_k != blank and dk_shown contains dk_key_tag
-                  continue
-                endif
-                assign dk_p = all_products[dk_k]
-                if dk_k == blank or dk_p == blank
-                  continue
-                endif
-                assign dk_shown = dk_shown | append: dk_k | append: '|'
-                assign dk_to = dk_p.url
-                if s.link_to == 'dukan'
-                  assign dk_to = routes.all_products_collection_url | append: '#advt-' | append: dk_p.handle
-                endif
-              -%}
-              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: dk_p, block: block, index: dk_count, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: dk_to %}
-              {%- assign dk_count = dk_count | plus: 1 -%}
-            {%- endfor -%}
-            {%- for product in dk_src.products -%}
-              {%- liquid
-                if dk_count >= s.limit
-                  break
-                endif
-                assign dk_key_tag = '|' | append: product.handle | append: '|'
-                if dk_shown contains dk_key_tag
-                  continue
-                endif
-                assign dk_to = product.url
-                if s.link_to == 'dukan'
-                  assign dk_to = routes.all_products_collection_url | append: '#advt-' | append: product.handle
-                endif
-              -%}
-              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: product, index: dk_count, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print, link: dk_to %}
-              {%- assign dk_count = dk_count | plus: 1 -%}
-            {%- endfor -%}
-          {%- elsif dk_use_products -%}
-            {%- for product in dk_src.products limit: s.limit -%}
-              {% render 'rettro-dukan-ad', cutout: s.dk_pack_cutout, product: product, index: forloop.index0, kicker: s.kicker, show_buy: s.show_buy, fine: s.fine_print %}
-            {%- endfor -%}
-          {%- else -%}
-            {%- for block in dk_ads -%}
-              {%- liquid
-                assign b = block.settings
-                assign ad_link = b.link
-                assign ad_photo = ''
-                if b.product != blank
-                  assign ad_photo = b.product
-                endif
-                if ad_link == blank and s.link_to == 'dukan'
-                  capture ad_key
-                    render 'rettro-ad-match', product: b.product, name: b.product_name
-                  endcapture
-                  assign ad_key = ad_key | strip
-                  if ad_key == blank
-                    assign ad_key = b.product_name | default: b.headline | handleize
-                  endif
-                  assign ad_link = routes.all_products_collection_url | append: '#advt-' | append: ad_key
-                  if ad_photo == '' and all_products[ad_key].featured_media != blank
-                    assign ad_photo = all_products[ad_key]
-                  endif
-                elsif ad_link == blank and b.product == blank
-                  capture ad_link
-                    render 'rettro-url', key: b.category
-                  endcapture
-                  assign ad_link = ad_link | strip
-                endif
-              -%}
-              {%- liquid
-                assign ad_product = b.product
-                if s.link_to == 'dukan'
-                  assign ad_product = ''
-                endif
-              -%}
-              {% render 'rettro-ad', cutout: s.dk_pack_cutout, product: ad_product, photo_of: ad_photo, image: b.image, pack: b.pack, layout: b.layout, kicker: s.kicker, headline: b.headline, box_title: b.box_title, product_name: b.product_name, points: b.points, art: b.art, tagline: b.tagline, link: ad_link, show_buy: s.show_buy, fine: s.fine_print, attrs: block.shopify_attributes %}
-            {%- endfor -%}
-          {%- endif -%}
-      {%- endcapture -%}
-
-      {%- if s.style == 'pages' -%}
-        <div class="gz-deck" data-deck data-per="{{ s.per_page }}" aria-roledescription="carousel" aria-label="{{ s.kicker | escape }}">
-          <div class="gz-deck__stage" data-deck-stage>
-            {{ dk_ads_html }}
-          </div>
-          <div class="gz-deck__bar" data-deck-bar hidden>
-            <button type="button" class="gz-deck__btn" data-deck-prev><span aria-hidden="true">&#9756;</span> Previous page</button>
-            <p class="gz-deck__folio" aria-live="polite"><span data-deck-folio>Page 1</span></p>
-            <button type="button" class="gz-deck__btn" data-deck-next>Turn the page <span aria-hidden="true">&#9758;</span></button>
-          </div>
-        </div>
-      {%- else -%}
-        {%- assign ring_label = s.kicker -%}
-        {% render 'rettro-ring', dk_ads: dk_ads_html, direction: s.direction, autoplay: s.autoplay, interval: s.interval, label: ring_label %}
-      {%- endif -%}
-
-      {%- if s.show_strip -%}
-        <section class="gz-strip" aria-labelledby="Strip-{{ section.id }}">
-          <header class="gz-strip__head">
-            <h2 class="gz-strip__title" id="Strip-{{ section.id }}">{{ s.strip_title }}</h2>
-            {%- if s.strip_deck != blank -%}<p class="gz-strip__deck">{{ s.strip_deck }}</p>{%- endif -%}
-          </header>
-          <ol class="gz-strip__panels" role="list">
-            {%- assign arts = 'bowl,sprout,mortar,dosa' | split: ',' -%}
-            {%- for n in (1..4) -%}
-              {%- liquid
-                assign hk = 'step' | append: n | append: '_head'
-                assign tk = 'step' | append: n | append: '_text'
-              -%}
-              <li class="gz-strip__panel">
-                <span class="gz-strip__no" aria-hidden="true">{{ n }}</span>
-                <div class="gz-strip__art">{% render 'rettro-engraving', name: arts[forloop.index0] %}</div>
-                <h3 class="gz-strip__step">{{ s[hk] }}</h3>
-                <p class="gz-strip__text">{{ s[tk] }}</p>
-              </li>
-            {%- endfor -%}
-          </ol>
-          {%- if s.strip_link_label != blank -%}<a class="gz-more gz-strip__more" href="{{ s.strip_link | default: dk_guide }}">{{ s.strip_link_label }}</a>{%- endif -%}
-        </section>
-      {%- endif -%}
-
-      {%- if s.show_bhav -%}
-        {% render 'rettro-bhav', products: dk_src.products, limit: s.bhav_limit, title: s.bhav_title, title_hi: s.bhav_title_hi, note: s.bhav_note, class: 'gz-bhav--market' %}
-      {%- endif -%}
+      <div class="rx-voices">
+        {%- for block in expert_blocks -%}
+          {%- assign e = block.settings -%}
+          <article class="rx-voice" {{ block.shopify_attributes }}>
+            {%- if e.photo != blank or e.builtin != 'none' -%}
+              <figure class="rx-voice__mug{% if s.doc_newsprint %} is-print{% endif %}">
+                <span class="rx-ed__frame">
+                  {%- if e.photo != blank -%}
+                    {{ e.photo | image_url: width: 320, height: 400, crop: 'top' | image_tag: class: 'rx-voice__photo', loading: 'lazy', widths: '160, 240, 320', sizes: '96px', alt: e.name }}
+                  {%- else -%}
+                    {%- assign src = 'rettro-expert-' | append: e.builtin | append: '.jpg' -%}
+                    <img class="rx-voice__photo" src="{{ src | asset_url }}" width="320" height="400" loading="lazy" alt="{{ e.name | escape }}">
+                  {%- endif -%}
+                </span>
+              </figure>
+            {%- endif -%}
+            {%- if e.name != blank -%}<p class="rx-voice__name">{{ e.name }}</p>{%- endif -%}
+            {%- if e.role != blank -%}<p class="rx-voice__role">{{ e.role }}</p>{%- endif -%}
+            {%- if e.credentials != blank -%}<p class="rx-voice__cred">{{ e.credentials }}</p>{%- endif -%}
+            {%- if e.location != blank -%}<p class="rx-voice__loc">{{ e.location }}</p>{%- endif -%}
+            {%- if e.quote != blank -%}<blockquote class="rx-voice__quote">{{ e.quote }}</blockquote>{%- endif -%}
+          </article>
+        {%- endfor -%}
       </div>
-    </div>
+    </aside>
+    {%- elsif s.doc_style == 'classic' -%}
+    <aside class="rx-doc" aria-labelledby="DocTitle-{{ section.id }}">
+      {%- if s.doc_kicker != blank -%}<p class="rx-doc__kicker">{{ s.doc_kicker }}</p>{%- endif -%}
+
+      <div class="rx-doc__grid">
+        <div class="rx-doc__main">
+          <h2 class="rx-doc__title" id="DocTitle-{{ section.id }}">{{ s.doc_title | newline_to_br }}</h2>
+          <blockquote class="rx-doc__quote">
+            {%- if s.avatar != blank -%}
+              {{ s.avatar | image_url: width: 160, height: 160, crop: 'center' | image_tag: class: 'rx-doc__avatar', loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <img class="rx-doc__avatar" src="{{ 'rettro-doctor-avatar.jpg' | asset_url }}" width="142" height="142" loading="lazy" alt="">
+            {%- endif -%}
+            <p>&ldquo;{{ s.quote }}&rdquo;</p>
+          </blockquote>
+        </div>
+
+        <div class="rx-doc__side">
+          {%- if s.doc_image != blank -%}
+            {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-doc__portrait', loading: 'lazy', widths: '250, 380, 500', sizes: '200px', alt: s.doc_name }}
+          {%- else -%}
+            <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="200px"><img class="rx-doc__portrait" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Watercolour portrait of {{ s.doc_name | escape }}"></picture>
+          {%- endif -%}
+          {%- if s.rating > 0 -%}
+            <div class="rx-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>
+          {%- endif -%}
+          {%- if s.rating_label != blank -%}<p class="rx-doc__badge">{{ s.rating_label }}</p>{%- endif -%}
+          {%- if s.doc_name != blank -%}<p class="rx-doc__name">{{ s.doc_name }}</p>{%- endif -%}
+          {%- if s.doc_role != blank -%}<p class="rx-doc__role">{{ s.doc_role }}</p>{%- endif -%}
+          {%- if s.doc_location != blank -%}<p class="rx-doc__loc">{{ s.doc_location }}</p>{%- endif -%}
+        </div>
+      </div>
+
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: '', note: false -%}
+
+      {%- if benefit_blocks.size > 0 -%}
+        <ul class="rx-doc__benefits" role="list">
+          {%- for block in benefit_blocks -%}
+            {%- assign b = block.settings -%}
+            {%- assign mark = b.icon | default: 'none' -%}
+            <li class="rx-benefit{% if b.image == blank and mark == 'none' %} is-plain{% endif %}" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 120 | image_tag: class: 'rx-benefit__icon', loading: 'lazy', alt: '' }}
+              {%- elsif mark != 'none' -%}
+                {%- render 'rettro-benefit-mark', icon: mark, class: 'rx-benefit__icon' -%}
+              {%- endif -%}
+              <p><strong>{{ b.title }}</strong> {{ b.text }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </aside>
+    {%- else -%}
+    <aside class="rx-doc rx-doc--ed" aria-labelledby="DocTitle-{{ section.id }}">
+      {%- if s.doc_kicker != blank -%}<p class="rx-doc__kicker">{{ s.doc_kicker }}</p>{%- endif -%}
+
+      <header class="rx-ed__head">
+        <h2 class="rx-doc__title" id="DocTitle-{{ section.id }}">{{ s.doc_title | newline_to_br }}</h2>
+        <figure class="rx-ed__mug{% if s.doc_newsprint %} is-print{% endif %}">
+          <span class="rx-ed__frame">
+            {%- if s.doc_image != blank -%}
+              {{ s.doc_image | image_url: width: 500 | image_tag: class: 'rx-ed__photo', loading: 'lazy', widths: '250, 380, 500', sizes: '180px', alt: s.doc_name }}
+            {%- else -%}
+              <picture class="rx-pic"><source type="image/webp" srcset="{{ 'rettro-doctor-240.webp' | asset_url }} 240w, {{ 'rettro-doctor.webp' | asset_url }} 378w" sizes="180px"><img class="rx-ed__photo" src="{{ 'rettro-doctor.png' | asset_url }}" width="378" height="474" loading="lazy" alt="Portrait of {{ s.doc_name | escape }}"></picture>
+            {%- endif -%}
+          </span>
+          <figcaption>
+            {%- if s.doc_name != blank -%}<span class="rx-ed__name">{{ s.doc_name }}</span>{%- endif -%}
+            {%- if s.doc_role != blank -%}<span class="rx-ed__role">{{ s.doc_role }}</span>{%- endif -%}
+            {%- if s.doc_location != blank -%}<span class="rx-ed__loc">{{ s.doc_location }}</span>{%- endif -%}
+          </figcaption>
+        </figure>
+        {%- if s.rating > 0 or s.rating_label != blank -%}
+          <div class="rx-ed__verdict">
+            {%- if s.rating > 0 -%}<div class="rx-stars" role="img" aria-label="Rated {{ s.rating }} out of 5"><span style="--r: {{ rating_pct }}%"></span></div>{%- endif -%}
+            {%- if s.rating_label != blank -%}<p class="rx-doc__badge">{{ s.rating_label }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </header>
+
+      <div class="rx-ed__cols" style="--cols: {{ s.doc_columns | default: 3 }}">
+        <p class="rx-ed__lede">&ldquo;{{ s.quote }}&rdquo;</p>
+        {%- if s.doc_body != blank -%}<div class="rx-ed__more">{{ s.doc_body }}</div>{%- endif -%}
+        {%- if benefit_blocks.size > 0 -%}
+          {%- if s.doc_notes != blank -%}<h3 class="rx-ed__sub">{{ s.doc_notes }}</h3>{%- endif -%}
+          {%- for block in benefit_blocks -%}
+            {%- assign b = block.settings -%}
+            {%- assign mark = b.icon | default: 'none' -%}
+            <p class="rx-ed__point" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 80 | image_tag: class: 'rx-ed__icon', loading: 'lazy', alt: '' }}
+              {%- elsif mark != 'none' -%}
+                {%- render 'rettro-benefit-mark', icon: mark, class: 'rx-ed__icon' -%}
+              {%- endif -%}
+              <strong>{{ b.title }}</strong> {{ b.text }}
+            </p>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- render 'rettro-doc-pack', s: s, product: doc_prod, fallback_url: pack_url, class: 'rx-ed__pack', note: true -%}
+    </aside>
+    {%- endif -%}
+
   </div>
 </section>
 
@@ -545,60 +497,7 @@
     { "type": "text", "id": "doc_role", "label": "Doctor title", "default": "Verified Medical Practitioner" },
     { "type": "text", "id": "doc_location", "label": "Location", "default": "Location: Mumbai" },
     { "type": "product", "id": "doc_product", "label": "Product the picture links to", "info": "Left empty, the store's Moong & Moringa Chilla Mix is found by its name." },
-    { "type": "image_picker", "id": "doc_pack", "label": "Pack picture (optional)", "info": "Transparent PNG with no background. Leave empty for the built-in Chilla Mix pouch." },
-    { "type": "paragraph", "content": "Newspaper ad carousel for the Rettro Dukan. Add an \"Advertisement\" block for each ad, or show products from a collection." },
-    {
-      "type": "select", "id": "style", "label": "Carousel style", "default": "ring",
-      "options": [ { "value": "ring", "label": "Circular (one ad in front)" }, { "value": "pages", "label": "Turn the pages" } ]
-    },
-    { "type": "checkbox", "id": "autoplay", "label": "Rotate on its own", "default": true, "info": "Circular style only. Starts as soon as the Dukan comes into view. Pauses while the pointer rests on the front ad, and for a few seconds after a visitor turns it by hand. Visitors can also press Pause." },
-    {
-      "type": "select", "id": "direction", "label": "Direction", "default": "rtl",
-      "options": [ { "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" } ]
-    },
-    { "type": "range", "id": "interval", "label": "Seconds before the next ad", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
-    { "type": "checkbox", "id": "show_dukan_head", "label": "Show the Rettro Dukan header", "default": true, "info": "Name, departments and a link into the Dukan above the ads, as on the Dukan page." },
-    { "type": "text", "id": "kicker", "label": "Label at the top of each ad", "default": "The Rettro Dukan" },
-    {
-      "type": "select", "id": "source", "label": "Ads come from", "default": "dukan",
-      "options": [ { "value": "dukan", "label": "Same as the Dukan page" }, { "value": "blocks", "label": "Advertisement blocks below" }, { "value": "collection", "label": "Products in a collection" } ],
-      "info": "Same as the Dukan page: shop products, with ads from the blocks below. With no Advertisement blocks, products from the collection are used."
-    },
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "limit", "label": "Products from the collection", "min": 2, "max": 16, "step": 1, "default": 8 },
-    {
-      "type": "select", "id": "per_page", "label": "Ads per page on desktop", "default": "4",
-      "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "6", "label": "6" } ],
-      "info": "Turn the pages style only. Phones show one ad per page, tablets two."
-    },
-    {
-      "type": "select", "id": "link_to", "label": "Clicking an ad opens", "default": "dukan",
-      "options": [ { "value": "dukan", "label": "The Dukan page, with this ad in front" }, { "value": "category", "label": "The product, or the ad's category" } ],
-      "info": "A custom link on an ad always wins."
-    },
-    { "type": "checkbox", "id": "dk_pack_cutout", "label": "Show the packs cut out (no background)", "default": true, "info": "Each ad shows its Rettro pack with the background removed. Off: the shop's product photographs with their own background. An image uploaded on an ad always wins." },
-    { "type": "checkbox", "id": "show_buy", "label": "Show price and Add to cart", "default": true },
-    { "type": "text", "id": "fine_print", "label": "Fine print under each ad", "default": "*Per serving, as printed on pack. Prices include all taxes." },
-    { "type": "header", "content": "From seed to tawa (under the ads)" },
-    { "type": "checkbox", "id": "show_strip", "label": "Show the four-step strip", "default": true },
-    { "type": "text", "id": "strip_title", "label": "Title", "default": "From seed to tawa" },
-    { "type": "text", "id": "strip_deck", "label": "Sub-heading", "default": "How every Rettro mix reaches your kitchen" },
-    { "type": "text", "id": "step1_head", "label": "Step 1", "default": "Soaked" },
-    { "type": "textarea", "id": "step1_text", "label": "Step 1 text", "default": "Whole grains and pulses rest overnight in clean water until they swell." },
-    { "type": "text", "id": "step2_head", "label": "Step 2", "default": "Sprouted" },
-    { "type": "textarea", "id": "step2_text", "label": "Step 2 text", "default": "Kept damp until a short white tail appears and the seed wakes up." },
-    { "type": "text", "id": "step3_head", "label": "Step 3", "default": "Sun dried & milled" },
-    { "type": "textarea", "id": "step3_text", "label": "Step 3 text", "default": "Dried low and slow, then milled into a ready mix." },
-    { "type": "text", "id": "step4_head", "label": "Step 4", "default": "On your tawa" },
-    { "type": "textarea", "id": "step4_text", "label": "Step 4 text", "default": "Add water, whisk, rest a few minutes and pour. Breakfast is ready." },
-    { "type": "text", "id": "strip_link_label", "label": "Link label", "default": "Read the Field Botanist’s Diary" },
-    { "type": "url", "id": "strip_link", "label": "Link", "info": "Empty = the Field Botanist’s Diary." },
-    { "type": "header", "content": "Today's rates (under the ads)" },
-    { "type": "checkbox", "id": "show_bhav", "label": "Show the rate list", "default": true, "info": "Every product from the collection above (or all products) with its price, like the bazaar-rates column of an old paper." },
-    { "type": "text", "id": "bhav_title_hi", "label": "Hindi line", "default": "आज का भाव" },
-    { "type": "text", "id": "bhav_title", "label": "Title", "default": "Today’s rates at the Rettro Dukan" },
-    { "type": "range", "id": "bhav_limit", "label": "Products listed", "min": 3, "max": 20, "step": 1, "default": 8 },
-    { "type": "text", "id": "bhav_note", "label": "Note under the list", "default": "Rates per pack, inclusive of all taxes. Fresh stock every week." }
+    { "type": "image_picker", "id": "doc_pack", "label": "Pack picture (optional)", "info": "Transparent PNG with no background. Leave empty for the built-in Chilla Mix pouch." }
   ],
   "blocks": [
     {
@@ -652,47 +551,6 @@
         { "type": "image_picker", "id": "image", "label": "Custom icon (optional)", "info": "Replaces the mark above." },
         { "type": "text", "id": "title", "label": "Bold lead", "default": "Excellent protein + fiber." },
         { "type": "textarea", "id": "text", "label": "Text", "default": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar." }
-      ]
-    },
-    {
-      "type": "ad",
-      "name": "Advertisement",
-      "settings": [
-        { "type": "product", "id": "product", "label": "Product", "info": "Adds price, Add to cart and the product photo." },
-        { "type": "image_picker", "id": "image", "label": "Pack photo (optional)", "info": "Overrides the product photo. Transparent PNG or a pack on a light background." },
-        {
-          "type": "select", "id": "pack", "label": "Built-in pack picture", "default": "dosa",
-          "options": [
-            { "value": "dosa", "label": "Dosa Mix" }, { "value": "pancake", "label": "Signature Peanut Pancake Mix" },
-            { "value": "chilla", "label": "Chilla Mix" }, { "value": "michos", "label": "Michos" },
-            { "value": "moong", "label": "Moong & Moringa Chilla Mix" },
-            { "value": "sweetpotato", "label": "Golden Sweet Potato Pancake Mix" }, { "value": "banana", "label": "Banana Choco-Raisins Pancake Mix" },
-            { "value": "none", "label": "None" }
-          ],
-          "info": "Used when there is no pack photo or product."
-        },
-        {
-          "type": "select", "id": "layout", "label": "Layout", "default": "side",
-          "options": [ { "value": "banner", "label": "Headline across the top" }, { "value": "side", "label": "Headline beside the pack" } ]
-        },
-        { "type": "textarea", "id": "headline", "label": "Headline (one line per row)", "default": "Dosa special" },
-        { "type": "text", "id": "box_title", "label": "Box label", "default": "Breakfast special" },
-        { "type": "text", "id": "product_name", "label": "Product name in box", "default": "Sprouted Foxtail Moringa Dosa" },
-        { "type": "text", "id": "blurb", "label": "One-line description (optional)", "info": "As on the product page, e.g. Crispy dosa ready in 5 minutes." },
-        { "type": "textarea", "id": "points", "label": "Points (one per line)", "default": "24g plant protein\nHigh fibre\nMagnesium rich\nReady in 5 minutes" },
-        {
-          "type": "select", "id": "art", "label": "Drawing", "default": "dosa",
-          "options": [
-            { "value": "dosa", "label": "Dosa on a tawa" }, { "value": "pancake", "label": "Pancake stack" },
-            { "value": "chilla", "label": "Pan and turner" }, { "value": "cereal", "label": "Cereal bowl" }, { "value": "none", "label": "None" }
-          ]
-        },
-        { "type": "text", "id": "tagline", "label": "Tagline", "default": "A perfect flip, every time!" },
-        {
-          "type": "select", "id": "category", "label": "Link to category (when no product is chosen)", "default": "shop",
-          "options": [ { "value": "pancake-mixes", "label": "Pancake Mixes" }, { "value": "dosa-chilla", "label": "Dosa & Chilla" }, { "value": "michos", "label": "Michos" }, { "value": "shop", "label": "All products" } ]
-        },
-        { "type": "url", "id": "link", "label": "Custom link (optional)", "info": "Overrides the product page and category." }
       ]
     }
   ],
