@@ -290,7 +290,68 @@
     </article>
 
     {%- comment -%} Right: "Expert voices" column, when Expert blocks are added; else the single-doctor column {%- endcomment -%}
-    {%- if s.doc_style == 'blank' -%}
+    {%- if s.doc_style == 'carousel' -%}
+    {%- liquid
+      if s.car_collection != blank
+        assign pc_list = s.car_collection.products
+      else
+        assign pc_list = collections.all.products
+      endif
+      assign pc_count = pc_list.size
+      if pc_count > s.car_limit
+        assign pc_count = s.car_limit
+      endif
+    -%}
+    <aside class="rx-doc rx-pc" data-pc data-interval="{{ s.car_interval }}" aria-roledescription="carousel" aria-labelledby="PcTitle-{{ section.id }}">
+      <h2 class="rx-doc__kicker" id="PcTitle-{{ section.id }}">{{ s.car_title | default: 'Rettro Dukan' }}</h2>
+      <ul class="rx-pc__track" data-pc-track role="list">
+        {%- for product in pc_list limit: s.car_limit -%}
+          {%- liquid
+            assign v = product.selected_or_first_available_variant
+            assign price = v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+          -%}
+          <li class="rx-pc__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ pc_count }}"{% unless forloop.first %} inert{% endunless %}>
+            <a class="rx-pc__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_media != blank -%}
+                {{ product.featured_media | image_url: width: 800 | image_tag: class: 'rx-pc__img', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(max-width: 899px) 90vw, 32vw', alt: '' }}
+              {%- endif -%}
+            </a>
+            <h3 class="rx-pc__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p class="rx-pc__price">
+              {{ price }}
+              {%- if v.compare_at_price > v.price -%} <s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s>{%- endif -%}
+            </p>
+            {%- if product.available == false -%}
+              <span class="gz-btn rx-pc__btn is-off">Sold out</span>
+            {%- else -%}
+              {%- form 'product', product, class: 'rx-pc__form js-ajax-cart' -%}
+                {%- if product.has_only_default_variant -%}
+                  <input type="hidden" name="id" value="{{ v.id }}">
+                {%- else -%}
+                  <label class="rx-pc__sr" for="PcVar-{{ section.id }}-{{ product.id }}">Size</label>
+                  <select class="rx-pc__select" id="PcVar-{{ section.id }}-{{ product.id }}" name="id">
+                    {%- for pv in product.variants -%}
+                      <option value="{{ pv.id }}"{% if pv.id == v.id %} selected{% endif %}{% unless pv.available %} disabled{% endunless %}>{{ pv.title }} · {{ pv.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</option>
+                    {%- endfor -%}
+                  </select>
+                {%- endif -%}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="gz-btn rx-pc__btn">Add to cart</button>
+                <p class="rx-pc__err" data-cart-error hidden></p>
+              {%- endform -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if pc_count > 1 -%}
+        <div class="rx-pc__nav">
+          <button type="button" class="rx-pc__arrow" data-pc-prev aria-label="Previous product">&larr;</button>
+          <p class="rx-pc__count" aria-live="polite"><span data-pc-now>1</span> / {{ pc_count }}</p>
+          <button type="button" class="rx-pc__arrow" data-pc-next aria-label="Next product">&rarr;</button>
+        </div>
+      {%- endif -%}
+    </aside>
+    {%- elsif s.doc_style == 'blank' -%}
     <div class="rx-doc rx-doc--blank" aria-hidden="true"></div>
     {%- elsif expert_blocks.size > 0 -%}
     <aside class="rx-doc rx-doc--ed rx-doc--voices" aria-labelledby="DocTitle-{{ section.id }}">
@@ -478,7 +539,12 @@
     { "type": "paragraph", "content": "Add Expert blocks to show several experts with their photos and quotes (Expert Voices). With Expert blocks the column shows only the experts; the single doctor, heading and benefits below are used only when there are none." },
     {
       "type": "select", "id": "doc_style", "label": "Column style", "default": "columns",
-      "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" }, { "value": "blank", "label": "Empty (keep the space blank)" } ]
+      "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" }, { "value": "blank", "label": "Empty (keep the space blank)" }, { "value": "carousel", "label": "Product carousel with Add to cart" } ]
+    },
+    { "type": "text", "id": "car_title", "label": "Carousel title", "default": "Rettro Dukan" },
+    { "type": "collection", "id": "car_collection", "label": "Carousel products", "info": "Leave empty to show all products." },
+    { "type": "range", "id": "car_limit", "label": "Products in the carousel", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "range", "id": "car_interval", "label": "Seconds per product (0 = no auto-play)", "min": 0, "max": 10, "step": 1, "unit": "s", "default": 5
     },
     {
       "type": "select", "id": "doc_columns", "label": "Text columns", "default": "3",

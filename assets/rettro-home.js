@@ -129,8 +129,68 @@
     }).observe(a);
   }
 
+  /* Hero product carousel: one product per view; swipe, arrows, arrow keys, optional auto-play.
+     Auto-play rests while the pointer or focus is inside, off screen, or for reduced motion. */
+  function initPc(root) {
+    if (root.dataset.pcReady) return;
+    root.dataset.pcReady = '1';
+    var track = root.querySelector('[data-pc-track]');
+    if (!track) return;
+    var slides = Array.prototype.slice.call(track.children);
+    var n = slides.length;
+    if (n < 2) return;
+    var now = root.querySelector('[data-pc-now]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var secs = parseInt(root.dataset.interval, 10) || 0;
+    var cur = 0, timer = null, held = false, seen = true, scrollT;
+
+    function mark(i) {
+      cur = i;
+      if (now) now.textContent = i + 1;
+      slides.forEach(function (s, k) { if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+    }
+    function go(i) {
+      i = (i + n) % n;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      mark(i);
+    }
+    track.addEventListener('scroll', function () {
+      clearTimeout(scrollT);
+      scrollT = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (i !== cur && i >= 0 && i < n) mark(i);
+      }, 80);
+    }, { passive: true });
+    var prev = root.querySelector('[data-pc-prev]');
+    var next = root.querySelector('[data-pc-next]');
+    if (prev) prev.addEventListener('click', function () { go(cur - 1); });
+    if (next) next.addEventListener('click', function () { go(cur + 1); });
+    root.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    });
+    window.addEventListener('resize', function () { track.scrollLeft = cur * track.clientWidth; });
+
+    if (!secs || reduce) return;
+    function start() { if (!timer && !held && seen && !document.hidden) timer = setInterval(function () { go(cur + 1); }, secs * 1000); }
+    function stop() { clearInterval(timer); timer = null; }
+    root.addEventListener('pointerenter', function () { held = true; stop(); });
+    root.addEventListener('pointerleave', function () { held = false; start(); });
+    root.addEventListener('focusin', function () { held = true; stop(); });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { held = false; start(); } });
+    track.addEventListener('touchstart', function () { stop(); }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { seen = e.isIntersecting; if (seen) start(); else stop(); });
+      }).observe(root);
+    } else start();
+  }
+
   function init(scope) {
     var s = scope || document;
+    s.querySelectorAll('[data-pc]').forEach(initPc);
     s.querySelectorAll('[data-hero-slides]').forEach(initTilt);
     s.querySelectorAll('[data-pack-cycle]').forEach(initPackCycle);
     s.querySelectorAll('[data-gen]').forEach(initGen);
