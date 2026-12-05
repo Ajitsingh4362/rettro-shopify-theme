@@ -129,8 +129,9 @@
     }).observe(a);
   }
 
-  /* Hero product carousel: one product per view; swipe, arrows, arrow keys, optional auto-play.
-     Auto-play rests while the pointer or focus is inside, off screen, or for reduced motion. */
+  /* Hero product carousel: one product per view. Swipe, side arrows, arrow keys or the little packs underneath.
+     Auto-play follows the red line under the stage: it rests on hover, focus, off screen and for reduced motion,
+     and stops for good once the shopper takes over. */
   function initPc(root) {
     if (root.dataset.pcReady) return;
     root.dataset.pcReady = '1';
@@ -138,54 +139,130 @@
     if (!track) return;
     var slides = Array.prototype.slice.call(track.children);
     var n = slides.length;
-    if (n < 2) return;
-    var now = root.querySelector('[data-pc-now]');
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-pc-go]'));
+    var strip = root.querySelector('.rx-pc__thumbs');
+    var live = root.querySelector('[data-pc-live]');
+    var bar = root.querySelector('[data-pc-bar]');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var secs = parseInt(root.dataset.interval, 10) || 0;
-    var cur = 0, timer = null, held = false, seen = true, scrollT;
+    var cur = 0, held = false, seen = true, done = !secs || reduce || n < 2 || !bar, scrollT;
+    var how = reduce ? 'auto' : 'smooth';
 
-    function mark(i) {
+    function mid() {
+      var m = slides[cur] && slides[cur].querySelector('.rx-pc__media');
+      if (m && m.offsetHeight) root.style.setProperty('--pc-mid', (m.offsetTop + m.offsetHeight / 2) + 'px');
+    }
+    function hold() { root.classList.toggle('is-held', held || !seen || document.hidden); }
+    function runBar() {
+      if (done) return;
+      bar.classList.remove('is-run');
+      void bar.offsetWidth;
+      bar.style.animationDuration = secs + 's';
+      bar.classList.add('is-run');
+    }
+    function halt() {
+      if (done) return;
+      done = true;
+      root.classList.add('is-manual');
+      if (bar) bar.classList.remove('is-run');
+    }
+    function mark(i, say) {
       cur = i;
-      if (now) now.textContent = i + 1;
       slides.forEach(function (s, k) { if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+      thumbs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      var t = thumbs[i];
+      if (t && strip && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: how });
+      }
+      if (say && live) live.textContent = (i + 1) + ' of ' + n + ': ' + (slides[i].dataset.title || '');
+      runBar();
     }
-    function go(i) {
+    function go(i, byUser) {
+      if (byUser) halt();
       i = (i + n) % n;
-      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-      mark(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: how });
+      mark(i, byUser);
     }
+
     track.addEventListener('scroll', function () {
       clearTimeout(scrollT);
       scrollT = setTimeout(function () {
         var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-        if (i !== cur && i >= 0 && i < n) mark(i);
+        if (i !== cur && i >= 0 && i < n) mark(i, true);
       }, 80);
     }, { passive: true });
+    track.addEventListener('pointerdown', halt, { passive: true });
+    track.addEventListener('touchstart', halt, { passive: true });
+
     var prev = root.querySelector('[data-pc-prev]');
     var next = root.querySelector('[data-pc-next]');
-    if (prev) prev.addEventListener('click', function () { go(cur - 1); });
-    if (next) next.addEventListener('click', function () { go(cur + 1); });
+    if (prev) prev.addEventListener('click', function () { go(cur - 1, true); });
+    if (next) next.addEventListener('click', function () { go(cur + 1, true); });
+    thumbs.forEach(function (t) { t.addEventListener('click', function () { go(parseInt(t.dataset.pcGo, 10), true); }); });
     root.addEventListener('keydown', function (e) {
-      if (e.target.tagName === 'SELECT') return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      var tag = e.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
     });
-    window.addEventListener('resize', function () { track.scrollLeft = cur * track.clientWidth; });
 
-    if (!secs || reduce) return;
-    function start() { if (!timer && !held && seen && !document.hidden) timer = setInterval(function () { go(cur + 1); }, secs * 1000); }
-    function stop() { clearInterval(timer); timer = null; }
-    root.addEventListener('pointerenter', function () { held = true; stop(); });
-    root.addEventListener('pointerleave', function () { held = false; start(); });
-    root.addEventListener('focusin', function () { held = true; stop(); });
-    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { held = false; start(); } });
-    track.addEventListener('touchstart', function () { stop(); }, { passive: true });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    /* Quantity steppers */
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pc-qty]');
+      if (!b) return;
+      var inp = b.parentNode.querySelector('input');
+      var val = (parseInt(inp.value, 10) || 1) + parseInt(b.dataset.pcQty, 10);
+      inp.value = Math.max(1, Math.min(99, val));
+      halt();
+    });
+
+    /* Size buttons: the price, MRP and saving stamp follow the size picked */
+    root.addEventListener('change', function (e) {
+      var r = e.target;
+      if (r.type !== 'radio' || r.name !== 'id') return;
+      halt();
+      var sl = r.closest('.rx-pc__slide');
+      var p = sl.querySelector('[data-pc-price]');
+      var c = sl.querySelector('[data-pc-compare]');
+      var st = sl.querySelector('[data-pc-stamp]');
+      var off = sl.querySelector('[data-pc-off]');
+      if (p) p.textContent = r.dataset.price;
+      if (c) { c.textContent = r.dataset.compare ? 'MRP ' + r.dataset.compare : ''; c.hidden = !r.dataset.compare; }
+      if (st) { st.hidden = !(parseInt(r.dataset.off, 10) > 0); if (off) off.textContent = r.dataset.off + '%'; }
+    });
+
+    /* Added: the button turns green with a tick for a moment */
+    root.addEventListener('rettro:cart-added', function (e) {
+      halt();
+      var f = e.target;
+      var b = f.querySelector('[data-pc-add]');
+      var l = f.querySelector('[data-pc-label]');
+      var q = f.querySelector('input[name="quantity"]');
+      if (q) q.value = 1;
+      if (!b || !l) return;
+      b.classList.add('is-added');
+      l.textContent = 'Added';
+      clearTimeout(b._pcT);
+      b._pcT = setTimeout(function () { b.classList.remove('is-added'); l.textContent = 'Add to cart'; }, 2200);
+    });
+
+    window.addEventListener('resize', function () { track.scrollLeft = cur * track.clientWidth; mid(); });
+    window.addEventListener('load', mid);
+    mid();
+
+    if (done) { root.classList.add('is-manual'); return; }
+    bar.addEventListener('animationend', function () { if (!done) go(cur + 1, false); });
+    root.addEventListener('pointerenter', function () { held = true; hold(); });
+    root.addEventListener('pointerleave', function () { held = false; hold(); });
+    root.addEventListener('focusin', function () { held = true; hold(); });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { held = false; hold(); } });
+    document.addEventListener('visibilitychange', hold);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { seen = e.isIntersecting; if (seen) start(); else stop(); });
+        entries.forEach(function (e) { seen = e.isIntersecting; hold(); });
       }).observe(root);
-    } else start();
+    }
+    runBar();
   }
 
   function init(scope) {

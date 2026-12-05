@@ -303,55 +303,106 @@
       endif
     -%}
     <aside class="rx-doc rx-pc" data-pc data-interval="{{ s.car_interval }}" aria-roledescription="carousel" aria-labelledby="PcTitle-{{ section.id }}">
-      <h2 class="rx-doc__kicker" id="PcTitle-{{ section.id }}">{{ s.car_title | default: 'Rettro Dukan' }}</h2>
-      <ul class="rx-pc__track" data-pc-track role="list">
-        {%- for product in pc_list limit: s.car_limit -%}
-          {%- liquid
-            assign v = product.selected_or_first_available_variant
-            assign price = v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
-          -%}
-          <li class="rx-pc__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ pc_count }}"{% unless forloop.first %} inert{% endunless %}>
-            <a class="rx-pc__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      <h2 class="rx-doc__kicker rx-pc__kicker" id="PcTitle-{{ section.id }}">{{ s.car_title | default: 'Rettro Dukan' }}</h2>
+
+      <div class="rx-pc__stage">
+        <ul class="rx-pc__track" data-pc-track role="list">
+          {%- for product in pc_list limit: s.car_limit -%}
+            {%- liquid
+              assign v = product.selected_or_first_available_variant
+              assign price = v.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+              assign compare = ''
+              assign off = 0
+              if v.compare_at_price > v.price
+                assign compare = v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+                assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+              endif
+            -%}
+            <li class="rx-pc__slide" data-title="{{ product.title | escape }}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ pc_count }}: {{ product.title | escape }}"{% unless forloop.first %} inert{% endunless %}>
+              <a class="rx-pc__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                {%- capture pc_key -%}{%- render 'rettro-pack-key', product: product -%}{%- endcapture -%}
+                {%- assign pc_key = pc_key | strip -%}
+                {%- if pc_key != blank -%}
+                  {%- render 'rettro-pack-picture', key: pc_key, product: product, cutout: true, class: 'rx-pc__img', sizes: '(max-width: 899px) 60vw, 24vw', alt: '' -%}
+                {%- elsif product.featured_media != blank -%}
+                  {{ product.featured_media | image_url: width: 800 | image_tag: class: 'rx-pc__img is-photo', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(max-width: 899px) 90vw, 32vw', alt: '' }}
+                {%- endif -%}
+              </a>
+              <span class="rx-pc__stamp" data-pc-stamp{% if off == 0 %} hidden{% endif %}><b data-pc-off>{{ off }}%</b>off</span>
+
+              <div class="rx-pc__info">
+                <h3 class="rx-pc__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+                <p class="rx-pc__price">
+                  <span data-pc-price>{{ price }}</span>
+                  <s data-pc-compare{% if compare == '' %} hidden{% endif %}>MRP {{ compare }}</s>
+                </p>
+                {%- if product.available == false -%}
+                  <span class="gz-btn rx-pc__btn is-off">Sold out</span>
+                {%- else -%}
+                  {%- form 'product', product, class: 'rx-pc__form js-ajax-cart' -%}
+                    {%- if product.has_only_default_variant -%}
+                      <input type="hidden" name="id" value="{{ v.id }}">
+                    {%- else -%}
+                      <fieldset class="rx-pc__sizes">
+                        <legend class="rx-pc__sr">Choose a size</legend>
+                        {%- for pv in product.variants -%}
+                          {%- liquid
+                            assign pv_compare = ''
+                            assign pv_off = 0
+                            if pv.compare_at_price > pv.price
+                              assign pv_compare = pv.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+                              assign pv_off = pv.compare_at_price | minus: pv.price | times: 100 | divided_by: pv.compare_at_price
+                            endif
+                          -%}
+                          <label class="rx-pc__size">
+                            <input type="radio" name="id" value="{{ pv.id }}" data-price="{{ pv.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}" data-compare="{{ pv_compare }}" data-off="{{ pv_off }}"{% if pv.id == v.id %} checked{% endif %}{% unless pv.available %} disabled{% endunless %}>
+                            <span>{{ pv.title }}</span>
+                          </label>
+                        {%- endfor -%}
+                      </fieldset>
+                    {%- endif -%}
+                    <div class="rx-pc__buy">
+                      <div class="rx-pc__qty">
+                        <button type="button" data-pc-qty="-1" aria-label="One less">{%- render 'rettro-icon', name: 'minus' -%}</button>
+                        <input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" data-pc-qty="1" aria-label="One more">{%- render 'rettro-icon', name: 'plus' -%}</button>
+                      </div>
+                      <button type="submit" class="gz-btn rx-pc__btn" data-pc-add>
+                        <span class="rx-pc__ico rx-pc__ico--cart">{%- render 'rettro-icon', name: 'cart' -%}</span>
+                        <span class="rx-pc__ico rx-pc__ico--done">{%- render 'rettro-icon', name: 'check' -%}</span>
+                        <span data-pc-label>Add to cart</span>
+                      </button>
+                    </div>
+                    <p class="rx-pc__err" data-cart-error hidden></p>
+                  {%- endform -%}
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if pc_count > 1 -%}
+          <button type="button" class="rx-pc__arrow rx-pc__arrow--prev" data-pc-prev aria-label="Previous product">{%- render 'rettro-icon', name: 'chevron-left' -%}</button>
+          <button type="button" class="rx-pc__arrow rx-pc__arrow--next" data-pc-next aria-label="Next product">{%- render 'rettro-icon', name: 'chevron-right' -%}</button>
+        {%- endif -%}
+      </div>
+
+      {%- if pc_count > 1 -%}
+        <div class="rx-pc__foot">
+          <span class="rx-pc__bar" aria-hidden="true"><span data-pc-bar></span></span>
+          <div class="rx-pc__thumbs" role="group" aria-label="Choose a product">
+            {%- for product in pc_list limit: s.car_limit -%}
               {%- capture pc_key -%}{%- render 'rettro-pack-key', product: product -%}{%- endcapture -%}
               {%- assign pc_key = pc_key | strip -%}
-              {%- if pc_key != blank -%}
-                {%- render 'rettro-pack-picture', key: pc_key, product: product, cutout: true, class: 'rx-pc__img', sizes: '(max-width: 899px) 60vw, 24vw', alt: '' -%}
-              {%- elsif product.featured_media != blank -%}
-                {{ product.featured_media | image_url: width: 800 | image_tag: class: 'rx-pc__img is-photo', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(max-width: 899px) 90vw, 32vw', alt: '' }}
-              {%- endif -%}
-            </a>
-            <h3 class="rx-pc__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
-            <p class="rx-pc__price">
-              {{ price }}
-              {%- if v.compare_at_price > v.price -%} <s>{{ v.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s>{%- endif -%}
-            </p>
-            {%- if product.available == false -%}
-              <span class="gz-btn rx-pc__btn is-off">Sold out</span>
-            {%- else -%}
-              {%- form 'product', product, class: 'rx-pc__form js-ajax-cart' -%}
-                {%- if product.has_only_default_variant -%}
-                  <input type="hidden" name="id" value="{{ v.id }}">
-                {%- else -%}
-                  <label class="rx-pc__sr" for="PcVar-{{ section.id }}-{{ product.id }}">Size</label>
-                  <select class="rx-pc__select" id="PcVar-{{ section.id }}-{{ product.id }}" name="id">
-                    {%- for pv in product.variants -%}
-                      <option value="{{ pv.id }}"{% if pv.id == v.id %} selected{% endif %}{% unless pv.available %} disabled{% endunless %}>{{ pv.title }} · {{ pv.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</option>
-                    {%- endfor -%}
-                  </select>
+              <button type="button" class="rx-pc__thumb" data-pc-go="{{ forloop.index0 }}" aria-label="{{ product.title | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+                {%- if pc_key != blank -%}
+                  {%- render 'rettro-pack-picture', key: pc_key, product: product, cutout: true, class: 'rx-pc__timg', sizes: '56px', alt: '' -%}
+                {%- elsif product.featured_media != blank -%}
+                  {{ product.featured_media | image_url: width: 140, height: 140, crop: 'center' | image_tag: class: 'rx-pc__timg is-photo', loading: 'lazy', alt: '' }}
                 {%- endif -%}
-                <input type="hidden" name="quantity" value="1">
-                <button type="submit" class="gz-btn rx-pc__btn">Add to cart</button>
-                <p class="rx-pc__err" data-cart-error hidden></p>
-              {%- endform -%}
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-      {%- if pc_count > 1 -%}
-        <div class="rx-pc__nav">
-          <button type="button" class="rx-pc__arrow" data-pc-prev aria-label="Previous product">&larr;</button>
-          <p class="rx-pc__count" aria-live="polite"><span data-pc-now>1</span> / {{ pc_count }}</p>
-          <button type="button" class="rx-pc__arrow" data-pc-next aria-label="Next product">&rarr;</button>
+              </button>
+            {%- endfor -%}
+          </div>
+          <p class="rx-pc__sr" aria-live="polite" data-pc-live></p>
         </div>
       {%- endif -%}
     </aside>
