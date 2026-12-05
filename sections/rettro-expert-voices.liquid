@@ -1,39 +1,52 @@
 {%- comment -%}
-  Expert Voices: the experts' photos and quotes set side by side across the page,
-  ruled off like letters in a paper. On phones they stack one under the other.
+  Expert Voices: each expert's quote on a card like a clipped newspaper column, with a big red
+  quote mark on top and the byline (round photo, name, title, degrees, city) at the foot.
+  Side by side on a computer; on phones the cards slide sideways.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign expert_blocks = section.blocks | where: 'type', 'expert'
 -%}
 {%- if expert_blocks.size > 0 -%}
-<section class="rx-voices-band" id="Voices-{{ section.id }}" aria-labelledby="VoicesTitle-{{ section.id }}">
-  <div class="rx-voices-band__sheet">
-    <h2 class="rx-doc__kicker rx-voices-band__title" id="VoicesTitle-{{ section.id }}">{{ s.kicker | default: 'Expert Voices' }}</h2>
-    <div class="rx-voices rx-voices--row" style="--n: {{ expert_blocks.size }}">
+<section class="rx-vb" id="Voices-{{ section.id }}" aria-labelledby="VoicesTitle-{{ section.id }}">
+  <div class="rx-vb__sheet">
+    <header class="rx-vb__head">
+      {%- if s.eyebrow != blank -%}<p class="rx-vb__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="rx-vb__title" id="VoicesTitle-{{ section.id }}"><span>{{ s.kicker | default: 'Expert Voices' }}</span></h2>
+      {%- if s.deck != blank -%}<p class="rx-vb__deck">{{ s.deck }}</p>{%- endif -%}
+    </header>
+
+    <div class="rx-vb__grid" style="--n: {{ expert_blocks.size }}" role="list">
       {%- for block in expert_blocks -%}
-        {%- assign e = block.settings -%}
-        <article class="rx-voice" {{ block.shopify_attributes }}>
-          {%- if e.photo != blank or e.builtin != 'none' -%}
-            <figure class="rx-voice__mug{% if s.newsprint %} is-print{% endif %}">
-              <span class="rx-ed__frame">
+        {%- liquid
+          assign e = block.settings
+          assign q = e.quote | replace_first: '“', '' | replace_last: '”', ''
+        -%}
+        <article class="rx-vc" role="listitem" {{ block.shopify_attributes }}>
+          <span class="rx-vc__mark" aria-hidden="true">“</span>
+          {%- if e.quote != blank -%}<blockquote class="rx-vc__quote">{{ q }}</blockquote>{%- endif -%}
+          <footer class="rx-vc__by">
+            {%- if e.photo != blank or e.builtin != 'none' -%}
+              <span class="rx-vc__mug{% if s.newsprint %} is-print{% endif %}">
                 {%- if e.photo != blank -%}
-                  {{ e.photo | image_url: width: 320, height: 400, crop: 'top' | image_tag: class: 'rx-voice__photo', loading: 'lazy', widths: '160, 240, 320', sizes: '110px', alt: e.name }}
+                  {{ e.photo | image_url: width: 200, height: 200, crop: 'top' | image_tag: class: 'rx-vc__photo', loading: 'lazy', widths: '100, 150, 200', sizes: '64px', alt: e.name }}
                 {%- else -%}
                   {%- assign src = 'rettro-expert-' | append: e.builtin | append: '.jpg' -%}
-                  <img class="rx-voice__photo" src="{{ src | asset_url }}" width="320" height="400" loading="lazy" alt="{{ e.name | escape }}">
+                  <img class="rx-vc__photo" src="{{ src | asset_url }}" width="320" height="400" loading="lazy" alt="{{ e.name | escape }}">
                 {%- endif -%}
               </span>
-            </figure>
-          {%- endif -%}
-          {%- if e.name != blank -%}<p class="rx-voice__name">{{ e.name }}</p>{%- endif -%}
-          {%- if e.role != blank -%}<p class="rx-voice__role">{{ e.role }}</p>{%- endif -%}
-          {%- if e.credentials != blank -%}<p class="rx-voice__cred">{{ e.credentials }}</p>{%- endif -%}
-          {%- if e.location != blank -%}<p class="rx-voice__loc">{{ e.location }}</p>{%- endif -%}
-          {%- if e.quote != blank -%}<blockquote class="rx-voice__quote">{{ e.quote }}</blockquote>{%- endif -%}
+            {%- endif -%}
+            <div class="rx-vc__who">
+              {%- if e.name != blank -%}<p class="rx-vc__name">{{ e.name }}</p>{%- endif -%}
+              {%- if e.role != blank -%}<p class="rx-vc__role">{{ e.role }}</p>{%- endif -%}
+              {%- if e.credentials != blank -%}<p class="rx-vc__cred">{{ e.credentials }}</p>{%- endif -%}
+              {%- if e.location != blank -%}<p class="rx-vc__loc">{%- render 'rettro-icon', name: 'pin' -%}{{ e.location }}</p>{%- endif -%}
+            </div>
+          </footer>
         </article>
       {%- endfor -%}
     </div>
+    {%- if expert_blocks.size > 1 -%}<p class="rx-vb__hint" aria-hidden="true">Swipe for more &rarr;</p>{%- endif -%}
   </div>
 </section>
 {%- endif -%}
@@ -43,7 +56,9 @@
   "name": "Rettro Expert Voices",
   "class": "rx-voices-section",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above the title", "default": "From the doctor’s desk" },
     { "type": "text", "id": "kicker", "label": "Title", "default": "Expert Voices" },
+    { "type": "text", "id": "deck", "label": "Line under the title", "default": "Doctors and nutritionists on why they recommend Rettro" },
     { "type": "checkbox", "id": "newsprint", "label": "Print the photos in newsprint", "default": true, "info": "Smooth sepia, like a columnist's photo in an old paper." }
   ],
   "blocks": [
