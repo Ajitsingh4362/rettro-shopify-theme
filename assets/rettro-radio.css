@@ -1533,6 +1533,7 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 }
 /* Each expert's title picked out in red */
 .rx-voices-band .rx-voice__role { color: var(--rx-stamp); }
+.rx-voices-band .rx-voice__quote strong { color: var(--rx-stamp); }
 .rx-voices-band .rx-voice__mug { width: calc(110 * var(--px)); }
 @media (min-width: 900px) {
   .rx-voices--row {
