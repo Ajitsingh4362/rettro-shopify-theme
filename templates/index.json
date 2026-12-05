@@ -1,0 +1,634 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rettro-hero",
+      "settings": {
+        "doc_title": "What an eminent\ndoctor says\nabout this chilla",
+        "photo_interval": 3,
+        "doc_kicker": "Expert Voices",
+        "show_ad_logo": false,
+        "note": "Wholesome food…\nfor a healthier you",
+        "strong_art": "bijuka",
+        "strong_hi": "छोटा बिजूका, बड़ी ताक़त",
+        "strong_text": "Sprouted grains & pulses, plant protein protected by scarecrow for your family at your breakfast table."
+      },
+      "blocks": {
+        "headline_en_india": {
+          "type": "headline",
+          "settings": {
+            "text": "Healthy\nPeople,\nA Stronger\nIndia",
+            "lang": "en"
+          }
+        },
+        "headline_hi": {
+          "type": "headline",
+          "settings": {
+            "text": "स्वस्थ\nलोग,\nसशक्त\nभारत",
+            "lang": "hi"
+          }
+        },
+        "headline_en_food": {
+          "type": "headline",
+          "settings": {
+            "text": "Good food,\nstronger\ntomorrows",
+            "lang": "en"
+          }
+        },
+        "headline_mr": {
+          "type": "headline",
+          "settings": {
+            "text": "निरोगी\nलोक,\nसशक्त\nभारत",
+            "lang": "mr"
+          }
+        },
+        "headline_ta": {
+          "type": "headline",
+          "settings": {
+            "text": "ஆரோக்கியமான\nமக்கள்,\nவலிமையான\nஇந்தியா",
+            "lang": "ta"
+          }
+        },
+        "headline_bn": {
+          "type": "headline",
+          "settings": {
+            "text": "স্বাস্থ্যবান\nমানুষ,\nআরও\nশক্তিশালী\nভারত",
+            "lang": "bn"
+          }
+        },
+        "benefit_protein": {
+          "type": "benefit",
+          "settings": {
+            "icon": "none",
+            "title": "Excellent protein + fiber.",
+            "text": "~13.4g plant protein + 6.1g fiber per 50g — supports satiety, muscle health and stable blood sugar."
+          }
+        },
+        "benefit_digest": {
+          "type": "benefit",
+          "settings": {
+            "icon": "none",
+            "title": "Sprouted legumes = better digestion.",
+            "text": "Sprouted moong improves protein digestibility and reduces anti-nutrients — gentler on the gut."
+          }
+        },
+        "benefit_clean": {
+          "type": "benefit",
+          "settings": {
+            "icon": "none",
+            "title": "Clean, real-food ingredients.",
+            "text": "Whole moong, moringa & spices. No refined flour, no preservatives, no artificial additives."
+          }
+        },
+        "expert_seema": {
+          "type": "expert",
+          "settings": {
+            "builtin": "seema",
+            "name": "Dt. Seema E",
+            "role": "Clinical & Sports Nutritionist",
+            "credentials": "",
+            "location": "Bangalore",
+            "quote": "<p>“As a clinical nutritionist, I confidently recommend Rettro’s plant-protein-rich, sprouted grain products to my clients and family. With 19 to 24g plant protein, sprouted millets with better absorption, and zero junk, it’s one of the cleanest breakfast and snacking options I’ve seen. It provides satiety, keeps you full for longer and also supports gut health, which fits kids’ nutrition plans beautifully.”</p>"
+          }
+        },
+        "expert_narendra": {
+          "type": "expert",
+          "settings": {
+            "builtin": "narendra",
+            "name": "Dr. Narendra V",
+            "role": "Senior Cardiac Surgeon",
+            "credentials": "MBBS, MS (General Surgery), DNB (General Surgery), MCh (CVTS)",
+            "location": "Bangalore",
+            "quote": "<p>“As a cardiologist, I believe that heart health begins with the choices we make every day. Good nutrition plays an important role in maintaining overall health, and I appreciate Rettro’s thoughtful approach to wholesome food.</p><p>With sprouted grains, 19 to 24% plant-based protein, plant fibre and carefully selected ingredients, Rettro reminds us that nourishment should be both meaningful and mindful.”</p>"
+          }
+        },
+        "expert_sonal": {
+          "type": "expert",
+          "settings": {
+            "builtin": "sonal",
+            "name": "Dr. Sonal Baragal",
+            "role": "",
+            "credentials": "MBBS",
+            "location": "Baramati, Pune",
+            "quote": "<p>“In my clinic, I regularly meet parents who seek guidance on making wholesome and healthy food choices for their children. I appreciate Rettro’s approach to nutrition and its commitment to offering a <strong>junk-free, nutrient-rich alternative</strong> to conventional food choices.</p><p>Whether it’s replacing maida-based, high-sugar pancakes, low-protein chocos or rice-based dosa mixes, Rettro offers thoughtfully formulated options made with sprouted grains. With <strong>19–24% plant protein, high dietary fibre and magnesium-rich ingredients</strong>, Rettro makes it easier for parents to choose better nourishment for their families.”</p>"
+          }
+        }
+      },
+      "block_order": [
+        "headline_en_india",
+        "headline_hi",
+        "headline_en_food",
+        "headline_mr",
+        "headline_ta",
+        "headline_bn",
+        "benefit_protein",
+        "benefit_digest",
+        "benefit_clean",
+        "expert_seema",
+        "expert_narendra",
+        "expert_sonal"
+      ]
+    },
+    "market": {
+      "type": "rettro-market",
+      "settings": {
+        "pack_cutout": true,
+        "kicker": "The Rettro Dukan",
+        "source": "dukan",
+        "limit": 8,
+        "per_page": "4",
+        "show_buy": true,
+        "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
+        "show_daily": true,
+        "show_bhav": false,
+        "interval": 4,
+        "direction": "rtl",
+        "link_to": "dukan"
+      },
+      "blocks": {
+        "ad_1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "dosa",
+            "headline": "Dosa special",
+            "box_title": "Breakfast special",
+            "product_name": "Foxtail Moringa Dosa Mix",
+            "points": "24g plant protein per 100g\nSprouted millets & black gram\nHigh dietary fibre\nRich in magnesium",
+            "art": "dosa",
+            "tagline": "A perfect flip, every time!",
+            "category": "dosa-chilla",
+            "product": "sprouted-foxtail-moringa-dosa",
+            "blurb": "Crispy dosa ready in 5 minutes."
+          }
+        },
+        "ad_2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "banana",
+            "headline": "New!\nPancake\nfeast",
+            "box_title": "Gourmet selection",
+            "product_name": "Banana Choco-Raisins Pancake Mix",
+            "points": "24g plant protein per 100g\nSprouted millets\nHigh dietary fibre\nRich in magnesium",
+            "art": "pancake",
+            "tagline": "A family favourite!",
+            "category": "pancake-mixes",
+            "product": "banana-choco-raisins-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets, banana & choco-raisins — ready in just 5 minutes."
+          }
+        },
+        "finding_5": {
+          "type": "finding",
+          "settings": {
+            "title": "From seed to strength",
+            "text": "Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body.",
+            "art": "sprout",
+            "caption": "Sprouted foxtail",
+            "latin": "Setaria italica",
+            "note": "enzymes switched on!"
+          }
+        },
+        "finding_6": {
+          "type": "finding",
+          "settings": {
+            "title": "The complete protein paradigm",
+            "text": "Millets are short of lysine; pulses are rich in it. Cooked together, as in a dosa or chilla, each covers the other’s gap.",
+            "art": "bowl",
+            "caption": "Urad dal",
+            "latin": "Vigna mungo",
+            "note": "lysine-rich"
+          }
+        },
+        "finding_7": {
+          "type": "finding",
+          "settings": {
+            "title": "Leaf power: moringa",
+            "text": "Drumstick leaves are a traditional source of vitamins A and C, calcium and iron. Shade-dried and milled, they turn our dosa and chilla mixes green.",
+            "art": "moringa",
+            "caption": "Moringa leaves",
+            "latin": "Moringa oleifera",
+            "note": "the courtyard tree"
+          }
+        },
+        "finding_8": {
+          "type": "finding",
+          "settings": {
+            "title": "Plant protein formulas",
+            "text": "Pea protein blends smoothly into batters and is naturally rich in lysine, so it pairs well with millets in a single serving.",
+            "art": "peas",
+            "caption": "Garden pea",
+            "latin": "Pisum sativum",
+            "note": "smooth, no grit"
+          }
+        },
+        "ad_x1": {
+          "type": "ad",
+          "settings": {
+            "layout": "banner",
+            "pack": "moong",
+            "headline": "The green chilla",
+            "box_title": "Kitchen classic",
+            "product_name": "Moong & Moringa Chilla Mix",
+            "points": "24g plant protein per 100g\nSprouted moong\nHigh dietary fibre\nRich in magnesium",
+            "art": "chilla",
+            "tagline": "Green, crisp and filling",
+            "category": "dosa-chilla",
+            "product": "sprouted-moong-moringa-chilla",
+            "blurb": "High-protein chilla made with sprouted moong & moringa — ready in just 5 minutes."
+          }
+        },
+        "ad_x2": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "pancake",
+            "headline": "Peanut\nbutter\nmornings",
+            "box_title": "Tiffin favourite",
+            "product_name": "Signature Peanut Pancake Mix",
+            "points": "24g plant protein per 100g\nSprouted millets & oats\nHigh dietary fibre\nRich in magnesium",
+            "art": "pancake",
+            "tagline": "Stacks up for school",
+            "category": "pancake-mixes",
+            "product": "signature-peanut-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets & roasted peanut — ready in just 5 minutes."
+          }
+        },
+        "ad_x3": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "sweetpotato",
+            "headline": "Golden\nhour\nstacks",
+            "box_title": "Weekend special",
+            "product_name": "Golden Sweet Potato Pancake Mix",
+            "points": "24g plant protein per 100g\nSprouted millets & oats\nHigh dietary fibre\nRich in magnesium",
+            "art": "pancake",
+            "tagline": "Soft till lunch",
+            "category": "pancake-mixes",
+            "product": "golden-sweet-potato-pancake",
+            "blurb": "High-protein pancake mix with sprouted millets & sweet potato — ready in just 5 minutes."
+          }
+        },
+        "ad_x4": {
+          "type": "ad",
+          "settings": {
+            "layout": "side",
+            "pack": "michos",
+            "headline": "Two-minute\ncrunch",
+            "box_title": "Office breakfast",
+            "product_name": "Michos — Millet Banana Choco Bites",
+            "points": "19g plant protein per 100g\nSprouted ragi & jowar\nHigh dietary fibre\nRich in magnesium",
+            "art": "cereal",
+            "tagline": "Full till lunch",
+            "category": "michos",
+            "product": "millet-protein-cereal",
+            "blurb": "Crunchy sprouted millet cereal with 19g protein. Just add milk for a power-packed morning."
+          }
+        }
+      },
+      "block_order": [
+        "ad_1",
+        "ad_2",
+        "ad_x1",
+        "ad_x2",
+        "ad_x3",
+        "ad_x4",
+        "finding_5",
+        "finding_6",
+        "finding_7",
+        "finding_8"
+      ]
+    },
+    "letters": {
+      "type": "rettro-letters",
+      "settings": {
+        "heading": "Voices from across India",
+        "show_mortar": true,
+        "show_side": true,
+        "footer_line": "",
+        "seal_top": "Official Rettro",
+        "seal_mid": "Gazette",
+        "seal_bottom": "2024 Ed."
+      },
+      "blocks": {
+        "letter_1": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mr. Nagawkar’s story — Pune parent rejoices",
+            "layout": "beside",
+            "ink": "maroon",
+            "builtin": "parent-1",
+            "quote": "My 1.4-year-old, Shrinnay, absolutely loves Michos. As parents, we feel reassured he’s getting real nutrition — even our pediatrician trusts it.",
+            "name": "Mr. Suraj Nagawkar",
+            "place": "Pune Parent",
+            "stat": "60% of urban Indians fall short on protein",
+            "stat_source": "ETHealthworld",
+            "stamp_mid": "Pune",
+            "note": "Michos is our multigrain cereal of sprouted ragi and jowar. The grains are soaked until they just begin to sprout, then dried and slow-roasted, so the bowl stays crunchy in milk. Ragi is one of the richest cereal sources of calcium, and there is no maida and no refined sugar. Breakfast is ready in about two minutes.",
+            "note_shop": "michos",
+            "note_link_label": "See Michos cereals"
+          }
+        },
+        "letter_2": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Hegde’s pancake choice — Parbhani parent",
+            "layout": "beside",
+            "ink": "blue",
+            "builtin": "parent-2",
+            "quote": "My daughter Advita loves the Peanut Pancake Mix. Tasty for her, nutritious, and easy for me — a rare food that checks all three boxes.",
+            "name": "Mrs. Sarika Hegde",
+            "place": "Parbhani Parent",
+            "stat": "70% of Indians fall short on fibre",
+            "stat_source": "Happy Tummy Survey",
+            "stamp_mid": "Parbhani"
+          }
+        },
+        "letter_3": {
+          "type": "letter",
+          "settings": {
+            "headline": "Mrs. Pawar’s breakfast standard — Pune parent",
+            "layout": "across",
+            "ink": "blue",
+            "builtin": "parent-3",
+            "quote": "My 7-year-old Ansh enjoys every bite. Real nutrition without unnecessary additives — a reliable, nutritious breakfast in our home.",
+            "name": "Mrs. Prajakta Pawar",
+            "place": "Pune Parent",
+            "stat": "Nearly 1 in 3 people globally fall short on magnesium",
+            "stat_source": "Lancet Global Health",
+            "stamp_mid": "Pune"
+          }
+        },
+        "story_4": {
+          "type": "story",
+          "settings": {
+            "masthead": "The Nutrient Gazette",
+            "dateline": "Special edition: the science of crunch",
+            "headline": "Sprouted ragi & jowar: the powerhouse unveiled!",
+            "deck": "Botanical precision and culinary innovation",
+            "pack_cutout": true,
+            "builtin": "michos",
+            "caption": "Michos: sprouted millets, roasted for crunch.",
+            "side_pack": "none",
+            "side_caption": "",
+            "body": "<p><strong>Why sprout first.</strong> Ragi and jowar are soaked until they just begin to germinate, then dried and slow-roasted. Sprouting lowers phytic acid, the compound that locks up minerals, so more of the grain’s calcium and iron is available.</p><p><strong>What it means at breakfast.</strong> A bowl of Michos brings two old Deccan grains to the table in a cereal that stays crunchy in milk — with no maida and no refined sugar.</p><p><strong>Why both grains.</strong> Ragi is one of the richest cereal sources of calcium; jowar is naturally gluten-free and gentle on the stomach. Together they make a bowl that is filling without being heavy.</p>",
+            "columns": "2",
+            "show_seal": false
+          }
+        },
+        "story_5": {
+          "type": "story",
+          "settings": {
+            "masthead": "",
+            "dateline": "",
+            "headline": "Rituals of nourishment uncovered",
+            "deck": "Traditional kitchen practices as the new science of gut health.",
+            "builtin": "ritual",
+            "caption": "Hand-whisking moringa and sprouted moong — an act of care for a modern wellness journey.",
+            "side_pack": "moong",
+            "side_caption": "The base of daily vitality: Moong & Moringa Chilla Mix.",
+            "body": "<p>Long before anyone said “gut health”, Indian kitchens soaked, sprouted and fermented. Moong was left overnight in a damp cloth; dosa batter rose on the warm kitchen shelf. These slow steps made pulses and grains easier to digest.</p><p>Rettro keeps the slow steps and skips the wait. The moong in our Chilla Mix is sprouted before it is milled, and moringa goes in as whole dried leaf. At home you add water, whisk and pour.</p><p>The result is a high-protein, high-fibre breakfast that tastes the way chilla always has — ready in about seven minutes.</p>",
+            "columns": "3",
+            "show_seal": true
+          }
+        },
+        "notice_6": {
+          "type": "notice",
+          "settings": {
+            "head": "Wanted",
+            "text": "Little ones who skip breakfast. Apply at the kitchen table, any morning, for one plate of Rettro pancakes.",
+            "look": "inverse",
+            "link_label": "See the pancake mixes",
+            "link": "shopify://collections/all"
+          }
+        },
+        "notice_7": {
+          "type": "notice",
+          "settings": {
+            "head": "Lost & found",
+            "text": "Lost: maida and refined sugar, from every Rettro pack. Not missed. Finder need not return.",
+            "look": "boxed",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "letter_1",
+        "letter_2",
+        "letter_3",
+        "notice_6",
+        "notice_7",
+        "story_4",
+        "story_5"
+      ]
+    },
+    "newsprint": {
+      "type": "rettro-newsprint",
+      "settings": {
+        "layout": "side",
+        "show_dateline": true,
+        "kicker": "From the Rettro kitchen",
+        "right_note": "Timeless Nutrition",
+        "heading": "Wholesome nutrition\nfor healthy minds\nand strong bodies.",
+        "deck": "Grandmother’s breakfast, minus the overnight soak.",
+        "text": "<p>At <strong>Rettro</strong>, we believe good food builds good futures. Our grains and pulses are soaked and sprouted the slow, traditional way, then dried and milled into a ready mix, so your child gets real protein, fibre, vitamins and minerals at the breakfast table.</p><p>No maida. No refined sugar. Add water, whisk and pour, and a hot chilla, dosa or pancake is on the plate in minutes, even on the busiest school morning.</p>",
+        "columns": "2",
+        "dropcap": true,
+        "sign": "The Editor",
+        "link_label": "Shop the Rettro Dukan",
+        "link": "shopify://collections/all"
+      }
+    },
+    "generations": {
+      "type": "rettro-generations",
+      "blocks": {
+        "era_1": {
+          "type": "era",
+          "settings": {
+            "year": "दादी का ज़माना",
+            "year_lang": "hi",
+            "art": "chulha",
+            "caption_hi": "दादी की रसोई",
+            "caption": "Mitti ka chulha, iron tawa",
+            "headline": "Grains and Dals soaked at night, Dosas or Chillas at dawn",
+            "text": "<p>Every evening Dadi / Nani set a bowl of choice of whole grains, urad or moong to soak. By morning the grains and pulses had sprouted, and she ground them on the sil-batta for dosas and chillas on the chulha. It took all night, and nobody called it a superfood. It was simply breakfast.</p>"
+          }
+        },
+        "era_2": {
+          "type": "era",
+          "settings": {
+            "year": "माँ का ज़माना",
+            "year_lang": "hi",
+            "art": "tiffin",
+            "caption_hi": "माँ का टिफ़िन",
+            "caption": "Steel dabba, packed before the bus",
+            "headline": "Sprouted ragi in the tiffin",
+            "text": "<p>Mummy kept the habit going between office and the 7:40 school bus: ragi, jowar and moong soaked, sprouted and packed into a steel dabba. Still slow, still worth it, and a little harder to keep up every single morning.</p>"
+          }
+        },
+        "era_3": {
+          "type": "era",
+          "settings": {
+            "year": "आज",
+            "year_lang": "hi",
+            "art": "pack",
+            "pack": "chilla",
+            "timer_label": "मिनट",
+            "caption_hi": "आपकी सुबह",
+            "caption": "Same grains, five minutes",
+            "headline": "The same sprouted grains, ready in five minutes",
+            "text": "<p>Rettro does the soaking and sprouting for you, then mills the grains. Whisk the mix with water, pour it on the tawa, and the breakfast Dadi made overnight is on the plate in five minutes. No maida, no refined sugar.</p>",
+            "link_label": "Shop the chilla mix"
+          }
+        }
+      },
+      "block_order": [
+        "era_1",
+        "era_2",
+        "era_3"
+      ],
+      "settings": {
+        "show_dateline": true,
+        "kicker": "Rettro family supplement",
+        "right_note": "Price: one breakfast",
+        "heading_hi": "एक नाश्ता, तीन पीढ़ियाँ",
+        "heading": "One breakfast, three generations",
+        "deck": "The habit is old. Only the time it takes is new.",
+        "foot_text": "Dadi’s breakfast, on your plate in five minutes.",
+        "link_label": "Shop the Rettro Dukan",
+        "link": "shopify://collections/all"
+      }
+    },
+    "teleprinter": {
+      "type": "rettro-teleprinter",
+      "settings": {
+        "label": "Telegram",
+        "stop_word": "STOP",
+        "speed": 45,
+        "link_label": "Shop the Dukan",
+        "link": "shopify://collections/all"
+      },
+      "blocks": {
+        "line_1": {
+          "type": "line",
+          "settings": {
+            "text": "Up to 24g plant protein per 100g"
+          }
+        },
+        "line_2": {
+          "type": "line",
+          "settings": {
+            "text": "No maida, no refined sugar"
+          }
+        },
+        "line_3": {
+          "type": "line",
+          "settings": {
+            "text": "Grains sprouted before they are milled"
+          }
+        },
+        "line_4": {
+          "type": "line",
+          "settings": {
+            "text": "Breakfast ready in 5 minutes"
+          }
+        },
+        "line_5": {
+          "type": "line",
+          "settings": {
+            "text": "Free shipping above [free_shipping]"
+          }
+        }
+      },
+      "block_order": [
+        "line_1",
+        "line_2",
+        "line_3",
+        "line_4",
+        "line_5"
+      ]
+    },
+    "ask": {
+      "type": "rettro-faq",
+      "settings": {
+        "look": "editor",
+        "eyebrow": "Readers write in",
+        "heading": "Ask the Editor",
+        "text": "<p>Your questions about our mixes and your orders, answered by the Rettro desk.</p>",
+        "open_first": false,
+        "link_label": "Have another question? Write to the Editor",
+        "link": ""
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "What makes Rettro different from other mixes?",
+            "answer": "<p>Our mixes are built on sprouted millets and pulses, with no maida and no refined sugar.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why do you sprout the grains?",
+            "answer": "<p>Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body, and sprouted moong is gentler on the gut.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I make a chilla?",
+            "answer": "<p>Whisk the Moong & Moringa Chilla Mix with water into a pouring batter and rest it for five minutes. Heat a tawa, pour a ladle, spread it thin and drizzle a little oil at the edges. Flip once it lifts easily. Serve hot with curd or green chutney.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I make the pancakes egg-free?",
+            "answer": "<p>Yes. Just add water or milk as shown on the pack.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a pack last after opening?",
+            "answer": "<p>Use within 30 days of opening. Keep the zip-lock closed and store in a cool, dry place.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Is shipping free?",
+            "answer": "<p>Shipping is free on orders above ₹999.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>You’ll get a tracking link by email and SMS once your order ships.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "teleprinter",
+    "newsprint",
+    "generations",
+    "market",
+    "letters",
+    "ask"
+  ]
+}
