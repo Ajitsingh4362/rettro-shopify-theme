@@ -20,7 +20,7 @@
 
     <div class="gz-market__main gz-vox__main">
     <aside class="rx-doc rx-doc--ed rx-doc--voices" aria-labelledby="VoicesTitle-{{ section.id }}">
-      <h2 class="rx-doc__kicker" id="VoicesTitle-{{ section.id }}">{{ s.doc_kicker | default: 'Expert Voices' }}</h2>
+      <h2 class="rx-doc__kicker" id="VoicesTitle-{{ section.id }}" style="color: #d0021b;">{{ s.doc_kicker | default: 'Expert Voices' }}</h2>
 
       <div class="rx-voices">
         {%- for block in experts -%}
