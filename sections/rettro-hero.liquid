@@ -290,7 +290,9 @@
     </article>
 
     {%- comment -%} Right: "Expert voices" column, when Expert blocks are added; else the single-doctor column {%- endcomment -%}
-    {%- if expert_blocks.size > 0 -%}
+    {%- if s.doc_style == 'blank' -%}
+    <div class="rx-doc rx-doc--blank" aria-hidden="true"></div>
+    {%- elsif expert_blocks.size > 0 -%}
     <aside class="rx-doc rx-doc--ed rx-doc--voices" aria-labelledby="DocTitle-{{ section.id }}">
       <h2 class="rx-doc__kicker" id="DocTitle-{{ section.id }}">{{ s.doc_kicker | default: 'Expert Voices' }}</h2>
 
@@ -476,7 +478,7 @@
     { "type": "paragraph", "content": "Add Expert blocks to show several experts with their photos and quotes (Expert Voices). With Expert blocks the column shows only the experts; the single doctor, heading and benefits below are used only when there are none." },
     {
       "type": "select", "id": "doc_style", "label": "Column style", "default": "columns",
-      "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" } ]
+      "options": [ { "value": "columns", "label": "Newspaper editorial in columns" }, { "value": "classic", "label": "Classic (quote and portrait side by side)" }, { "value": "blank", "label": "Empty (keep the space blank)" } ]
     },
     {
       "type": "select", "id": "doc_columns", "label": "Text columns", "default": "3",

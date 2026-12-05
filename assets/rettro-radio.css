@@ -1229,6 +1229,51 @@ button.rx-knob:focus-visible { outline: 2px solid var(--rx-gold); outline-offset
 .rx-voice__quote p:last-child { margin-bottom: 0; }
 .rx-voice__quote strong { font-weight: 700; color: #261e16; }
 
+/* Hero right column left empty: plain paper beside the ad; dropped on phones */
+.rx-doc--blank { min-height: 100%; }
+@media (max-width: 899px) { .rx-doc--blank { display: none; } }
+
+/* Expert Voices as its own band across the page */
+.rx-voices-band {
+  --px: calc(min(100vw, var(--site-max, 1360px)) / 1214);
+  color: var(--rx-brown);
+  background-color: #e8dac3;
+  background-image: var(--rx-grain), radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 249, 234, .45), transparent 75%);
+  border-top: 1px solid rgba(60, 40, 15, .35);
+  border-bottom: 1px solid rgba(60, 40, 15, .35);
+}
+.rx-voices-band__sheet {
+  max-width: var(--site-max, 1360px);
+  margin: 0 auto;
+  padding: calc(14 * var(--px)) calc(34 * var(--px)) calc(30 * var(--px));
+}
+.rx-voices-band__title {
+  margin: 0 0 calc(10 * var(--px));
+  border-bottom: 3px double rgba(58, 45, 33, .6);
+}
+.rx-voices-band .rx-voice__mug { width: calc(110 * var(--px)); }
+@media (min-width: 900px) {
+  .rx-voices--row {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    column-gap: calc(44 * var(--px));
+  }
+  .rx-voices--row .rx-voice + .rx-voice { padding-top: calc(12 * var(--px)); }
+  /* Side by side: a thin column rule between experts in place of the wavy line */
+  .rx-voices--row .rx-voice + .rx-voice::before {
+    top: calc(12 * var(--px)); bottom: calc(10 * var(--px));
+    left: calc(-22 * var(--px)); right: auto;
+    width: 1px; height: auto;
+    background: rgba(74, 58, 42, .45);
+    -webkit-mask: none; mask: none;
+  }
+  .rx-voices--row .rx-voice + .rx-voice::after { display: none; }
+}
+@media (max-width: 899px) {
+  .rx-voices-band { --px: calc(min(100vw, 600px) / 438); }
+  .rx-voices-band__sheet { max-width: 600px; padding-inline: 16px; }
+}
+
 /* =========================================================
    Scarecrow strip under the hero photo: the bijuka stands in a wheat field that runs the full width
    of the ad and swells to fill the paper left beside the expert column, with crows flying off
