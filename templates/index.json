@@ -14,12 +14,22 @@
       "settings": {
         "doc_title": "What an eminent\ndoctor says\nabout this chilla",
         "photo_interval": 3,
-        "doc_kicker": "Expert Voices",
         "show_ad_logo": false,
         "note": "Wholesome food…\nfor a healthier you",
         "strong_art": "bijuka",
         "strong_hi": "छोटा बिजूका, बड़ी ताक़त",
-        "strong_text": "Sprouted grains & pulses, plant protein protected by scarecrow for your family at your breakfast table."
+        "strong_text": "Sprouted grains & pulses, plant protein protected by scarecrow for your family at your breakfast table.",
+        "kicker": "The Rettro Dukan",
+        "source": "dukan",
+        "limit": 8,
+        "per_page": "4",
+        "show_buy": true,
+        "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
+        "show_bhav": false,
+        "interval": 4,
+        "direction": "rtl",
+        "link_to": "dukan",
+        "dk_pack_cutout": true
       },
       "blocks": {
         "headline_en_india": {
@@ -88,72 +98,6 @@
             "text": "Whole moong, moringa & spices. No refined flour, no preservatives, no artificial additives."
           }
         },
-        "expert_seema": {
-          "type": "expert",
-          "settings": {
-            "builtin": "seema",
-            "name": "Dt. Seema E",
-            "role": "Clinical & Sports Nutritionist",
-            "credentials": "",
-            "location": "Bangalore",
-            "quote": "<p>“As a clinical nutritionist, I confidently recommend Rettro’s plant-protein-rich, sprouted grain products to my clients and family. With 19 to 24g plant protein, sprouted millets with better absorption, and zero junk, it’s one of the cleanest breakfast and snacking options I’ve seen. It provides satiety, keeps you full for longer and also supports gut health, which fits kids’ nutrition plans beautifully.”</p>"
-          }
-        },
-        "expert_narendra": {
-          "type": "expert",
-          "settings": {
-            "builtin": "narendra",
-            "name": "Dr. Narendra V",
-            "role": "Senior Cardiac Surgeon",
-            "credentials": "MBBS, MS (General Surgery), DNB (General Surgery), MCh (CVTS)",
-            "location": "Bangalore",
-            "quote": "<p>“As a cardiologist, I believe that heart health begins with the choices we make every day. Good nutrition plays an important role in maintaining overall health, and I appreciate Rettro’s thoughtful approach to wholesome food.</p><p>With sprouted grains, 19 to 24% plant-based protein, plant fibre and carefully selected ingredients, Rettro reminds us that nourishment should be both meaningful and mindful.”</p>"
-          }
-        },
-        "expert_sonal": {
-          "type": "expert",
-          "settings": {
-            "builtin": "sonal",
-            "name": "Dr. Sonal Baragal",
-            "role": "",
-            "credentials": "MBBS",
-            "location": "Baramati, Pune",
-            "quote": "<p>“In my clinic, I regularly meet parents who seek guidance on making wholesome and healthy food choices for their children. I appreciate Rettro’s approach to nutrition and its commitment to offering a <strong>junk-free, nutrient-rich alternative</strong> to conventional food choices.</p><p>Whether it’s replacing maida-based, high-sugar pancakes, low-protein chocos or rice-based dosa mixes, Rettro offers thoughtfully formulated options made with sprouted grains. With <strong>19–24% plant protein, high dietary fibre and magnesium-rich ingredients</strong>, Rettro makes it easier for parents to choose better nourishment for their families.”</p>"
-          }
-        }
-      },
-      "block_order": [
-        "headline_en_india",
-        "headline_hi",
-        "headline_en_food",
-        "headline_mr",
-        "headline_ta",
-        "headline_bn",
-        "benefit_protein",
-        "benefit_digest",
-        "benefit_clean",
-        "expert_seema",
-        "expert_narendra",
-        "expert_sonal"
-      ]
-    },
-    "market": {
-      "type": "rettro-market",
-      "settings": {
-        "pack_cutout": true,
-        "kicker": "The Rettro Dukan",
-        "source": "dukan",
-        "limit": 8,
-        "per_page": "4",
-        "show_buy": true,
-        "fine_print": "*Per serving, as printed on pack. Prices include all taxes.",
-        "show_daily": true,
-        "show_bhav": false,
-        "interval": 4,
-        "direction": "rtl",
-        "link_to": "dukan"
-      },
-      "blocks": {
         "ad_1": {
           "type": "ad",
           "settings": {
@@ -184,50 +128,6 @@
             "category": "pancake-mixes",
             "product": "banana-choco-raisins-pancake",
             "blurb": "High-protein pancake mix with sprouted millets, banana & choco-raisins — ready in just 5 minutes."
-          }
-        },
-        "finding_5": {
-          "type": "finding",
-          "settings": {
-            "title": "From seed to strength",
-            "text": "Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body.",
-            "art": "sprout",
-            "caption": "Sprouted foxtail",
-            "latin": "Setaria italica",
-            "note": "enzymes switched on!"
-          }
-        },
-        "finding_6": {
-          "type": "finding",
-          "settings": {
-            "title": "The complete protein paradigm",
-            "text": "Millets are short of lysine; pulses are rich in it. Cooked together, as in a dosa or chilla, each covers the other’s gap.",
-            "art": "bowl",
-            "caption": "Urad dal",
-            "latin": "Vigna mungo",
-            "note": "lysine-rich"
-          }
-        },
-        "finding_7": {
-          "type": "finding",
-          "settings": {
-            "title": "Leaf power: moringa",
-            "text": "Drumstick leaves are a traditional source of vitamins A and C, calcium and iron. Shade-dried and milled, they turn our dosa and chilla mixes green.",
-            "art": "moringa",
-            "caption": "Moringa leaves",
-            "latin": "Moringa oleifera",
-            "note": "the courtyard tree"
-          }
-        },
-        "finding_8": {
-          "type": "finding",
-          "settings": {
-            "title": "Plant protein formulas",
-            "text": "Pea protein blends smoothly into batters and is naturally rich in lysine, so it pairs well with millets in a single serving.",
-            "art": "peas",
-            "caption": "Garden pea",
-            "latin": "Pisum sativum",
-            "note": "smooth, no grit"
           }
         },
         "ad_x1": {
@@ -296,12 +196,112 @@
         }
       },
       "block_order": [
+        "headline_en_india",
+        "headline_hi",
+        "headline_en_food",
+        "headline_mr",
+        "headline_ta",
+        "headline_bn",
+        "benefit_protein",
+        "benefit_digest",
+        "benefit_clean",
         "ad_1",
         "ad_2",
         "ad_x1",
         "ad_x2",
         "ad_x3",
-        "ad_x4",
+        "ad_x4"
+      ]
+    },
+    "market": {
+      "type": "rettro-voices",
+      "settings": {
+        "doc_kicker": "Expert Voices",
+        "show_daily": true
+      },
+      "blocks": {
+        "finding_5": {
+          "type": "finding",
+          "settings": {
+            "title": "From seed to strength",
+            "text": "Sprouting wakes a grain’s own enzymes. Phytic acid drops, so more of its iron, zinc and calcium is available to the body.",
+            "art": "sprout",
+            "caption": "Sprouted foxtail",
+            "latin": "Setaria italica",
+            "note": "enzymes switched on!"
+          }
+        },
+        "finding_6": {
+          "type": "finding",
+          "settings": {
+            "title": "The complete protein paradigm",
+            "text": "Millets are short of lysine; pulses are rich in it. Cooked together, as in a dosa or chilla, each covers the other’s gap.",
+            "art": "bowl",
+            "caption": "Urad dal",
+            "latin": "Vigna mungo",
+            "note": "lysine-rich"
+          }
+        },
+        "finding_7": {
+          "type": "finding",
+          "settings": {
+            "title": "Leaf power: moringa",
+            "text": "Drumstick leaves are a traditional source of vitamins A and C, calcium and iron. Shade-dried and milled, they turn our dosa and chilla mixes green.",
+            "art": "moringa",
+            "caption": "Moringa leaves",
+            "latin": "Moringa oleifera",
+            "note": "the courtyard tree"
+          }
+        },
+        "finding_8": {
+          "type": "finding",
+          "settings": {
+            "title": "Plant protein formulas",
+            "text": "Pea protein blends smoothly into batters and is naturally rich in lysine, so it pairs well with millets in a single serving.",
+            "art": "peas",
+            "caption": "Garden pea",
+            "latin": "Pisum sativum",
+            "note": "smooth, no grit"
+          }
+        },
+        "expert_seema": {
+          "type": "expert",
+          "settings": {
+            "builtin": "seema",
+            "name": "Dt. Seema E",
+            "role": "Clinical & Sports Nutritionist",
+            "credentials": "",
+            "location": "Bangalore",
+            "quote": "<p>“As a clinical nutritionist, I confidently recommend Rettro’s plant-protein-rich, sprouted grain products to my clients and family. With 19 to 24g plant protein, sprouted millets with better absorption, and zero junk, it’s one of the cleanest breakfast and snacking options I’ve seen. It provides satiety, keeps you full for longer and also supports gut health, which fits kids’ nutrition plans beautifully.”</p>"
+          }
+        },
+        "expert_narendra": {
+          "type": "expert",
+          "settings": {
+            "builtin": "narendra",
+            "name": "Dr. Narendra V",
+            "role": "Senior Cardiac Surgeon",
+            "credentials": "MBBS, MS (General Surgery), DNB (General Surgery), MCh (CVTS)",
+            "location": "Bangalore",
+            "quote": "<p>“As a cardiologist, I believe that heart health begins with the choices we make every day. Good nutrition plays an important role in maintaining overall health, and I appreciate Rettro’s thoughtful approach to wholesome food.</p><p>With sprouted grains, 19 to 24% plant-based protein, plant fibre and carefully selected ingredients, Rettro reminds us that nourishment should be both meaningful and mindful.”</p>"
+          }
+        },
+        "expert_sonal": {
+          "type": "expert",
+          "settings": {
+            "builtin": "sonal",
+            "name": "Dr. Sonal Baragal",
+            "role": "",
+            "credentials": "MBBS",
+            "location": "Baramati, Pune",
+            "quote": "<p>“In my clinic, I regularly meet parents who seek guidance on making wholesome and healthy food choices for their children. I appreciate Rettro’s approach to nutrition and its commitment to offering a <strong>junk-free, nutrient-rich alternative</strong> to conventional food choices.</p><p>Whether it’s replacing maida-based, high-sugar pancakes, low-protein chocos or rice-based dosa mixes, Rettro offers thoughtfully formulated options made with sprouted grains. With <strong>19–24% plant protein, high dietary fibre and magnesium-rich ingredients</strong>, Rettro makes it easier for parents to choose better nourishment for their families.”</p>"
+          }
+        }
+      },
+      "block_order": [
+        "expert_seema",
+        "expert_narendra",
+        "expert_sonal",
         "finding_5",
         "finding_6",
         "finding_7",
