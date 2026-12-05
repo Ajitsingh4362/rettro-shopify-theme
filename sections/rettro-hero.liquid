@@ -312,8 +312,12 @@
           -%}
           <li class="rx-pc__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ pc_count }}"{% unless forloop.first %} inert{% endunless %}>
             <a class="rx-pc__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-              {%- if product.featured_media != blank -%}
-                {{ product.featured_media | image_url: width: 800 | image_tag: class: 'rx-pc__img', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(max-width: 899px) 90vw, 32vw', alt: '' }}
+              {%- capture pc_key -%}{%- render 'rettro-pack-key', product: product -%}{%- endcapture -%}
+              {%- assign pc_key = pc_key | strip -%}
+              {%- if pc_key != blank -%}
+                {%- render 'rettro-pack-picture', key: pc_key, product: product, cutout: true, class: 'rx-pc__img', sizes: '(max-width: 899px) 60vw, 24vw', alt: '' -%}
+              {%- elsif product.featured_media != blank -%}
+                {{ product.featured_media | image_url: width: 800 | image_tag: class: 'rx-pc__img is-photo', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(max-width: 899px) 90vw, 32vw', alt: '' }}
               {%- endif -%}
             </a>
             <h3 class="rx-pc__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
