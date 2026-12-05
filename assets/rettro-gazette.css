@@ -2940,3 +2940,36 @@ img.is-photo { filter: none !important; mix-blend-mode: normal !important; }
 @media (prefers-reduced-motion: reduce) {
   .rx-pin.is-marked .rx-pin__mark { transition: none; }
 }
+
+/* =========================================================
+   Home page: the Rettro Dukan carousel sits in the hero's right-hand column,
+   and the Expert Voices run across the wide column of the strip below the hero
+   ========================================================= */
+.gz-market--hero {
+  min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--gz-paper) var(--rx-grain);
+  border-bottom: 0;
+  border-left: 1px solid var(--gz-rule);
+}
+.gz-market--hero .gz-market__main { padding: 14px clamp(8px, 1.1vw, 16px) 18px; }
+@media (max-width: 899px) {
+  .gz-market--hero { border-left: 0; border-top: 4px double var(--gz-rule); }
+  .gz-market--hero .gz-market__main { padding: 14px clamp(12px, 3vw, 20px) 18px; }
+}
+
+.gz-vox__main { --px: calc(min(100vw, var(--site-max, 1360px)) / 1214); padding: 0; }
+.gz-vox .rx-doc { height: 100%; box-sizing: border-box; }
+@media (min-width: 750px) {
+  /* in the wide column the experts stand side by side, a photo over each quote, ruled off by thin vertical lines */
+  .gz-vox .rx-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: calc(26 * var(--px)); }
+  .gz-vox .rx-voice, .gz-vox .rx-voice + .rx-voice { display: block; padding-top: calc(12 * var(--px)); position: relative; }
+  .gz-vox .rx-voice + .rx-voice::after { display: none; }
+  .gz-vox .rx-voice + .rx-voice::before {
+    top: calc(12 * var(--px)); bottom: calc(10 * var(--px)); left: calc(-13 * var(--px)); right: auto;
+    width: 1px; height: auto;
+    background: rgba(74, 58, 42, .35); -webkit-mask: none; mask: none;
+  }
+  .gz-vox .rx-voice__mug { float: none; width: calc(120 * var(--px)); min-width: 96px; margin: 0 auto calc(10 * var(--px)); }
+  .gz-vox .rx-voice__name, .gz-vox .rx-voice__role, .gz-vox .rx-voice__cred, .gz-vox .rx-voice__loc { text-align: center; }
+}
